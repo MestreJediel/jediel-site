@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de termopar tipo K e J com junta fria | jediel.com</title>
+<meta name="description" content="Converta temperatura em milivolts e milivolts em temperatura para termopares tipo K e J, com compensação de junta fria pela ITS-90.">
+<link rel="canonical" href="https://www.jediel.com/termopar/">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true">⚡</span><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas para eletricidade, eletrônica e automação industrial.</p>
+    <nav class="site-nav" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="../queda-de-tensao/">Queda de tensão</a>
+        <a href="../consumo-energia/">Consumo de energia</a>
+        <a href="../corrente-potencia/">Corrente × potência</a>
+        <a href="../escala-4-20ma/">Escala 4–20 mA</a>
+        <a href="../pt100/">Pt100/Pt1000</a>
+        <a href="../termopar/" aria-current="page">Termopar</a>
+        <a href="../divisor-tensao-led/">Divisor e LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Calculadora de termopar tipo K e J</h1>
+    <p class="lead">Converta entre temperatura e tensão do termopar, já considerando a temperatura da junta fria (terminais do instrumento).</p>
+    <!-- Espaço reservado para futuro anúncio ou link de afiliado relacionado a esta ferramenta.
+         Inserir somente código/links reais e identificados como publicidade. -->
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+        <div><label for="tc-tipo">Tipo de termopar</label><select id="tc-tipo"><option value="K">Tipo K</option><option value="J">Tipo J</option></select></div>
+        <div><label for="tc-temp">Temperatura do processo <span class="unit">(°C)</span></label><input id="tc-temp" type="number" inputmode="decimal" step="any" value="300"></div>
+        <div><label for="tc-junta">Temperatura da junta fria <span class="unit">(°C)</span></label><input id="tc-junta" type="number" inputmode="decimal" step="any" value="25"></div>
+        <div><label for="tc-mv">Tensão medida <span class="unit">(mV)</span></label><input id="tc-mv" type="number" inputmode="decimal" step="any" value="11.209"></div>
+      <p class="result" id="tc-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Como funciona</h2>
+    <p class="formula">V medido = V(T processo) − V(T junta fria), com V(T) pelos polinômios da escala ITS-90 (NIST).</p>
+    <h2>Exemplo</h2>
+    <p>Um termopar tipo K a 300 °C gera 12,209 mV em relação a 0 °C. Com a junta fria a 25 °C, o instrumento mede aproximadamente 11,209 mV e compensa a diferença internamente.</p>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa
+      fórmulas simplificadas. Confira os dados de entrada, as condições reais da instalação e as normas
+      aplicáveis antes de executar qualquer serviço. Em caso de dúvida, consulte um profissional habilitado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../sobre.html">Sobre</a>
+      <a href="../privacidade.html">Privacidade</a>
+      <a href="../contato.html">Contato</a>
+    </nav>
+    <p>jediel.com — ferramentas de cálculo para uso técnico. Confira sempre os resultados antes de aplicar em campo.</p>
+  </div>
+</footer>
+<script src="../app.js" defer></script>
+</body>
+</html>
