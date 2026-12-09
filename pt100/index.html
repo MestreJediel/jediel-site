@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora Pt100 e Pt1000: resistência × temperatura | jediel.com</title>
+<meta name="description" content="Converta temperatura em resistência e resistência em temperatura para sensores Pt100 e Pt1000 pela norma IEC 60751.">
+<link rel="canonical" href="https://www.jediel.com/pt100/">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true">⚡</span><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas para eletricidade, eletrônica e automação industrial.</p>
+    <nav class="site-nav" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="../queda-de-tensao/">Queda de tensão</a>
+        <a href="../consumo-energia/">Consumo de energia</a>
+        <a href="../corrente-potencia/">Corrente × potência</a>
+        <a href="../escala-4-20ma/">Escala 4–20 mA</a>
+        <a href="../pt100/" aria-current="page">Pt100/Pt1000</a>
+        <a href="../termopar/">Termopar</a>
+        <a href="../divisor-tensao-led/">Divisor e LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Calculadora Pt100 / Pt1000</h1>
+    <p class="lead">Converta entre temperatura e resistência do sensor nos dois sentidos, usando os coeficientes da IEC 60751.</p>
+    <!-- Espaço reservado para futuro anúncio ou link de afiliado relacionado a esta ferramenta.
+         Inserir somente código/links reais e identificados como publicidade. -->
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+        <div><label for="pt-sensor">Sensor</label><select id="pt-sensor"><option value="100">Pt100 (100 Ω a 0 °C)</option><option value="1000">Pt1000 (1000 Ω a 0 °C)</option></select></div>
+        <div><label for="pt-temp">Temperatura <span class="unit">(°C)</span></label><input id="pt-temp" type="number" inputmode="decimal" step="any" value="100"></div>
+        <div><label for="pt-resistencia">Resistência medida <span class="unit">(Ω)</span></label><input id="pt-resistencia" type="number" inputmode="decimal" step="any" value="138.51"></div>
+      <p class="result" id="pt-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Como funciona</h2>
+    <p class="formula">R(t) = R₀ × [1 + A·t + B·t²] para t ≥ 0 °C, com A = 3,9083×10⁻³ e B = −5,775×10⁻⁷ (IEC 60751); abaixo de 0 °C entra o termo cúbico C.</p>
+    <h2>Exemplo</h2>
+    <p>Um Pt100 a 100 °C apresenta aproximadamente 138,51 Ω. Se o multímetro indicar 138,51 Ω nos terminais do sensor (descontada a resistência dos cabos), a temperatura é de cerca de 100 °C.</p>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa
+      fórmulas simplificadas. Confira os dados de entrada, as condições reais da instalação e as normas
+      aplicáveis antes de executar qualquer serviço. Em caso de dúvida, consulte um profissional habilitado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../sobre.html">Sobre</a>
+      <a href="../privacidade.html">Privacidade</a>
+      <a href="../contato.html">Contato</a>
+    </nav>
+    <p>jediel.com — ferramentas de cálculo para uso técnico. Confira sempre os resultados antes de aplicar em campo.</p>
+  </div>
+</footer>
+<script src="../app.js" defer></script>
+</body>
+</html>
