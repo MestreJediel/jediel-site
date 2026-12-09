@@ -7,8 +7,10 @@
 <meta name="description" content="Calculadoras gratuitas de queda de tensão, consumo de energia, corrente e potência, escala 4–20 mA, Pt100, termopar, divisor de tensão, LED e AWG × mm².">
 <link rel="canonical" href="https://www.jediel.com/">
 <link rel="stylesheet" href="style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
 </head>
-<body>
+<body class="home">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="site">
   <div class="wrap">
@@ -29,24 +31,41 @@
 </header>
 <main id="conteudo">
   <div class="wrap">
-    <h1>Calculadoras técnicas gratuitas</h1>
-    <p class="lead">Ferramentas rápidas e diretas para o dia a dia de quem trabalha com eletricidade,
-    eletrônica, manutenção e automação industrial. Sem cadastro: informe os valores e o resultado aparece na hora.</p>
+    <section class="hero" aria-labelledby="titulo">
+      <p class="eyebrow">Eletricidade · eletrônica · automação</p>
+      <h1 id="titulo">Calculadoras técnicas gratuitas</h1>
+      <p class="lead">Ferramentas rápidas e diretas para o dia a dia de quem trabalha com eletricidade,
+      eletrônica, manutenção e automação industrial. Sem cadastro: informe os valores e o resultado aparece na hora.</p>
+      <ul class="chips">
+        <li>Sem cadastro</li>
+        <li>Resultado na hora</li>
+        <li>Feito para usar em campo</li>
+      </ul>
+    </section>
+    <h2 class="section-title">Escolha sua calculadora</h2>
+    <p class="section-sub">Toque em um cartão para abrir a ferramenta. Cada uma tem sua cor, para você encontrar rápido o que precisa.</p>
     <!-- Espaço reservado para futuro anúncio ou link de afiliado relacionado a esta ferramenta.
          Inserir somente código/links reais e identificados como publicidade. -->
     <div class="grid">
-      <article class="card"><h2><a href="queda-de-tensao/">Queda de tensão e bitola do cabo</a></h2><p>Queda em volts e %, tensão na carga e seção mínima para o limite de 4%.</p></article>
-      <article class="card"><h2><a href="consumo-energia/">Consumo e custo de energia</a></h2><p>kWh por dia e por mês e custo estimado pela tarifa informada.</p></article>
-      <article class="card"><h2><a href="corrente-potencia/">Corrente × potência</a></h2><p>Corrente a partir da potência, com fator de potência, mono ou trifásico.</p></article>
-      <article class="card"><h2><a href="escala-4-20ma/">Escala 4–20 mA</a></h2><p>Converte mA em valor de processo e valor de processo em mA.</p></article>
-      <article class="card"><h2><a href="pt100/">Pt100 / Pt1000</a></h2><p>Resistência × temperatura pela IEC 60751, nos dois sentidos.</p></article>
-      <article class="card"><h2><a href="termopar/">Termopar tipo K e J</a></h2><p>Temperatura × milivolts com compensação de junta fria (ITS-90).</p></article>
-      <article class="card"><h2><a href="divisor-tensao-led/">Divisor de tensão e resistor para LED</a></h2><p>Tensão de saída do divisor e resistor comercial E12 para LED.</p></article>
-      <article class="card"><h2><a href="awg-mm2/">Conversão AWG × mm²</a></h2><p>Bitola AWG, diâmetro e seção em mm², nos dois sentidos.</p></article>
+      <article class="card card-queda"><span class="icon" aria-hidden="true">⚡</span><h2><a href="queda-de-tensao/">Queda de tensão e bitola do cabo</a></h2><p>Queda em volts e %, tensão na carga e seção mínima para o limite de 4%.</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
+      <article class="card card-consumo"><span class="icon" aria-hidden="true">💡</span><h2><a href="consumo-energia/">Consumo e custo de energia</a></h2><p>kWh por dia e por mês e custo estimado pela tarifa informada.</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
+      <article class="card card-corrente"><span class="icon" aria-hidden="true">🔌</span><h2><a href="corrente-potencia/">Corrente × potência</a></h2><p>Corrente a partir da potência, com fator de potência, mono ou trifásico.</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
+      <article class="card card-escala"><span class="icon" aria-hidden="true">🎚️</span><h2><a href="escala-4-20ma/">Escala 4–20 mA</a></h2><p>Converte mA em valor de processo e valor de processo em mA.</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
+      <article class="card card-pt100"><span class="icon" aria-hidden="true">🌡️</span><h2><a href="pt100/">Pt100 / Pt1000</a></h2><p>Resistência × temperatura pela IEC 60751, nos dois sentidos.</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
+      <article class="card card-termopar"><span class="icon" aria-hidden="true">🔥</span><h2><a href="termopar/">Termopar tipo K e J</a></h2><p>Temperatura × milivolts com compensação de junta fria (ITS-90).</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
+      <article class="card card-divisor"><span class="icon" aria-hidden="true">🔆</span><h2><a href="divisor-tensao-led/">Divisor de tensão e resistor para LED</a></h2><p>Tensão de saída do divisor e resistor comercial E12 para LED.</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
+      <article class="card card-awg"><span class="icon" aria-hidden="true">📏</span><h2><a href="awg-mm2/">Conversão AWG × mm²</a></h2><p>Bitola AWG, diâmetro e seção em mm², nos dois sentidos.</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
     </div>
-    <h2>Como usar</h2>
-    <p>Cada calculadora traz a fórmula utilizada, um exemplo resolvido e um aviso de conferência técnica.
-    Os cálculos rodam no seu navegador; nenhum dado informado é enviado ou armazenado.</p>
+    <section class="how" aria-labelledby="como-usar">
+      <h2 id="como-usar">Como usar</h2>
+      <p>Cada calculadora traz a fórmula utilizada, um exemplo resolvido e um aviso de conferência técnica.
+      Os cálculos rodam no seu navegador; nenhum dado informado é enviado ou armazenado.</p>
+      <ol class="steps">
+        <li>Escolha a calculadora</li>
+        <li>Informe os valores</li>
+        <li>Confira o resultado em campo</li>
+      </ol>
+    </section>
     <div class="aviso" role="note">
       <strong>Aviso de conferência técnica:</strong> os resultados são estimativas de apoio baseadas em
       fórmulas simplificadas. Confira sempre as condições reais e as normas aplicáveis antes de aplicar em campo.
