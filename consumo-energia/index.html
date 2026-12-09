@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de consumo e custo de energia elétrica | jediel.com</title>
+<meta name="description" content="Estime o consumo em kWh por dia e por mês e o custo em reais a partir da potência, horas de uso e tarifa.">
+<link rel="canonical" href="https://www.jediel.com/consumo-energia/">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true">⚡</span><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas para eletricidade, eletrônica e automação industrial.</p>
+    <nav class="site-nav" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="../queda-de-tensao/">Queda de tensão</a>
+        <a href="../consumo-energia/" aria-current="page">Consumo de energia</a>
+        <a href="../corrente-potencia/">Corrente × potência</a>
+        <a href="../escala-4-20ma/">Escala 4–20 mA</a>
+        <a href="../pt100/">Pt100/Pt1000</a>
+        <a href="../termopar/">Termopar</a>
+        <a href="../divisor-tensao-led/">Divisor e LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Calculadora de consumo e custo de energia</h1>
+    <p class="lead">Informe a potência do equipamento, o tempo de uso e a tarifa para estimar o consumo e o custo mensal.</p>
+    <!-- Espaço reservado para futuro anúncio ou link de afiliado relacionado a esta ferramenta.
+         Inserir somente código/links reais e identificados como publicidade. -->
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+        <div><label for="ce-potencia">Potência <span class="unit">(W)</span></label><input id="ce-potencia" type="number" inputmode="decimal" step="any" value="1500"></div>
+        <div><label for="ce-horas">Horas de uso por dia <span class="unit">(h/dia)</span></label><input id="ce-horas" type="number" inputmode="decimal" step="any" value="8"></div>
+        <div><label for="ce-dias">Dias de uso por mês <span class="unit">(dias)</span></label><input id="ce-dias" type="number" inputmode="decimal" step="any" value="22"></div>
+        <div><label for="ce-tarifa">Tarifa de energia <span class="unit">(R$/kWh)</span></label><input id="ce-tarifa" type="number" inputmode="decimal" step="any" value="0.95"></div>
+      <p class="result" id="ce-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Como funciona</h2>
+    <p class="formula">Consumo (kWh) = potência (W) ÷ 1000 × horas de uso &nbsp;·&nbsp; Custo = consumo (kWh) × tarifa (R$/kWh)</p>
+    <h2>Exemplo</h2>
+    <p>Um equipamento de 1500 W ligado 8 h por dia, 22 dias por mês, consome 264 kWh/mês. Com tarifa de R$ 0,95/kWh, o custo estimado é de R$ 250,80/mês, sem considerar impostos e bandeiras tarifárias.</p>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa
+      fórmulas simplificadas. Confira os dados de entrada, as condições reais da instalação e as normas
+      aplicáveis antes de executar qualquer serviço. Em caso de dúvida, consulte um profissional habilitado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../sobre.html">Sobre</a>
+      <a href="../privacidade.html">Privacidade</a>
+      <a href="../contato.html">Contato</a>
+    </nav>
+    <p>jediel.com — ferramentas de cálculo para uso técnico. Confira sempre os resultados antes de aplicar em campo.</p>
+  </div>
+</footer>
+<script src="../app.js" defer></script>
+</body>
+</html>
