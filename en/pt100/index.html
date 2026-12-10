@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pt100 and Pt1000 calculator: ohms × temperature | jediel.com</title>
+<meta name="description" content="Convert temperature to resistance and resistance to temperature for Pt100 and Pt1000 using the IEC 60751 coefficients.">
+<link rel="canonical" href="https://www.jediel.com/en/pt100/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/pt100/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/pt100/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/pt100/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/pt100/">
+<link rel="stylesheet" href="../../style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Pt100 and Pt1000 calculator: ohms × temperature | jediel.com">
+<meta property="og:description" content="Convert temperature to resistance and resistance to temperature for Pt100 and Pt1000 using the IEC 60751 coefficients.">
+<meta property="og:url" content="https://www.jediel.com/en/pt100/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Pt100 and Pt1000 calculator: ohms × temperature | jediel.com">
+<meta name="twitter:description" content="Convert temperature to resistance and resistance to temperature for Pt100 and Pt1000 using the IEC 60751 coefficients.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Pt100 and Pt1000 calculator",
+      "url": "https://www.jediel.com/en/pt100/",
+      "description": "Convert temperature to resistance and resistance to temperature for Pt100 and Pt1000 using the IEC 60751 coefficients.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the resistance of a Pt100 at 0 °C?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Pt100 is 100 Ω at 0 °C. A Pt1000 is 1000 Ω at that same temperature."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Pt100 and Pt1000?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The nominal resistance at 0 °C: 100 Ω for the Pt100 and 1000 Ω for the Pt1000. The choice depends on the instrument input and the application."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does cable resistance change the reading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In a two-wire connection, the instrument measures the sensor plus the conductors. Three- and four-wire connections reduce or compensate for this effect depending on the instrument."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I test a Pt100 with a multimeter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, with the sensor disconnected and the circuit de-energized. Compare the measured resistance with the known sensor temperature and take cables and contacts into account."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-pt100">
+<a class="skip-link" href="#conteudo">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true">⚡</span><a href="../index.html">jediel.com</a></div>
+    <nav class="lang-switch" aria-label="Language"><a href="../../pt100/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="./" hreflang="en" lang="en" aria-current="true">EN</a> | <a href="../../es/pt100/" hreflang="es" lang="es">ES</a></nav>
+    <p class="tagline">Free technical calculators for electricity, electronics and industrial automation.</p>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../queda-de-tensao/">Voltage drop</a>
+        <a href="../consumo-energia/">Energy use</a>
+        <a href="../corrente-potencia/">Current × power</a>
+        <a href="../escala-4-20ma/">4–20 mA scaling</a>
+        <a href="../pt100/" aria-current="page">Pt100/Pt1000</a>
+        <a href="../termopar/">Thermocouple</a>
+        <a href="../divisor-tensao-led/">Divider &amp; LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Pt100 / Pt1000 calculator</h1>
+    <p class="lead">Convert between sensor temperature and resistance in both directions, using the IEC 60751 coefficients.</p>
+    <section class="calc" aria-label="Calculator">
+      <div class="fields">
+        <div><label for="pt-sensor">Sensor</label><select id="pt-sensor"><option value="100">Pt100 (100 Ω at 0 °C)</option><option value="1000">Pt1000 (1000 Ω at 0 °C)</option></select></div>
+        <div><label for="pt-temp">Temperature <span class="unit">(°C)</span></label><input id="pt-temp" type="number" inputmode="decimal" step="any" value="100"></div>
+        <div><label for="pt-resistencia">Measured resistance <span class="unit">(Ω)</span></label><input id="pt-resistencia" type="number" inputmode="decimal" step="any" value="138.51"></div>
+      <p class="result" id="pt-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>How it works</h2>
+    <p class="formula">R(t) = R₀ × [1 + A·t + B·t²] for t ≥ 0 °C, with A = 3.9083×10⁻³ and B = −5.775×10⁻⁷ (IEC 60751); below 0 °C the cubic term C applies.</p>
+    <h2>Example</h2>
+    <p>A Pt100 at 100 °C has a resistance of approximately 138.51 Ω. If the multimeter shows 138.51 Ω at the sensor terminals (after subtracting lead resistance), the temperature is about 100 °C.</p>
+
+    <section class="guide" data-seo-content aria-label="Practical guide">
+      <h2>When to use</h2>
+      <p>Use it to test a temperature sensor with a multimeter, check a transmitter, simulate resistance at a PLC input or investigate an offset reading. The conversion helps decide whether the measured value is consistent with the process temperature or whether there is a problem with the sensor, cable or configuration.</p>
+      <h2>How to interpret the result</h2>
+      <ul class="check-list"><li>The calculated resistance is that of the sensing element at the temperature entered, not including cables and connections.</li><li>When converting measured resistance, subtract the lead resistance when using a two-wire connection and the effect is significant.</li><li>Pt100 and Pt1000 follow the same percentage change with temperature; the Pt1000 has ten times the resistance.</li><li>The calculator does not include sensor tolerance, instrument error, self-heating from the measuring current or contact resistance.</li><li>An open, shorted or far out-of-range reading calls for inspection of the sensor and wiring before adjusting the scaling.</li></ul>
+      <h2>Common mistakes</h2>
+      <ul class="check-list errors"><li>Selecting Pt100 in the instrument when the installed sensor is a Pt1000, or vice versa.</li><li>Measuring the sensor while it is still connected to another circuit and interpreting the equivalent resistance as if it were only the element.</li><li>Ignoring lead resistance in a two-wire connection, especially with long cables.</li><li>Mixing up the compensation leads in a three-wire connection or swapping the pairs in a four-wire connection.</li><li>Using an ohmmeter on an energized circuit.</li></ul>
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>What is the resistance of a Pt100 at 0 °C?</summary><p>A Pt100 is 100 Ω at 0 °C. A Pt1000 is 1000 Ω at that same temperature.</p></details><details><summary>What is the difference between Pt100 and Pt1000?</summary><p>The nominal resistance at 0 °C: 100 Ω for the Pt100 and 1000 Ω for the Pt1000. The choice depends on the instrument input and the application.</p></details><details><summary>Why does cable resistance change the reading?</summary><p>In a two-wire connection, the instrument measures the sensor plus the conductors. Three- and four-wire connections reduce or compensate for this effect depending on the instrument.</p></details><details><summary>Can I test a Pt100 with a multimeter?</summary><p>Yes, with the sensor disconnected and the circuit de-energized. Compare the measured resistance with the known sensor temperature and take cables and contacts into account.</p></details></div>
+      <h2>Related calculators</h2>
+      <ul class="related-links"><li><a href="../termopar/">Convert type K and J thermocouples</a></li><li><a href="../escala-4-20ma/">Convert a 4–20 mA signal to process value</a></li><li><a href="../divisor-tensao-led/">Calculate voltage divider and LED</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Technical check notice:</strong> this calculator is a supporting tool and uses
+      simplified formulas. Check the input data and the real installation conditions, and follow the
+      applicable local codes and standards before doing any work. If in doubt, consult a qualified professional.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutional links">
+      <a href="../../sobre.html">About</a>
+      <a href="../../privacidade.html">Privacy</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — calculation tools for technical use. Always check the results before applying them in the field.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
