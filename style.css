@@ -719,3 +719,12 @@ body:not(.home) main{padding-top:1.1rem}
   body:not(.home) .lang-switch a{padding:.34rem .55rem}
   body:not(.home) nav.site-nav a.nav-home{font-size:1.08rem;padding:.5rem 1.25rem}
 }
+
+/* Frase "Grátis · funciona offline" ao lado do botão nas subpáginas */
+.install-app-header-group{display:flex;align-items:center;gap:.65rem;margin-left:auto;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+.install-app-header-group .install-app-button--header{margin-left:0}
+.install-app-note--header{font-size:.95rem;line-height:1.2}
+@media (max-width:560px){
+  .install-app-header-group{flex:1 1 100%;margin-left:0;justify-content:flex-start;flex-wrap:nowrap;gap:.6rem}
+  .install-app-note--header{flex:1 1 auto;min-width:0;font-size:.9rem}
+}

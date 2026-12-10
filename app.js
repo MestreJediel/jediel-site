@@ -302,39 +302,39 @@ if (typeof document !== 'undefined') {
 
   /* ---------- Instalar o app (PWA) ---------- */
   const TI = {
-    pt: {label: 'Baixar app', title: 'Instalar o app jediel.com',
+    pt: {label: 'Baixar app', freeNote: 'Grátis · funciona offline', title: 'Instalar o app jediel.com',
       android: 'Android (Chrome): toque em ⋮ e escolha “Instalar app” ou “Adicionar à tela inicial”.',
       ios: 'iPhone (Safari): toque em Compartilhar e escolha “Adicionar à Tela de Início”.',
       note: 'Depois ele abre como aplicativo e funciona offline.', close: 'Entendi'},
-    en: {label: 'Download app', title: 'Install the jediel.com app',
+    en: {label: 'Download app', freeNote: 'Free · works offline', title: 'Install the jediel.com app',
       android: 'Android (Chrome): tap ⋮ and choose “Install app” or “Add to Home screen”.',
       ios: 'iPhone (Safari): tap Share and choose “Add to Home Screen”.',
       note: 'It then opens like an app and works offline.', close: 'Got it'},
-    es: {label: 'Descargar app', title: 'Instalar la app jediel.com',
+    es: {label: 'Descargar app', freeNote: 'Gratis · funciona sin conexión', title: 'Instalar la app jediel.com',
       android: 'Android (Chrome): toca ⋮ y elige “Instalar app” o “Añadir a pantalla de inicio”.',
       ios: 'iPhone (Safari): toca Compartir y elige “Añadir a pantalla de inicio”.',
       note: 'Después se abre como una app y funciona sin conexión.', close: 'Entendido'},
-    fr: {label: 'Télécharger l’app', title: 'Installer l’app jediel.com',
+    fr: {label: 'Télécharger l’app', freeNote: 'Gratuit · fonctionne hors ligne', title: 'Installer l’app jediel.com',
       android: 'Android (Chrome) : touchez ⋮ et choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».',
       ios: 'iPhone (Safari) : touchez Partager et choisissez « Sur l’écran d’accueil ».',
       note: 'Elle s’ouvre ensuite comme une application et fonctionne hors ligne.', close: 'Compris'},
-    de: {label: 'App herunterladen', title: 'jediel.com-App installieren',
+    de: {label: 'App herunterladen', freeNote: 'Kostenlos · funktioniert offline', title: 'jediel.com-App installieren',
       android: 'Android (Chrome): Tippen Sie auf ⋮ und wählen Sie „App installieren“ oder „Zum Startbildschirm hinzufügen“.',
       ios: 'iPhone (Safari): Tippen Sie auf Teilen und wählen Sie „Zum Home-Bildschirm“.',
       note: 'Danach öffnet sie sich wie eine App und funktioniert offline.', close: 'Verstanden'},
-    it: {label: 'Scarica l’app', title: 'Installa l’app jediel.com',
+    it: {label: 'Scarica l’app', freeNote: 'Gratuita · funziona offline', title: 'Installa l’app jediel.com',
       android: 'Android (Chrome): tocca ⋮ e scegli “Installa app” o “Aggiungi a schermata Home”.',
       ios: 'iPhone (Safari): tocca Condividi e scegli “Aggiungi alla schermata Home”.',
       note: 'Poi si apre come un’app e funziona offline.', close: 'Ho capito'},
-    nl: {label: 'App downloaden', title: 'Installeer de jediel.com-app',
+    nl: {label: 'App downloaden', freeNote: 'Gratis · werkt offline', title: 'Installeer de jediel.com-app',
       android: 'Android (Chrome): tik op ⋮ en kies “App installeren” of “Toevoegen aan startscherm”.',
       ios: 'iPhone (Safari): tik op Delen en kies “Zet op beginscherm”.',
       note: 'Daarna opent hij als app en werkt hij offline.', close: 'Begrepen'},
-    pl: {label: 'Pobierz aplikację', title: 'Zainstaluj aplikację jediel.com',
+    pl: {label: 'Pobierz aplikację', freeNote: 'Darmowa · działa offline', title: 'Zainstaluj aplikację jediel.com',
       android: 'Android (Chrome): dotknij ⋮ i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.',
       ios: 'iPhone (Safari): dotknij Udostępnij i wybierz „Do ekranu początkowego”.',
       note: 'Potem otwiera się jak aplikacja i działa offline.', close: 'Rozumiem'},
-    sv: {label: 'Ladda ner appen', title: 'Installera jediel.com-appen',
+    sv: {label: 'Ladda ner appen', freeNote: 'Gratis · fungerar offline', title: 'Installera jediel.com-appen',
       android: 'Android (Chrome): tryck på ⋮ och välj ”Installera app” eller ”Lägg till på startskärmen”.',
       ios: 'iPhone (Safari): tryck på Dela och välj ”Lägg till på hemskärmen”.',
       note: 'Sedan öppnas den som en app och fungerar offline.', close: 'Jag förstår'}
@@ -409,7 +409,14 @@ if (typeof document !== 'undefined') {
       }
       botao.appendChild(document.createTextNode(TI.label));
       botao.addEventListener('click', instalarApp);
-      marca.appendChild(botao);
+      const grupo = document.createElement('span');
+      grupo.className = 'install-app-header-group';
+      const nota = document.createElement('span');
+      nota.className = 'install-app-note install-app-note--header';
+      nota.textContent = TI.freeNote;
+      grupo.appendChild(botao);
+      grupo.appendChild(nota);
+      marca.appendChild(grupo);
     }
   }
 
