@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de escala de sensores e CLP: sinal x engenharia | jediel.com</title>
+<meta name="description" content="Converta sinal analógico em valor de engenharia, percentual e contagem de entrada do CLP.">
+<link rel="canonical" href="https://www.jediel.com/escala-sensores-clp/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/escala-sensores-clp/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/escala-sensores-clp/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/escala-sensores-clp/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/escala-sensores-clp/">
+<link rel="stylesheet" href="../style.css">
+<meta name="theme-color" content="#0d9488">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calculadora de escala de sensores e CLP: sinal x engenharia | jediel.com">
+<meta property="og:description" content="Converta sinal analógico em valor de engenharia, percentual e contagem de entrada do CLP.">
+<meta property="og:url" content="https://www.jediel.com/escala-sensores-clp/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculadora de escala de sensores e CLP: sinal x engenharia | jediel.com">
+<meta name="twitter:description" content="Converta sinal analógico em valor de engenharia, percentual e contagem de entrada do CLP.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Escala de sensores e CLP",
+      "url": "https://www.jediel.com/escala-sensores-clp/",
+      "description": "Converta sinal analógico em valor de engenharia, percentual e contagem de entrada do CLP.",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requer JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "12 mA em 0–10 bar vale quanto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "5 bar, metade da faixa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Por que 27648?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "É a contagem nominal de muitos módulos analógicos Siemens para o valor máximo nominal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Serve para 0–10 V?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim: informe sinal mínimo 0 e máximo 10."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sinal de 3,6 mA é falha?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Em muitos transmissores, correntes abaixo de 4 mA indicam falha ou subfaixa; confira o manual."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-clp">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas para eletricidade, eletrônica e automação industrial.</p>
+    <nav class="site-nav" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="../queda-de-tensao/">Queda de tensão</a>
+        <a href="../consumo-energia/">Consumo de energia</a>
+        <a href="../corrente-potencia/">Corrente × potência</a>
+        <a href="../escala-4-20ma/">Escala 4–20 mA</a>
+        <a href="../pt100/">Pt100/Pt1000</a>
+        <a href="../termopar/">Termopar</a>
+        <a href="../divisor-tensao-led/">Divisor e LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+        <a href="../lei-de-ohm/">Lei de Ohm</a>
+        <a href="../codigo-resistor/">Código de resistor</a>
+        <a href="../corrente-motor/">Corrente de motor</a>
+        <a href="../correcao-fator-potencia/">Fator de potência</a>
+        <a href="../autonomia-bateria/">Autonomia de bateria</a>
+        <a href="../bitola-cabo-disjuntor/">Cabo e disjuntor</a>
+        <a href="../dimensionamento-solar/">Dimensionamento solar</a>
+        <a href="../escala-sensores-clp/" aria-current="page">Sensores e CLP</a>
+        <a href="../conversor-modbus/">Conversor Modbus</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="./" hreflang="pt-BR" aria-current="true">PT</a><a href="../en/escala-sensores-clp/" hreflang="en">EN</a><a href="../es/escala-sensores-clp/" hreflang="es">ES</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Escala de sensores e CLP</h1>
+    <p class="lead">Converta o sinal do sensor em valor de engenharia e contagem analógica para configurar a entrada do CLP.</p>
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+        <div><label for="clp-sinal-min">Sinal mínimo</label><input id="clp-sinal-min" type="number" inputmode="decimal" step="any" value="4"></div>
+        <div><label for="clp-sinal-max">Sinal máximo</label><input id="clp-sinal-max" type="number" inputmode="decimal" step="any" value="20"></div>
+        <div><label for="clp-valor">Valor do sinal</label><input id="clp-valor" type="number" inputmode="decimal" step="any" value="12"></div>
+        <div><label for="clp-eng-min">Engenharia mínima</label><input id="clp-eng-min" type="number" inputmode="decimal" step="any" value="0"></div>
+        <div><label for="clp-eng-max">Engenharia máxima</label><input id="clp-eng-max" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="clp-contagem">Contagem máxima do CLP</label><select id="clp-contagem"><option value="27648" selected>27648 (Siemens)</option><option value="32000">32000</option><option value="32767">32767</option><option value="65535">65535</option><option value="10000">10000</option></select></div>
+      <p class="result" id="clp-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Como funciona</h2>
+    <p class="formula">Fração = (sinal − mín) / (máx − mín) · engenharia = mín + fração × span</p>
+    <h2>Exemplo</h2>
+    <p>Sinal de 12 mA em faixa 4–20 mA para 0–10 bar: 5 bar, 50% e contagem 13824 em entrada 0–27648.</p>
+
+    <section class="guide" data-seo-content aria-label="Guia prático">
+      <h2>Quando usar</h2>
+      <p>Use ao comissionar transmissor, conferir escala no CLP/IHM e diagnosticar leitura fora do esperado.</p>
+      <h2>Como interpretar o resultado</h2>
+      <ul class="check-list"><li>Sinal abaixo do mínimo ou acima do máximo indica subfaixa, sobrefaixa ou falha, conforme configuração.</li><li>Contagem depende do módulo analógico; Siemens usa 27648 como nominal em muitos módulos.</li><li>Unidade de engenharia é a do processo: bar, °C, m³/h, nível etc.</li><li>Confira se a entrada está configurada para corrente ou tensão conforme o sensor.</li></ul>
+      <h2>Erros comuns</h2>
+      <ul class="check-list errors"><li>Escalar 4–20 mA como se fosse 0–20 mA.</li><li>Trocar mínimo e máximo de engenharia em sensor invertido sem intenção.</li><li>Usar contagem de outro fabricante de CLP.</li><li>Esquecer alimentação do transmissor e resistor de carga quando aplicável.</li></ul>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq"><details><summary>12 mA em 0–10 bar vale quanto?</summary><p>5 bar, metade da faixa.</p></details><details><summary>Por que 27648?</summary><p>É a contagem nominal de muitos módulos analógicos Siemens para o valor máximo nominal.</p></details><details><summary>Serve para 0–10 V?</summary><p>Sim: informe sinal mínimo 0 e máximo 10.</p></details><details><summary>Sinal de 3,6 mA é falha?</summary><p>Em muitos transmissores, correntes abaixo de 4 mA indicam falha ou subfaixa; confira o manual.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../escala-4-20ma/">Escala 4–20 mA</a></li><li><a href="../conversor-modbus/">Conversor Modbus e registradores</a></li><li><a href="../pt100/">Pt100/Pt1000</a></li></ul>
+    </section>
+
+    <section class="affiliate-products" aria-labelledby="produtos-relacionados">
+      <h2 id="produtos-relacionados">Produtos relacionados</h2>
+      <p class="affiliate-disclosure">Links de afiliado: posso receber comissão por compras qualificadas, sem custo adicional para você.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="18" y="40" width="84" height="8" rx="3" fill="#9fb3c8"/><rect x="38" y="16" width="44" height="58" rx="7" fill="#0d9488"/><rect x="46" y="26" width="28" height="22" rx="3" fill="#fff"/><text x="60" y="41" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#0d9488">4–20</text><circle cx="50" cy="60" r="4" fill="#ffd166"/><circle cx="70" cy="60" r="4" fill="#3fd0b6"/></svg></div>
+          <h3>Transmissor 4–20 mA</h3>
+          <p>Para enviar a variável de processo ao CLP em sinal padrão industrial.</p>
+          <a class="affiliate-button" href="https://www.amazon.com.br/s?k=transmissor+4-20ma&amp;tag=jedielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opções na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="22" width="92" height="48" rx="7" fill="#0d9488"/><path d="M26 34 h10 M26 47 h10 M26 60 h10 M84 34 h10 M84 47 h10 M84 60 h10" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="46" r="10" fill="#ffd166"/></svg></div>
+          <h3>Sensor de pressão 4–20 mA</h3>
+          <p>Confira faixa de pressão, rosca e alimentação conforme a aplicação.</p>
+          <a class="affiliate-button" href="https://www.amazon.com.br/s?k=sensor+pressao+4-20ma&amp;tag=jedielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opções na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="18" y="40" width="84" height="8" rx="3" fill="#9fb3c8"/><rect x="38" y="16" width="44" height="58" rx="7" fill="#0d9488"/><rect x="46" y="26" width="28" height="22" rx="3" fill="#fff"/><text x="60" y="41" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#0d9488">4–20</text><circle cx="50" cy="60" r="4" fill="#ffd166"/><circle cx="70" cy="60" r="4" fill="#3fd0b6"/></svg></div>
+          <h3>Transmissor 4–20 mA no Mercado Livre</h3>
+          <p>Para enviar a variável de processo ao CLP em sinal padrão industrial.</p>
+          <a class="affiliate-button" href="https://lista.mercadolivre.com.br/transmissor-4-20ma?matt_word=jed2025&amp;matt_tool=41982161" rel="sponsored nofollow noopener" target="_blank">Ver opções no Mercado Livre <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa fórmulas simplificadas. Confira os dados de entrada, as condições reais da instalação e as normas aplicáveis antes de executar qualquer serviço. Em caso de dúvida, consulte um profissional habilitado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../sobre.html">Sobre</a>
+      <a href="../privacidade.html">Privacidade</a>
+      <a href="../contato.html">Contato</a>
+    </nav>
+    <p>jediel.com — ferramentas de cálculo para uso técnico. Confira sempre os resultados antes de aplicar em campo.</p>
+  </div>
+</footer>
+<script src="../app.js" defer></script>
+</body>
+</html>
