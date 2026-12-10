@@ -11,6 +11,10 @@
 <link rel="alternate" hreflang="es" href="https://www.jediel.com/es/autonomia-bateria/">
 <link rel="alternate" hreflang="x-default" href="https://www.jediel.com/autonomia-bateria/">
 <link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#059669">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
@@ -90,25 +94,28 @@
     <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
     <p class="tagline">Free technical calculators for electricity, electronics and industrial automation.</p>
     <nav class="site-nav" aria-label="Main navigation">
-        <a href="../index.html">Home</a>
-        <a href="../queda-de-tensao/">Voltage drop</a>
-        <a href="../consumo-energia/">Energy use</a>
-        <a href="../corrente-potencia/">Current × power</a>
-        <a href="../escala-4-20ma/">4–20 mA scaling</a>
-        <a href="../pt100/">Pt100/Pt1000</a>
-        <a href="../termopar/">Thermocouple</a>
-        <a href="../divisor-tensao-led/">Divider &amp; LED</a>
-        <a href="../awg-mm2/">AWG × mm²</a>
-        <a href="../lei-de-ohm/">Ohm&#x27;s law</a>
-        <a href="../codigo-resistor/">Resistor code</a>
-        <a href="../corrente-motor/">Motor current</a>
-        <a href="../correcao-fator-potencia/">Power factor</a>
-        <a href="../autonomia-bateria/" aria-current="page">Battery runtime</a>
-        <a href="../bitola-cabo-disjuntor/">Cable &amp; breaker</a>
-        <a href="../dimensionamento-solar/">Solar sizing</a>
-        <a href="../escala-sensores-clp/">Sensors &amp; PLC</a>
-        <a href="../conversor-modbus/">Modbus converter</a>
-    </nav>
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Home</a><span class="nav-hint">Choose by type of work</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Electrical">
+    <span class="nav-group-label">Electrical</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Voltage drop</a><a href="../consumo-energia/">Energy use</a><a href="../corrente-potencia/">Current × power</a><a href="../lei-de-ohm/">Ohm&#x27;s law</a><a href="../corrente-motor/">Motor current</a><a href="../correcao-fator-potencia/">Power factor</a><a href="../autonomia-bateria/" aria-current="page">Battery runtime</a><a href="../bitola-cabo-disjuntor/">Cable &amp; breaker</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Electronics &amp; sensors">
+    <span class="nav-group-label">Electronics &amp; sensors</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermocouple</a><a href="../divisor-tensao-led/">Divider &amp; LED</a><a href="../codigo-resistor/">Resistor code</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automation &amp; PLC">
+    <span class="nav-group-label">Automation &amp; PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">4–20 mA scaling</a><a href="../escala-sensores-clp/">Sensors &amp; PLC</a><a href="../conversor-modbus/">Modbus converter</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solar power">
+    <span class="nav-group-label">Solar power</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solar sizing</a><a href="../paineis-serie-paralelo/">Series/parallel panels</a><a href="../faixa-mppt-inversor/">MPPT range</a><a href="../cabo-solar/">Solar cable</a><a href="../fusivel-string-solar/">String fuse</a><a href="../geracao-solar-economia/">Generation &amp; payback</a><a href="../potencia-inversor-solar/">Inverter &amp; oversizing</a><a href="../bateria-solar/">Solar battery</a><a href="../inclinacao-painel-solar/">Solar tilt</a><a href="../sombreamento-solar/">Solar shading</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guides &amp; manual">
+    <span class="nav-group-label">Guides &amp; manual</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Multimeter guide</a><a href="../guia-alicate-amperimetro/">Clamp meter guide</a><a href="../guia-ferramentas/">Tool guide</a><a href="../manual-de-campo/">Field Manual</a></div>
+  </div>
+</nav>
     <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="../../autonomia-bateria/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="./" hreflang="en" lang="en" aria-current="true">EN</a> | <a href="../../es/autonomia-bateria/" hreflang="es" lang="es">ES</a></nav>
   </div>
 </header>
@@ -131,20 +138,7 @@
     <h2>Example</h2>
     <p>A 100 Ah, 12 V battery at 50% discharge and 85% inverter efficiency: 510 usable Wh, or 5.1 h at 100 W load.</p>
 
-    <section class="guide" data-seo-content aria-label="Practical guide">
-      <h2>When to use</h2>
-      <p>Use it to size UPS, solar banks, emergency lighting and automation or telecom backup.</p>
-      <h2>How to interpret the result</h2>
-      <ul class="check-list"><li>Not all nominal capacity can be used without shortening battery life.</li><li>Lead-acid usually works at 50% discharge; lithium allows more, per manufacturer.</li><li>Battery current rises as voltage falls; cables and fuse must follow.</li><li>Low temperature and aged batteries reduce real runtime.</li></ul>
-      <h2>Common mistakes</h2>
-      <ul class="check-list errors"><li>Dividing Ah by load watts without converting to Wh.</li><li>Routinely using 100% of a lead-acid battery.</li><li>Forgetting inverter efficiency and idle consumption.</li><li>Sizing by average load and ignoring starting surge.</li></ul>
-      <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>How long does a 100 Ah battery last at 100 W?</summary><p>At 12 V, 50% discharge and 85% inverter efficiency, about 5.1 hours.</p></details><details><summary>What is depth of discharge?</summary><p>The fraction of capacity withdrawn before recharging; lower DoD means longer life.</p></details><details><summary>Series or parallel batteries?</summary><p>Series adds voltage, same Ah; parallel adds Ah, same voltage.</p></details><details><summary>Should I include the inverter?</summary><p>Yes: efficiency below 100% and idle draw reduce runtime.</p></details></div>
-      <h2>Related calculators</h2>
-      <ul class="related-links"><li><a href="../dimensionamento-solar/">Basic solar sizing</a></li><li><a href="../consumo-energia/">Energy use</a></li><li><a href="../lei-de-ohm/">Ohm&#x27;s law and power calculator</a></li></ul>
-    </section>
-
-    <section class="affiliate-products" aria-labelledby="related-products">
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
       <h2 id="related-products">Related products</h2>
       <p class="affiliate-disclosure">Affiliate links: I may earn a commission on qualifying purchases, at no additional cost to you.</p>
       <div class="affiliate-grid">
@@ -162,6 +156,20 @@
         </article>
       </div>
     </section>
+
+    <section class="guide" data-seo-content aria-label="Practical guide">
+      <h2>When to use</h2>
+      <p>Use it to size UPS, solar banks, emergency lighting and automation or telecom backup.</p>
+      <h2>How to interpret the result</h2>
+      <ul class="check-list"><li>Not all nominal capacity can be used without shortening battery life.</li><li>Lead-acid usually works at 50% discharge; lithium allows more, per manufacturer.</li><li>Battery current rises as voltage falls; cables and fuse must follow.</li><li>Low temperature and aged batteries reduce real runtime.</li></ul>
+      <h2>Common mistakes</h2>
+      <ul class="check-list errors"><li>Dividing Ah by load watts without converting to Wh.</li><li>Routinely using 100% of a lead-acid battery.</li><li>Forgetting inverter efficiency and idle consumption.</li><li>Sizing by average load and ignoring starting surge.</li></ul>
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>How long does a 100 Ah battery last at 100 W?</summary><p>At 12 V, 50% discharge and 85% inverter efficiency, about 5.1 hours.</p></details><details><summary>What is depth of discharge?</summary><p>The fraction of capacity withdrawn before recharging; lower DoD means longer life.</p></details><details><summary>Series or parallel batteries?</summary><p>Series adds voltage, same Ah; parallel adds Ah, same voltage.</p></details><details><summary>Should I include the inverter?</summary><p>Yes: efficiency below 100% and idle draw reduce runtime.</p></details></div>
+      <h2>Related calculators</h2>
+      <ul class="related-links"><li><a href="../dimensionamento-solar/">Basic solar sizing</a></li><li><a href="../consumo-energia/">Energy use</a></li><li><a href="../lei-de-ohm/">Ohm&#x27;s law and power calculator</a></li></ul>
+    </section>
+
 
     <div class="aviso" role="note">
       <strong>Technical check notice:</strong> this calculator is a supporting tool and uses simplified formulas. Check the input data and the real installation conditions, and follow the applicable local codes and standards before doing any work. If in doubt, consult a qualified professional.
