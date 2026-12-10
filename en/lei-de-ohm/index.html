@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ohm&#x27;s law and power calculator: V, I, R and W | jediel.com</title>
+<meta name="description" content="Calculate voltage, current, resistance and power with Ohm&#x27;s law from any two known values.">
+<link rel="canonical" href="https://www.jediel.com/en/lei-de-ohm/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/lei-de-ohm/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/lei-de-ohm/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/lei-de-ohm/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/lei-de-ohm/">
+<link rel="stylesheet" href="../../style.css">
+<meta name="theme-color" content="#d97706">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Ohm&#x27;s law and power calculator: V, I, R and W | jediel.com">
+<meta property="og:description" content="Calculate voltage, current, resistance and power with Ohm&#x27;s law from any two known values.">
+<meta property="og:url" content="https://www.jediel.com/en/lei-de-ohm/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ohm&#x27;s law and power calculator: V, I, R and W | jediel.com">
+<meta name="twitter:description" content="Calculate voltage, current, resistance and power with Ohm&#x27;s law from any two known values.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Ohm's law and power calculator",
+      "url": "https://www.jediel.com/en/lei-de-ohm/",
+      "description": "Calculate voltage, current, resistance and power with Ohm's law from any two known values.",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Ohm's law formula?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "V = R × I, so I = V/R and R = V/I."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I calculate power?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "P = V × I, also P = R × I² and P = V²/R."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work for AC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For resistive loads using RMS values. With inductors or capacitors, consider impedance and power factor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What resistor margin should I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In practice, pick a power rating at least twice the dissipated power, depending on temperature and airflow."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-ohm">
+<a class="skip-link" href="#conteudo">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Free technical calculators for electricity, electronics and industrial automation.</p>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../queda-de-tensao/">Voltage drop</a>
+        <a href="../consumo-energia/">Energy use</a>
+        <a href="../corrente-potencia/">Current × power</a>
+        <a href="../escala-4-20ma/">4–20 mA scaling</a>
+        <a href="../pt100/">Pt100/Pt1000</a>
+        <a href="../termopar/">Thermocouple</a>
+        <a href="../divisor-tensao-led/">Divider &amp; LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+        <a href="../lei-de-ohm/" aria-current="page">Ohm&#x27;s law</a>
+        <a href="../codigo-resistor/">Resistor code</a>
+        <a href="../corrente-motor/">Motor current</a>
+        <a href="../correcao-fator-potencia/">Power factor</a>
+        <a href="../autonomia-bateria/">Battery runtime</a>
+        <a href="../bitola-cabo-disjuntor/">Cable &amp; breaker</a>
+        <a href="../dimensionamento-solar/">Solar sizing</a>
+        <a href="../escala-sensores-clp/">Sensors &amp; PLC</a>
+        <a href="../conversor-modbus/">Modbus converter</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="../../lei-de-ohm/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="./" hreflang="en" lang="en" aria-current="true">EN</a> | <a href="../../es/lei-de-ohm/" hreflang="es" lang="es">ES</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Ohm&#x27;s law and power calculator</h1>
+    <p class="lead">Enter any two known values and get voltage, current, resistance and power.</p>
+    <section class="calc" aria-label="Calculator">
+      <div class="fields">
+        <div><label for="ohm-modo">Known values</label><select id="ohm-modo"><option value="vr" selected>Voltage + resistance</option><option value="vi">Voltage + current</option><option value="ir">Current + resistance</option><option value="vp">Voltage + power</option><option value="ip">Current + power</option><option value="rp">Resistance + power</option></select></div>
+        <div><label for="ohm-a">First value</label><input id="ohm-a" type="number" inputmode="decimal" step="any" value="12"></div>
+        <div><label for="ohm-b">Second value</label><input id="ohm-b" type="number" inputmode="decimal" step="any" value="6"></div>
+      <p class="result" id="ohm-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>How it works</h2>
+    <p class="formula">V = R × I · P = V × I = R × I² = V² / R</p>
+    <h2>Example</h2>
+    <p>With 12 V across a 6 Ω resistor, current is 2 A and dissipated power is 24 W.</p>
+
+    <section class="guide" data-seo-content aria-label="Practical guide">
+      <h2>When to use</h2>
+      <p>Use it to size a resistor, check a DC load, estimate supply current or verify component power rating.</p>
+      <h2>How to interpret the result</h2>
+      <ul class="check-list"><li>Results apply to a resistive load or DC equivalent values.</li><li>Calculated power is dissipated or consumed in the element; choose parts with margin.</li><li>Resistance of lamps, motors and semiconductors changes with temperature and operating point.</li><li>For AC with reactance, use impedance and power factor, not resistance alone.</li></ul>
+      <h2>Common mistakes</h2>
+      <ul class="check-list errors"><li>Using supply voltage without cable and contact drops.</li><li>Choosing a resistor by value and forgetting maximum power.</li><li>Mixing peak and RMS values in AC.</li><li>Measuring resistance on an energized circuit.</li></ul>
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>What is Ohm&#x27;s law formula?</summary><p>V = R × I, so I = V/R and R = V/I.</p></details><details><summary>How do I calculate power?</summary><p>P = V × I, also P = R × I² and P = V²/R.</p></details><details><summary>Does it work for AC?</summary><p>For resistive loads using RMS values. With inductors or capacitors, consider impedance and power factor.</p></details><details><summary>What resistor margin should I use?</summary><p>In practice, pick a power rating at least twice the dissipated power, depending on temperature and airflow.</p></details></div>
+      <h2>Related calculators</h2>
+      <ul class="related-links"><li><a href="../divisor-tensao-led/">Divider &amp; LED</a></li><li><a href="../codigo-resistor/">Resistor color code</a></li><li><a href="../corrente-potencia/">Current × power</a></li></ul>
+    </section>
+
+    <section class="affiliate-products" aria-labelledby="related-products">
+      <h2 id="related-products">Related products</h2>
+      <p class="affiliate-disclosure">Affiliate links: I may earn a commission on qualifying purchases, at no additional cost to you.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="38" y="8" width="44" height="74" rx="9" fill="#d97706"/><rect x="46" y="16" width="28" height="18" rx="3" fill="#fff"/><circle cx="60" cy="56" r="13" fill="#fff"/><path d="M60 56 L68 47" stroke="#d97706" stroke-width="4" stroke-linecap="round"/></svg></div>
+          <h3>True RMS digital multimeter</h3>
+          <p>To measure voltage, current and resistance reliably on the bench and in the field.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=digital+multimeter+true+rms&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">See options on Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="16" y="24" width="88" height="48" rx="8" fill="#d97706"/><rect x="24" y="34" width="34" height="18" rx="3" fill="#fff"/><circle cx="76" cy="43" r="8" fill="#ffd166"/><circle cx="94" cy="43" r="8" fill="#33475c"/><path d="M24 64 h56" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div>
+          <h3>Adjustable bench power supply</h3>
+          <p>To power circuits and check current and power at a controlled voltage.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=adjustable+bench+power+supply&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">See options on Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Technical check notice:</strong> this calculator is a supporting tool and uses simplified formulas. Check the input data and the real installation conditions, and follow the applicable local codes and standards before doing any work. If in doubt, consult a qualified professional.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../../sobre.html">About</a>
+      <a href="../../privacidade.html">Privacy</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — calculation tools for technical use. Always check the results before applying them in the field.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
