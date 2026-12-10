@@ -11,6 +11,10 @@
 <link rel="alternate" hreflang="es" href="https://www.jediel.com/es/corrente-potencia/">
 <link rel="alternate" hreflang="x-default" href="https://www.jediel.com/corrente-potencia/">
 <link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -132,20 +136,7 @@
     <h2>Example</h2>
     <p>A 5500 W three-phase motor at 380 V, with a power factor of 0.85 and 100% efficiency, draws approximately 9.83 A. If efficiency is below 100%, the current rises in the same proportion.</p>
 
-    <section class="guide" data-seo-content aria-label="Practical guide">
-      <h2>When to use</h2>
-      <p>Use it when estimating the current of a motor, heater, power supply, compressor or industrial load to check cables, protection and clamp-meter measurements. It is especially useful when the nameplate shows power but does not clearly state the current.</p>
-      <h2>How to interpret the result</h2>
-      <ul class="check-list"><li>The calculated current is the estimated line current for the active power entered.</li><li>A lower power factor requires more current to deliver the same active power.</li><li>If the power entered is the mechanical shaft power of the motor, efficiency must be included in the calculation. If it is already the electrical input power, use 100% efficiency so you do not correct twice.</li><li>Apparent power, in VA or kVA, helps assess transformers and generators; reactive power, in var or kvar, is related to the power factor.</li><li>Starting current, harmonics, phase imbalance and load variation are not included in this estimate.</li></ul>
-      <h2>Common mistakes</h2>
-      <ul class="check-list errors"><li>Using phase-to-neutral voltage in a three-phase calculation that requires phase-to-phase voltage.</li><li>Ignoring the power factor of motors and inductive loads.</li><li>Applying efficiency to a power value that is already electrical input power.</li><li>Sizing protection from the calculated current alone, without considering starting, duty cycle and manufacturer data.</li><li>Confusing active power in W or kW with apparent power in VA or kVA.</li></ul>
-      <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>How do I calculate the current of a three-phase motor?</summary><p>Divide the active power by √3 × phase-to-phase voltage × power factor × efficiency. If the power is shaft power, efficiency converts that requirement into absorbed electrical power.</p></details><details><summary>What happens if the power factor decreases?</summary><p>For the same active power and voltage, the current increases. That is why loads with a low power factor place greater demands on cables and the supply.</p></details><details><summary>When should I use 100% efficiency?</summary><p>When the power entered already represents the electrical power consumed. Use efficiency below 100% when starting from useful mechanical power, such as a motor shaft power.</p></details><details><summary>Can the motor nameplate current differ from the calculation?</summary><p>Yes. The nameplate reflects the real characteristics of the motor and its rated conditions. For installation and protection, manufacturer data should take precedence over a generic estimate.</p></details></div>
-      <h2>Related calculators</h2>
-      <ul class="related-links"><li><a href="../queda-de-tensao/">Calculate voltage drop and cable cross-section</a></li><li><a href="../consumo-energia/">Estimate energy use in kWh and monthly cost</a></li><li><a href="../awg-mm2/">Convert AWG gauge to mm²</a></li></ul>
-    </section>
-
-    <section class="affiliate-products" aria-labelledby="related-products">
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
       <h2 id="related-products">Related products</h2>
       <p class="affiliate-disclosure">Affiliate links: I may earn a commission on qualifying purchases, at no additional cost to you.</p>
       <div class="affiliate-grid">
@@ -174,6 +165,20 @@
         </article>
       </div>
     </section>
+
+    <section class="guide" data-seo-content aria-label="Practical guide">
+      <h2>When to use</h2>
+      <p>Use it when estimating the current of a motor, heater, power supply, compressor or industrial load to check cables, protection and clamp-meter measurements. It is especially useful when the nameplate shows power but does not clearly state the current.</p>
+      <h2>How to interpret the result</h2>
+      <ul class="check-list"><li>The calculated current is the estimated line current for the active power entered.</li><li>A lower power factor requires more current to deliver the same active power.</li><li>If the power entered is the mechanical shaft power of the motor, efficiency must be included in the calculation. If it is already the electrical input power, use 100% efficiency so you do not correct twice.</li><li>Apparent power, in VA or kVA, helps assess transformers and generators; reactive power, in var or kvar, is related to the power factor.</li><li>Starting current, harmonics, phase imbalance and load variation are not included in this estimate.</li></ul>
+      <h2>Common mistakes</h2>
+      <ul class="check-list errors"><li>Using phase-to-neutral voltage in a three-phase calculation that requires phase-to-phase voltage.</li><li>Ignoring the power factor of motors and inductive loads.</li><li>Applying efficiency to a power value that is already electrical input power.</li><li>Sizing protection from the calculated current alone, without considering starting, duty cycle and manufacturer data.</li><li>Confusing active power in W or kW with apparent power in VA or kVA.</li></ul>
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>How do I calculate the current of a three-phase motor?</summary><p>Divide the active power by √3 × phase-to-phase voltage × power factor × efficiency. If the power is shaft power, efficiency converts that requirement into absorbed electrical power.</p></details><details><summary>What happens if the power factor decreases?</summary><p>For the same active power and voltage, the current increases. That is why loads with a low power factor place greater demands on cables and the supply.</p></details><details><summary>When should I use 100% efficiency?</summary><p>When the power entered already represents the electrical power consumed. Use efficiency below 100% when starting from useful mechanical power, such as a motor shaft power.</p></details><details><summary>Can the motor nameplate current differ from the calculation?</summary><p>Yes. The nameplate reflects the real characteristics of the motor and its rated conditions. For installation and protection, manufacturer data should take precedence over a generic estimate.</p></details></div>
+      <h2>Related calculators</h2>
+      <ul class="related-links"><li><a href="../queda-de-tensao/">Calculate voltage drop and cable cross-section</a></li><li><a href="../consumo-energia/">Estimate energy use in kWh and monthly cost</a></li><li><a href="../awg-mm2/">Convert AWG gauge to mm²</a></li></ul>
+    </section>
+
 
     <div class="aviso" role="note">
       <strong>Technical check notice:</strong> this calculator is a supporting tool and uses
