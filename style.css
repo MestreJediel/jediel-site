@@ -76,9 +76,9 @@ header.site{
 .brand a{color:#fff;text-decoration:none}
 .brand a:hover{color:var(--sun)}
 .brand .mark{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:2.35rem;height:2.35rem;border-radius:12px;font-size:1.15rem;
-  background:linear-gradient(145deg,#ffe29a,#ffb703);color:#5c3d00;
+  display:block;flex:0 0 auto;object-fit:cover;
+  width:2.35rem;height:2.35rem;border-radius:12px;
+  background:linear-gradient(145deg,#ffe29a,#ffb703);
   box-shadow:0 4px 14px rgba(0,0,0,.25);transform:rotate(-4deg);
 }
 .tagline{color:rgba(255,255,255,.9);margin:0 0 .85rem;font-size:.97rem;max-width:42rem}
