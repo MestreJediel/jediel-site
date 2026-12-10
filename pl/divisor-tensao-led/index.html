@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator dzielnika napięcia i rezystora diody LED | jediel.com</title>
+<meta name="description" content="Oblicz Vout dzielnika rezystancyjnego oraz rezystor szeregowy dla diody LED, wraz ze standardową wartością E12 i uwagą o obciążeniu oraz mocy.">
+<link rel="canonical" href="https://www.jediel.com/pl/divisor-tensao-led/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/divisor-tensao-led/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/divisor-tensao-led/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/divisor-tensao-led/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/divisor-tensao-led/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/divisor-tensao-led/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/divisor-tensao-led/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/divisor-tensao-led/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/divisor-tensao-led/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/divisor-tensao-led/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/divisor-tensao-led/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Kalkulator dzielnika napięcia i rezystora diody LED | jediel.com">
+<meta property="og:description" content="Oblicz Vout dzielnika rezystancyjnego oraz rezystor szeregowy dla diody LED, wraz ze standardową wartością E12 i uwagą o obciążeniu oraz mocy.">
+<meta property="og:url" content="https://www.jediel.com/pl/divisor-tensao-led/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kalkulator dzielnika napięcia i rezystora diody LED | jediel.com">
+<meta name="twitter:description" content="Oblicz Vout dzielnika rezystancyjnego oraz rezystor szeregowy dla diody LED, wraz ze standardową wartością E12 i uwagą o obciążeniu oraz mocy.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Kalkulator dzielnika napięcia i rezystora diody LED",
+      "url": "https://www.jediel.com/pl/divisor-tensao-led/",
+      "description": "Oblicz Vout dzielnika rezystancyjnego oraz rezystor szeregowy dla diody LED, wraz ze standardową wartością E12 i uwagą o obciążeniu oraz mocy.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Wymaga JavaScript",
+      "inLanguage": "pl",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czy dzielnik napięcia może zasilać obwód?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nadaje się głównie do sygnałów i napięć odniesienia przy lekkim, znanym obciążeniu. Do zasilania odbiornika o znacznym lub zmiennym prądzie użyj stabilizatora lub odpowiedniego zasilacza."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dlaczego napięcie dzielnika zmienia się po podłączeniu obciążenia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ponieważ obciążenie znajduje się równolegle do R2 i zmienia rezystancję zastępczą, zmieniając stosunek podziału."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak wybrać standardowy rezystor dla diody LED?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oblicz R = (Vin − Vf) ÷ I i wybierz pobliską wartość standardową. Następna wyższa wartość zmniejsza prąd; potem sprawdź jasność i moc traconą."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy mogę połączyć kilka diod LED szeregowo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tak, sumując napięcia przewodzenia diod LED w obliczeniu, o ile zasilanie ma wystarczające napięcie i wszystkie pracują przy tym samym prądzie."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-divisor">
+<a class="skip-link" href="#conteudo">Przejdź do treści</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Darmowe kalkulatory techniczne z elektryki, elektroniki i automatyki przemysłowej.</p>
+    <nav class="site-nav" aria-label="Główna nawigacja">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Strona główna</a><span class="nav-hint">Wybierz według rodzaju pracy</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektryka">
+    <span class="nav-group-label">Elektryka</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spadek napięcia</a><a href="../consumo-energia/">Zużycie energii</a><a href="../corrente-potencia/">Prąd × moc</a><a href="../lei-de-ohm/">Prawo Ohma</a><a href="../corrente-motor/">Prąd silnika</a><a href="../correcao-fator-potencia/">Współczynnik mocy</a><a href="../autonomia-bateria/">Czas pracy na akumulatorze</a><a href="../bitola-cabo-disjuntor/">Kabel i wyłącznik</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronika i czujniki">
+    <span class="nav-group-label">Elektronika i czujniki</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termopara</a><a href="../divisor-tensao-led/" aria-current="page">Dzielnik i LED</a><a href="../codigo-resistor/">Kod rezystora</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatyka i PLC">
+    <span class="nav-group-label">Automatyka i PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Skalowanie 4–20 mA</a><a href="../escala-sensores-clp/">Czujniki i PLC</a><a href="../conversor-modbus/">Konwerter Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Fotowoltaika">
+    <span class="nav-group-label">Fotowoltaika</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dobór instalacji PV</a><a href="../paineis-serie-paralelo/">Panele szeregowo/równolegle</a><a href="../faixa-mppt-inversor/">Zakres MPPT</a><a href="../cabo-solar/">Kabel fotowoltaiczny</a><a href="../fusivel-string-solar/">Bezpiecznik stringu</a><a href="../geracao-solar-economia/">Produkcja i zwrot</a><a href="../potencia-inversor-solar/">Falownik i przewymiarowanie</a><a href="../bateria-solar/">Akumulator fotowoltaiczny</a><a href="../inclinacao-painel-solar/">Nachylenie paneli</a><a href="../sombreamento-solar/">Zacienienie paneli</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Poradniki i podręcznik">
+    <span class="nav-group-label">Poradniki i podręcznik</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Poradnik o multimetrze</a><a href="../guia-alicate-amperimetro/">Poradnik o mierniku cęgowym</a><a href="../guia-ferramentas/">Poradnik o narzędziach</a><a href="../manual-de-campo/">Podręcznik terenowy</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Język"><a href="../../divisor-tensao-led/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/divisor-tensao-led/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/divisor-tensao-led/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/divisor-tensao-led/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/divisor-tensao-led/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/divisor-tensao-led/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/divisor-tensao-led/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="./" hreflang="pl" lang="pl" aria-current="true">🇵🇱 PL</a><a href="../../sv/divisor-tensao-led/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Dzielnik napięcia i rezystor diody LED</h1>
+    <p class="lead">Dwa szybkie obliczenia warsztatowe: wyjście rezystancyjnego dzielnika napięcia oraz rezystor szeregowy do zasilania diody LED.</p>
+    <section class="calc" aria-label="Kalkulator">
+      <div class="fields">
+        <div><label for="dv-vin">Dzielnik: napięcie wejściowe <span class="unit">(V)</span></label><input id="dv-vin" type="number" inputmode="decimal" step="any" value="24"></div>
+        <div><label for="dv-r1">Dzielnik: R1 (strona wejścia) <span class="unit">(Ω)</span></label><input id="dv-r1" type="number" inputmode="decimal" step="any" value="10000"></div>
+        <div><label for="dv-r2">Dzielnik: R2 (strona masy) <span class="unit">(Ω)</span></label><input id="dv-r2" type="number" inputmode="decimal" step="any" value="3300"></div>
+      <p class="result" id="dv-resultado" aria-live="polite"></p>
+      <div class="fields" style="margin-top:1rem">
+        <div><label for="led-vin">LED: napięcie zasilania <span class="unit">(V)</span></label><input id="led-vin" type="number" inputmode="decimal" step="any" value="12"></div>
+        <div><label for="led-vf">LED: napięcie przewodzenia (Vf) <span class="unit">(V)</span></label><input id="led-vf" type="number" inputmode="decimal" step="any" value="3.2"></div>
+        <div><label for="led-corrente">LED: pożądany prąd <span class="unit">(mA)</span></label><input id="led-corrente" type="number" inputmode="decimal" step="any" value="20"></div>
+      </div>
+      <p class="result" id="led-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Jak to działa</h2>
+    <p class="formula">Dzielnik: Vout = Vin × R2 ÷ (R1 + R2) &nbsp;·&nbsp; LED: R = (Vin − Vf) ÷ I</p>
+    <h2>Przykład</h2>
+    <p>Przy 24 V, R1 = 10 kΩ i R2 = 3,3 kΩ wyjście dzielnika wynosi około 5,95 V. Dla diody LED 3,2 V, 20 mA zasilanej z 12 V obliczony rezystor to 440 Ω; następna standardowa wartość E12 to 470 Ω.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Powiązane produkty</h2>
+      <p class="affiliate-disclosure">Linki afiliacyjne: mogę otrzymać prowizję od kwalifikujących się zakupów, bez dodatkowych kosztów dla Ciebie.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<path d="M30 46 a11 13 0 0 1 22 0 v8 H30 Z" fill="#e63946"/>
+<path d="M37 54 v20 M45 54 v15" stroke="#5b6b7c" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M62 46 a11 13 0 0 1 22 0 v8 H62 Z" fill="#2a9d4a"/>
+<path d="M69 54 v20 M77 54 v15" stroke="#5b6b7c" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="88" y="58" width="24" height="11" rx="5" transform="rotate(24 100 63)" fill="#e8c39e"/>
+<path d="M94 56 l4 12 M101 59 l4 12" stroke="#b5651d" stroke-width="3"/>
+<path d="M24 24 l4 6 M41 16 v8 M58 24 l-4 6" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+          <h3>Zestaw diod LED i rezystorów</h3>
+          <p>Do budowy i testowania obwodów LED z różnymi wartościami rezystancji.</p>
+          <a class="affiliate-button" href="https://www.amazon.pl/s?k=zestaw+diod+LED+i+rezystor%C3%B3w&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Zobacz opcje na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="14" y="24" width="92" height="50" rx="8" fill="#33475c"/>
+<rect x="22" y="33" width="30" height="16" rx="3" fill="#0b3b5e"/>
+<rect x="58" y="33" width="30" height="16" rx="3" fill="#0b3b5e"/>
+<text x="37" y="45" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#3fd0b6">12.0</text>
+<text x="73" y="45" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#ffd166">2.0A</text>
+<circle cx="34" cy="63" r="7" fill="#9fb3c8"/><circle cx="58" cy="63" r="7" fill="#9fb3c8"/>
+<circle cx="82" cy="63" r="5" fill="#e63946"/><circle cx="96" cy="63" r="5" fill="#1b2430"/>
+<path d="M82 68 Q80 84 66 84 M96 68 Q98 84 84 84" fill="none" stroke="#e63946" stroke-width="3"/></svg></div>
+          <h3>Regulowany zasilacz laboratoryjny</h3>
+          <p>Do zasilania prototypów przy kontrolowanym napięciu i ograniczeniu prądu podczas testów.</p>
+          <a class="affiliate-button" href="https://www.amazon.pl/s?k=regulowany+zasilacz+laboratoryjny&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Zobacz opcje na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktyczny poradnik">
+      <h2>Kiedy używać</h2>
+      <p>Używaj go na stanowisku warsztatowym, aby dostosować sygnał do wejścia analogowego, obniżyć napięcie odniesienia lub dobrać rezystor szeregowy dla diody LED sygnalizacyjnej. Oba obliczenia są szybkie, ale wynik jest ważny tylko przy uwzględnieniu obciążenia podłączonego do wyjścia oraz mocy traconej.</p>
+      <h2>Jak interpretować wynik</h2>
+      <ul class="check-list"><li>W nieobciążonym dzielniku wyjście zależy od stosunku R2 do sumy R1 + R2.</li><li>Jeśli wejście podłączone do wyjścia pobiera prąd, znajduje się równolegle do R2 i obniża obliczone napięcie. Wejścia o wysokiej impedancji mniej wpływają na dzielnik.</li><li>Dla diody LED rezystor przejmuje różnicę między zasilaniem a napięciem przewodzenia Vf; ta różnica podzielona przez pożądany prąd daje rezystancję.</li><li>Wybór następnej wartości E12 powyżej obliczonej nieznacznie zmniejsza prąd diody LED. Wartość poniżej zwiększa prąd.</li><li>Sprawdź moc traconą w rezystorze i wybierz element o odpowiedniej obciążalności i zapasie dla zastosowania.</li></ul>
+      <h2>Typowe błędy</h2>
+      <ul class="check-list errors"><li>Używanie dzielnika rezystancyjnego jako zasilacza dla odbiornika pobierającego zmienny prąd.</li><li>Pomijanie impedancji wejściowej sterownika PLC, mikrokontrolera lub przyrządu podłączonego do dzielnika.</li><li>Używanie ogólnego Vf bez sprawdzenia karty katalogowej diody LED przy pożądanym prądzie.</li><li>Łączenie diod LED równolegle z jednym rezystorem i oczekiwanie równego podziału prądu.</li><li>Pomijanie sprawdzenia mocy znamionowej rezystora i nagrzewania.</li></ul>
+      <h2>Często zadawane pytania</h2>
+      <div class="faq"><details><summary>Czy dzielnik napięcia może zasilać obwód?</summary><p>Nadaje się głównie do sygnałów i napięć odniesienia przy lekkim, znanym obciążeniu. Do zasilania odbiornika o znacznym lub zmiennym prądzie użyj stabilizatora lub odpowiedniego zasilacza.</p></details><details><summary>Dlaczego napięcie dzielnika zmienia się po podłączeniu obciążenia?</summary><p>Ponieważ obciążenie znajduje się równolegle do R2 i zmienia rezystancję zastępczą, zmieniając stosunek podziału.</p></details><details><summary>Jak wybrać standardowy rezystor dla diody LED?</summary><p>Oblicz R = (Vin − Vf) ÷ I i wybierz pobliską wartość standardową. Następna wyższa wartość zmniejsza prąd; potem sprawdź jasność i moc traconą.</p></details><details><summary>Czy mogę połączyć kilka diod LED szeregowo?</summary><p>Tak, sumując napięcia przewodzenia diod LED w obliczeniu, o ile zasilanie ma wystarczające napięcie i wszystkie pracują przy tym samym prądzie.</p></details></div>
+      <h2>Powiązane kalkulatory</h2>
+      <ul class="related-links"><li><a href="../escala-4-20ma/">Przelicz 4–20 mA i napięcie na 250 Ω</a></li><li><a href="../corrente-potencia/">Oblicz prąd na podstawie mocy</a></li><li><a href="../pt100/">Przelicz rezystancję Pt100 na temperaturę</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Uwaga o weryfikacji technicznej:</strong> ten kalkulator jest narzędziem pomocniczym i używa
+      uproszczonych wzorów. Sprawdź dane wejściowe i rzeczywiste warunki instalacji oraz stosuj obowiązujące
+      lokalne przepisy i normy przed wykonaniem jakichkolwiek prac. W razie wątpliwości skonsultuj się z wykwalifikowanym specjalistą.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Linki instytucjonalne">
+      <a href="../../sobre.html">O stronie</a>
+      <a href="../../privacidade.html">Prywatność</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — narzędzia obliczeniowe do zastosowań technicznych. Zawsze sprawdzaj wyniki przed zastosowaniem ich w terenie.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

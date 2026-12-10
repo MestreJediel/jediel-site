@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pt100- und Pt1000-Rechner: Ohm × Temperatur | jediel.com</title>
+<meta name="description" content="Rechnen Sie Temperatur in Widerstand und Widerstand in Temperatur für Pt100 und Pt1000 mit den Koeffizienten der IEC 60751 um.">
+<link rel="canonical" href="https://www.jediel.com/de/pt100/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/pt100/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/pt100/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/pt100/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/pt100/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/pt100/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/pt100/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/pt100/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/pt100/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/pt100/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/pt100/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Pt100- und Pt1000-Rechner: Ohm × Temperatur | jediel.com">
+<meta property="og:description" content="Rechnen Sie Temperatur in Widerstand und Widerstand in Temperatur für Pt100 und Pt1000 mit den Koeffizienten der IEC 60751 um.">
+<meta property="og:url" content="https://www.jediel.com/de/pt100/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Pt100- und Pt1000-Rechner: Ohm × Temperatur | jediel.com">
+<meta name="twitter:description" content="Rechnen Sie Temperatur in Widerstand und Widerstand in Temperatur für Pt100 und Pt1000 mit den Koeffizienten der IEC 60751 um.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Pt100- und Pt1000-Rechner",
+      "url": "https://www.jediel.com/de/pt100/",
+      "description": "Rechnen Sie Temperatur in Widerstand und Widerstand in Temperatur für Pt100 und Pt1000 mit den Koeffizienten der IEC 60751 um.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wie hoch ist der Widerstand eines Pt100 bei 0 °C?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ein Pt100 hat 100 Ω bei 0 °C. Ein Pt1000 hat bei derselben Temperatur 1000 Ω."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist der Unterschied zwischen Pt100 und Pt1000?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Der Nennwiderstand bei 0 °C: 100 Ω für den Pt100 und 1000 Ω für den Pt1000. Die Wahl hängt vom Geräteeingang und der Anwendung ab."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Warum ändert der Kabelwiderstand den Messwert?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Beim Zweileiteranschluss misst das Gerät den Sensor plus die Leiter. Drei- und Vierleiteranschluss verringern oder kompensieren diesen Effekt je nach Gerät."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich einen Pt100 mit einem Multimeter prüfen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, mit abgeklemmtem Sensor und spannungsfreiem Stromkreis. Vergleichen Sie den gemessenen Widerstand mit der bekannten Sensortemperatur und berücksichtigen Sie Kabel und Kontakte."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-pt100">
+<a class="skip-link" href="#conteudo">Zum Inhalt springen</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Kostenlose technische Rechner für Elektrik, Elektronik und Industrieautomatisierung.</p>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Start</a><span class="nav-hint">Nach Arbeitsart auswählen</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektrik">
+    <span class="nav-group-label">Elektrik</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spannungsfall</a><a href="../consumo-energia/">Energieverbrauch</a><a href="../corrente-potencia/">Strom × Leistung</a><a href="../lei-de-ohm/">Ohmsches Gesetz</a><a href="../corrente-motor/">Motorstrom</a><a href="../correcao-fator-potencia/">Leistungsfaktor</a><a href="../autonomia-bateria/">Batterielaufzeit</a><a href="../bitola-cabo-disjuntor/">Kabel &amp; Leitungsschutzschalter</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronik &amp; Sensoren">
+    <span class="nav-group-label">Elektronik &amp; Sensoren</span>
+    <div class="nav-group-links"><a href="../pt100/" aria-current="page">Pt100/Pt1000</a><a href="../termopar/">Thermoelement</a><a href="../divisor-tensao-led/">Teiler &amp; LED</a><a href="../codigo-resistor/">Widerstandscode</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisierung &amp; SPS">
+    <span class="nav-group-label">Automatisierung &amp; SPS</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Skalierung 4–20 mA</a><a href="../escala-sensores-clp/">Sensoren &amp; SPS</a><a href="../conversor-modbus/">Modbus-Umrechner</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solarenergie">
+    <span class="nav-group-label">Solarenergie</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solarauslegung</a><a href="../paineis-serie-paralelo/">Module in Reihe/parallel</a><a href="../faixa-mppt-inversor/">MPPT-Bereich</a><a href="../cabo-solar/">Solarkabel</a><a href="../fusivel-string-solar/">Stringsicherung</a><a href="../geracao-solar-economia/">Erzeugung &amp; Amortisation</a><a href="../potencia-inversor-solar/">Wechselrichter &amp; Überdimensionierung</a><a href="../bateria-solar/">Solarbatterie</a><a href="../inclinacao-painel-solar/">Solarneigung</a><a href="../sombreamento-solar/">Solar-Verschattung</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Ratgeber &amp; Handbuch">
+    <span class="nav-group-label">Ratgeber &amp; Handbuch</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Ratgeber Multimeter</a><a href="../guia-alicate-amperimetro/">Ratgeber Stromzange</a><a href="../guia-ferramentas/">Ratgeber Werkzeuge</a><a href="../manual-de-campo/">Praxishandbuch</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Sprache"><a href="../../pt100/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/pt100/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/pt100/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/pt100/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="./" hreflang="de" lang="de" aria-current="true">🇩🇪 DE</a><a href="../../it/pt100/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/pt100/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/pt100/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/pt100/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Pt100-/Pt1000-Rechner</h1>
+    <p class="lead">Rechnen Sie in beide Richtungen zwischen Sensortemperatur und Widerstand um, mit den Koeffizienten der IEC 60751.</p>
+    <section class="calc" aria-label="Rechner">
+      <div class="fields">
+        <div><label for="pt-sensor">Sensor</label><select id="pt-sensor"><option value="100">Pt100 (100 Ω bei 0 °C)</option><option value="1000">Pt1000 (1000 Ω bei 0 °C)</option></select></div>
+        <div><label for="pt-temp">Temperatur <span class="unit">(°C)</span></label><input id="pt-temp" type="number" inputmode="decimal" step="any" value="100"></div>
+        <div><label for="pt-resistencia">Gemessener Widerstand <span class="unit">(Ω)</span></label><input id="pt-resistencia" type="number" inputmode="decimal" step="any" value="138.51"></div>
+      <p class="result" id="pt-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>So funktioniert es</h2>
+    <p class="formula">R(t) = R₀ × [1 + A·t + B·t²] für t ≥ 0 °C, mit A = 3.9083×10⁻³ und B = −5.775×10⁻⁷ (IEC 60751); unter 0 °C gilt der kubische Term C.</p>
+    <h2>Beispiel</h2>
+    <p>Ein Pt100 bei 100 °C hat einen Widerstand von etwa 138.51 Ω. Zeigt das Multimeter an den Sensorklemmen 138.51 Ω (nach Abzug des Leitungswiderstands), beträgt die Temperatur etwa 100 °C.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Verwandte Produkte</h2>
+      <p class="affiliate-disclosure">Affiliate-Links: Ich kann für qualifizierte Käufe eine Provision erhalten, ohne zusätzliche Kosten für Sie.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<path d="M22 78 Q14 50 34 34" fill="none" stroke="#33475c" stroke-width="4" stroke-linecap="round"/>
+<rect x="30" y="26" width="26" height="15" rx="6" transform="rotate(-38 43 33)" fill="#075fb8"/>
+<path d="M52 24 L96 66" stroke="#9fb3c8" stroke-width="7" stroke-linecap="round"/>
+<path d="M88 58 L100 70" stroke="#e63946" stroke-width="8" stroke-linecap="round"/>
+<text x="34" y="84" font-family="sans-serif" font-size="12" font-weight="700" fill="#075fb8">Pt100</text></svg></div>
+          <h3>Pt100-Sensor</h3>
+          <p>Für Temperaturmessung in Prozess, Maschine oder Rohr, je nach Gewinde, Fühler und Bereich des Modells.</p>
+          <a class="affiliate-button" href="https://www.amazon.de/s?k=Pt100+Sensor&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Optionen auf Amazon ansehen <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="18" y="40" width="84" height="8" rx="3" fill="#9fb3c8"/>
+<rect x="38" y="16" width="44" height="58" rx="7" fill="#075fb8"/>
+<rect x="46" y="26" width="28" height="22" rx="3" fill="#ffffff"/>
+<text x="60" y="41" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#075fb8">4–20</text>
+<circle cx="50" cy="60" r="4" fill="#ffd166"/><circle cx="70" cy="60" r="4" fill="#3fd0b6"/>
+<path d="M48 16 V8 M72 16 V8 M48 74 v8 M72 74 v8" stroke="#e8a33d" stroke-width="4" stroke-linecap="round"/></svg></div>
+          <h3>Pt100-Messumformer 4–20 mA</h3>
+          <p>Um den Pt100-Widerstand in ein Normsignal für Automatisierung und Messtechnik umzuwandeln.</p>
+          <a class="affiliate-button" href="https://www.amazon.de/s?k=Pt100+Messumformer+4-20mA&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Optionen auf Amazon ansehen <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktischer Ratgeber">
+      <h2>Wann verwenden</h2>
+      <p>Verwenden Sie ihn, um einen Temperatursensor mit einem Multimeter zu prüfen, einen Messumformer zu kontrollieren, Widerstand an einem SPS-Eingang zu simulieren oder einen versetzten Messwert zu untersuchen. Die Umrechnung hilft zu entscheiden, ob der Messwert zur Prozesstemperatur passt oder ob ein Problem mit Sensor, Kabel oder Konfiguration vorliegt.</p>
+      <h2>So interpretieren Sie das Ergebnis</h2>
+      <ul class="check-list"><li>Der berechnete Widerstand ist der des Sensorelements bei der eingetragenen Temperatur, ohne Kabel und Verbindungen.</li><li>Ziehen Sie beim Umrechnen des gemessenen Widerstands den Leitungswiderstand ab, wenn Sie einen Zweileiteranschluss verwenden und die Wirkung erheblich ist.</li><li>Pt100 und Pt1000 folgen derselben prozentualen Änderung mit der Temperatur; der Pt1000 hat den zehnfachen Widerstand.</li><li>Der Rechner enthält keine Sensortoleranz, keinen Gerätefehler, keine Eigenerwärmung durch den Messstrom und keinen Kontaktwiderstand.</li><li>Ein offener, kurzgeschlossener oder stark abweichender Messwert verlangt eine Prüfung von Sensor und Verdrahtung, bevor die Skalierung angepasst wird.</li></ul>
+      <h2>Häufige Fehler</h2>
+      <ul class="check-list errors"><li>Pt100 im Gerät auswählen, obwohl ein Pt1000 installiert ist, oder umgekehrt.</li><li>Den Sensor messen, während er noch an einen anderen Stromkreis angeschlossen ist, und den Ersatzwiderstand interpretieren, als wäre es nur das Element.</li><li>Leitungswiderstand bei Zweileiteranschluss ignorieren, besonders bei langen Kabeln.</li><li>Die Kompensationsleiter bei Dreileiteranschluss verwechseln oder die Paare bei Vierleiteranschluss vertauschen.</li><li>Ein Ohmmeter in einem unter Spannung stehenden Stromkreis verwenden.</li></ul>
+      <h2>Häufige Fragen</h2>
+      <div class="faq"><details><summary>Wie hoch ist der Widerstand eines Pt100 bei 0 °C?</summary><p>Ein Pt100 hat 100 Ω bei 0 °C. Ein Pt1000 hat bei derselben Temperatur 1000 Ω.</p></details><details><summary>Was ist der Unterschied zwischen Pt100 und Pt1000?</summary><p>Der Nennwiderstand bei 0 °C: 100 Ω für den Pt100 und 1000 Ω für den Pt1000. Die Wahl hängt vom Geräteeingang und der Anwendung ab.</p></details><details><summary>Warum ändert der Kabelwiderstand den Messwert?</summary><p>Beim Zweileiteranschluss misst das Gerät den Sensor plus die Leiter. Drei- und Vierleiteranschluss verringern oder kompensieren diesen Effekt je nach Gerät.</p></details><details><summary>Kann ich einen Pt100 mit einem Multimeter prüfen?</summary><p>Ja, mit abgeklemmtem Sensor und spannungsfreiem Stromkreis. Vergleichen Sie den gemessenen Widerstand mit der bekannten Sensortemperatur und berücksichtigen Sie Kabel und Kontakte.</p></details></div>
+      <h2>Verwandte Rechner</h2>
+      <ul class="related-links"><li><a href="../termopar/">Thermoelemente Typ K und J umrechnen</a></li><li><a href="../escala-4-20ma/">4–20-mA-Signal in Prozesswert umrechnen</a></li><li><a href="../divisor-tensao-led/">Spannungsteiler und LED berechnen</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Hinweis zur technischen Prüfung:</strong> dieser Rechner ist ein unterstützendes Werkzeug und verwendet vereinfachte Formeln. Prüfen Sie die Eingabedaten und die tatsächlichen Installationsbedingungen und befolgen Sie die geltenden örtlichen Normen vor jeder Arbeit. Fragen Sie im Zweifel eine qualifizierte Fachkraft.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionelle Links">
+      <a href="../../sobre.html">Über uns</a>
+      <a href="../../privacidade.html">Datenschutz</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — Rechenwerkzeuge für den technischen Einsatz. Prüfen Sie die Ergebnisse immer, bevor Sie sie vor Ort anwenden.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

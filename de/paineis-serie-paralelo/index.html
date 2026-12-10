@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solarmodule in Reihe und parallel: Spannung und Strom | jediel.com</title>
+<meta name="description" content="Berechnen Sie Spannung, Strom und Leistung eines Solar-Strings in Reihe und parallel aus Vmp, Voc, Imp und Isc.">
+<link rel="canonical" href="https://www.jediel.com/de/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/paineis-serie-paralelo/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f59e0b">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Solarmodule in Reihe und parallel: Spannung und Strom | jediel.com">
+<meta property="og:description" content="Berechnen Sie Spannung, Strom und Leistung eines Solar-Strings in Reihe und parallel aus Vmp, Voc, Imp und Isc.">
+<meta property="og:url" content="https://www.jediel.com/de/paineis-serie-paralelo/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solarmodule in Reihe und parallel: Spannung und Strom | jediel.com">
+<meta name="twitter:description" content="Berechnen Sie Spannung, Strom und Leistung eines Solar-Strings in Reihe und parallel aus Vmp, Voc, Imp und Isc.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Module in Reihe und parallel",
+      "url": "https://www.jediel.com/de/paineis-serie-paralelo/",
+      "description": "Berechnen Sie Spannung, Strom und Leistung eines Solar-Strings in Reihe und parallel aus Vmp, Voc, Imp und Isc.",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Erhöht Reihenschaltung Spannung oder Strom?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Reihenschaltung erhöht die Spannung; der Strom bleibt nahe dem eines Moduls."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Erhöht Parallelschaltung Spannung oder Strom?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Parallelschaltung erhöht den Strom; die Spannung bleibt die Stringspannung."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich unterschiedliche Module mischen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vermeiden Sie das: Das schwächste Modul begrenzt den String und kann Hotspots erzeugen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ändert sich Voc mit der Temperatur?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja: Bei kaltem Wetter steigt Voc und kann die Wechselrichtergrenze überschreiten."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-paineis-serie-paralelo">
+<a class="skip-link" href="#conteudo">Zum Inhalt springen</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Kostenlose technische Rechner für Elektrik, Elektronik und Industrieautomatisierung.</p>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Start</a><span class="nav-hint">Nach Arbeitsart auswählen</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektrik">
+    <span class="nav-group-label">Elektrik</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spannungsfall</a><a href="../consumo-energia/">Energieverbrauch</a><a href="../corrente-potencia/">Strom × Leistung</a><a href="../lei-de-ohm/">Ohmsches Gesetz</a><a href="../corrente-motor/">Motorstrom</a><a href="../correcao-fator-potencia/">Leistungsfaktor</a><a href="../autonomia-bateria/">Batterielaufzeit</a><a href="../bitola-cabo-disjuntor/">Kabel &amp; Leitungsschutzschalter</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronik &amp; Sensoren">
+    <span class="nav-group-label">Elektronik &amp; Sensoren</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermoelement</a><a href="../divisor-tensao-led/">Teiler &amp; LED</a><a href="../codigo-resistor/">Widerstandscode</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisierung &amp; SPS">
+    <span class="nav-group-label">Automatisierung &amp; SPS</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Skalierung 4–20 mA</a><a href="../escala-sensores-clp/">Sensoren &amp; SPS</a><a href="../conversor-modbus/">Modbus-Umrechner</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solarenergie">
+    <span class="nav-group-label">Solarenergie</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solarauslegung</a><a href="../paineis-serie-paralelo/" aria-current="page">Module in Reihe/parallel</a><a href="../faixa-mppt-inversor/">MPPT-Bereich</a><a href="../cabo-solar/">Solarkabel</a><a href="../fusivel-string-solar/">Stringsicherung</a><a href="../geracao-solar-economia/">Erzeugung &amp; Amortisation</a><a href="../potencia-inversor-solar/">Wechselrichter &amp; Überdimensionierung</a><a href="../bateria-solar/">Solarbatterie</a><a href="../inclinacao-painel-solar/">Solarneigung</a><a href="../sombreamento-solar/">Solar-Verschattung</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Ratgeber &amp; Handbuch">
+    <span class="nav-group-label">Ratgeber &amp; Handbuch</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Ratgeber Multimeter</a><a href="../guia-alicate-amperimetro/">Ratgeber Stromzange</a><a href="../guia-ferramentas/">Ratgeber Werkzeuge</a><a href="../manual-de-campo/">Praxishandbuch</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Sprache"><a href="../../paineis-serie-paralelo/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/paineis-serie-paralelo/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/paineis-serie-paralelo/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/paineis-serie-paralelo/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="./" hreflang="de" lang="de" aria-current="true">🇩🇪 DE</a><a href="../../it/paineis-serie-paralelo/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/paineis-serie-paralelo/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/paineis-serie-paralelo/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/paineis-serie-paralelo/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Module in Reihe und parallel</h1>
+    <p class="lead">Module in Reihe erhöhen die Spannung und parallele Strings den Strom, ohne Vmp mit Voc zu verwechseln.</p>
+    <section class="calc" aria-label="Rechner">
+      <div class="fields">
+                <div><label for="ps-potencia">Modulleistung <span class="unit">(W)</span></label><input id="ps-potencia" type="number" inputmode="decimal" step="any" value="550"></div>
+        <div><label for="ps-vmp">Modul-Vmp <span class="unit">(V)</span></label><input id="ps-vmp" type="number" inputmode="decimal" step="any" value="41.7"></div>
+        <div><label for="ps-voc">Modul-Voc <span class="unit">(V)</span></label><input id="ps-voc" type="number" inputmode="decimal" step="any" value="49.9"></div>
+        <div><label for="ps-imp">Modul-Imp <span class="unit">(A)</span></label><input id="ps-imp" type="number" inputmode="decimal" step="any" value="13.2"></div>
+        <div><label for="ps-isc">Modul-Isc <span class="unit">(A)</span></label><input id="ps-isc" type="number" inputmode="decimal" step="any" value="14"></div>
+        <div><label for="ps-serie">Module in Reihe pro String</label><input id="ps-serie" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="ps-paralelo">Parallele Strings</label><input id="ps-paralelo" type="number" inputmode="decimal" step="any" value="2"></div>
+      <p class="result" id="ps-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>So funktioniert es</h2>
+    <p class="formula">String-Vmp = Vmp × Reihe · String-Voc = Voc × Reihe · Imp gesamt = Imp × parallel · Isc gesamt = Isc × parallel</p>
+    <h2>Beispiel</h2>
+    <p>Zehn Module mit 550 W in Reihe und 2 Strings: 20 Module, 11 kWp, Vmp 417 V, Voc 499 V, Imp 26.4 A und Isc 28 A.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Verwandte Produkte</h2>
+      <p class="affiliate-disclosure">Affiliate-Links: Ich kann für qualifizierte Käufe eine Provision erhalten, ohne zusätzliche Kosten für Sie.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#f59e0b"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Solarmodul 550 W</h3>
+          <p>Prüfen Sie Vmp, Voc, Imp und Isc auf dem Typenschild.</p>
+          <a class="affiliate-button" href="https://www.amazon.de/s?k=Solarmodul+550W&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Optionen auf Amazon ansehen <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M14 66 C34 46 52 34 106 24" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/><path d="M20 78 h84" stroke="#33475c" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="22" r="12" fill="#ffd166"/></svg></div>
+          <h3>MC4-Stecker</h3>
+          <p>Verwenden Sie passende Paare und richtige Crimpung.</p>
+          <a class="affiliate-button" href="https://www.amazon.de/s?k=MC4+Solarstecker&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Optionen auf Amazon ansehen <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktischer Ratgeber">
+      <h2>Wann verwenden</h2>
+      <p>Verwenden Sie ihn, wenn Sie einen PV-Generator anordnen und prüfen, ob er zum Eingang von Wechselrichter oder MPPT-Regler passt.</p>
+      <h2>So interpretieren Sie das Ergebnis</h2>
+      <ul class="check-list"><li>Reihenschaltung addiert die Spannung und behält den Strom eines Moduls.</li><li>Parallelschaltung addiert den Strom und behält die Stringspannung.</li><li>Voc ist die maximale Leerlaufspannung; Vmp ist die Arbeitsspannung bei maximaler Leistung.</li><li>Korrigieren Sie Voc auch für die niedrigste örtliche Temperatur.</li></ul>
+      <h2>Häufige Fehler</h2>
+      <ul class="check-list errors"><li>Ströme von in Reihe geschalteten Modulen addieren.</li><li>Vmp als Wechselrichter-Maximum statt Voc verwenden.</li><li>Sehr unterschiedliche Module in einem String mischen.</li><li>Vergessen, dass parallele Strings Isc für Kabel und Schutz addieren.</li></ul>
+      <h2>Häufige Fragen</h2>
+      <div class="faq"><details><summary>Erhöht Reihenschaltung Spannung oder Strom?</summary><p>Reihenschaltung erhöht die Spannung; der Strom bleibt nahe dem eines Moduls.</p></details><details><summary>Erhöht Parallelschaltung Spannung oder Strom?</summary><p>Parallelschaltung erhöht den Strom; die Spannung bleibt die Stringspannung.</p></details><details><summary>Kann ich unterschiedliche Module mischen?</summary><p>Vermeiden Sie das: Das schwächste Modul begrenzt den String und kann Hotspots erzeugen.</p></details><details><summary>Ändert sich Voc mit der Temperatur?</summary><p>Ja: Bei kaltem Wetter steigt Voc und kann die Wechselrichtergrenze überschreiten.</p></details></div>
+      <h2>Verwandte Rechner</h2>
+      <ul class="related-links"><li><a href="../faixa-mppt-inversor/">MPPT-Bereich und Module pro String</a></li><li><a href="../fusivel-string-solar/">Solar-Stringsicherung</a></li><li><a href="../dimensionamento-solar/">Grundlegende Solarauslegung</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Hinweis zur technischen Prüfung:</strong> dieser Rechner ist ein unterstützendes Werkzeug und verwendet vereinfachte Formeln. Prüfen Sie die Eingabedaten und die tatsächlichen Installationsbedingungen und befolgen Sie die geltenden örtlichen Normen vor jeder Arbeit. Fragen Sie im Zweifel eine qualifizierte Fachkraft.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionelle Links">
+      <a href="../../sobre.html">Über uns</a>
+      <a href="../../privacidade.html">Datenschutz</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — Rechenwerkzeuge für den technischen Einsatz. Prüfen Sie die Ergebnisse immer, bevor Sie sie vor Ort anwenden.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

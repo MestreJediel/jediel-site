@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solpaneler i serie och parallell: spänning och ström | jediel.com</title>
+<meta name="description" content="Beräkna solcellssträngens spänning, ström och effekt i serie och parallell utifrån Vmp, Voc, Imp och Isc.">
+<link rel="canonical" href="https://www.jediel.com/sv/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/paineis-serie-paralelo/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f59e0b">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Solpaneler i serie och parallell: spänning och ström | jediel.com">
+<meta property="og:description" content="Beräkna solcellssträngens spänning, ström och effekt i serie och parallell utifrån Vmp, Voc, Imp och Isc.">
+<meta property="og:url" content="https://www.jediel.com/sv/paineis-serie-paralelo/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solpaneler i serie och parallell: spänning och ström | jediel.com">
+<meta name="twitter:description" content="Beräkna solcellssträngens spänning, ström och effekt i serie och parallell utifrån Vmp, Voc, Imp och Isc.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Paneler i serie och parallell",
+      "url": "https://www.jediel.com/sv/paineis-serie-paralelo/",
+      "description": "Beräkna solcellssträngens spänning, ström och effekt i serie och parallell utifrån Vmp, Voc, Imp och Isc.",
+      "inLanguage": "sv",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Kräver JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Höjer serie spänning eller ström?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Serie höjer spänningen; strömmen förblir nära en panels."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Höjer parallell spänning eller ström?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Parallell höjer strömmen; spänningen förblir strängspänningen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jag blanda olika paneler?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Undvik det: den svagaste panelen begränsar strängen och kan skapa hot spots."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ändras Voc med temperaturen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja: i kallt väder stiger Voc och kan överskrida växelriktarens gräns."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-paineis-serie-paralelo">
+<a class="skip-link" href="#conteudo">Hoppa till innehållet</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Gratis tekniska kalkylatorer för el, elektronik och industriell automation.</p>
+    <nav class="site-nav" aria-label="Huvudnavigering">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Hem</a><span class="nav-hint">Välj efter typ av arbete</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="El">
+    <span class="nav-group-label">El</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spänningsfall</a><a href="../consumo-energia/">Energiförbrukning</a><a href="../corrente-potencia/">Ström × effekt</a><a href="../lei-de-ohm/">Ohms lag</a><a href="../corrente-motor/">Motorström</a><a href="../correcao-fator-potencia/">Effektfaktor</a><a href="../autonomia-bateria/">Batteriets drifttid</a><a href="../bitola-cabo-disjuntor/">Kabel &amp; dvärgbrytare</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronik &amp; sensorer">
+    <span class="nav-group-label">Elektronik &amp; sensorer</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termoelement</a><a href="../divisor-tensao-led/">Spänningsdelare &amp; LED</a><a href="../codigo-resistor/">Resistorkod</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automation &amp; PLC">
+    <span class="nav-group-label">Automation &amp; PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">4–20 mA-skalning</a><a href="../escala-sensores-clp/">Sensorer &amp; PLC</a><a href="../conversor-modbus/">Modbus-omvandlare</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solenergi">
+    <span class="nav-group-label">Solenergi</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solcellsdimensionering</a><a href="../paineis-serie-paralelo/" aria-current="page">Paneler i serie/parallell</a><a href="../faixa-mppt-inversor/">MPPT-område</a><a href="../cabo-solar/">Solcellskabel</a><a href="../fusivel-string-solar/">Strängsäkring</a><a href="../geracao-solar-economia/">Produktion &amp; återbetalning</a><a href="../potencia-inversor-solar/">Växelriktare &amp; överdimensionering</a><a href="../bateria-solar/">Solcellsbatteri</a><a href="../inclinacao-painel-solar/">Solpanelens lutning</a><a href="../sombreamento-solar/">Skuggning av solpaneler</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guider &amp; handbok">
+    <span class="nav-group-label">Guider &amp; handbok</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Multimeterguide</a><a href="../guia-alicate-amperimetro/">Guide för tångamperemeter</a><a href="../guia-ferramentas/">Verktygsguide</a><a href="../manual-de-campo/">Fälthandbok</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Språk"><a href="../../paineis-serie-paralelo/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/paineis-serie-paralelo/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/paineis-serie-paralelo/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/paineis-serie-paralelo/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/paineis-serie-paralelo/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/paineis-serie-paralelo/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/paineis-serie-paralelo/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/paineis-serie-paralelo/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="./" hreflang="sv" lang="sv" aria-current="true">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Paneler i serie och parallell</h1>
+    <p class="lead">Paneler i serie höjer spänningen och parallella strängar höjer strömmen, utan att blanda ihop Vmp med Voc.</p>
+    <section class="calc" aria-label="Kalkylator">
+      <div class="fields">
+                <div><label for="ps-potencia">Paneleffekt <span class="unit">(W)</span></label><input id="ps-potencia" type="number" inputmode="decimal" step="any" value="550"></div>
+        <div><label for="ps-vmp">Panelens Vmp <span class="unit">(V)</span></label><input id="ps-vmp" type="number" inputmode="decimal" step="any" value="41.7"></div>
+        <div><label for="ps-voc">Panelens Voc <span class="unit">(V)</span></label><input id="ps-voc" type="number" inputmode="decimal" step="any" value="49.9"></div>
+        <div><label for="ps-imp">Panelens Imp <span class="unit">(A)</span></label><input id="ps-imp" type="number" inputmode="decimal" step="any" value="13.2"></div>
+        <div><label for="ps-isc">Panelens Isc <span class="unit">(A)</span></label><input id="ps-isc" type="number" inputmode="decimal" step="any" value="14"></div>
+        <div><label for="ps-serie">Paneler i serie per sträng</label><input id="ps-serie" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="ps-paralelo">Parallella strängar</label><input id="ps-paralelo" type="number" inputmode="decimal" step="any" value="2"></div>
+      <p class="result" id="ps-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Så fungerar det</h2>
+    <p class="formula">Strängens Vmp = Vmp × serie · Strängens Voc = Voc × serie · Total Imp = Imp × parallell · Total Isc = Isc × parallell</p>
+    <h2>Exempel</h2>
+    <p>Tio paneler på 550 W i serie och 2 strängar: 20 paneler, 11 kWp, Vmp 417 V, Voc 499 V, Imp 26.4 A och Isc 28 A.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Relaterade produkter</h2>
+      <p class="affiliate-disclosure">Affiliatelänkar: jag kan få provision på kvalificerande köp, utan extra kostnad för dig.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#f59e0b"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Solpanel 550 W</h3>
+          <p>Kontrollera Vmp, Voc, Imp och Isc på etiketten.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=solpanel+550W&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M14 66 C34 46 52 34 106 24" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/><path d="M20 78 h84" stroke="#33475c" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="22" r="12" fill="#ffd166"/></svg></div>
+          <h3>MC4-kontakt</h3>
+          <p>Använd matchande par och korrekt pressning.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=MC4+solcellskontakt&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktisk guide">
+      <h2>När den ska användas</h2>
+      <p>Använd när du ordnar en PV-anläggning och kontrollerar att den passar växelriktarens eller MPPT-regulatorns ingång.</p>
+      <h2>Så tolkar du resultatet</h2>
+      <ul class="check-list"><li>Serie adderar spänning och behåller en panels ström.</li><li>Parallell adderar ström och behåller strängspänningen.</li><li>Voc är maximal tomgångsspänning; Vmp är arbetsspänning vid maximal effekt.</li><li>Korrigera också Voc för den lägsta lokala temperaturen.</li></ul>
+      <h2>Vanliga misstag</h2>
+      <ul class="check-list errors"><li>Att addera strömmen från paneler i serie.</li><li>Att använda Vmp som växelriktarens maximum i stället för Voc.</li><li>Att blanda mycket olika paneler i en sträng.</li><li>Att glömma att parallella strängar adderar Isc för kablar och skydd.</li></ul>
+      <h2>Vanliga frågor</h2>
+      <div class="faq"><details><summary>Höjer serie spänning eller ström?</summary><p>Serie höjer spänningen; strömmen förblir nära en panels.</p></details><details><summary>Höjer parallell spänning eller ström?</summary><p>Parallell höjer strömmen; spänningen förblir strängspänningen.</p></details><details><summary>Kan jag blanda olika paneler?</summary><p>Undvik det: den svagaste panelen begränsar strängen och kan skapa hot spots.</p></details><details><summary>Ändras Voc med temperaturen?</summary><p>Ja: i kallt väder stiger Voc och kan överskrida växelriktarens gräns.</p></details></div>
+      <h2>Relaterade kalkylatorer</h2>
+      <ul class="related-links"><li><a href="../faixa-mppt-inversor/">MPPT-område och paneler per sträng</a></li><li><a href="../fusivel-string-solar/">Säkring för solcellssträng</a></li><li><a href="../dimensionamento-solar/">Grundläggande solcellsdimensionering</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Observera vid teknisk kontroll:</strong> den här kalkylatorn är ett stödverktyg och använder förenklade formler. Kontrollera indata och de verkliga installationsförhållandena och följ gällande lokala regler och standarder innan du utför något arbete. Vid osäkerhet, rådfråga en kvalificerad fackperson.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionella länkar">
+      <a href="../../sobre.html">Om</a>
+      <a href="../../privacidade.html">Integritet</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — beräkningsverktyg för tekniskt bruk. Kontrollera alltid resultaten innan du använder dem i fält.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

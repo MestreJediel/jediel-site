@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator driefasige motorstroom in pk en kW | jediel.com</title>
+<meta name="description" content="Bereken de nominale stroom van een driefasige motor op basis van vermogen, spanning, arbeidsfactor en rendement.">
+<link rel="canonical" href="https://www.jediel.com/nl/corrente-motor/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/corrente-motor/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/corrente-motor/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/corrente-motor/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/corrente-motor/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/corrente-motor/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/corrente-motor/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/corrente-motor/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/corrente-motor/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/corrente-motor/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/corrente-motor/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2563eb">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calculator driefasige motorstroom in pk en kW | jediel.com">
+<meta property="og:description" content="Bereken de nominale stroom van een driefasige motor op basis van vermogen, spanning, arbeidsfactor en rendement.">
+<meta property="og:url" content="https://www.jediel.com/nl/corrente-motor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculator driefasige motorstroom in pk en kW | jediel.com">
+<meta name="twitter:description" content="Bereken de nominale stroom van een driefasige motor op basis van vermogen, spanning, arbeidsfactor en rendement.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Driefasige motorstroom",
+      "url": "https://www.jediel.com/nl/corrente-motor/",
+      "description": "Bereken de nominale stroom van een driefasige motor op basis van vermogen, spanning, arbeidsfactor en rendement.",
+      "inLanguage": "nl",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wat is de stroom van een motor van 10 cv bij 380 V?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ongeveer 14,6 A bij arbeidsfactor 0,85 en 90% rendement. Controleer altijd het typeplaatje."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Heb ik het rendement nodig?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, als het vermogen het asvermogen van het typeplaatje in cv of kW is."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "En eenfasige motoren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gebruik de calculator stroom × vermogen, zonder de factor √3."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vervangt dit het typeplaatje?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee. Het is een controleschatting; beveiliging en kabel volgen het typeplaatje en de voorschriften."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-motor">
+<a class="skip-link" href="#conteudo">Naar de inhoud</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Gratis technische calculators voor elektriciteit, elektronica en industriële automatisering.</p>
+    <nav class="site-nav" aria-label="Hoofdnavigatie">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Startpagina</a><span class="nav-hint">Kies op soort werk</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektrotechniek">
+    <span class="nav-group-label">Elektrotechniek</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spanningsval</a><a href="../consumo-energia/">Energieverbruik</a><a href="../corrente-potencia/">Stroom × vermogen</a><a href="../lei-de-ohm/">Wet van Ohm</a><a href="../corrente-motor/" aria-current="page">Motorstroom</a><a href="../correcao-fator-potencia/">Arbeidsfactor</a><a href="../autonomia-bateria/">Batterij-autonomie</a><a href="../bitola-cabo-disjuntor/">Kabel en automaat</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronica en sensoren">
+    <span class="nav-group-label">Elektronica en sensoren</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermokoppel</a><a href="../divisor-tensao-led/">Spanningsdeler en led</a><a href="../codigo-resistor/">Weerstandscode</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisering en PLC">
+    <span class="nav-group-label">Automatisering en PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">4–20 mA-schaling</a><a href="../escala-sensores-clp/">Sensoren en PLC</a><a href="../conversor-modbus/">Modbus-omzetter</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Zonne-energie">
+    <span class="nav-group-label">Zonne-energie</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">PV-dimensionering</a><a href="../paineis-serie-paralelo/">Panelen in serie/parallel</a><a href="../faixa-mppt-inversor/">MPPT-bereik</a><a href="../cabo-solar/">PV-kabel</a><a href="../fusivel-string-solar/">Stringzekering</a><a href="../geracao-solar-economia/">Opbrengst en terugverdientijd</a><a href="../potencia-inversor-solar/">Omvormer en overdimensionering</a><a href="../bateria-solar/">PV-batterij</a><a href="../inclinacao-painel-solar/">Hellingshoek PV</a><a href="../sombreamento-solar/">Beschaduwing PV</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Gidsen en handboek">
+    <span class="nav-group-label">Gidsen en handboek</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Multimetergids</a><a href="../guia-alicate-amperimetro/">Stroomtangengids</a><a href="../guia-ferramentas/">Gereedschapsgids</a><a href="../manual-de-campo/">Praktijkhandboek</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Taal"><a href="../../corrente-motor/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/corrente-motor/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/corrente-motor/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/corrente-motor/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/corrente-motor/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/corrente-motor/" hreflang="it" lang="it">🇮🇹 IT</a><a href="./" hreflang="nl" lang="nl" aria-current="true">🇳🇱 NL</a><a href="../../pl/corrente-motor/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/corrente-motor/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Driefasige motorstroom</h1>
+    <p class="lead">Schat de lijnstroom van de motor op basis van asvermogen, spanning, arbeidsfactor en rendement.</p>
+    <section class="calc" aria-label="Calculator">
+      <div class="fields">
+        <div><label for="mot-potencia">Motorvermogen</label><input id="mot-potencia" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="mot-unidade">Eenheid</label><select id="mot-unidade"><option value="cv" selected>cv (metrische pk)</option><option value="kw">kW</option><option value="hp">hp</option></select></div>
+        <div><label for="mot-tensao">Driefasige spanning <span class="unit">(V)</span></label><input id="mot-tensao" type="number" inputmode="decimal" step="any" value="380"></div>
+        <div><label for="mot-fp">Arbeidsfactor</label><input id="mot-fp" type="number" inputmode="decimal" step="any" value="0.85"></div>
+        <div><label for="mot-rendimento">Rendement <span class="unit">(%)</span></label><input id="mot-rendimento" type="number" inputmode="decimal" step="any" value="90"></div>
+      <p class="result" id="mot-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Hoe het werkt</h2>
+    <p class="formula">I = P / (√3 × V × arbeidsfactor × η), met P als asvermogen in watt</p>
+    <h2>Voorbeeld</h2>
+    <p>Een motor van 10 cv bij 380 V, arbeidsfactor 0,85 en 90% rendement: ongeveer 14,6 A.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Gerelateerde producten</h2>
+      <p class="affiliate-disclosure">Affiliatelinks: ik kan een commissie verdienen op in aanmerking komende aankopen, zonder extra kosten voor jou.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M60 8 a26 26 0 1 1 -18 44" fill="none" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/><rect x="44" y="48" width="34" height="38" rx="8" fill="#2563eb"/><rect x="51" y="56" width="20" height="13" rx="2" fill="#fff"/></svg></div>
+          <h3>Stroomtang True RMS</h3>
+          <p>Om de werkelijke motorstroom in bedrijf te meten en met het typeplaatje te vergelijken.</p>
+          <a class="affiliate-button" href="https://www.amazon.nl/s?k=stroomtang+true+RMS&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Bekijk opties op Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="34" y="14" width="52" height="62" rx="7" fill="#2563eb"/><circle cx="60" cy="38" r="13" fill="#fff"/><path d="M60 38 L68 30" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/><path d="M44 64 h32" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Overbelastingsrelais voor motor</h3>
+          <p>Overbelastingsbeveiliging ingesteld op de nominale motorstroom.</p>
+          <a class="affiliate-button" href="https://www.amazon.nl/s?k=motorbeveiligingsrelais+overbelasting&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Bekijk opties op Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktijkgids">
+      <h2>Wanneer te gebruiken</h2>
+      <p>Gebruik dit om het motortypeplaatje te controleren, kabel, contactor, overbelastingsrelais en automaat vooraf te dimensioneren en met de gemeten stroom te vergelijken.</p>
+      <h2>Het resultaat interpreteren</h2>
+      <ul class="check-list"><li>Het ingevoerde vermogen is asvermogen (typeplaatje), dus het rendement is meegerekend.</li><li>De werkelijke stroom varieert met de mechanische belasting; een onbelaste motor neemt veel minder op bij een lage arbeidsfactor.</li><li>Stel de overbelastingsbeveiliging in op de typeplaatstroom, niet alleen op deze schatting.</li><li>Direct inschakelen kan enkele seconden 6 tot 8 keer de nominale stroom opnemen.</li></ul>
+      <h2>Veelgemaakte fouten</h2>
+      <ul class="check-list errors"><li>Elektrisch opgenomen vermogen als asvermogen gebruiken en het rendement dubbel tellen.</li><li>De arbeidsfactor negeren en kabel en beveiliging te klein dimensioneren.</li><li>cv met kW verwarren: 1 cv = 0,7355 kW.</li><li>Het overbelastingsrelais op de aanloopstroom instellen.</li></ul>
+      <h2>Veelgestelde vragen</h2>
+      <div class="faq"><details><summary>Wat is de stroom van een motor van 10 cv bij 380 V?</summary><p>Ongeveer 14,6 A bij arbeidsfactor 0,85 en 90% rendement. Controleer altijd het typeplaatje.</p></details><details><summary>Heb ik het rendement nodig?</summary><p>Ja, als het vermogen het asvermogen van het typeplaatje in cv of kW is.</p></details><details><summary>En eenfasige motoren?</summary><p>Gebruik de calculator stroom × vermogen, zonder de factor √3.</p></details><details><summary>Vervangt dit het typeplaatje?</summary><p>Nee. Het is een controleschatting; beveiliging en kabel volgen het typeplaatje en de voorschriften.</p></details></div>
+      <h2>Gerelateerde calculators</h2>
+      <ul class="related-links"><li><a href="../corrente-potencia/">Stroom × vermogen</a></li><li><a href="../correcao-fator-potencia/">Arbeidsfactorcorrectie</a></li><li><a href="../bitola-cabo-disjuntor/">Kabeldoorsnede en automaat</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Technische controlewaarschuwing:</strong> deze calculator is een hulpmiddel en gebruikt vereenvoudigde formules. Controleer de ingevoerde gegevens en de werkelijke installatieomstandigheden en volg de toepasselijke lokale voorschriften en normen voordat je werkzaamheden uitvoert. Raadpleeg bij twijfel een gekwalificeerde vakpersoon.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionele links">
+      <a href="../../sobre.html">Over</a>
+      <a href="../../privacidade.html">Privacy</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — rekentools voor technisch gebruik. Controleer de resultaten altijd voordat je ze in de praktijk toepast.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

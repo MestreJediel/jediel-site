@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de courant électrique à partir de la puissance | jediel.com</title>
+<meta name="description" content="Calculez le courant en ampères à partir de la puissance active, de la tension, du facteur de puissance et du rendement, en circuits monophasés et triphasés.">
+<link rel="canonical" href="https://www.jediel.com/fr/corrente-potencia/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/corrente-potencia/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/corrente-potencia/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/corrente-potencia/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/corrente-potencia/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/corrente-potencia/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/corrente-potencia/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/corrente-potencia/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/corrente-potencia/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/corrente-potencia/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/corrente-potencia/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calculateur de courant électrique à partir de la puissance | jediel.com">
+<meta property="og:description" content="Calculez le courant en ampères à partir de la puissance active, de la tension, du facteur de puissance et du rendement, en circuits monophasés et triphasés.">
+<meta property="og:url" content="https://www.jediel.com/fr/corrente-potencia/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculateur de courant électrique à partir de la puissance | jediel.com">
+<meta name="twitter:description" content="Calculez le courant en ampères à partir de la puissance active, de la tension, du facteur de puissance et du rendement, en circuits monophasés et triphasés.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculateur de courant à partir de la puissance",
+      "url": "https://www.jediel.com/fr/corrente-potencia/",
+      "description": "Calculez le courant en ampères à partir de la puissance active, de la tension, du facteur de puissance et du rendement, en circuits monophasés et triphasés.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "fr",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment calculer le courant d’un moteur triphasé ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divisez la puissance active par √3 × tension entre phases × facteur de puissance × rendement. Si la puissance est celle à l’arbre, le rendement convertit ce besoin en puissance électrique absorbée."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Que se passe-t-il si le facteur de puissance diminue ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pour la même puissance active et la même tension, le courant augmente. C’est pourquoi les charges à faible facteur de puissance sollicitent davantage les câbles et l’alimentation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quand utiliser un rendement de 100 % ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lorsque la puissance saisie représente déjà la puissance électrique consommée. Utilisez un rendement inférieur à 100 % en partant de la puissance mécanique utile, comme la puissance à l’arbre d’un moteur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le courant de plaque du moteur peut-il différer du calcul ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. La plaque reflète les caractéristiques réelles du moteur et ses conditions nominales. Pour l’installation et la protection, les données du fabricant doivent primer sur une estimation générique."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-corrente">
+<a class="skip-link" href="#conteudo">Aller au contenu</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calculateurs techniques gratuits pour l’électricité, l’électronique et l’automatisation industrielle.</p>
+    <nav class="site-nav" aria-label="Navigation principale">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Accueil</a><span class="nav-hint">Choisissez par type de travail</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Électricité">
+    <span class="nav-group-label">Électricité</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Chute de tension</a><a href="../consumo-energia/">Consommation d’énergie</a><a href="../corrente-potencia/" aria-current="page">Courant × puissance</a><a href="../lei-de-ohm/">Loi d’Ohm</a><a href="../corrente-motor/">Courant moteur</a><a href="../correcao-fator-potencia/">Facteur de puissance</a><a href="../autonomia-bateria/">Autonomie batterie</a><a href="../bitola-cabo-disjuntor/">Câble et disjoncteur</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Électronique et capteurs">
+    <span class="nav-group-label">Électronique et capteurs</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermocouple</a><a href="../divisor-tensao-led/">Diviseur et LED</a><a href="../codigo-resistor/">Code des résistances</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisation et automate">
+    <span class="nav-group-label">Automatisation et automate</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Mise à l’échelle 4–20 mA</a><a href="../escala-sensores-clp/">Capteurs et automate</a><a href="../conversor-modbus/">Convertisseur Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Énergie solaire">
+    <span class="nav-group-label">Énergie solaire</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionnement solaire</a><a href="../paineis-serie-paralelo/">Panneaux série/parallèle</a><a href="../faixa-mppt-inversor/">Plage MPPT</a><a href="../cabo-solar/">Câble solaire</a><a href="../fusivel-string-solar/">Fusible de chaîne</a><a href="../geracao-solar-economia/">Production et rentabilité</a><a href="../potencia-inversor-solar/">Onduleur et surdimensionnement</a><a href="../bateria-solar/">Batterie solaire</a><a href="../inclinacao-painel-solar/">Inclinaison solaire</a><a href="../sombreamento-solar/">Ombrage solaire</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guides et manuel">
+    <span class="nav-group-label">Guides et manuel</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guide multimètre</a><a href="../guia-alicate-amperimetro/">Guide pince ampèremétrique</a><a href="../guia-ferramentas/">Guide outillage</a><a href="../manual-de-campo/">Manuel de terrain</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Langue"><a href="../../corrente-potencia/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/corrente-potencia/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/corrente-potencia/" hreflang="es" lang="es">🇪🇸 ES</a><a href="./" hreflang="fr" lang="fr" aria-current="true">🇫🇷 FR</a><a href="../../de/corrente-potencia/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/corrente-potencia/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/corrente-potencia/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/corrente-potencia/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/corrente-potencia/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Calculateur courant × puissance</h1>
+    <p class="lead">Saisissez la puissance active, la tension, le facteur de puissance et le rendement pour obtenir le courant ainsi que les puissances apparente et réactive.</p>
+    <section class="calc" aria-label="Calculateur">
+      <div class="fields">
+        <div><label for="cp-potencia">Puissance active <span class="unit">(W)</span></label><input id="cp-potencia" type="number" inputmode="decimal" step="any" value="5500"></div>
+        <div><label for="cp-tensao">Tension <span class="unit">(V)</span></label><input id="cp-tensao" type="number" inputmode="decimal" step="any" value="380"></div>
+        <div><label for="cp-fp">Facteur de puissance</label><input id="cp-fp" type="number" inputmode="decimal" step="0.01" value="0.85"></div>
+        <div><label for="cp-sistema">Système</label><select id="cp-sistema"><option value="tri">Triphasé</option><option value="mono">Monophasé</option></select></div>
+        <div><label for="cp-rendimento">Rendement <span class="unit">(%)</span></label><input id="cp-rendimento" type="number" inputmode="decimal" step="any" value="100"></div>
+      <p class="result" id="cp-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Comment ça marche</h2>
+    <p class="formula">Monophasé : I = P ÷ (V × FP × η) · Triphasé : I = P ÷ (√3 × V × FP × η)</p>
+    <h2>Exemple</h2>
+    <p>Un moteur triphasé de 5500 W à 380 V, avec un facteur de puissance de 0.85 et un rendement de 100 %, absorbe environ 9.83 A. Si le rendement est inférieur à 100 %, le courant augmente dans la même proportion.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Produits associés</h2>
+      <p class="affiliate-disclosure">Liens d’affiliation : je peux percevoir une commission sur les achats éligibles, sans coût supplémentaire pour vous.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<path d="M60 10 a26 26 0 1 0 20 42" fill="none" stroke="#f4842c" stroke-width="11" stroke-linecap="round"/>
+<rect x="42" y="48" width="36" height="36" rx="8" fill="#075fb8"/>
+<rect x="49" y="55" width="22" height="12" rx="2" fill="#dff2ff"/>
+<circle cx="60" cy="76" r="5" fill="#ffd166"/>
+<path d="M60 22 v22" stroke="#e63946" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Pince ampèremétrique True RMS</h3>
+          <p>Pour mesurer le courant sans ouvrir le circuit et valider le résultat calculé.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=pince+amp%C3%A8rem%C3%A9trique+True+RMS&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="38" y="8" width="44" height="66" rx="10" fill="#ffb703"/>
+<rect x="46" y="16" width="28" height="16" rx="3" fill="#0b3b5e"/>
+<path d="M50 28 l5-7 4 5 5-7 4 5" fill="none" stroke="#3fd0b6" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="60" cy="52" r="12" fill="#33475c"/><path d="M60 52 L67 44" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+<path d="M48 74 Q34 86 22 80 M72 74 Q88 86 98 78" fill="none" stroke="#e63946" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M22 80 l-6-8 M98 78 l7-8" stroke="#33475c" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+          <h3>Multimètre numérique True RMS</h3>
+          <p>Pour mesurer tension, résistance et continuité ; vérifiez la catégorie de sécurité adaptée au point de mesure.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=multim%C3%A8tre+num%C3%A9rique+True+RMS&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guide pratique">
+      <h2>Quand l’utiliser</h2>
+      <p>Utilisez-le pour estimer le courant d’un moteur, d’un chauffage, d’une alimentation, d’un compresseur ou d’une charge industrielle afin de vérifier câbles, protection et mesures à la pince. Il est particulièrement utile lorsque la plaque signalétique indique la puissance mais pas clairement le courant.</p>
+      <h2>Comment interpréter le résultat</h2>
+      <ul class="check-list"><li>Le courant calculé est le courant de ligne estimé pour la puissance active saisie.</li><li>Un facteur de puissance plus faible exige plus de courant pour fournir la même puissance active.</li><li>Si la puissance saisie est la puissance mécanique à l’arbre du moteur, le rendement doit être inclus dans le calcul. Si c’est déjà la puissance électrique absorbée, utilisez un rendement de 100 % pour ne pas corriger deux fois.</li><li>La puissance apparente, en VA ou kVA, aide à évaluer transformateurs et générateurs ; la puissance réactive, en var ou kvar, est liée au facteur de puissance.</li><li>Le courant de démarrage, les harmoniques, le déséquilibre de phases et la variation de charge ne sont pas inclus dans cette estimation.</li></ul>
+      <h2>Erreurs fréquentes</h2>
+      <ul class="check-list errors"><li>Utiliser la tension phase-neutre dans un calcul triphasé qui exige la tension entre phases.</li><li>Ignorer le facteur de puissance des moteurs et des charges inductives.</li><li>Appliquer le rendement à une puissance qui est déjà la puissance électrique absorbée.</li><li>Dimensionner la protection à partir du seul courant calculé, sans tenir compte du démarrage, du cycle de service et des données du fabricant.</li><li>Confondre la puissance active en W ou kW avec la puissance apparente en VA ou kVA.</li></ul>
+      <h2>Questions fréquentes</h2>
+      <div class="faq"><details><summary>Comment calculer le courant d’un moteur triphasé ?</summary><p>Divisez la puissance active par √3 × tension entre phases × facteur de puissance × rendement. Si la puissance est celle à l’arbre, le rendement convertit ce besoin en puissance électrique absorbée.</p></details><details><summary>Que se passe-t-il si le facteur de puissance diminue ?</summary><p>Pour la même puissance active et la même tension, le courant augmente. C’est pourquoi les charges à faible facteur de puissance sollicitent davantage les câbles et l’alimentation.</p></details><details><summary>Quand utiliser un rendement de 100 % ?</summary><p>Lorsque la puissance saisie représente déjà la puissance électrique consommée. Utilisez un rendement inférieur à 100 % en partant de la puissance mécanique utile, comme la puissance à l’arbre d’un moteur.</p></details><details><summary>Le courant de plaque du moteur peut-il différer du calcul ?</summary><p>Oui. La plaque reflète les caractéristiques réelles du moteur et ses conditions nominales. Pour l’installation et la protection, les données du fabricant doivent primer sur une estimation générique.</p></details></div>
+      <h2>Calculateurs associés</h2>
+      <ul class="related-links"><li><a href="../queda-de-tensao/">Calculer la chute de tension et la section du câble</a></li><li><a href="../consumo-energia/">Estimer la consommation en kWh et le coût mensuel</a></li><li><a href="../awg-mm2/">Convertir le calibre AWG en mm²</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Avis de vérification technique :</strong> ce calculateur est un outil d’aide fondé sur des formules simplifiées. Vérifiez les données saisies et les conditions réelles de l’installation, et respectez les codes et normes locaux applicables avant toute intervention. En cas de doute, consultez un professionnel qualifié.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Liens institutionnels">
+      <a href="../../sobre.html">À propos</a>
+      <a href="../../privacidade.html">Confidentialité</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — outils de calcul à usage technique. Vérifiez toujours les résultats avant de les appliquer sur le terrain.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

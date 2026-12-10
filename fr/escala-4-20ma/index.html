@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertisseur 4–20 mA en valeur de procédé et % d’étendue | jediel.com</title>
+<meta name="description" content="Convertissez 4–20 mA en valeur de procédé, pourcentage d’étendue et tension aux bornes de 250 Ω, ou l’inverse à partir de LRV et URV.">
+<link rel="canonical" href="https://www.jediel.com/fr/escala-4-20ma/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/escala-4-20ma/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/escala-4-20ma/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/escala-4-20ma/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/escala-4-20ma/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/escala-4-20ma/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/escala-4-20ma/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/escala-4-20ma/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/escala-4-20ma/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/escala-4-20ma/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/escala-4-20ma/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Convertisseur 4–20 mA en valeur de procédé et % d’étendue | jediel.com">
+<meta property="og:description" content="Convertissez 4–20 mA en valeur de procédé, pourcentage d’étendue et tension aux bornes de 250 Ω, ou l’inverse à partir de LRV et URV.">
+<meta property="og:url" content="https://www.jediel.com/fr/escala-4-20ma/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Convertisseur 4–20 mA en valeur de procédé et % d’étendue | jediel.com">
+<meta name="twitter:description" content="Convertissez 4–20 mA en valeur de procédé, pourcentage d’étendue et tension aux bornes de 250 Ω, ou l’inverse à partir de LRV et URV.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculateur de mise à l’échelle 4–20 mA",
+      "url": "https://www.jediel.com/fr/escala-4-20ma/",
+      "description": "Convertissez 4–20 mA en valeur de procédé, pourcentage d’étendue et tension aux bornes de 250 Ω, ou l’inverse à partir de LRV et URV.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "fr",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Que valent 12 mA dans une échelle 4–20 mA ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "C’est 50 % de l’étendue, c’est-à-dire le point milieu entre LRV et URV. Dans une étendue de 0 à 10 bar, 12 mA correspondent à 5 bar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi le signal commence-t-il à 4 mA et non à 0 mA ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le zéro vivant permet de distinguer la valeur minimale du procédé d’un défaut comme un câble coupé ou une perte d’alimentation, où le courant tend vers 0 mA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "À quoi sert la résistance de 250 Ω ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Elle convertit 4–20 mA en 1–5 V pour les entrées qui lisent une tension. Le calculateur affiche la tension correspondant au courant saisi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je utiliser le calculateur avec une étendue inversée ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La relation linéaire reste définie par LRV et URV, mais vérifiez que le transmetteur, l’automate et le système de supervision acceptent et interprètent l’étendue inversée de la même façon."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-escala">
+<a class="skip-link" href="#conteudo">Aller au contenu</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calculateurs techniques gratuits pour l’électricité, l’électronique et l’automatisation industrielle.</p>
+    <nav class="site-nav" aria-label="Navigation principale">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Accueil</a><span class="nav-hint">Choisissez par type de travail</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Électricité">
+    <span class="nav-group-label">Électricité</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Chute de tension</a><a href="../consumo-energia/">Consommation d’énergie</a><a href="../corrente-potencia/">Courant × puissance</a><a href="../lei-de-ohm/">Loi d’Ohm</a><a href="../corrente-motor/">Courant moteur</a><a href="../correcao-fator-potencia/">Facteur de puissance</a><a href="../autonomia-bateria/">Autonomie batterie</a><a href="../bitola-cabo-disjuntor/">Câble et disjoncteur</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Électronique et capteurs">
+    <span class="nav-group-label">Électronique et capteurs</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermocouple</a><a href="../divisor-tensao-led/">Diviseur et LED</a><a href="../codigo-resistor/">Code des résistances</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisation et automate">
+    <span class="nav-group-label">Automatisation et automate</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/" aria-current="page">Mise à l’échelle 4–20 mA</a><a href="../escala-sensores-clp/">Capteurs et automate</a><a href="../conversor-modbus/">Convertisseur Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Énergie solaire">
+    <span class="nav-group-label">Énergie solaire</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionnement solaire</a><a href="../paineis-serie-paralelo/">Panneaux série/parallèle</a><a href="../faixa-mppt-inversor/">Plage MPPT</a><a href="../cabo-solar/">Câble solaire</a><a href="../fusivel-string-solar/">Fusible de chaîne</a><a href="../geracao-solar-economia/">Production et rentabilité</a><a href="../potencia-inversor-solar/">Onduleur et surdimensionnement</a><a href="../bateria-solar/">Batterie solaire</a><a href="../inclinacao-painel-solar/">Inclinaison solaire</a><a href="../sombreamento-solar/">Ombrage solaire</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guides et manuel">
+    <span class="nav-group-label">Guides et manuel</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guide multimètre</a><a href="../guia-alicate-amperimetro/">Guide pince ampèremétrique</a><a href="../guia-ferramentas/">Guide outillage</a><a href="../manual-de-campo/">Manuel de terrain</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Langue"><a href="../../escala-4-20ma/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/escala-4-20ma/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/escala-4-20ma/" hreflang="es" lang="es">🇪🇸 ES</a><a href="./" hreflang="fr" lang="fr" aria-current="true">🇫🇷 FR</a><a href="../../de/escala-4-20ma/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/escala-4-20ma/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/escala-4-20ma/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/escala-4-20ma/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/escala-4-20ma/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Calculateur de mise à l’échelle 4–20 mA</h1>
+    <p class="lead">Saisissez le début (LRV) et la fin (URV) de l’étendue de l’instrument pour convertir entre courant de boucle et valeur de procédé.</p>
+    <section class="calc" aria-label="Calculateur">
+      <div class="fields">
+        <div><label for="e-lrv">Début d’étendue (LRV)</label><input id="e-lrv" type="number" inputmode="decimal" step="any" value="0"></div>
+        <div><label for="e-urv">Fin d’étendue (URV)</label><input id="e-urv" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="e-ma">Courant de boucle <span class="unit">(mA)</span></label><input id="e-ma" type="number" inputmode="decimal" step="any" value="13.6"></div>
+        <div><label for="e-pv">Valeur de procédé</label><input id="e-pv" type="number" inputmode="decimal" step="any" value="6"></div>
+      <p class="result" id="e-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Comment ça marche</h2>
+    <p class="formula">PV = LRV + (I − 4) ÷ 16 × (URV − LRV) &nbsp;·&nbsp; I = 4 + (PV − LRV) ÷ (URV − LRV) × 16</p>
+    <h2>Exemple</h2>
+    <p>Sur un transmetteur de pression de 0 à 10 bar, 13.6 mA correspondent à 6 bar (60 % de l’étendue). Aux bornes d’une résistance de 250 Ω, ce signal produit 3.40 V à l’entrée de l’automate.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Produits associés</h2>
+      <p class="affiliate-disclosure">Liens d’affiliation : je peux percevoir une commission sur les achats éligibles, sans coût supplémentaire pour vous.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="18" y="40" width="84" height="8" rx="3" fill="#9fb3c8"/>
+<rect x="38" y="16" width="44" height="58" rx="7" fill="#075fb8"/>
+<rect x="46" y="26" width="28" height="22" rx="3" fill="#ffffff"/>
+<text x="60" y="41" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#075fb8">4–20</text>
+<circle cx="50" cy="60" r="4" fill="#ffd166"/><circle cx="70" cy="60" r="4" fill="#3fd0b6"/>
+<path d="M48 16 V8 M72 16 V8 M48 74 v8 M72 74 v8" stroke="#e8a33d" stroke-width="4" stroke-linecap="round"/></svg></div>
+          <h3>Transmetteur 4–20 mA</h3>
+          <p>Pour convertir la variable de procédé en signal de courant normalisé pour automate, indicateur ou enregistreur.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=transmetteur+4-20mA&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="36" y="10" width="48" height="68" rx="10" fill="#007f6e"/>
+<rect x="44" y="18" width="32" height="24" rx="3" fill="#eafff8"/>
+<path d="M47 36 L55 27 L62 32 L72 22" fill="none" stroke="#e63946" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="50" cy="54" r="5" fill="#ffd166"/><circle cx="64" cy="54" r="5" fill="#ffffff"/><circle cx="57" cy="68" r="5" fill="#33475c"/>
+<path d="M84 30 Q102 36 100 54 M84 62 Q100 68 96 80" fill="none" stroke="#33475c" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+          <h3>Calibrateur de boucle 4–20 mA</h3>
+          <p>Pour simuler et lire les signaux de boucle lors des essais d’entrées, de mise à l’échelle et de câblage.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=calibrateur+boucle+4-20mA&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guide pratique">
+      <h2>Quand l’utiliser</h2>
+      <p>Utilisez-le pour étalonner et dépanner des transmetteurs de pression, niveau, débit et température, et pour vérifier l’entrée analogique d’un automate, d’un indicateur ou d’un enregistreur. Le calculateur montre rapidement quel courant doit apparaître pour une valeur de procédé et quelle lecture correspond au courant mesuré dans la boucle.</p>
+      <h2>Comment interpréter le résultat</h2>
+      <ul class="check-list"><li>4 mA représentent le début de l’étendue configurée (LRV) et 20 mA la fin de l’étendue (URV).</li><li>12 mA sont le milieu de l’étendue, quelle que soit l’unité du procédé.</li><li>Le pourcentage d’étendue facilite la comparaison entre transmetteur, automate et système de supervision, même s’ils affichent des unités différentes.</li><li>Avec une résistance de 250 Ω, 4 mA produisent 1 V et 20 mA produisent 5 V, formant le signal 1–5 V utilisé par certaines entrées.</li><li>Un courant hors de la plage 4–20 mA peut indiquer une saturation, un défaut, une configuration d’alarme ou un problème de boucle ; ne l’interprétez pas automatiquement comme une lecture normale du procédé.</li></ul>
+      <h2>Erreurs fréquentes</h2>
+      <ul class="check-list errors"><li>Configurer des valeurs LRV et URV différentes dans le transmetteur et l’automate.</li><li>Traiter 0 mA comme la valeur minimale du procédé : dans une boucle 4–20 mA, 0 mA indiquent normalement un circuit ouvert, une perte d’alimentation ou un défaut.</li><li>Mesurer le courant avec le multimètre en parallèle au lieu de l’insérer en série ou d’utiliser une méthode adaptée à la boucle.</li><li>Oublier la chute de tension des barrières, isolateurs, indicateurs et de l’entrée analogique elle-même.</li><li>Changer l’étendue du transmetteur sans mettre à jour la mise à l’échelle dans le contrôleur et le système de supervision.</li></ul>
+      <h2>Questions fréquentes</h2>
+      <div class="faq"><details><summary>Que valent 12 mA dans une échelle 4–20 mA ?</summary><p>C’est 50 % de l’étendue, c’est-à-dire le point milieu entre LRV et URV. Dans une étendue de 0 à 10 bar, 12 mA correspondent à 5 bar.</p></details><details><summary>Pourquoi le signal commence-t-il à 4 mA et non à 0 mA ?</summary><p>Le zéro vivant permet de distinguer la valeur minimale du procédé d’un défaut comme un câble coupé ou une perte d’alimentation, où le courant tend vers 0 mA.</p></details><details><summary>À quoi sert la résistance de 250 Ω ?</summary><p>Elle convertit 4–20 mA en 1–5 V pour les entrées qui lisent une tension. Le calculateur affiche la tension correspondant au courant saisi.</p></details><details><summary>Puis-je utiliser le calculateur avec une étendue inversée ?</summary><p>La relation linéaire reste définie par LRV et URV, mais vérifiez que le transmetteur, l’automate et le système de supervision acceptent et interprètent l’étendue inversée de la même façon.</p></details></div>
+      <h2>Calculateurs associés</h2>
+      <ul class="related-links"><li><a href="../pt100/">Convertir la résistance Pt100/Pt1000 en température</a></li><li><a href="../termopar/">Convertir les millivolts du thermocouple en température</a></li><li><a href="../divisor-tensao-led/">Calculer le diviseur de tension et la résistance LED</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Avis de vérification technique :</strong> ce calculateur est un outil d’aide fondé sur des formules simplifiées. Vérifiez les données saisies et les conditions réelles de l’installation, et respectez les codes et normes locaux applicables avant toute intervention. En cas de doute, consultez un professionnel qualifié.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Liens institutionnels">
+      <a href="../../sobre.html">À propos</a>
+      <a href="../../privacidade.html">Confidentialité</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — outils de calcul à usage technique. Vérifiez toujours les résultats avant de les appliquer sur le terrain.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

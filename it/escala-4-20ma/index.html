@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertitore 4–20 mA in valore di processo e % del campo | jediel.com</title>
+<meta name="description" content="Converti 4–20 mA in valore di processo, percentuale del campo e tensione su 250 Ω, oppure il contrario da LRV e URV.">
+<link rel="canonical" href="https://www.jediel.com/it/escala-4-20ma/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/escala-4-20ma/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/escala-4-20ma/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/escala-4-20ma/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/escala-4-20ma/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/escala-4-20ma/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/escala-4-20ma/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/escala-4-20ma/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/escala-4-20ma/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/escala-4-20ma/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/escala-4-20ma/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Convertitore 4–20 mA in valore di processo e % del campo | jediel.com">
+<meta property="og:description" content="Converti 4–20 mA in valore di processo, percentuale del campo e tensione su 250 Ω, oppure il contrario da LRV e URV.">
+<meta property="og:url" content="https://www.jediel.com/it/escala-4-20ma/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Convertitore 4–20 mA in valore di processo e % del campo | jediel.com">
+<meta name="twitter:description" content="Converti 4–20 mA in valore di processo, percentuale del campo e tensione su 250 Ω, oppure il contrario da LRV e URV.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calcolatrice scala 4–20 mA",
+      "url": "https://www.jediel.com/it/escala-4-20ma/",
+      "description": "Converti 4–20 mA in valore di processo, percentuale del campo e tensione su 250 Ω, oppure il contrario da LRV e URV.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Richiede JavaScript",
+      "inLanguage": "it",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Che cos'è 12 mA in una scala 4–20 mA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "È il 50% del campo, cioè il punto medio tra LRV e URV. In un campo da 0 a 10 bar, 12 mA corrispondono a 5 bar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Perché il segnale inizia a 4 mA e non a 0 mA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lo zero vivo permette di distinguere il valore minimo di processo da un guasto come cavo interrotto o mancanza di alimentazione, dove la corrente tende a 0 mA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A cosa serve il resistore da 250 Ω?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Converte 4–20 mA in 1–5 V per ingressi che leggono tensione. La calcolatrice mostra la tensione corrispondente alla corrente inserita."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso usare la calcolatrice con un campo invertito?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La relazione lineare è sempre definita da LRV e URV, ma verifica che trasmettitore, PLC e sistema di supervisione accettino e interpretino il campo invertito allo stesso modo."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-escala">
+<a class="skip-link" href="#conteudo">Vai al contenuto</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calcolatrici tecniche gratuite per elettricità, elettronica e automazione industriale.</p>
+    <nav class="site-nav" aria-label="Navigazione principale">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Home</a><span class="nav-hint">Scegli in base al tipo di lavoro</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elettricità">
+    <span class="nav-group-label">Elettricità</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Caduta di tensione</a><a href="../consumo-energia/">Consumo di energia</a><a href="../corrente-potencia/">Corrente × potenza</a><a href="../lei-de-ohm/">Legge di Ohm</a><a href="../corrente-motor/">Corrente del motore</a><a href="../correcao-fator-potencia/">Fattore di potenza</a><a href="../autonomia-bateria/">Autonomia della batteria</a><a href="../bitola-cabo-disjuntor/">Cavo e interruttore</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elettronica e sensori">
+    <span class="nav-group-label">Elettronica e sensori</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termocoppia</a><a href="../divisor-tensao-led/">Partitore e LED</a><a href="../codigo-resistor/">Codice resistore</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automazione e PLC">
+    <span class="nav-group-label">Automazione e PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/" aria-current="page">Scala 4–20 mA</a><a href="../escala-sensores-clp/">Sensori e PLC</a><a href="../conversor-modbus/">Convertitore Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Energia solare">
+    <span class="nav-group-label">Energia solare</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionamento solare</a><a href="../paineis-serie-paralelo/">Pannelli serie/parallelo</a><a href="../faixa-mppt-inversor/">Intervallo MPPT</a><a href="../cabo-solar/">Cavo solare</a><a href="../fusivel-string-solar/">Fusibile di stringa</a><a href="../geracao-solar-economia/">Produzione e rientro</a><a href="../potencia-inversor-solar/">Inverter e sovradimensionamento</a><a href="../bateria-solar/">Batteria solare</a><a href="../inclinacao-painel-solar/">Inclinazione solare</a><a href="../sombreamento-solar/">Ombreggiamento solare</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guide e manuale">
+    <span class="nav-group-label">Guide e manuale</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guida al multimetro</a><a href="../guia-alicate-amperimetro/">Guida alla pinza amperometrica</a><a href="../guia-ferramentas/">Guida agli utensili</a><a href="../manual-de-campo/">Manuale da Campo</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Lingua"><a href="../../escala-4-20ma/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/escala-4-20ma/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/escala-4-20ma/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/escala-4-20ma/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/escala-4-20ma/" hreflang="de" lang="de">🇩🇪 DE</a><a href="./" hreflang="it" lang="it" aria-current="true">🇮🇹 IT</a><a href="../../nl/escala-4-20ma/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/escala-4-20ma/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/escala-4-20ma/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Calcolatrice scala 4–20 mA</h1>
+    <p class="lead">Inserisci inizio (LRV) e fine (URV) del campo dello strumento per convertire tra corrente di loop e valore di processo.</p>
+    <section class="calc" aria-label="Calcolatrice">
+      <div class="fields">
+        <div><label for="e-lrv">Inizio campo (LRV)</label><input id="e-lrv" type="number" inputmode="decimal" step="any" value="0"></div>
+        <div><label for="e-urv">Fine campo (URV)</label><input id="e-urv" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="e-ma">Corrente di loop <span class="unit">(mA)</span></label><input id="e-ma" type="number" inputmode="decimal" step="any" value="13.6"></div>
+        <div><label for="e-pv">Valore di processo</label><input id="e-pv" type="number" inputmode="decimal" step="any" value="6"></div>
+      <p class="result" id="e-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Come funziona</h2>
+    <p class="formula">PV = LRV + (I − 4) ÷ 16 × (URV − LRV) &nbsp;·&nbsp; I = 4 + (PV − LRV) ÷ (URV − LRV) × 16</p>
+    <h2>Esempio</h2>
+    <p>Su un trasmettitore di pressione da 0 a 10 bar, 13,6 mA corrispondono a 6 bar (60% del campo). Su un resistore da 250 Ω, questo segnale produce 3,40 V all'ingresso PLC.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Prodotti correlati</h2>
+      <p class="affiliate-disclosure">Link di affiliazione: potrei ricevere una commissione sugli acquisti idonei, senza costi aggiuntivi per te.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="18" y="40" width="84" height="8" rx="3" fill="#9fb3c8"/>
+<rect x="38" y="16" width="44" height="58" rx="7" fill="#075fb8"/>
+<rect x="46" y="26" width="28" height="22" rx="3" fill="#ffffff"/>
+<text x="60" y="41" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#075fb8">4–20</text>
+<circle cx="50" cy="60" r="4" fill="#ffd166"/><circle cx="70" cy="60" r="4" fill="#3fd0b6"/>
+<path d="M48 16 V8 M72 16 V8 M48 74 v8 M72 74 v8" stroke="#e8a33d" stroke-width="4" stroke-linecap="round"/></svg></div>
+          <h3>Trasmettitore 4–20 mA</h3>
+          <p>Per convertire la variabile di processo in un segnale di corrente standard per PLC, indicatore o registratore.</p>
+          <a class="affiliate-button" href="https://www.amazon.it/s?k=trasmettitore+4-20mA&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Vedi le opzioni su Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="36" y="10" width="48" height="68" rx="10" fill="#007f6e"/>
+<rect x="44" y="18" width="32" height="24" rx="3" fill="#eafff8"/>
+<path d="M47 36 L55 27 L62 32 L72 22" fill="none" stroke="#e63946" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="50" cy="54" r="5" fill="#ffd166"/><circle cx="64" cy="54" r="5" fill="#ffffff"/><circle cx="57" cy="68" r="5" fill="#33475c"/>
+<path d="M84 30 Q102 36 100 54 M84 62 Q100 68 96 80" fill="none" stroke="#33475c" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+          <h3>Calibratore di loop 4–20 mA</h3>
+          <p>Per simulare e leggere segnali di loop durante la prova di ingressi, scala e cablaggio.</p>
+          <a class="affiliate-button" href="https://www.amazon.it/s?k=calibratore+loop+4-20mA&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Vedi le opzioni su Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guida pratica">
+      <h2>Quando usarla</h2>
+      <p>Usala quando calibri e cerchi guasti su trasmettitori di pressione, livello, portata e temperatura e quando verifichi l'ingresso analogico di PLC, indicatore o registratore. La calcolatrice mostra rapidamente quale corrente deve apparire per un valore di processo e quale lettura corrisponde alla corrente misurata nel loop.</p>
+      <h2>Come interpretare il risultato</h2>
+      <ul class="check-list"><li>4 mA rappresenta l'inizio del campo configurato (LRV) e 20 mA rappresenta la fine del campo (URV).</li><li>12 mA è il centro del campo, qualunque sia l'unità di processo.</li><li>La percentuale del campo facilita il confronto tra trasmettitore, PLC e sistema di supervisione anche quando visualizzano unità diverse.</li><li>Con un resistore da 250 Ω, 4 mA producono 1 V e 20 mA producono 5 V, formando il segnale 1–5 V usato da alcuni ingressi.</li><li>Una corrente fuori dal campo 4–20 mA può indicare saturazione, guasto, configurazione di allarme o problema di loop; non interpretarla automaticamente come lettura di processo normale.</li></ul>
+      <h2>Errori comuni</h2>
+      <ul class="check-list errors"><li>Configurare valori LRV e URV diversi nel trasmettitore e nel PLC.</li><li>Trattare 0 mA come valore minimo di processo: in un loop 4–20 mA, 0 mA indica normalmente circuito aperto, mancanza di alimentazione o guasto.</li><li>Misurare la corrente con il multimetro in parallelo invece di inserirlo in serie o usare un metodo adatto al loop.</li><li>Dimenticare la caduta di tensione di barriere, isolatori, indicatori e dello stesso ingresso analogico.</li><li>Cambiare il campo del trasmettitore senza aggiornare la scala nel controllore e nel sistema di supervisione.</li></ul>
+      <h2>Domande frequenti</h2>
+      <div class="faq"><details><summary>Che cos'è 12 mA in una scala 4–20 mA?</summary><p>È il 50% del campo, cioè il punto medio tra LRV e URV. In un campo da 0 a 10 bar, 12 mA corrispondono a 5 bar.</p></details><details><summary>Perché il segnale inizia a 4 mA e non a 0 mA?</summary><p>Lo zero vivo permette di distinguere il valore minimo di processo da un guasto come cavo interrotto o mancanza di alimentazione, dove la corrente tende a 0 mA.</p></details><details><summary>A cosa serve il resistore da 250 Ω?</summary><p>Converte 4–20 mA in 1–5 V per ingressi che leggono tensione. La calcolatrice mostra la tensione corrispondente alla corrente inserita.</p></details><details><summary>Posso usare la calcolatrice con un campo invertito?</summary><p>La relazione lineare è sempre definita da LRV e URV, ma verifica che trasmettitore, PLC e sistema di supervisione accettino e interpretino il campo invertito allo stesso modo.</p></details></div>
+      <h2>Calcolatrici correlate</h2>
+      <ul class="related-links"><li><a href="../pt100/">Converti la resistenza Pt100/Pt1000 in temperatura</a></li><li><a href="../termopar/">Converti i millivolt della termocoppia in temperatura</a></li><li><a href="../divisor-tensao-led/">Calcola partitore di tensione e resistore per LED</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Avviso di verifica tecnica:</strong> questa calcolatrice è uno strumento di supporto e utilizza formule semplificate. Verifica i dati inseriti e le condizioni reali di installazione e segui le norme e i regolamenti locali applicabili prima di eseguire qualsiasi lavoro. In caso di dubbio, consulta un professionista qualificato.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Link istituzionali">
+      <a href="../../sobre.html">Chi siamo</a>
+      <a href="../../privacidade.html">Privacy</a>
+      <a href="../../contato.html">Contatti</a>
+    </nav>
+    <p>jediel.com — strumenti di calcolo per uso tecnico. Verifica sempre i risultati prima di applicarli sul campo.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modbus-omvandlare: register, hex, INT32 och FLOAT32 | jediel.com</title>
+<meta name="description" content="Omvandla två Modbus-register till hex, UINT32, INT32, INT16 och FLOAT32 med ordbyte.">
+<link rel="canonical" href="https://www.jediel.com/sv/conversor-modbus/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/conversor-modbus/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/conversor-modbus/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/conversor-modbus/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/conversor-modbus/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/conversor-modbus/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/conversor-modbus/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/conversor-modbus/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/conversor-modbus/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/conversor-modbus/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/conversor-modbus/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#4f46e5">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Modbus-omvandlare: register, hex, INT32 och FLOAT32 | jediel.com">
+<meta property="og:description" content="Omvandla två Modbus-register till hex, UINT32, INT32, INT16 och FLOAT32 med ordbyte.">
+<meta property="og:url" content="https://www.jediel.com/sv/conversor-modbus/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Modbus-omvandlare: register, hex, INT32 och FLOAT32 | jediel.com">
+<meta name="twitter:description" content="Omvandla två Modbus-register till hex, UINT32, INT32, INT16 och FLOAT32 med ordbyte.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Omvandlare för Modbus och register",
+      "url": "https://www.jediel.com/sv/conversor-modbus/",
+      "description": "Omvandla två Modbus-register till hex, UINT32, INT32, INT16 och FLOAT32 med ordbyte.",
+      "inLanguage": "sv",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Kräver JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hur läser jag en Modbus FLOAT32?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Läs 2 på varandra följande register och sätt ihop IEEE 754 i manualens ordordning."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vad är ordbyte?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Att vända de två 16-bitarsregistren innan flyttalet tolkas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan 65535 vara −1?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, som INT16 med tecken; som UINT16 är det 65535."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Varför är värdet multiplicerat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Många enheter använder skalade heltal för att undvika flyttal."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-modbus">
+<a class="skip-link" href="#conteudo">Hoppa till innehållet</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Gratis tekniska kalkylatorer för el, elektronik och industriell automation.</p>
+    <nav class="site-nav" aria-label="Huvudnavigering">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Hem</a><span class="nav-hint">Välj efter typ av arbete</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="El">
+    <span class="nav-group-label">El</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spänningsfall</a><a href="../consumo-energia/">Energiförbrukning</a><a href="../corrente-potencia/">Ström × effekt</a><a href="../lei-de-ohm/">Ohms lag</a><a href="../corrente-motor/">Motorström</a><a href="../correcao-fator-potencia/">Effektfaktor</a><a href="../autonomia-bateria/">Batteriets drifttid</a><a href="../bitola-cabo-disjuntor/">Kabel &amp; dvärgbrytare</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronik &amp; sensorer">
+    <span class="nav-group-label">Elektronik &amp; sensorer</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termoelement</a><a href="../divisor-tensao-led/">Spänningsdelare &amp; LED</a><a href="../codigo-resistor/">Resistorkod</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automation &amp; PLC">
+    <span class="nav-group-label">Automation &amp; PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">4–20 mA-skalning</a><a href="../escala-sensores-clp/">Sensorer &amp; PLC</a><a href="../conversor-modbus/" aria-current="page">Modbus-omvandlare</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solenergi">
+    <span class="nav-group-label">Solenergi</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solcellsdimensionering</a><a href="../paineis-serie-paralelo/">Paneler i serie/parallell</a><a href="../faixa-mppt-inversor/">MPPT-område</a><a href="../cabo-solar/">Solcellskabel</a><a href="../fusivel-string-solar/">Strängsäkring</a><a href="../geracao-solar-economia/">Produktion &amp; återbetalning</a><a href="../potencia-inversor-solar/">Växelriktare &amp; överdimensionering</a><a href="../bateria-solar/">Solcellsbatteri</a><a href="../inclinacao-painel-solar/">Solpanelens lutning</a><a href="../sombreamento-solar/">Skuggning av solpaneler</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guider &amp; handbok">
+    <span class="nav-group-label">Guider &amp; handbok</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Multimeterguide</a><a href="../guia-alicate-amperimetro/">Guide för tångamperemeter</a><a href="../guia-ferramentas/">Verktygsguide</a><a href="../manual-de-campo/">Fälthandbok</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Språk"><a href="../../conversor-modbus/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/conversor-modbus/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/conversor-modbus/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/conversor-modbus/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/conversor-modbus/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/conversor-modbus/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/conversor-modbus/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/conversor-modbus/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="./" hreflang="sv" lang="sv" aria-current="true">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Omvandlare för Modbus och register</h1>
+    <p class="lead">Ange två 16-bitarsregister och se hex, heltal och flyttal i båda ordordningarna.</p>
+    <section class="calc" aria-label="Kalkylator">
+      <div class="fields">
+        <div><label for="mb-reg1">Register 1 (decimalt)</label><input id="mb-reg1" type="number" inputmode="decimal" step="any" value="16840"></div>
+        <div><label for="mb-reg2">Register 2 (decimalt)</label><input id="mb-reg2" type="number" inputmode="decimal" step="any" value="0"></div>
+      <p class="result" id="mb-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Så fungerar det</h2>
+    <p class="formula">IEEE 754 FLOAT32 använder 2 register; ordordningen ändrar det tolkade värdet</p>
+    <h2>Exempel</h2>
+    <p>Registren 16840 (0x41C8) och 0 bildar FLOAT32 = 25.0 i direkt ordning.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Relaterade produkter</h2>
+      <p class="affiliate-disclosure">Affiliatelänkar: jag kan få provision på kvalificerande köp, utan extra kostnad för dig.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="22" width="92" height="48" rx="7" fill="#4f46e5"/><path d="M26 34 h10 M26 47 h10 M26 60 h10 M84 34 h10 M84 47 h10 M84 60 h10" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="46" r="10" fill="#ffd166"/></svg></div>
+          <h3>USB RS485-omvandlare</h3>
+          <p>För att kommunicera med PLC, frekvensomriktare och Modbus RTU-mätare från en dator.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=USB+RS485+omvandlare&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="16" width="72" height="58" rx="8" fill="#4f46e5"/><rect x="33" y="25" width="54" height="22" rx="3" fill="#fff"/><text x="60" y="41" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#4f46e5">FP 0,95</text><circle cx="42" cy="60" r="5" fill="#ffd166"/><circle cx="60" cy="60" r="5" fill="#3fd0b6"/><circle cx="78" cy="60" r="5" fill="#fff"/></svg></div>
+          <h3>Modbus-gateway</h3>
+          <p>För att integrera seriellt RS485-nätverk med Ethernet och överordnade system.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=Modbus+gateway&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktisk guide">
+      <h2>När den ska användas</h2>
+      <p>Använd vid avläsning av en frekvensomriktare, energimätare, PLC eller Modbus-transmitter som returnerar råa register.</p>
+      <h2>Så tolkar du resultatet</h2>
+      <ul class="check-list"><li>Kontrollera manualen för direkt eller omvänd ordordning.</li><li>Negativ INT16 visas som en hög UINT16: 65535 är lika med −1.</li><li>Skalfaktor är vanlig: 1234 kan betyda 12.34 enligt Modbus-kartan.</li><li>Registeradresseringen kan vara 0-baserad eller 1-baserad beroende på tillverkare.</li></ul>
+      <h2>Vanliga misstag</h2>
+      <ul class="check-list errors"><li>Att tolka FLOAT32 med fel ordordning.</li><li>Att glömma skalfaktor och decimaler från manualen.</li><li>Att blanda ihop adress 40001 med register 0 utan att kontrollera konventionen.</li><li>Att läsa fel register på grund av en adressförskjutning.</li></ul>
+      <h2>Vanliga frågor</h2>
+      <div class="faq"><details><summary>Hur läser jag en Modbus FLOAT32?</summary><p>Läs 2 på varandra följande register och sätt ihop IEEE 754 i manualens ordordning.</p></details><details><summary>Vad är ordbyte?</summary><p>Att vända de två 16-bitarsregistren innan flyttalet tolkas.</p></details><details><summary>Kan 65535 vara −1?</summary><p>Ja, som INT16 med tecken; som UINT16 är det 65535.</p></details><details><summary>Varför är värdet multiplicerat?</summary><p>Många enheter använder skalade heltal för att undvika flyttal.</p></details></div>
+      <h2>Relaterade kalkylatorer</h2>
+      <ul class="related-links"><li><a href="../escala-sensores-clp/">Skalning av sensorer och PLC</a></li><li><a href="../escala-4-20ma/">4–20 mA-skalning</a></li><li><a href="../guia-ferramentas/">Köpguide för verktyg</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Observera vid teknisk kontroll:</strong> den här kalkylatorn är ett stödverktyg och använder förenklade formler. Kontrollera indata och de verkliga installationsförhållandena och följ gällande lokala regler och standarder innan du utför något arbete. Vid osäkerhet, rådfråga en kvalificerad fackperson.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionella länkar">
+      <a href="../../sobre.html">Om</a>
+      <a href="../../privacidade.html">Integritet</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — beräkningsverktyg för tekniskt bruk. Kontrollera alltid resultaten innan du använder dem i fält.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

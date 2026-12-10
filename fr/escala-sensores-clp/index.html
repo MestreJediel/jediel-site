@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de mise à l’échelle capteurs et automate : signal en valeur d’ingénierie | jediel.com</title>
+<meta name="description" content="Convertissez un signal analogique en valeur d’ingénierie, pourcentage et comptage d’entrée d’automate.">
+<link rel="canonical" href="https://www.jediel.com/fr/escala-sensores-clp/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/escala-sensores-clp/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/escala-sensores-clp/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/escala-sensores-clp/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/escala-sensores-clp/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/escala-sensores-clp/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/escala-sensores-clp/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/escala-sensores-clp/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/escala-sensores-clp/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/escala-sensores-clp/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/escala-sensores-clp/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d9488">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calculateur de mise à l’échelle capteurs et automate : signal en valeur d’ingénierie | jediel.com">
+<meta property="og:description" content="Convertissez un signal analogique en valeur d’ingénierie, pourcentage et comptage d’entrée d’automate.">
+<meta property="og:url" content="https://www.jediel.com/fr/escala-sensores-clp/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculateur de mise à l’échelle capteurs et automate : signal en valeur d’ingénierie | jediel.com">
+<meta name="twitter:description" content="Convertissez un signal analogique en valeur d’ingénierie, pourcentage et comptage d’entrée d’automate.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Mise à l’échelle capteurs et automate",
+      "url": "https://www.jediel.com/fr/escala-sensores-clp/",
+      "description": "Convertissez un signal analogique en valeur d’ingénierie, pourcentage et comptage d’entrée d’automate.",
+      "inLanguage": "fr",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Que valent 12 mA sur 0–10 bar ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "5 bar, la moitié de l’étendue."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi 27648 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Comptage nominal de nombreux modules analogiques Siemens au maximum nominal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cela fonctionne-t-il pour 0–10 V ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui : saisissez un signal minimum de 0 et maximum de 10."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3.6 mA sont-ils un défaut ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sur de nombreux transmetteurs, sous 4 mA signifie défaut ou sous-plage ; consultez le manuel."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-clp">
+<a class="skip-link" href="#conteudo">Aller au contenu</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calculateurs techniques gratuits pour l’électricité, l’électronique et l’automatisation industrielle.</p>
+    <nav class="site-nav" aria-label="Navigation principale">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Accueil</a><span class="nav-hint">Choisissez par type de travail</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Électricité">
+    <span class="nav-group-label">Électricité</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Chute de tension</a><a href="../consumo-energia/">Consommation d’énergie</a><a href="../corrente-potencia/">Courant × puissance</a><a href="../lei-de-ohm/">Loi d’Ohm</a><a href="../corrente-motor/">Courant moteur</a><a href="../correcao-fator-potencia/">Facteur de puissance</a><a href="../autonomia-bateria/">Autonomie batterie</a><a href="../bitola-cabo-disjuntor/">Câble et disjoncteur</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Électronique et capteurs">
+    <span class="nav-group-label">Électronique et capteurs</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermocouple</a><a href="../divisor-tensao-led/">Diviseur et LED</a><a href="../codigo-resistor/">Code des résistances</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisation et automate">
+    <span class="nav-group-label">Automatisation et automate</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Mise à l’échelle 4–20 mA</a><a href="../escala-sensores-clp/" aria-current="page">Capteurs et automate</a><a href="../conversor-modbus/">Convertisseur Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Énergie solaire">
+    <span class="nav-group-label">Énergie solaire</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionnement solaire</a><a href="../paineis-serie-paralelo/">Panneaux série/parallèle</a><a href="../faixa-mppt-inversor/">Plage MPPT</a><a href="../cabo-solar/">Câble solaire</a><a href="../fusivel-string-solar/">Fusible de chaîne</a><a href="../geracao-solar-economia/">Production et rentabilité</a><a href="../potencia-inversor-solar/">Onduleur et surdimensionnement</a><a href="../bateria-solar/">Batterie solaire</a><a href="../inclinacao-painel-solar/">Inclinaison solaire</a><a href="../sombreamento-solar/">Ombrage solaire</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guides et manuel">
+    <span class="nav-group-label">Guides et manuel</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guide multimètre</a><a href="../guia-alicate-amperimetro/">Guide pince ampèremétrique</a><a href="../guia-ferramentas/">Guide outillage</a><a href="../manual-de-campo/">Manuel de terrain</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Langue"><a href="../../escala-sensores-clp/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/escala-sensores-clp/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/escala-sensores-clp/" hreflang="es" lang="es">🇪🇸 ES</a><a href="./" hreflang="fr" lang="fr" aria-current="true">🇫🇷 FR</a><a href="../../de/escala-sensores-clp/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/escala-sensores-clp/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/escala-sensores-clp/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/escala-sensores-clp/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/escala-sensores-clp/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Mise à l’échelle capteurs et automate</h1>
+    <p class="lead">Convertissez le signal du capteur en valeur d’ingénierie et en comptage analogique pour configurer l’entrée de l’automate.</p>
+    <section class="calc" aria-label="Calculateur">
+      <div class="fields">
+        <div><label for="clp-sinal-min">Signal minimum</label><input id="clp-sinal-min" type="number" inputmode="decimal" step="any" value="4"></div>
+        <div><label for="clp-sinal-max">Signal maximum</label><input id="clp-sinal-max" type="number" inputmode="decimal" step="any" value="20"></div>
+        <div><label for="clp-valor">Valeur du signal</label><input id="clp-valor" type="number" inputmode="decimal" step="any" value="12"></div>
+        <div><label for="clp-eng-min">Minimum d’ingénierie</label><input id="clp-eng-min" type="number" inputmode="decimal" step="any" value="0"></div>
+        <div><label for="clp-eng-max">Maximum d’ingénierie</label><input id="clp-eng-max" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="clp-contagem">Comptage maximal de l’automate</label><select id="clp-contagem"><option value="27648" selected>27648 (Siemens)</option><option value="32000">32000</option><option value="32767">32767</option><option value="65535">65535</option><option value="10000">10000</option></select></div>
+      <p class="result" id="clp-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Comment ça marche</h2>
+    <p class="formula">Fraction = (signal − min) / (max − min) · ingénierie = min + fraction × étendue</p>
+    <h2>Exemple</h2>
+    <p>12 mA sur une plage 4–20 mA pour 0–10 bar : 5 bar, 50 % et comptage 13824 sur une entrée 0–27648.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Produits associés</h2>
+      <p class="affiliate-disclosure">Liens d’affiliation : je peux percevoir une commission sur les achats éligibles, sans coût supplémentaire pour vous.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="18" y="40" width="84" height="8" rx="3" fill="#9fb3c8"/><rect x="38" y="16" width="44" height="58" rx="7" fill="#0d9488"/><rect x="46" y="26" width="28" height="22" rx="3" fill="#fff"/><text x="60" y="41" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#0d9488">4–20</text><circle cx="50" cy="60" r="4" fill="#ffd166"/><circle cx="70" cy="60" r="4" fill="#3fd0b6"/></svg></div>
+          <h3>Transmetteur 4–20 mA</h3>
+          <p>Pour envoyer la variable de procédé à l’automate sous forme de signal industriel normalisé.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=transmetteur+4-20mA&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="22" width="92" height="48" rx="7" fill="#0d9488"/><path d="M26 34 h10 M26 47 h10 M26 60 h10 M84 34 h10 M84 47 h10 M84 60 h10" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="46" r="10" fill="#ffd166"/></svg></div>
+          <h3>Capteur de pression 4–20 mA</h3>
+          <p>Vérifiez l’étendue de pression, le filetage et l’alimentation pour l’application.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=transmetteur+de+pression+4-20mA&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guide pratique">
+      <h2>Quand l’utiliser</h2>
+      <p>À utiliser lors de la mise en service d’un transmetteur, de la vérification de la mise à l’échelle automate/IHM et du diagnostic de lectures inattendues.</p>
+      <h2>Comment interpréter le résultat</h2>
+      <ul class="check-list"><li>Un signal sous le minimum ou au-dessus du maximum signifie sous-plage, sur-plage ou défaut, selon la configuration.</li><li>Le comptage dépend du module analogique ; Siemens utilise 27648 en nominal sur de nombreux modules.</li><li>L’unité d’ingénierie est l’unité du procédé : bar, °C, m³/h, niveau, etc.</li><li>Vérifiez que l’entrée est configurée en courant ou en tension selon le capteur.</li></ul>
+      <h2>Erreurs fréquentes</h2>
+      <ul class="check-list errors"><li>Mettre 4–20 mA à l’échelle comme s’il s’agissait de 0–20 mA.</li><li>Inverser par inadvertance les min/max d’ingénierie sur des capteurs inversés.</li><li>Utiliser la plage de comptage d’un autre fabricant d’automates.</li><li>Oublier l’alimentation du transmetteur et la résistance de charge le cas échéant.</li></ul>
+      <h2>Questions fréquentes</h2>
+      <div class="faq"><details><summary>Que valent 12 mA sur 0–10 bar ?</summary><p>5 bar, la moitié de l’étendue.</p></details><details><summary>Pourquoi 27648 ?</summary><p>Comptage nominal de nombreux modules analogiques Siemens au maximum nominal.</p></details><details><summary>Cela fonctionne-t-il pour 0–10 V ?</summary><p>Oui : saisissez un signal minimum de 0 et maximum de 10.</p></details><details><summary>3.6 mA sont-ils un défaut ?</summary><p>Sur de nombreux transmetteurs, sous 4 mA signifie défaut ou sous-plage ; consultez le manuel.</p></details></div>
+      <h2>Calculateurs associés</h2>
+      <ul class="related-links"><li><a href="../escala-4-20ma/">Mise à l’échelle 4–20 mA</a></li><li><a href="../conversor-modbus/">Convertisseur Modbus et registres</a></li><li><a href="../pt100/">Pt100/Pt1000</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Avis de vérification technique :</strong> ce calculateur est un outil d’aide fondé sur des formules simplifiées. Vérifiez les données saisies et les conditions réelles de l’installation, et respectez les codes et normes locaux applicables avant toute intervention. En cas de doute, consultez un professionnel qualifié.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Liens institutionnels">
+      <a href="../../sobre.html">À propos</a>
+      <a href="../../privacidade.html">Confidentialité</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — outils de calcul à usage technique. Vérifiez toujours les résultats avant de les appliquer sur le terrain.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

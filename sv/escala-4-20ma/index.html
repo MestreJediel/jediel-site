@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omvandlare 4–20 mA till processvärde och % av spannet | jediel.com</title>
+<meta name="description" content="Omvandla 4–20 mA till processvärde, procent av spannet och spänning över 250 Ω, eller tvärtom från LRV och URV.">
+<link rel="canonical" href="https://www.jediel.com/sv/escala-4-20ma/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/escala-4-20ma/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/escala-4-20ma/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/escala-4-20ma/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/escala-4-20ma/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/escala-4-20ma/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/escala-4-20ma/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/escala-4-20ma/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/escala-4-20ma/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/escala-4-20ma/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/escala-4-20ma/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Omvandlare 4–20 mA till processvärde och % av spannet | jediel.com">
+<meta property="og:description" content="Omvandla 4–20 mA till processvärde, procent av spannet och spänning över 250 Ω, eller tvärtom från LRV och URV.">
+<meta property="og:url" content="https://www.jediel.com/sv/escala-4-20ma/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Omvandlare 4–20 mA till processvärde och % av spannet | jediel.com">
+<meta name="twitter:description" content="Omvandla 4–20 mA till processvärde, procent av spannet och spänning över 250 Ω, eller tvärtom från LRV och URV.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Kalkylator för 4–20 mA-skalning",
+      "url": "https://www.jediel.com/sv/escala-4-20ma/",
+      "description": "Omvandla 4–20 mA till processvärde, procent av spannet och spänning över 250 Ω, eller tvärtom från LRV och URV.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Kräver JavaScript",
+      "inLanguage": "sv",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Vad är 12 mA i en 4–20 mA-skala?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Det är 50 % av spannet, alltså mittpunkten mellan LRV och URV. I ett område 0 till 10 bar motsvarar 12 mA 5 bar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Varför börjar signalen på 4 mA och inte 0 mA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Den levande nollan gör att du kan skilja det minsta processvärdet från ett fel som kabelbrott eller strömavbrott, där strömmen går mot 0 mA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vad är resistorn på 250 Ω till för?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Den omvandlar 4–20 mA till 1–5 V för ingångar som läser spänning. Kalkylatorn visar spänningen som motsvarar den angivna strömmen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jag använda kalkylatorn med omvänt område?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Det linjära sambandet definieras fortfarande av LRV och URV, men kontrollera att transmittern, PLC:n och det överordnade systemet accepterar och tolkar det omvända området på samma sätt."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-escala">
+<a class="skip-link" href="#conteudo">Hoppa till innehållet</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Gratis tekniska kalkylatorer för el, elektronik och industriell automation.</p>
+    <nav class="site-nav" aria-label="Huvudnavigering">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Hem</a><span class="nav-hint">Välj efter typ av arbete</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="El">
+    <span class="nav-group-label">El</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spänningsfall</a><a href="../consumo-energia/">Energiförbrukning</a><a href="../corrente-potencia/">Ström × effekt</a><a href="../lei-de-ohm/">Ohms lag</a><a href="../corrente-motor/">Motorström</a><a href="../correcao-fator-potencia/">Effektfaktor</a><a href="../autonomia-bateria/">Batteriets drifttid</a><a href="../bitola-cabo-disjuntor/">Kabel &amp; dvärgbrytare</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronik &amp; sensorer">
+    <span class="nav-group-label">Elektronik &amp; sensorer</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termoelement</a><a href="../divisor-tensao-led/">Spänningsdelare &amp; LED</a><a href="../codigo-resistor/">Resistorkod</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automation &amp; PLC">
+    <span class="nav-group-label">Automation &amp; PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/" aria-current="page">4–20 mA-skalning</a><a href="../escala-sensores-clp/">Sensorer &amp; PLC</a><a href="../conversor-modbus/">Modbus-omvandlare</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solenergi">
+    <span class="nav-group-label">Solenergi</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solcellsdimensionering</a><a href="../paineis-serie-paralelo/">Paneler i serie/parallell</a><a href="../faixa-mppt-inversor/">MPPT-område</a><a href="../cabo-solar/">Solcellskabel</a><a href="../fusivel-string-solar/">Strängsäkring</a><a href="../geracao-solar-economia/">Produktion &amp; återbetalning</a><a href="../potencia-inversor-solar/">Växelriktare &amp; överdimensionering</a><a href="../bateria-solar/">Solcellsbatteri</a><a href="../inclinacao-painel-solar/">Solpanelens lutning</a><a href="../sombreamento-solar/">Skuggning av solpaneler</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guider &amp; handbok">
+    <span class="nav-group-label">Guider &amp; handbok</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Multimeterguide</a><a href="../guia-alicate-amperimetro/">Guide för tångamperemeter</a><a href="../guia-ferramentas/">Verktygsguide</a><a href="../manual-de-campo/">Fälthandbok</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Språk"><a href="../../escala-4-20ma/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/escala-4-20ma/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/escala-4-20ma/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/escala-4-20ma/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/escala-4-20ma/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/escala-4-20ma/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/escala-4-20ma/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/escala-4-20ma/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="./" hreflang="sv" lang="sv" aria-current="true">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Kalkylator för 4–20 mA-skalning</h1>
+    <p class="lead">Ange instrumentområdets start (LRV) och slut (URV) för att omvandla mellan slingström och processvärde.</p>
+    <section class="calc" aria-label="Kalkylator">
+      <div class="fields">
+        <div><label for="e-lrv">Områdets start (LRV)</label><input id="e-lrv" type="number" inputmode="decimal" step="any" value="0"></div>
+        <div><label for="e-urv">Områdets slut (URV)</label><input id="e-urv" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="e-ma">Slingström <span class="unit">(mA)</span></label><input id="e-ma" type="number" inputmode="decimal" step="any" value="13.6"></div>
+        <div><label for="e-pv">Processvärde</label><input id="e-pv" type="number" inputmode="decimal" step="any" value="6"></div>
+      <p class="result" id="e-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Så fungerar det</h2>
+    <p class="formula">PV = LRV + (I − 4) ÷ 16 × (URV − LRV) &nbsp;·&nbsp; I = 4 + (PV − LRV) ÷ (URV − LRV) × 16</p>
+    <h2>Exempel</h2>
+    <p>På en trycktransmitter 0 till 10 bar motsvarar 13.6 mA 6 bar (60 % av spannet). Över en resistor på 250 Ω ger signalen 3.40 V på PLC-ingången.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Relaterade produkter</h2>
+      <p class="affiliate-disclosure">Affiliatelänkar: jag kan få provision på kvalificerande köp, utan extra kostnad för dig.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="18" y="40" width="84" height="8" rx="3" fill="#9fb3c8"/>
+<rect x="38" y="16" width="44" height="58" rx="7" fill="#075fb8"/>
+<rect x="46" y="26" width="28" height="22" rx="3" fill="#ffffff"/>
+<text x="60" y="41" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#075fb8">4–20</text>
+<circle cx="50" cy="60" r="4" fill="#ffd166"/><circle cx="70" cy="60" r="4" fill="#3fd0b6"/>
+<path d="M48 16 V8 M72 16 V8 M48 74 v8 M72 74 v8" stroke="#e8a33d" stroke-width="4" stroke-linecap="round"/></svg></div>
+          <h3>4–20 mA-transmitter</h3>
+          <p>För att omvandla processvariabeln till en standardströmsignal för PLC, indikator eller skrivare.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=4-20mA+transmitter&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="36" y="10" width="48" height="68" rx="10" fill="#007f6e"/>
+<rect x="44" y="18" width="32" height="24" rx="3" fill="#eafff8"/>
+<path d="M47 36 L55 27 L62 32 L72 22" fill="none" stroke="#e63946" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="50" cy="54" r="5" fill="#ffd166"/><circle cx="64" cy="54" r="5" fill="#ffffff"/><circle cx="57" cy="68" r="5" fill="#33475c"/>
+<path d="M84 30 Q102 36 100 54 M84 62 Q100 68 96 80" fill="none" stroke="#33475c" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+          <h3>Kalibrator för 4–20 mA-slinga</h3>
+          <p>För att simulera och läsa slingsignaler vid test av ingångar, skalning och kablage.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=4-20mA+slingkalibrator&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktisk guide">
+      <h2>När den ska användas</h2>
+      <p>Använd den vid kalibrering och felsökning av transmittrar för tryck, nivå, flöde och temperatur samt vid kontroll av den analoga ingången på en PLC, indikator eller skrivare. Kalkylatorn visar snabbt vilken ström som bör visas för ett processvärde och vilken avläsning som motsvarar strömmen som mäts i slingan.</p>
+      <h2>Så tolkar du resultatet</h2>
+      <ul class="check-list"><li>4 mA representerar det konfigurerade områdets start (LRV) och 20 mA representerar områdets slut (URV).</li><li>12 mA är spannets mitt, oavsett processenhet.</li><li>Procenten av spannet gör det lättare att jämföra transmitter, PLC och överordnat system även när de visar olika enheter.</li><li>Med en resistor på 250 Ω ger 4 mA 1 V och 20 mA 5 V, vilket bildar 1–5 V-signalen som vissa ingångar använder.</li><li>Ström utanför området 4–20 mA kan tyda på mättnad, ett fel, larmkonfiguration eller ett slingproblem; tolka den inte automatiskt som en normal processavläsning.</li></ul>
+      <h2>Vanliga misstag</h2>
+      <ul class="check-list errors"><li>Att konfigurera olika LRV- och URV-värden i transmittern och PLC:n.</li><li>Att behandla 0 mA som minsta processvärde: i en 4–20 mA-slinga tyder 0 mA normalt på öppen krets, strömavbrott eller fel.</li><li>Att mäta ström med multimetern parallellt i stället för att koppla in den i serie eller använda en metod som passar slingan.</li><li>Att glömma spänningsfallet i barriärer, isolatorer, indikatorer och själva den analoga ingången.</li><li>Att ändra transmitterns område utan att uppdatera skalningen i styrenheten och det överordnade systemet.</li></ul>
+      <h2>Vanliga frågor</h2>
+      <div class="faq"><details><summary>Vad är 12 mA i en 4–20 mA-skala?</summary><p>Det är 50 % av spannet, alltså mittpunkten mellan LRV och URV. I ett område 0 till 10 bar motsvarar 12 mA 5 bar.</p></details><details><summary>Varför börjar signalen på 4 mA och inte 0 mA?</summary><p>Den levande nollan gör att du kan skilja det minsta processvärdet från ett fel som kabelbrott eller strömavbrott, där strömmen går mot 0 mA.</p></details><details><summary>Vad är resistorn på 250 Ω till för?</summary><p>Den omvandlar 4–20 mA till 1–5 V för ingångar som läser spänning. Kalkylatorn visar spänningen som motsvarar den angivna strömmen.</p></details><details><summary>Kan jag använda kalkylatorn med omvänt område?</summary><p>Det linjära sambandet definieras fortfarande av LRV och URV, men kontrollera att transmittern, PLC:n och det överordnade systemet accepterar och tolkar det omvända området på samma sätt.</p></details></div>
+      <h2>Relaterade kalkylatorer</h2>
+      <ul class="related-links"><li><a href="../pt100/">Omvandla Pt100-/Pt1000-resistans till temperatur</a></li><li><a href="../termopar/">Omvandla termoelementets millivolt till temperatur</a></li><li><a href="../divisor-tensao-led/">Beräkna spänningsdelare och LED-resistor</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Observera vid teknisk kontroll:</strong> den här kalkylatorn är ett stödverktyg och använder förenklade formler. Kontrollera indata och de verkliga installationsförhållandena och följ gällande lokala regler och standarder innan du utför något arbete. Vid osäkerhet, rådfråga en kvalificerad fackperson.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionella länkar">
+      <a href="../../sobre.html">Om</a>
+      <a href="../../privacidade.html">Integritet</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — beräkningsverktyg för tekniskt bruk. Kontrollera alltid resultaten innan du använder dem i fält.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

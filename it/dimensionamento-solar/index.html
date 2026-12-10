@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcolatrice dimensionamento solare: pannelli e batteria | jediel.com</title>
+<meta name="description" content="Stima kWp, numero di pannelli e capacità della batteria dal consumo giornaliero e dalle ore di sole di picco.">
+<link rel="canonical" href="https://www.jediel.com/it/dimensionamento-solar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/dimensionamento-solar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/dimensionamento-solar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/dimensionamento-solar/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/dimensionamento-solar/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/dimensionamento-solar/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/dimensionamento-solar/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/dimensionamento-solar/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/dimensionamento-solar/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/dimensionamento-solar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/dimensionamento-solar/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ea580c">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calcolatrice dimensionamento solare: pannelli e batteria | jediel.com">
+<meta property="og:description" content="Stima kWp, numero di pannelli e capacità della batteria dal consumo giornaliero e dalle ore di sole di picco.">
+<meta property="og:url" content="https://www.jediel.com/it/dimensionamento-solar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calcolatrice dimensionamento solare: pannelli e batteria | jediel.com">
+<meta name="twitter:description" content="Stima kWp, numero di pannelli e capacità della batteria dal consumo giornaliero e dalle ore di sole di picco.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Dimensionamento solare di base",
+      "url": "https://www.jediel.com/it/dimensionamento-solar/",
+      "description": "Stima kWp, numero di pannelli e capacità della batteria dal consumo giornaliero e dalle ore di sole di picco.",
+      "inLanguage": "it",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Richiede JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quanti pannelli per 10 kWh al giorno?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Con 5 ore di sole di picco e rendimento 80%, circa 2,5 kWp: cinque pannelli da 550 W."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cosa sono le ore di sole di picco?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Equivalente giornaliero di un'irradianza di 1000 W/m²; varia per luogo e stagione."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mi serve una batteria?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Per off-grid e backup sì; il comune sistema connesso alla rete immette in rete senza batteria."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Basta per l'approvazione?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Il progetto definitivo richiede studio del sito, apparecchiature e regole del distributore."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar">
+<a class="skip-link" href="#conteudo">Vai al contenuto</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calcolatrici tecniche gratuite per elettricità, elettronica e automazione industriale.</p>
+    <nav class="site-nav" aria-label="Navigazione principale">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Home</a><span class="nav-hint">Scegli in base al tipo di lavoro</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elettricità">
+    <span class="nav-group-label">Elettricità</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Caduta di tensione</a><a href="../consumo-energia/">Consumo di energia</a><a href="../corrente-potencia/">Corrente × potenza</a><a href="../lei-de-ohm/">Legge di Ohm</a><a href="../corrente-motor/">Corrente del motore</a><a href="../correcao-fator-potencia/">Fattore di potenza</a><a href="../autonomia-bateria/">Autonomia della batteria</a><a href="../bitola-cabo-disjuntor/">Cavo e interruttore</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elettronica e sensori">
+    <span class="nav-group-label">Elettronica e sensori</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termocoppia</a><a href="../divisor-tensao-led/">Partitore e LED</a><a href="../codigo-resistor/">Codice resistore</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automazione e PLC">
+    <span class="nav-group-label">Automazione e PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Scala 4–20 mA</a><a href="../escala-sensores-clp/">Sensori e PLC</a><a href="../conversor-modbus/">Convertitore Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Energia solare">
+    <span class="nav-group-label">Energia solare</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/" aria-current="page">Dimensionamento solare</a><a href="../paineis-serie-paralelo/">Pannelli serie/parallelo</a><a href="../faixa-mppt-inversor/">Intervallo MPPT</a><a href="../cabo-solar/">Cavo solare</a><a href="../fusivel-string-solar/">Fusibile di stringa</a><a href="../geracao-solar-economia/">Produzione e rientro</a><a href="../potencia-inversor-solar/">Inverter e sovradimensionamento</a><a href="../bateria-solar/">Batteria solare</a><a href="../inclinacao-painel-solar/">Inclinazione solare</a><a href="../sombreamento-solar/">Ombreggiamento solare</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guide e manuale">
+    <span class="nav-group-label">Guide e manuale</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guida al multimetro</a><a href="../guia-alicate-amperimetro/">Guida alla pinza amperometrica</a><a href="../guia-ferramentas/">Guida agli utensili</a><a href="../manual-de-campo/">Manuale da Campo</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Lingua"><a href="../../dimensionamento-solar/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/dimensionamento-solar/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/dimensionamento-solar/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/dimensionamento-solar/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/dimensionamento-solar/" hreflang="de" lang="de">🇩🇪 DE</a><a href="./" hreflang="it" lang="it" aria-current="true">🇮🇹 IT</a><a href="../../nl/dimensionamento-solar/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/dimensionamento-solar/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/dimensionamento-solar/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Dimensionamento solare di base</h1>
+    <p class="lead">Stima potenza dei pannelli e banco batterie dal consumo giornaliero e dalle ore di sole di picco.</p>
+    <section class="calc" aria-label="Calcolatrice">
+      <div class="fields">
+        <div><label for="sol-consumo">Consumo giornaliero <span class="unit">(kWh/giorno)</span></label><input id="sol-consumo" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="sol-horas">Ore di sole di picco <span class="unit">(h)</span></label><input id="sol-horas" type="number" inputmode="decimal" step="any" value="5"></div>
+        <div><label for="sol-painel">Potenza per pannello <span class="unit">(W)</span></label><input id="sol-painel" type="number" inputmode="decimal" step="any" value="550"></div>
+        <div><label for="sol-eficiencia">Rendimento del sistema <span class="unit">(%)</span></label><input id="sol-eficiencia" type="number" inputmode="decimal" step="any" value="80"></div>
+        <div><label for="sol-autonomia">Autonomia della batteria <span class="unit">(giorni)</span></label><input id="sol-autonomia" type="number" inputmode="decimal" step="any" value="1"></div>
+        <div><label for="sol-tensao">Tensione del banco <span class="unit">(V)</span></label><input id="sol-tensao" type="number" inputmode="decimal" step="any" value="24"></div>
+        <div><label for="sol-profundidade">Profondità di scarica <span class="unit">(%)</span></label><input id="sol-profundidade" type="number" inputmode="decimal" step="any" value="50"></div>
+      <p class="result" id="sol-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Come funziona</h2>
+    <p class="formula">kWp = kWh/giorno ÷ (ore di sole di picco × rendimento) · Ah batteria = Wh × giorni ÷ (V × DoD)</p>
+    <h2>Esempio</h2>
+    <p>10 kWh/giorno, 5 ore di sole di picco e rendimento 80%: 2,5 kWp, ovvero cinque pannelli da 550 W.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Prodotti correlati</h2>
+      <p class="affiliate-disclosure">Link di affiliazione: potrei ricevere una commissione sugli acquisti idonei, senza costi aggiuntivi per te.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#ea580c"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Pannello solare</h3>
+          <p>Verifica potenza, tensione e compatibilità con regolatore o inverter.</p>
+          <a class="affiliate-button" href="https://www.amazon.it/s?k=pannello+solare+550W&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Vedi le opzioni su Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="16" width="72" height="58" rx="8" fill="#ea580c"/><rect x="33" y="25" width="54" height="22" rx="3" fill="#fff"/><text x="60" y="41" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#ea580c">cosφ 0,95</text><circle cx="42" cy="60" r="5" fill="#ffd166"/><circle cx="60" cy="60" r="5" fill="#3fd0b6"/><circle cx="78" cy="60" r="5" fill="#fff"/></svg></div>
+          <h3>Regolatore di carica MPPT</h3>
+          <p>Per caricare il banco batterie sfruttando meglio i pannelli.</p>
+          <a class="affiliate-button" href="https://www.amazon.it/s?k=regolatore+di+carica+MPPT&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Vedi le opzioni su Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guida pratica">
+      <h2>Quando usarla</h2>
+      <p>Usala per una prima stima off-grid, di backup o di fattibilità prima del progetto dettagliato.</p>
+      <h2>Come interpretare il risultato</h2>
+      <ul class="check-list"><li>Le ore di sole di picco variano per città, stagione, inclinazione e ombreggiamento.</li><li>Il rendimento include perdite di inverter, cavo, temperatura e sporcizia.</li><li>La dimensione della batteria copre l'autonomia dichiarata senza ricarica solare nel periodo.</li><li>I sistemi connessi alla rete senza batteria seguono regole diverse di compensazione e approvazione.</li></ul>
+      <h2>Errori comuni</h2>
+      <ul class="check-list errors"><li>Dimensionare in base alla potenza istantanea invece che al consumo in kWh/giorno.</li><li>Usare le ore di luce invece delle ore di sole di picco.</li><li>Dimenticare perdite e ombreggiamento.</li><li>Sottodimensionare la batteria usando il 100% della capacità nominale.</li></ul>
+      <h2>Domande frequenti</h2>
+      <div class="faq"><details><summary>Quanti pannelli per 10 kWh al giorno?</summary><p>Con 5 ore di sole di picco e rendimento 80%, circa 2,5 kWp: cinque pannelli da 550 W.</p></details><details><summary>Cosa sono le ore di sole di picco?</summary><p>Equivalente giornaliero di un'irradianza di 1000 W/m²; varia per luogo e stagione.</p></details><details><summary>Mi serve una batteria?</summary><p>Per off-grid e backup sì; il comune sistema connesso alla rete immette in rete senza batteria.</p></details><details><summary>Basta per l'approvazione?</summary><p>No. Il progetto definitivo richiede studio del sito, apparecchiature e regole del distributore.</p></details></div>
+      <h2>Calcolatrici correlate</h2>
+      <ul class="related-links"><li><a href="../autonomia-bateria/">Autonomia della batteria</a></li><li><a href="../consumo-energia/">Consumo di energia</a></li><li><a href="../bitola-cabo-disjuntor/">Sezione del cavo e interruttore</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Avviso di verifica tecnica:</strong> questa calcolatrice è uno strumento di supporto e utilizza formule semplificate. Verifica i dati inseriti e le condizioni reali di installazione e segui le norme e i regolamenti locali applicabili prima di eseguire qualsiasi lavoro. In caso di dubbio, consulta un professionista qualificato.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Link istituzionali">
+      <a href="../../sobre.html">Chi siamo</a>
+      <a href="../../privacidade.html">Privacy</a>
+      <a href="../../contato.html">Contatti</a>
+    </nav>
+    <p>jediel.com — strumenti di calcolo per uso tecnico. Verifica sempre i risultati prima di applicarli sul campo.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

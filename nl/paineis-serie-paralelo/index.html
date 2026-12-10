@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zonnepanelen in serie en parallel: spanning en stroom | jediel.com</title>
+<meta name="description" content="Bereken spanning, stroom en vermogen van een PV-string in serie en parallel op basis van Vmp, Voc, Imp en Isc.">
+<link rel="canonical" href="https://www.jediel.com/nl/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/paineis-serie-paralelo/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f59e0b">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Zonnepanelen in serie en parallel: spanning en stroom | jediel.com">
+<meta property="og:description" content="Bereken spanning, stroom en vermogen van een PV-string in serie en parallel op basis van Vmp, Voc, Imp en Isc.">
+<meta property="og:url" content="https://www.jediel.com/nl/paineis-serie-paralelo/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Zonnepanelen in serie en parallel: spanning en stroom | jediel.com">
+<meta name="twitter:description" content="Bereken spanning, stroom en vermogen van een PV-string in serie en parallel op basis van Vmp, Voc, Imp en Isc.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Panelen in serie en parallel",
+      "url": "https://www.jediel.com/nl/paineis-serie-paralelo/",
+      "description": "Bereken spanning, stroom en vermogen van een PV-string in serie en parallel op basis van Vmp, Voc, Imp en Isc.",
+      "inLanguage": "nl",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Verhoogt serie de spanning of de stroom?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Serie verhoogt de spanning; de stroom blijft dicht bij die van één paneel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Verhoogt parallel de spanning of de stroom?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Parallel verhoogt de stroom; de spanning blijft op stringspanning."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan ik verschillende panelen mengen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vermijd het: het zwakste paneel begrenst de string en kan hotspots veroorzaken."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Verandert Voc met de temperatuur?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja: bij koud weer stijgt Voc en kan die de omvormerlimiet overschrijden."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-paineis-serie-paralelo">
+<a class="skip-link" href="#conteudo">Naar de inhoud</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Gratis technische calculators voor elektriciteit, elektronica en industriële automatisering.</p>
+    <nav class="site-nav" aria-label="Hoofdnavigatie">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Startpagina</a><span class="nav-hint">Kies op soort werk</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektrotechniek">
+    <span class="nav-group-label">Elektrotechniek</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spanningsval</a><a href="../consumo-energia/">Energieverbruik</a><a href="../corrente-potencia/">Stroom × vermogen</a><a href="../lei-de-ohm/">Wet van Ohm</a><a href="../corrente-motor/">Motorstroom</a><a href="../correcao-fator-potencia/">Arbeidsfactor</a><a href="../autonomia-bateria/">Batterij-autonomie</a><a href="../bitola-cabo-disjuntor/">Kabel en automaat</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronica en sensoren">
+    <span class="nav-group-label">Elektronica en sensoren</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermokoppel</a><a href="../divisor-tensao-led/">Spanningsdeler en led</a><a href="../codigo-resistor/">Weerstandscode</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisering en PLC">
+    <span class="nav-group-label">Automatisering en PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">4–20 mA-schaling</a><a href="../escala-sensores-clp/">Sensoren en PLC</a><a href="../conversor-modbus/">Modbus-omzetter</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Zonne-energie">
+    <span class="nav-group-label">Zonne-energie</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">PV-dimensionering</a><a href="../paineis-serie-paralelo/" aria-current="page">Panelen in serie/parallel</a><a href="../faixa-mppt-inversor/">MPPT-bereik</a><a href="../cabo-solar/">PV-kabel</a><a href="../fusivel-string-solar/">Stringzekering</a><a href="../geracao-solar-economia/">Opbrengst en terugverdientijd</a><a href="../potencia-inversor-solar/">Omvormer en overdimensionering</a><a href="../bateria-solar/">PV-batterij</a><a href="../inclinacao-painel-solar/">Hellingshoek PV</a><a href="../sombreamento-solar/">Beschaduwing PV</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Gidsen en handboek">
+    <span class="nav-group-label">Gidsen en handboek</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Multimetergids</a><a href="../guia-alicate-amperimetro/">Stroomtangengids</a><a href="../guia-ferramentas/">Gereedschapsgids</a><a href="../manual-de-campo/">Praktijkhandboek</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Taal"><a href="../../paineis-serie-paralelo/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/paineis-serie-paralelo/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/paineis-serie-paralelo/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/paineis-serie-paralelo/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/paineis-serie-paralelo/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/paineis-serie-paralelo/" hreflang="it" lang="it">🇮🇹 IT</a><a href="./" hreflang="nl" lang="nl" aria-current="true">🇳🇱 NL</a><a href="../../pl/paineis-serie-paralelo/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/paineis-serie-paralelo/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Panelen in serie en parallel</h1>
+    <p class="lead">Panelen in serie verhogen de spanning en parallelle strings verhogen de stroom, zonder Vmp met Voc te verwarren.</p>
+    <section class="calc" aria-label="Calculator">
+      <div class="fields">
+                <div><label for="ps-potencia">Paneelvermogen <span class="unit">(W)</span></label><input id="ps-potencia" type="number" inputmode="decimal" step="any" value="550"></div>
+        <div><label for="ps-vmp">Vmp van paneel <span class="unit">(V)</span></label><input id="ps-vmp" type="number" inputmode="decimal" step="any" value="41.7"></div>
+        <div><label for="ps-voc">Voc van paneel <span class="unit">(V)</span></label><input id="ps-voc" type="number" inputmode="decimal" step="any" value="49.9"></div>
+        <div><label for="ps-imp">Imp van paneel <span class="unit">(A)</span></label><input id="ps-imp" type="number" inputmode="decimal" step="any" value="13.2"></div>
+        <div><label for="ps-isc">Isc van paneel <span class="unit">(A)</span></label><input id="ps-isc" type="number" inputmode="decimal" step="any" value="14"></div>
+        <div><label for="ps-serie">Panelen in serie per string</label><input id="ps-serie" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="ps-paralelo">Parallelle strings</label><input id="ps-paralelo" type="number" inputmode="decimal" step="any" value="2"></div>
+      <p class="result" id="ps-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Hoe het werkt</h2>
+    <p class="formula">String-Vmp = Vmp × serie · String-Voc = Voc × serie · Totale Imp = Imp × parallel · Totale Isc = Isc × parallel</p>
+    <h2>Voorbeeld</h2>
+    <p>Tien panelen van 550 W in serie en 2 strings: 20 panelen, 11 kWp, Vmp 417 V, Voc 499 V, Imp 26,4 A en Isc 28 A.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Gerelateerde producten</h2>
+      <p class="affiliate-disclosure">Affiliatelinks: ik kan een commissie verdienen op in aanmerking komende aankopen, zonder extra kosten voor jou.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#f59e0b"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Zonnepaneel 550 W</h3>
+          <p>Controleer Vmp, Voc, Imp en Isc op het label.</p>
+          <a class="affiliate-button" href="https://www.amazon.nl/s?k=zonnepaneel+550W&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Bekijk opties op Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M14 66 C34 46 52 34 106 24" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/><path d="M20 78 h84" stroke="#33475c" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="22" r="12" fill="#ffd166"/></svg></div>
+          <h3>MC4-connector</h3>
+          <p>Gebruik bij elkaar passende paren en correct krimpen.</p>
+          <a class="affiliate-button" href="https://www.amazon.nl/s?k=MC4+connector+zonnepaneel&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Bekijk opties op Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktijkgids">
+      <h2>Wanneer te gebruiken</h2>
+      <p>Gebruik dit bij het indelen van een PV-veld en het controleren of het op de ingang van omvormer of MPPT-regelaar past.</p>
+      <h2>Het resultaat interpreteren</h2>
+      <ul class="check-list"><li>Serie telt de spanning op en behoudt de stroom van één paneel.</li><li>Parallel telt de stroom op en behoudt de stringspanning.</li><li>Voc is de maximale nullastspanning; Vmp is de werkspanning bij maximaal vermogen.</li><li>Corrigeer Voc ook voor de laagste lokale temperatuur.</li></ul>
+      <h2>Veelgemaakte fouten</h2>
+      <ul class="check-list errors"><li>De stroom van panelen in serie optellen.</li><li>Vmp als omvormermaximum gebruiken in plaats van Voc.</li><li>Zeer verschillende panelen in één string mengen.</li><li>Vergeten dat parallelle strings Isc optellen voor kabels en beveiliging.</li></ul>
+      <h2>Veelgestelde vragen</h2>
+      <div class="faq"><details><summary>Verhoogt serie de spanning of de stroom?</summary><p>Serie verhoogt de spanning; de stroom blijft dicht bij die van één paneel.</p></details><details><summary>Verhoogt parallel de spanning of de stroom?</summary><p>Parallel verhoogt de stroom; de spanning blijft op stringspanning.</p></details><details><summary>Kan ik verschillende panelen mengen?</summary><p>Vermijd het: het zwakste paneel begrenst de string en kan hotspots veroorzaken.</p></details><details><summary>Verandert Voc met de temperatuur?</summary><p>Ja: bij koud weer stijgt Voc en kan die de omvormerlimiet overschrijden.</p></details></div>
+      <h2>Gerelateerde calculators</h2>
+      <ul class="related-links"><li><a href="../faixa-mppt-inversor/">MPPT-bereik en panelen per string</a></li><li><a href="../fusivel-string-solar/">Stringzekering voor zonne-energie</a></li><li><a href="../dimensionamento-solar/">Basisdimensionering zonne-energie</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Technische controlewaarschuwing:</strong> deze calculator is een hulpmiddel en gebruikt vereenvoudigde formules. Controleer de ingevoerde gegevens en de werkelijke installatieomstandigheden en volg de toepasselijke lokale voorschriften en normen voordat je werkzaamheden uitvoert. Raadpleeg bij twijfel een gekwalificeerde vakpersoon.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionele links">
+      <a href="../../sobre.html">Over</a>
+      <a href="../../privacidade.html">Privacy</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — rekentools voor technisch gebruik. Controleer de resultaten altijd voordat je ze in de praktijk toepast.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

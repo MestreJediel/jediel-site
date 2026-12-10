@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solcellskabel DC/AC: spänningsfall och area | jediel.com</title>
+<meta name="description" content="Beräkna spänningsfall, förlust och minsta area för solcellskabel DC eller AC utifrån ström, spänning och avstånd.">
+<link rel="canonical" href="https://www.jediel.com/sv/cabo-solar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/cabo-solar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/cabo-solar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/cabo-solar/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/cabo-solar/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/cabo-solar/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/cabo-solar/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/cabo-solar/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/cabo-solar/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/cabo-solar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/cabo-solar/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#dc2626">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Solcellskabel DC/AC: spänningsfall och area | jediel.com">
+<meta property="og:description" content="Beräkna spänningsfall, förlust och minsta area för solcellskabel DC eller AC utifrån ström, spänning och avstånd.">
+<meta property="og:url" content="https://www.jediel.com/sv/cabo-solar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solcellskabel DC/AC: spänningsfall och area | jediel.com">
+<meta name="twitter:description" content="Beräkna spänningsfall, förlust och minsta area för solcellskabel DC eller AC utifrån ström, spänning och avstånd.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Solcellskabel: spänningsfall och area",
+      "url": "https://www.jediel.com/sv/cabo-solar/",
+      "description": "Beräkna spänningsfall, förlust och minsta area för solcellskabel DC eller AC utifrån ström, spänning och avstånd.",
+      "inLanguage": "sv",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Kräver JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Vilket DC-spänningsfall ska jag sikta på?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Många konstruktioner siktar på cirka 1 % till 2 % på sträckan, beroende på kostnad och regler."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ger större kabel mer produktion?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Den minskar förlusten på sträckan, med avtagande nytta när arean växer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Fungerar det för trefas AC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, välj trefas AC för att använda faktorn √3."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ersätter det dimensionering efter strömförmåga?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nej: kontrollera förläggningssätt, temperatur och skydd."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-cabo-solar">
+<a class="skip-link" href="#conteudo">Hoppa till innehållet</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Gratis tekniska kalkylatorer för el, elektronik och industriell automation.</p>
+    <nav class="site-nav" aria-label="Huvudnavigering">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Hem</a><span class="nav-hint">Välj efter typ av arbete</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="El">
+    <span class="nav-group-label">El</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spänningsfall</a><a href="../consumo-energia/">Energiförbrukning</a><a href="../corrente-potencia/">Ström × effekt</a><a href="../lei-de-ohm/">Ohms lag</a><a href="../corrente-motor/">Motorström</a><a href="../correcao-fator-potencia/">Effektfaktor</a><a href="../autonomia-bateria/">Batteriets drifttid</a><a href="../bitola-cabo-disjuntor/">Kabel &amp; dvärgbrytare</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronik &amp; sensorer">
+    <span class="nav-group-label">Elektronik &amp; sensorer</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termoelement</a><a href="../divisor-tensao-led/">Spänningsdelare &amp; LED</a><a href="../codigo-resistor/">Resistorkod</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automation &amp; PLC">
+    <span class="nav-group-label">Automation &amp; PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">4–20 mA-skalning</a><a href="../escala-sensores-clp/">Sensorer &amp; PLC</a><a href="../conversor-modbus/">Modbus-omvandlare</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solenergi">
+    <span class="nav-group-label">Solenergi</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solcellsdimensionering</a><a href="../paineis-serie-paralelo/">Paneler i serie/parallell</a><a href="../faixa-mppt-inversor/">MPPT-område</a><a href="../cabo-solar/" aria-current="page">Solcellskabel</a><a href="../fusivel-string-solar/">Strängsäkring</a><a href="../geracao-solar-economia/">Produktion &amp; återbetalning</a><a href="../potencia-inversor-solar/">Växelriktare &amp; överdimensionering</a><a href="../bateria-solar/">Solcellsbatteri</a><a href="../inclinacao-painel-solar/">Solpanelens lutning</a><a href="../sombreamento-solar/">Skuggning av solpaneler</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guider &amp; handbok">
+    <span class="nav-group-label">Guider &amp; handbok</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Multimeterguide</a><a href="../guia-alicate-amperimetro/">Guide för tångamperemeter</a><a href="../guia-ferramentas/">Verktygsguide</a><a href="../manual-de-campo/">Fälthandbok</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Språk"><a href="../../cabo-solar/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/cabo-solar/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/cabo-solar/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/cabo-solar/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/cabo-solar/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/cabo-solar/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/cabo-solar/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/cabo-solar/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="./" hreflang="sv" lang="sv" aria-current="true">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Solcellskabel: spänningsfall och area</h1>
+    <p class="lead">Kontrollera om sträng- eller växelriktarkabeln förlorar lite spänning längs sträckan.</p>
+    <section class="calc" aria-label="Kalkylator">
+      <div class="fields">
+                <div><label for="cs-corrente">Kretsström <span class="unit">(A)</span></label><input id="cs-corrente" type="number" inputmode="decimal" step="any" value="13.2"></div>
+        <div><label for="cs-tensao">Kretsspänning <span class="unit">(V)</span></label><input id="cs-tensao" type="number" inputmode="decimal" step="any" value="417"></div>
+        <div><label for="cs-distancia">Avstånd enkel väg <span class="unit">(m)</span></label><input id="cs-distancia" type="number" inputmode="decimal" step="any" value="30"></div>
+        <div><label for="cs-secao">Kabelarea <span class="unit">(mm²)</span></label><input id="cs-secao" type="number" inputmode="decimal" step="any" value="6"></div>
+        <div><label for="cs-limite">Största önskade spänningsfall <span class="unit">(%)</span></label><input id="cs-limite" type="number" inputmode="decimal" step="any" value="1.5"></div>
+        <div><label for="cs-material">Material</label><select id="cs-material"><option value="cobre">Koppar</option><option value="aluminio">Aluminium</option></select></div>
+        <div><label for="cs-sistema">Krets</label><select id="cs-sistema"><option value="cc">DC / enfas</option><option value="tri">Trefas AC</option></select></div>
+      <p class="result" id="cs-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Så fungerar det</h2>
+    <p class="formula">DC-spänningsfall = 2 × ρ × avstånd × ström ÷ area · minsta area = 2 × ρ × avstånd × ström ÷ (gräns × spänning)</p>
+    <h2>Exempel</h2>
+    <p>13.2 A, 417 V, 30 m och kabel på 6 mm²: ungefärligt spänningsfall på 2.72 V (0.65 %) och 36 W förlust.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Relaterade produkter</h2>
+      <p class="affiliate-disclosure">Affiliatelänkar: jag kan få provision på kvalificerande köp, utan extra kostnad för dig.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M14 66 C34 46 52 34 106 24" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/><path d="M20 78 h84" stroke="#33475c" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="22" r="12" fill="#ffd166"/></svg></div>
+          <h3>Solcellskabel för fotovoltaik</h3>
+          <p>Använd kabel godkänd för DC, UV och platsens temperatur.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=solcellskabel&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M14 66 C34 46 52 34 106 24" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/><path d="M20 78 h84" stroke="#33475c" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="22" r="12" fill="#ffd166"/></svg></div>
+          <h3>MC4-kontakt</h3>
+          <p>Kompatibilitet och pressning förhindrar uppvärmning.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=MC4+kontakt&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktisk guide">
+      <h2>När den ska användas</h2>
+      <p>Använd på DC-sträckor från paneler och AC-sträckor från växelriktare när avståndet börjar kosta produktion.</p>
+      <h2>Så tolkar du resultatet</h2>
+      <ul class="check-list"><li>Vid hög DC-spänning väger samma spänningsfall i volt mindre i procent.</li><li>Avståndet är enkel väg; formeln räknar redan fram och tillbaka för DC/enfas.</li><li>Standardarean är nästa vanliga area över det beräknade minimumet.</li><li>Strömförmåga, temperatur, gruppering och skydd är fortfarande obligatoriska.</li></ul>
+      <h2>Vanliga misstag</h2>
+      <ul class="check-list errors"><li>Att mäta tur och retur och dubbla igen i formeln.</li><li>Att använda vanlig kabel utan UV-/DC-isolering.</li><li>Att bara kontrollera spänningsfallet och glömma strömförmågan.</li><li>Att använda en panels ström på en kabel som kopplar samman flera strängar.</li></ul>
+      <h2>Vanliga frågor</h2>
+      <div class="faq"><details><summary>Vilket DC-spänningsfall ska jag sikta på?</summary><p>Många konstruktioner siktar på cirka 1 % till 2 % på sträckan, beroende på kostnad och regler.</p></details><details><summary>Ger större kabel mer produktion?</summary><p>Den minskar förlusten på sträckan, med avtagande nytta när arean växer.</p></details><details><summary>Fungerar det för trefas AC?</summary><p>Ja, välj trefas AC för att använda faktorn √3.</p></details><details><summary>Ersätter det dimensionering efter strömförmåga?</summary><p>Nej: kontrollera förläggningssätt, temperatur och skydd.</p></details></div>
+      <h2>Relaterade kalkylatorer</h2>
+      <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Paneler i serie och parallell</a></li><li><a href="../fusivel-string-solar/">Säkring för solcellssträng</a></li><li><a href="../queda-de-tensao/">Spänningsfall och kabelarea</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Observera vid teknisk kontroll:</strong> den här kalkylatorn är ett stödverktyg och använder förenklade formler. Kontrollera indata och de verkliga installationsförhållandena och följ gällande lokala regler och standarder innan du utför något arbete. Vid osäkerhet, rådfråga en kvalificerad fackperson.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionella länkar">
+      <a href="../../sobre.html">Om</a>
+      <a href="../../privacidade.html">Integritet</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — beräkningsverktyg för tekniskt bruk. Kontrollera alltid resultaten innan du använder dem i fält.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

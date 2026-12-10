@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkylator för spänningsdelare och LED-resistor | jediel.com</title>
+<meta name="description" content="Beräkna Vout för en resistiv spänningsdelare och serieresistorn för en LED, inklusive standardvärdet E12 och hänsyn till last och effekt.">
+<link rel="canonical" href="https://www.jediel.com/sv/divisor-tensao-led/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/divisor-tensao-led/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/divisor-tensao-led/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/divisor-tensao-led/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/divisor-tensao-led/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/divisor-tensao-led/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/divisor-tensao-led/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/divisor-tensao-led/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/divisor-tensao-led/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/divisor-tensao-led/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/divisor-tensao-led/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Kalkylator för spänningsdelare och LED-resistor | jediel.com">
+<meta property="og:description" content="Beräkna Vout för en resistiv spänningsdelare och serieresistorn för en LED, inklusive standardvärdet E12 och hänsyn till last och effekt.">
+<meta property="og:url" content="https://www.jediel.com/sv/divisor-tensao-led/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kalkylator för spänningsdelare och LED-resistor | jediel.com">
+<meta name="twitter:description" content="Beräkna Vout för en resistiv spänningsdelare och serieresistorn för en LED, inklusive standardvärdet E12 och hänsyn till last och effekt.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Kalkylator för spänningsdelare och LED-resistor",
+      "url": "https://www.jediel.com/sv/divisor-tensao-led/",
+      "description": "Beräkna Vout för en resistiv spänningsdelare och serieresistorn för en LED, inklusive standardvärdet E12 och hänsyn till last och effekt.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Kräver JavaScript",
+      "inLanguage": "sv",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kan en spänningsdelare driva en krets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Den passar främst för signaler och referenser med lätt, känd last. För att driva en last med betydande eller varierande ström, använd en regulator eller lämplig strömförsörjning."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Varför ändras spänningsdelarens spänning när lasten ansluts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Eftersom lasten ligger parallellt med R2 och ändrar den ekvivalenta resistansen, vilket ändrar delningsförhållandet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hur väljer jag standardresistorn för LED:en?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Beräkna R = (Vin − Vf) ÷ I och välj ett närliggande standardvärde. Nästa värde uppåt minskar strömmen; kontrollera sedan ljusstyrka och förbrukad effekt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jag koppla flera LED:er i serie?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, genom att addera LED:ernas framspänningar i beräkningen, så länge matningen har tillräcklig spänning och alla går med samma ström."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-divisor">
+<a class="skip-link" href="#conteudo">Hoppa till innehållet</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Gratis tekniska kalkylatorer för el, elektronik och industriell automation.</p>
+    <nav class="site-nav" aria-label="Huvudnavigering">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Hem</a><span class="nav-hint">Välj efter typ av arbete</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="El">
+    <span class="nav-group-label">El</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spänningsfall</a><a href="../consumo-energia/">Energiförbrukning</a><a href="../corrente-potencia/">Ström × effekt</a><a href="../lei-de-ohm/">Ohms lag</a><a href="../corrente-motor/">Motorström</a><a href="../correcao-fator-potencia/">Effektfaktor</a><a href="../autonomia-bateria/">Batteriets drifttid</a><a href="../bitola-cabo-disjuntor/">Kabel &amp; dvärgbrytare</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronik &amp; sensorer">
+    <span class="nav-group-label">Elektronik &amp; sensorer</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termoelement</a><a href="../divisor-tensao-led/" aria-current="page">Spänningsdelare &amp; LED</a><a href="../codigo-resistor/">Resistorkod</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automation &amp; PLC">
+    <span class="nav-group-label">Automation &amp; PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">4–20 mA-skalning</a><a href="../escala-sensores-clp/">Sensorer &amp; PLC</a><a href="../conversor-modbus/">Modbus-omvandlare</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solenergi">
+    <span class="nav-group-label">Solenergi</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solcellsdimensionering</a><a href="../paineis-serie-paralelo/">Paneler i serie/parallell</a><a href="../faixa-mppt-inversor/">MPPT-område</a><a href="../cabo-solar/">Solcellskabel</a><a href="../fusivel-string-solar/">Strängsäkring</a><a href="../geracao-solar-economia/">Produktion &amp; återbetalning</a><a href="../potencia-inversor-solar/">Växelriktare &amp; överdimensionering</a><a href="../bateria-solar/">Solcellsbatteri</a><a href="../inclinacao-painel-solar/">Solpanelens lutning</a><a href="../sombreamento-solar/">Skuggning av solpaneler</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guider &amp; handbok">
+    <span class="nav-group-label">Guider &amp; handbok</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Multimeterguide</a><a href="../guia-alicate-amperimetro/">Guide för tångamperemeter</a><a href="../guia-ferramentas/">Verktygsguide</a><a href="../manual-de-campo/">Fälthandbok</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Språk"><a href="../../divisor-tensao-led/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/divisor-tensao-led/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/divisor-tensao-led/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/divisor-tensao-led/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/divisor-tensao-led/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/divisor-tensao-led/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/divisor-tensao-led/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/divisor-tensao-led/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="./" hreflang="sv" lang="sv" aria-current="true">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Spänningsdelare och LED-resistor</h1>
+    <p class="lead">Två snabba bänkberäkningar: utgången från en resistiv spänningsdelare och serieresistorn för att driva en LED.</p>
+    <section class="calc" aria-label="Kalkylator">
+      <div class="fields">
+        <div><label for="dv-vin">Spänningsdelare: inspänning <span class="unit">(V)</span></label><input id="dv-vin" type="number" inputmode="decimal" step="any" value="24"></div>
+        <div><label for="dv-r1">Spänningsdelare: R1 (ingångssida) <span class="unit">(Ω)</span></label><input id="dv-r1" type="number" inputmode="decimal" step="any" value="10000"></div>
+        <div><label for="dv-r2">Spänningsdelare: R2 (jordsida) <span class="unit">(Ω)</span></label><input id="dv-r2" type="number" inputmode="decimal" step="any" value="3300"></div>
+      <p class="result" id="dv-resultado" aria-live="polite"></p>
+      <div class="fields" style="margin-top:1rem">
+        <div><label for="led-vin">LED: matningsspänning <span class="unit">(V)</span></label><input id="led-vin" type="number" inputmode="decimal" step="any" value="12"></div>
+        <div><label for="led-vf">LED: framspänning (Vf) <span class="unit">(V)</span></label><input id="led-vf" type="number" inputmode="decimal" step="any" value="3.2"></div>
+        <div><label for="led-corrente">LED: önskad ström <span class="unit">(mA)</span></label><input id="led-corrente" type="number" inputmode="decimal" step="any" value="20"></div>
+      </div>
+      <p class="result" id="led-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Så fungerar det</h2>
+    <p class="formula">Spänningsdelare: Vout = Vin × R2 ÷ (R1 + R2) · LED: R = (Vin − Vf) ÷ I</p>
+    <h2>Exempel</h2>
+    <p>Med 24 V, R1 = 10 kΩ och R2 = 3.3 kΩ är spänningsdelarens utgång ungefär 5.95 V. För en LED på 3.2 V och 20 mA matad från 12 V är den beräknade resistorn 440 Ω; nästa standardvärde E12 är 470 Ω.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Relaterade produkter</h2>
+      <p class="affiliate-disclosure">Affiliatelänkar: jag kan få provision på kvalificerande köp, utan extra kostnad för dig.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<path d="M30 46 a11 13 0 0 1 22 0 v8 H30 Z" fill="#e63946"/>
+<path d="M37 54 v20 M45 54 v15" stroke="#5b6b7c" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M62 46 a11 13 0 0 1 22 0 v8 H62 Z" fill="#2a9d4a"/>
+<path d="M69 54 v20 M77 54 v15" stroke="#5b6b7c" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="88" y="58" width="24" height="11" rx="5" transform="rotate(24 100 63)" fill="#e8c39e"/>
+<path d="M94 56 l4 12 M101 59 l4 12" stroke="#b5651d" stroke-width="3"/>
+<path d="M24 24 l4 6 M41 16 v8 M58 24 l-4 6" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+          <h3>LED- och resistorsats</h3>
+          <p>För att bygga och testa LED-kretsar med olika resistansvärden.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=LED+resistorsats&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="14" y="24" width="92" height="50" rx="8" fill="#33475c"/>
+<rect x="22" y="33" width="30" height="16" rx="3" fill="#0b3b5e"/>
+<rect x="58" y="33" width="30" height="16" rx="3" fill="#0b3b5e"/>
+<text x="37" y="45" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#3fd0b6">12.0</text>
+<text x="73" y="45" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#ffd166">2.0A</text>
+<circle cx="34" cy="63" r="7" fill="#9fb3c8"/><circle cx="58" cy="63" r="7" fill="#9fb3c8"/>
+<circle cx="82" cy="63" r="5" fill="#e63946"/><circle cx="96" cy="63" r="5" fill="#1b2430"/>
+<path d="M82 68 Q80 84 66 84 M96 68 Q98 84 84 84" fill="none" stroke="#e63946" stroke-width="3"/></svg></div>
+          <h3>Justerbart bänknätaggregat</h3>
+          <p>För att mata prototyper med kontrollerad spänning och strömbegränsning under tester.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=justerbart+b%C3%A4nkn%C3%A4taggregat&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktisk guide">
+      <h2>När den ska användas</h2>
+      <p>Använd den på bänken för att anpassa en signal till en analog ingång, sänka en referensspänning eller dimensionera serieresistorn för en indikator-LED. Båda beräkningarna är snabba, men resultatet gäller bara när lasten på utgången och den förbrukade effekten tas med.</p>
+      <h2>Så tolkar du resultatet</h2>
+      <ul class="check-list"><li>I en obelastad spänningsdelare beror utgången på förhållandet mellan R2 och summan R1 + R2.</li><li>Om ingången på utgången drar ström ligger den parallellt med R2 och minskar den beräknade spänningen. Högohmiga ingångar påverkar delaren mindre.</li><li>För LED:en tar resistorn skillnaden mellan matningen och framspänningen Vf; skillnaden delad med önskad ström ger resistansen.</li><li>Att välja nästa E12-värde över det beräknade minskar LED-strömmen något. Ett värde under ökar strömmen.</li><li>Kontrollera effekten som förbrukas i resistorn och välj en komponent med tillräcklig kapacitet och marginal för användningen.</li></ul>
+      <h2>Vanliga misstag</h2>
+      <ul class="check-list errors"><li>Att använda en resistiv spänningsdelare som strömförsörjning för en last som drar varierande ström.</li><li>Att bortse från ingångsimpedansen hos PLC, mikrokontroller eller instrument som är anslutet till delaren.</li><li>Att använda en allmän Vf utan att kontrollera LED:ens datablad vid önskad ström.</li><li>Att koppla LED:er parallellt med en enda resistor och förvänta sig jämn strömfördelning.</li><li>Att glömma att kontrollera resistorns märkeffekt och uppvärmning.</li></ul>
+      <h2>Vanliga frågor</h2>
+      <div class="faq"><details><summary>Kan en spänningsdelare driva en krets?</summary><p>Den passar främst för signaler och referenser med lätt, känd last. För att driva en last med betydande eller varierande ström, använd en regulator eller lämplig strömförsörjning.</p></details><details><summary>Varför ändras spänningsdelarens spänning när lasten ansluts?</summary><p>Eftersom lasten ligger parallellt med R2 och ändrar den ekvivalenta resistansen, vilket ändrar delningsförhållandet.</p></details><details><summary>Hur väljer jag standardresistorn för LED:en?</summary><p>Beräkna R = (Vin − Vf) ÷ I och välj ett närliggande standardvärde. Nästa värde uppåt minskar strömmen; kontrollera sedan ljusstyrka och förbrukad effekt.</p></details><details><summary>Kan jag koppla flera LED:er i serie?</summary><p>Ja, genom att addera LED:ernas framspänningar i beräkningen, så länge matningen har tillräcklig spänning och alla går med samma ström.</p></details></div>
+      <h2>Relaterade kalkylatorer</h2>
+      <ul class="related-links"><li><a href="../escala-4-20ma/">Omvandla 4–20 mA och spänning över 250 Ω</a></li><li><a href="../corrente-potencia/">Beräkna ström utifrån effekt</a></li><li><a href="../pt100/">Omvandla Pt100-resistans till temperatur</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Observera vid teknisk kontroll:</strong> den här kalkylatorn är ett stödverktyg och använder förenklade formler. Kontrollera indata och de verkliga installationsförhållandena och följ gällande lokala regler och standarder innan du utför något arbete. Vid osäkerhet, rådfråga en kvalificerad fackperson.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionella länkar">
+      <a href="../../sobre.html">Om</a>
+      <a href="../../privacidade.html">Integritet</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — beräkningsverktyg för tekniskt bruk. Kontrollera alltid resultaten innan du använder dem i fält.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

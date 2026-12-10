@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkylator för termoelement typ K och J: mV × temperatur | jediel.com</title>
+<meta name="description" content="Omvandla temperatur till millivolt och millivolt till temperatur för termoelement typ K och J, inklusive kompensation för kall lödning.">
+<link rel="canonical" href="https://www.jediel.com/sv/termopar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/termopar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/termopar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/termopar/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/termopar/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/termopar/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/termopar/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/termopar/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/termopar/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/termopar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/termopar/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Kalkylator för termoelement typ K och J: mV × temperatur | jediel.com">
+<meta property="og:description" content="Omvandla temperatur till millivolt och millivolt till temperatur för termoelement typ K och J, inklusive kompensation för kall lödning.">
+<meta property="og:url" content="https://www.jediel.com/sv/termopar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kalkylator för termoelement typ K och J: mV × temperatur | jediel.com">
+<meta name="twitter:description" content="Omvandla temperatur till millivolt och millivolt till temperatur för termoelement typ K och J, inklusive kompensation för kall lödning.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Kalkylator för termoelement typ K och J",
+      "url": "https://www.jediel.com/sv/termopar/",
+      "description": "Omvandla temperatur till millivolt och millivolt till temperatur för termoelement typ K och J, inklusive kompensation för kall lödning.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Kräver JavaScript",
+      "inLanguage": "sv",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Varför mäter termoelementet inte tabellspänningen vid 0 °C?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Eftersom den genererade spänningen beror på skillnaden mellan den varma lödningen och den kalla lödningen. Om anslutningarna är 25 °C får instrumentet spänningen som motsvarar skillnaden och kompenserar resten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vad betyder det att mäta 0 mV på termoelementet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Det betyder att mätlödningen och den kalla lödningen har samma temperatur. Om anslutningarna är 25 °C är processen också nära 25 °C."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jag ersätta ett termoelement typ K med typ J?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Inte utan att konfigurera om instrumentet och kontrollera område, förlängningskabel och användning. Varje typ har sitt eget samband mellan temperatur och millivolt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vad tyder en avläsning som sjunker när ugnen värms upp på?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En vanlig orsak är omvänd polaritet. Kontrollera också typen som är konfigurerad i regulatorn och ledarnas identifiering."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-termopar">
+<a class="skip-link" href="#conteudo">Hoppa till innehållet</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Gratis tekniska kalkylatorer för el, elektronik och industriell automation.</p>
+    <nav class="site-nav" aria-label="Huvudnavigering">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Hem</a><span class="nav-hint">Välj efter typ av arbete</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="El">
+    <span class="nav-group-label">El</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spänningsfall</a><a href="../consumo-energia/">Energiförbrukning</a><a href="../corrente-potencia/">Ström × effekt</a><a href="../lei-de-ohm/">Ohms lag</a><a href="../corrente-motor/">Motorström</a><a href="../correcao-fator-potencia/">Effektfaktor</a><a href="../autonomia-bateria/">Batteriets drifttid</a><a href="../bitola-cabo-disjuntor/">Kabel &amp; dvärgbrytare</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronik &amp; sensorer">
+    <span class="nav-group-label">Elektronik &amp; sensorer</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/" aria-current="page">Termoelement</a><a href="../divisor-tensao-led/">Spänningsdelare &amp; LED</a><a href="../codigo-resistor/">Resistorkod</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automation &amp; PLC">
+    <span class="nav-group-label">Automation &amp; PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">4–20 mA-skalning</a><a href="../escala-sensores-clp/">Sensorer &amp; PLC</a><a href="../conversor-modbus/">Modbus-omvandlare</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solenergi">
+    <span class="nav-group-label">Solenergi</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solcellsdimensionering</a><a href="../paineis-serie-paralelo/">Paneler i serie/parallell</a><a href="../faixa-mppt-inversor/">MPPT-område</a><a href="../cabo-solar/">Solcellskabel</a><a href="../fusivel-string-solar/">Strängsäkring</a><a href="../geracao-solar-economia/">Produktion &amp; återbetalning</a><a href="../potencia-inversor-solar/">Växelriktare &amp; överdimensionering</a><a href="../bateria-solar/">Solcellsbatteri</a><a href="../inclinacao-painel-solar/">Solpanelens lutning</a><a href="../sombreamento-solar/">Skuggning av solpaneler</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guider &amp; handbok">
+    <span class="nav-group-label">Guider &amp; handbok</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Multimeterguide</a><a href="../guia-alicate-amperimetro/">Guide för tångamperemeter</a><a href="../guia-ferramentas/">Verktygsguide</a><a href="../manual-de-campo/">Fälthandbok</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Språk"><a href="../../termopar/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/termopar/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/termopar/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/termopar/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/termopar/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/termopar/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/termopar/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/termopar/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="./" hreflang="sv" lang="sv" aria-current="true">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Kalkylator för termoelement typ K och J</h1>
+    <p class="lead">Omvandla mellan temperatur och termoelementets spänning, redan med hänsyn till den kalla lödningens temperatur (instrumentets anslutningar).</p>
+    <section class="calc" aria-label="Kalkylator">
+      <div class="fields">
+        <div><label for="tc-tipo">Termoelementtyp</label><select id="tc-tipo"><option value="K">Typ K</option><option value="J">Typ J</option></select></div>
+        <div><label for="tc-temp">Processtemperatur <span class="unit">(°C)</span></label><input id="tc-temp" type="number" inputmode="decimal" step="any" value="300"></div>
+        <div><label for="tc-junta">Den kalla lödningens temperatur <span class="unit">(°C)</span></label><input id="tc-junta" type="number" inputmode="decimal" step="any" value="25"></div>
+        <div><label for="tc-mv">Uppmätt spänning <span class="unit">(mV)</span></label><input id="tc-mv" type="number" inputmode="decimal" step="any" value="11.209"></div>
+      <p class="result" id="tc-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Så fungerar det</h2>
+    <p class="formula">V uppmätt = V(T process) − V(T kall lödning), med V(T) från ITS-90-skalans polynom (NIST).</p>
+    <h2>Exempel</h2>
+    <p>Ett termoelement typ K vid 300 °C genererar 12.209 mV i förhållande till 0 °C. Med den kalla lödningen vid 25 °C mäter instrumentet ungefär 11.209 mV och kompenserar skillnaden internt.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Relaterade produkter</h2>
+      <p class="affiliate-disclosure">Affiliatelänkar: jag kan få provision på kvalificerande köp, utan extra kostnad för dig.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="14" y="34" width="26" height="22" rx="5" fill="#ffd166"/>
+<path d="M22 34 V24 M32 34 V24" stroke="#5b6b7c" stroke-width="4" stroke-linecap="round"/>
+<path d="M40 40 Q66 30 88 42 M40 50 Q66 58 88 42" fill="none" stroke="#e63946" stroke-width="4" stroke-linecap="round"/>
+<path d="M40 45 Q66 45 88 42" fill="none" stroke="#075fb8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="94" cy="42" r="7" fill="#f4842c"/>
+<path d="M94 22 q6 8 0 14 q-6-6 0-14 M106 30 q5 7 0 12 q-5-5 0-12" fill="#ffb703"/></svg></div>
+          <h3>Termoelement typ K</h3>
+          <p>För byte eller temperaturmätning, med kontroll av område, isolering, längd och lödningstyp.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=termoelement+typ+K&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="30" y="14" width="46" height="62" rx="10" fill="#f4842c"/>
+<rect x="39" y="22" width="28" height="18" rx="3" fill="#0b3b5e"/>
+<text x="53" y="36" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#3fd0b6">300°</text>
+<circle cx="45" cy="54" r="5" fill="#ffffff"/><circle cx="61" cy="54" r="5" fill="#ffd166"/>
+<path d="M76 30 Q98 34 96 54 Q94 70 106 74" fill="none" stroke="#33475c" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="108" cy="74" r="4.5" fill="#e63946"/></svg></div>
+          <h3>Digital termoelementtermometer</h3>
+          <p>För att läsa temperatur med en kompatibel sond och kontrollera millivoltsignalen.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=digital+termoelementtermometer&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktisk guide">
+      <h2>När den ska användas</h2>
+      <p>Använd den för att kontrollera ett termoelement med multimeter i millivolt, simulera en signal till en regulator, verifiera kompensationen för kall lödning och undersöka en avvikande temperaturavläsning. Den visar spänningen instrumentet faktiskt får på sina anslutningar, inte bara tabellvärdet i förhållande till 0 °C.</p>
+      <h2>Så tolkar du resultatet</h2>
+      <ul class="check-list"><li>Den uppmätta spänningen beror på skillnaden mellan mätlödningen och den kalla lödningen vid instrumentets anslutningar.</li><li>Om den uppmätta spänningen är 0 mV är processtemperaturen lika med den kalla lödningens temperatur, inte nödvändigtvis 0 °C.</li><li>Instrumentet lägger internt till kompensation för kall lödning för att visa processtemperaturen.</li><li>Omvänd polaritet tenderar att få avläsningen att röra sig åt motsatt håll när processen värms upp.</li><li>Brus, jordning, skarvar med olämpliga material och förlängningskabel av annan typ kan ge fel eftersom signalen bara är några millivolt.</li></ul>
+      <h2>Vanliga misstag</h2>
+      <ul class="check-list errors"><li>Att jämföra den uppmätta spänningen direkt med tabellen refererad till 0 °C utan hänsyn till den kalla lödningen.</li><li>Att använda förlängningskabel eller kontakt av annan typ än termoelementet.</li><li>Att vända ledarnas polaritet.</li><li>Att konfigurera regulatorn för typ J med en sensor typ K installerad, eller tvärtom.</li><li>Att mäta millivolt med mätkablar och anslutningar vid mycket olika temperaturer utan att märka effekten av de extra lödningarna.</li></ul>
+      <h2>Vanliga frågor</h2>
+      <div class="faq"><details><summary>Varför mäter termoelementet inte tabellspänningen vid 0 °C?</summary><p>Eftersom den genererade spänningen beror på skillnaden mellan den varma lödningen och den kalla lödningen. Om anslutningarna är 25 °C får instrumentet spänningen som motsvarar skillnaden och kompenserar resten.</p></details><details><summary>Vad betyder det att mäta 0 mV på termoelementet?</summary><p>Det betyder att mätlödningen och den kalla lödningen har samma temperatur. Om anslutningarna är 25 °C är processen också nära 25 °C.</p></details><details><summary>Kan jag ersätta ett termoelement typ K med typ J?</summary><p>Inte utan att konfigurera om instrumentet och kontrollera område, förlängningskabel och användning. Varje typ har sitt eget samband mellan temperatur och millivolt.</p></details><details><summary>Vad tyder en avläsning som sjunker när ugnen värms upp på?</summary><p>En vanlig orsak är omvänd polaritet. Kontrollera också typen som är konfigurerad i regulatorn och ledarnas identifiering.</p></details></div>
+      <h2>Relaterade kalkylatorer</h2>
+      <ul class="related-links"><li><a href="../pt100/">Omvandla Pt100/Pt1000 till temperatur</a></li><li><a href="../escala-4-20ma/">Skala en 4–20 mA-transmitter</a></li><li><a href="../divisor-tensao-led/">Beräkna spänningsdelare och LED-resistor</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Observera vid teknisk kontroll:</strong> den här kalkylatorn är ett stödverktyg och använder förenklade formler. Kontrollera indata och de verkliga installationsförhållandena och följ gällande lokala regler och standarder innan du utför något arbete. Vid osäkerhet, rådfråga en kvalificerad fackperson.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionella länkar">
+      <a href="../../sobre.html">Om</a>
+      <a href="../../privacidade.html">Integritet</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — beräkningsverktyg för tekniskt bruk. Kontrollera alltid resultaten innan du använder dem i fält.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

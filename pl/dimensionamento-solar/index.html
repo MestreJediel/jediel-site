@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator doboru instalacji fotowoltaicznej: panele i akumulator | jediel.com</title>
+<meta name="description" content="Oszacuj kWp, liczbę paneli i pojemność akumulatora na podstawie dziennego zużycia oraz godzin szczytowego nasłonecznienia.">
+<link rel="canonical" href="https://www.jediel.com/pl/dimensionamento-solar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/dimensionamento-solar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/dimensionamento-solar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/dimensionamento-solar/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/dimensionamento-solar/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/dimensionamento-solar/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/dimensionamento-solar/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/dimensionamento-solar/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/dimensionamento-solar/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/dimensionamento-solar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/dimensionamento-solar/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ea580c">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Kalkulator doboru instalacji fotowoltaicznej: panele i akumulator | jediel.com">
+<meta property="og:description" content="Oszacuj kWp, liczbę paneli i pojemność akumulatora na podstawie dziennego zużycia oraz godzin szczytowego nasłonecznienia.">
+<meta property="og:url" content="https://www.jediel.com/pl/dimensionamento-solar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kalkulator doboru instalacji fotowoltaicznej: panele i akumulator | jediel.com">
+<meta name="twitter:description" content="Oszacuj kWp, liczbę paneli i pojemność akumulatora na podstawie dziennego zużycia oraz godzin szczytowego nasłonecznienia.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Podstawowy dobór instalacji fotowoltaicznej",
+      "url": "https://www.jediel.com/pl/dimensionamento-solar/",
+      "description": "Oszacuj kWp, liczbę paneli i pojemność akumulatora na podstawie dziennego zużycia oraz godzin szczytowego nasłonecznienia.",
+      "inLanguage": "pl",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Wymaga JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ile paneli na 10 kWh dziennie?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Przy 5 godzinach szczytowego nasłonecznienia i sprawności 80% około 2,5 kWp: pięć paneli 550 W."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czym są godziny szczytowego nasłonecznienia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dziennym odpowiednikiem natężenia promieniowania 1000 W/m²; różnią się zależnie od miejsca i pory roku."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy potrzebuję akumulatora?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "W systemach off-grid i awaryjnych tak; typowa instalacja sieciowa oddaje energię do sieci bez akumulatora."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy to wystarczy do zatwierdzenia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nie. Ostateczny projekt wymaga badania miejsca, urządzeń i zasad operatora sieci."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar">
+<a class="skip-link" href="#conteudo">Przejdź do treści</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Darmowe kalkulatory techniczne z elektryki, elektroniki i automatyki przemysłowej.</p>
+    <nav class="site-nav" aria-label="Główna nawigacja">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Strona główna</a><span class="nav-hint">Wybierz według rodzaju pracy</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektryka">
+    <span class="nav-group-label">Elektryka</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spadek napięcia</a><a href="../consumo-energia/">Zużycie energii</a><a href="../corrente-potencia/">Prąd × moc</a><a href="../lei-de-ohm/">Prawo Ohma</a><a href="../corrente-motor/">Prąd silnika</a><a href="../correcao-fator-potencia/">Współczynnik mocy</a><a href="../autonomia-bateria/">Czas pracy na akumulatorze</a><a href="../bitola-cabo-disjuntor/">Kabel i wyłącznik</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronika i czujniki">
+    <span class="nav-group-label">Elektronika i czujniki</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termopara</a><a href="../divisor-tensao-led/">Dzielnik i LED</a><a href="../codigo-resistor/">Kod rezystora</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatyka i PLC">
+    <span class="nav-group-label">Automatyka i PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Skalowanie 4–20 mA</a><a href="../escala-sensores-clp/">Czujniki i PLC</a><a href="../conversor-modbus/">Konwerter Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Fotowoltaika">
+    <span class="nav-group-label">Fotowoltaika</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/" aria-current="page">Dobór instalacji PV</a><a href="../paineis-serie-paralelo/">Panele szeregowo/równolegle</a><a href="../faixa-mppt-inversor/">Zakres MPPT</a><a href="../cabo-solar/">Kabel fotowoltaiczny</a><a href="../fusivel-string-solar/">Bezpiecznik stringu</a><a href="../geracao-solar-economia/">Produkcja i zwrot</a><a href="../potencia-inversor-solar/">Falownik i przewymiarowanie</a><a href="../bateria-solar/">Akumulator fotowoltaiczny</a><a href="../inclinacao-painel-solar/">Nachylenie paneli</a><a href="../sombreamento-solar/">Zacienienie paneli</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Poradniki i podręcznik">
+    <span class="nav-group-label">Poradniki i podręcznik</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Poradnik o multimetrze</a><a href="../guia-alicate-amperimetro/">Poradnik o mierniku cęgowym</a><a href="../guia-ferramentas/">Poradnik o narzędziach</a><a href="../manual-de-campo/">Podręcznik terenowy</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Język"><a href="../../dimensionamento-solar/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/dimensionamento-solar/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/dimensionamento-solar/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/dimensionamento-solar/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/dimensionamento-solar/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/dimensionamento-solar/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/dimensionamento-solar/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="./" hreflang="pl" lang="pl" aria-current="true">🇵🇱 PL</a><a href="../../sv/dimensionamento-solar/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Podstawowy dobór instalacji fotowoltaicznej</h1>
+    <p class="lead">Oszacuj moc paneli i bank akumulatorów na podstawie dziennego zużycia oraz liczby godzin szczytowego nasłonecznienia.</p>
+    <section class="calc" aria-label="Kalkulator">
+      <div class="fields">
+        <div><label for="sol-consumo">Dzienne zużycie <span class="unit">(kWh/dzień)</span></label><input id="sol-consumo" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="sol-horas">Godziny szczytowego nasłonecznienia <span class="unit">(h)</span></label><input id="sol-horas" type="number" inputmode="decimal" step="any" value="5"></div>
+        <div><label for="sol-painel">Moc jednego panelu <span class="unit">(W)</span></label><input id="sol-painel" type="number" inputmode="decimal" step="any" value="550"></div>
+        <div><label for="sol-eficiencia">Sprawność systemu <span class="unit">(%)</span></label><input id="sol-eficiencia" type="number" inputmode="decimal" step="any" value="80"></div>
+        <div><label for="sol-autonomia">Autonomia akumulatora <span class="unit">(dni)</span></label><input id="sol-autonomia" type="number" inputmode="decimal" step="any" value="1"></div>
+        <div><label for="sol-tensao">Napięcie banku <span class="unit">(V)</span></label><input id="sol-tensao" type="number" inputmode="decimal" step="any" value="24"></div>
+        <div><label for="sol-profundidade">Głębokość rozładowania <span class="unit">(%)</span></label><input id="sol-profundidade" type="number" inputmode="decimal" step="any" value="50"></div>
+      <p class="result" id="sol-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Jak to działa</h2>
+    <p class="formula">kWp = kWh/dzień ÷ (godziny szczytowego nasłonecznienia × sprawność) · Ah akumulatora = Wh × dni ÷ (V × DoD)</p>
+    <h2>Przykład</h2>
+    <p>10 kWh/dzień, 5 godzin szczytowego nasłonecznienia i sprawność 80%: 2,5 kWp, czyli pięć paneli 550 W.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Powiązane produkty</h2>
+      <p class="affiliate-disclosure">Linki afiliacyjne: mogę otrzymać prowizję od kwalifikujących się zakupów, bez dodatkowych kosztów dla Ciebie.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#ea580c"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Panel fotowoltaiczny</h3>
+          <p>Sprawdź moc, napięcie i kompatybilność z regulatorem lub falownikiem.</p>
+          <a class="affiliate-button" href="https://www.amazon.pl/s?k=panel+fotowoltaiczny+550W&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Zobacz opcje na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="16" width="72" height="58" rx="8" fill="#ea580c"/><rect x="33" y="25" width="54" height="22" rx="3" fill="#fff"/><text x="60" y="41" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#ea580c">FP 0,95</text><circle cx="42" cy="60" r="5" fill="#ffd166"/><circle cx="60" cy="60" r="5" fill="#3fd0b6"/><circle cx="78" cy="60" r="5" fill="#fff"/></svg></div>
+          <h3>Regulator ładowania MPPT</h3>
+          <p>Do ładowania banku akumulatorów przy lepszym wykorzystaniu paneli.</p>
+          <a class="affiliate-button" href="https://www.amazon.pl/s?k=regulator+%C5%82adowania+MPPT&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Zobacz opcje na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktyczny poradnik">
+      <h2>Kiedy używać</h2>
+      <p>Używaj do pierwszego szacunku instalacji off-grid, awaryjnej lub studium wykonalności przed szczegółowym projektem.</p>
+      <h2>Jak interpretować wynik</h2>
+      <ul class="check-list"><li>Godziny szczytowego nasłonecznienia różnią się zależnie od miasta, pory roku, nachylenia i zacienienia.</li><li>Sprawność obejmuje straty falownika, kabla, temperatury i zabrudzenia.</li><li>Rozmiar akumulatora pokrywa podaną autonomię bez ładowania słonecznego w tym okresie.</li><li>Systemy sieciowe bez akumulatora podlegają innym zasadom rozliczania i zatwierdzania.</li></ul>
+      <h2>Typowe błędy</h2>
+      <ul class="check-list errors"><li>Dobór według mocy chwilowej zamiast zużycia kWh/dzień.</li><li>Używanie godzin światła dziennego zamiast godzin szczytowego nasłonecznienia.</li><li>Pomijanie strat i zacienienia.</li><li>Zaniżanie akumulatora przez używanie 100% pojemności nominalnej.</li></ul>
+      <h2>Często zadawane pytania</h2>
+      <div class="faq"><details><summary>Ile paneli na 10 kWh dziennie?</summary><p>Przy 5 godzinach szczytowego nasłonecznienia i sprawności 80% około 2,5 kWp: pięć paneli 550 W.</p></details><details><summary>Czym są godziny szczytowego nasłonecznienia?</summary><p>Dziennym odpowiednikiem natężenia promieniowania 1000 W/m²; różnią się zależnie od miejsca i pory roku.</p></details><details><summary>Czy potrzebuję akumulatora?</summary><p>W systemach off-grid i awaryjnych tak; typowa instalacja sieciowa oddaje energię do sieci bez akumulatora.</p></details><details><summary>Czy to wystarczy do zatwierdzenia?</summary><p>Nie. Ostateczny projekt wymaga badania miejsca, urządzeń i zasad operatora sieci.</p></details></div>
+      <h2>Powiązane kalkulatory</h2>
+      <ul class="related-links"><li><a href="../autonomia-bateria/">Czas pracy na akumulatorze</a></li><li><a href="../consumo-energia/">Zużycie energii</a></li><li><a href="../bitola-cabo-disjuntor/">Przekrój kabla i wyłącznik</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Uwaga o weryfikacji technicznej:</strong> ten kalkulator jest narzędziem pomocniczym i używa uproszczonych wzorów. Sprawdź dane wejściowe i rzeczywiste warunki instalacji oraz stosuj obowiązujące lokalne przepisy i normy przed wykonaniem jakichkolwiek prac. W razie wątpliwości skonsultuj się z wykwalifikowanym specjalistą.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Linki instytucjonalne">
+      <a href="../../sobre.html">O stronie</a>
+      <a href="../../privacidade.html">Prywatność</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — narzędzia obliczeniowe do zastosowań technicznych. Zawsze sprawdzaj wyniki przed zastosowaniem ich w terenie.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

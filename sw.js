@@ -2,7 +2,7 @@
 /* Service worker do jediel.com — uso offline após o primeiro acesso.
    GitHub Pages: caminhos relativos ao escopo (raiz do site). */
 
-const CACHE = 'jediel-v6';
+const CACHE = 'jediel-v7';
 
 const PRECACHE = [
   './',
@@ -16,9 +16,21 @@ const PRECACHE = [
   'icon-maskable-512.png',
   'en/',
   'es/',
+  'fr/',
+  'de/',
+  'it/',
+  'nl/',
+  'pl/',
+  'sv/',
   'manual-de-campo/',
   'en/manual-de-campo/',
   'es/manual-de-campo/',
+  'fr/manual-de-campo/',
+  'de/manual-de-campo/',
+  'it/manual-de-campo/',
+  'nl/manual-de-campo/',
+  'pl/manual-de-campo/',
+  'sv/manual-de-campo/',
   'amostra-gratis/manual/',
   'sobre.html',
   'privacidade.html',

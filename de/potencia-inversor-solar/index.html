@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leistung und Überdimensionierung des Solar-Wechselrichters | jediel.com</title>
+<meta name="description" content="Berechnen Sie das DC/AC-Verhältnis, die Modul-Überdimensionierung und den empfohlenen Wechselrichterbereich für die installierte kWp-Leistung.">
+<link rel="canonical" href="https://www.jediel.com/de/potencia-inversor-solar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/potencia-inversor-solar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/potencia-inversor-solar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/potencia-inversor-solar/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/potencia-inversor-solar/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/potencia-inversor-solar/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/potencia-inversor-solar/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/potencia-inversor-solar/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/potencia-inversor-solar/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/potencia-inversor-solar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/potencia-inversor-solar/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2563eb">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Leistung und Überdimensionierung des Solar-Wechselrichters | jediel.com">
+<meta property="og:description" content="Berechnen Sie das DC/AC-Verhältnis, die Modul-Überdimensionierung und den empfohlenen Wechselrichterbereich für die installierte kWp-Leistung.">
+<meta property="og:url" content="https://www.jediel.com/de/potencia-inversor-solar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Leistung und Überdimensionierung des Solar-Wechselrichters | jediel.com">
+<meta name="twitter:description" content="Berechnen Sie das DC/AC-Verhältnis, die Modul-Überdimensionierung und den empfohlenen Wechselrichterbereich für die installierte kWp-Leistung.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Solar-Wechselrichter und Überdimensionierung",
+      "url": "https://www.jediel.com/de/potencia-inversor-solar/",
+      "description": "Berechnen Sie das DC/AC-Verhältnis, die Modul-Überdimensionierung und den empfohlenen Wechselrichterbereich für die installierte kWp-Leistung.",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ist Überdimensionierung gut?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mäßige Überdimensionierung verbessert oft die Wechselrichternutzung außerhalb der Spitze."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welches Verhältnis ist üblich?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Viele Auslegungen liegen zwischen 1.10 und 1.30, je nach Standort und Hersteller."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ist Clipping am Mittag Totalverlust?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das ist nicht umgewandelte Spitzenenergie; vergleichen Sie sie mit den Gewinnen an den Tagesrändern."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich das Maximum überschreiten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein: Beachten Sie Leistung, Spannung und Strom laut Handbuch."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-potencia-inversor-solar">
+<a class="skip-link" href="#conteudo">Zum Inhalt springen</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Kostenlose technische Rechner für Elektrik, Elektronik und Industrieautomatisierung.</p>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Start</a><span class="nav-hint">Nach Arbeitsart auswählen</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektrik">
+    <span class="nav-group-label">Elektrik</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spannungsfall</a><a href="../consumo-energia/">Energieverbrauch</a><a href="../corrente-potencia/">Strom × Leistung</a><a href="../lei-de-ohm/">Ohmsches Gesetz</a><a href="../corrente-motor/">Motorstrom</a><a href="../correcao-fator-potencia/">Leistungsfaktor</a><a href="../autonomia-bateria/">Batterielaufzeit</a><a href="../bitola-cabo-disjuntor/">Kabel &amp; Leitungsschutzschalter</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronik &amp; Sensoren">
+    <span class="nav-group-label">Elektronik &amp; Sensoren</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermoelement</a><a href="../divisor-tensao-led/">Teiler &amp; LED</a><a href="../codigo-resistor/">Widerstandscode</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisierung &amp; SPS">
+    <span class="nav-group-label">Automatisierung &amp; SPS</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Skalierung 4–20 mA</a><a href="../escala-sensores-clp/">Sensoren &amp; SPS</a><a href="../conversor-modbus/">Modbus-Umrechner</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solarenergie">
+    <span class="nav-group-label">Solarenergie</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solarauslegung</a><a href="../paineis-serie-paralelo/">Module in Reihe/parallel</a><a href="../faixa-mppt-inversor/">MPPT-Bereich</a><a href="../cabo-solar/">Solarkabel</a><a href="../fusivel-string-solar/">Stringsicherung</a><a href="../geracao-solar-economia/">Erzeugung &amp; Amortisation</a><a href="../potencia-inversor-solar/" aria-current="page">Wechselrichter &amp; Überdimensionierung</a><a href="../bateria-solar/">Solarbatterie</a><a href="../inclinacao-painel-solar/">Solarneigung</a><a href="../sombreamento-solar/">Solar-Verschattung</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Ratgeber &amp; Handbuch">
+    <span class="nav-group-label">Ratgeber &amp; Handbuch</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Ratgeber Multimeter</a><a href="../guia-alicate-amperimetro/">Ratgeber Stromzange</a><a href="../guia-ferramentas/">Ratgeber Werkzeuge</a><a href="../manual-de-campo/">Praxishandbuch</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Sprache"><a href="../../potencia-inversor-solar/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/potencia-inversor-solar/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/potencia-inversor-solar/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/potencia-inversor-solar/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="./" hreflang="de" lang="de" aria-current="true">🇩🇪 DE</a><a href="../../it/potencia-inversor-solar/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/potencia-inversor-solar/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/potencia-inversor-solar/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/potencia-inversor-solar/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Solar-Wechselrichter und Überdimensionierung</h1>
+    <p class="lead">Sehen Sie, ob Module und Wechselrichter zusammenpassen oder das Clipping am Mittag übermäßig wird.</p>
+    <section class="calc" aria-label="Rechner">
+      <div class="fields">
+                <div><label for="pi-paineis">Modulleistung <span class="unit">(kWp)</span></label><input id="pi-paineis" type="number" inputmode="decimal" step="any" value="6.6"></div>
+        <div><label for="pi-inversor">Wechselrichterleistung <span class="unit">(kW)</span></label><input id="pi-inversor" type="number" inputmode="decimal" step="any" value="5"></div>
+        <div><label for="pi-maximo">Maximales DC/AC-Verhältnis des Herstellers <span class="unit">(×)</span></label><input id="pi-maximo" type="number" inputmode="decimal" step="any" value="1.5"></div>
+      <p class="result" id="pi-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>So funktioniert es</h2>
+    <p class="formula">DC/AC-Verhältnis = Modul-kWp ÷ Wechselrichter-kW · Überdimensionierung = (Verhältnis − 1) × 100</p>
+    <h2>Beispiel</h2>
+    <p>6.6 kWp an einem 5-kW-Wechselrichter: Verhältnis 1.32 und 32 % Überdimensionierung. Üblicher Wechselrichterbereich für ein Verhältnis von 1.10–1.30: 5.08 bis 6.00 kW.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Verwandte Produkte</h2>
+      <p class="affiliate-disclosure">Affiliate-Links: Ich kann für qualifizierte Käufe eine Provision erhalten, ohne zusätzliche Kosten für Sie.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="14" width="72" height="62" rx="8" fill="#2563eb"/><rect x="34" y="24" width="52" height="22" rx="3" fill="#fff"/><path d="M40 62 q10-14 20 0 t20 0" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/><circle cx="86" cy="35" r="4" fill="#3fd0b6"/></svg></div>
+          <h3>Solar-Wechselrichter</h3>
+          <p>Prüfen Sie AC-Leistung, MPPT-Eingänge und zulässige Überdimensionierung.</p>
+          <a class="affiliate-button" href="https://www.amazon.de/s?k=Solar+Wechselrichter&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Optionen auf Amazon ansehen <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#2563eb"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Solarmodul</h3>
+          <p>Tragen Sie die tatsächliche kWp-Leistung der installierten Module ein.</p>
+          <a class="affiliate-button" href="https://www.amazon.de/s?k=Solarmodul&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Optionen auf Amazon ansehen <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktischer Ratgeber">
+      <h2>Wann verwenden</h2>
+      <p>Verwenden Sie ihn beim Vergleich von Angeboten und bei der Wahl eines kleineren, gleichen oder größeren Wechselrichters als der Generator.</p>
+      <h2>So interpretieren Sie das Ergebnis</h2>
+      <ul class="check-list"><li>Ein Verhältnis über 1 hilft morgens, nachmittags und an bewölkten Tagen, kann aber die Spitze abschneiden.</li><li>Herstellergrenze und MPPT-Strom zählen mehr als allgemeine Regeln.</li><li>Ost-/West-Ausrichtung verträgt oft ein höheres Verhältnis als ideales Nord/Süd.</li><li>Ein überdimensionierter Wechselrichter kann abseits des besten Wirkungsgrads laufen.</li></ul>
+      <h2>Häufige Fehler</h2>
+      <ul class="check-list errors"><li>Module hinzufügen, ohne die MPPT-Eingänge zu prüfen.</li><li>Überdimensionierung als immer verboten behandeln.</li><li>Die DC-Leistungsgrenze im Handbuch ignorieren.</li><li>Nur nach dem Wechselrichterpreis auswählen.</li></ul>
+      <h2>Häufige Fragen</h2>
+      <div class="faq"><details><summary>Ist Überdimensionierung gut?</summary><p>Mäßige Überdimensionierung verbessert oft die Wechselrichternutzung außerhalb der Spitze.</p></details><details><summary>Welches Verhältnis ist üblich?</summary><p>Viele Auslegungen liegen zwischen 1.10 und 1.30, je nach Standort und Hersteller.</p></details><details><summary>Ist Clipping am Mittag Totalverlust?</summary><p>Das ist nicht umgewandelte Spitzenenergie; vergleichen Sie sie mit den Gewinnen an den Tagesrändern.</p></details><details><summary>Kann ich das Maximum überschreiten?</summary><p>Nein: Beachten Sie Leistung, Spannung und Strom laut Handbuch.</p></details></div>
+      <h2>Verwandte Rechner</h2>
+      <ul class="related-links"><li><a href="../faixa-mppt-inversor/">MPPT-Bereich und Module pro String</a></li><li><a href="../geracao-solar-economia/">Solarerzeugung, Ersparnis und Amortisation</a></li><li><a href="../dimensionamento-solar/">Grundlegende Solarauslegung</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Hinweis zur technischen Prüfung:</strong> dieser Rechner ist ein unterstützendes Werkzeug und verwendet vereinfachte Formeln. Prüfen Sie die Eingabedaten und die tatsächlichen Installationsbedingungen und befolgen Sie die geltenden örtlichen Normen vor jeder Arbeit. Fragen Sie im Zweifel eine qualifizierte Fachkraft.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionelle Links">
+      <a href="../../sobre.html">Über uns</a>
+      <a href="../../privacidade.html">Datenschutz</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — Rechenwerkzeuge für den technischen Einsatz. Prüfen Sie die Ergebnisse immer, bevor Sie sie vor Ort anwenden.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

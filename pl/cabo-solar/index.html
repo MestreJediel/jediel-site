@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kabel fotowoltaiczny DC/AC: spadek napięcia i przekrój | jediel.com</title>
+<meta name="description" content="Oblicz spadek napięcia, straty i minimalny przekrój kabla fotowoltaicznego DC lub AC na podstawie prądu, napięcia i odległości.">
+<link rel="canonical" href="https://www.jediel.com/pl/cabo-solar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/cabo-solar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/cabo-solar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/cabo-solar/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/cabo-solar/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/cabo-solar/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/cabo-solar/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/cabo-solar/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/cabo-solar/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/cabo-solar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/cabo-solar/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#dc2626">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Kabel fotowoltaiczny DC/AC: spadek napięcia i przekrój | jediel.com">
+<meta property="og:description" content="Oblicz spadek napięcia, straty i minimalny przekrój kabla fotowoltaicznego DC lub AC na podstawie prądu, napięcia i odległości.">
+<meta property="og:url" content="https://www.jediel.com/pl/cabo-solar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kabel fotowoltaiczny DC/AC: spadek napięcia i przekrój | jediel.com">
+<meta name="twitter:description" content="Oblicz spadek napięcia, straty i minimalny przekrój kabla fotowoltaicznego DC lub AC na podstawie prądu, napięcia i odległości.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Kabel fotowoltaiczny: spadek i przekrój",
+      "url": "https://www.jediel.com/pl/cabo-solar/",
+      "description": "Oblicz spadek napięcia, straty i minimalny przekrój kabla fotowoltaicznego DC lub AC na podstawie prądu, napięcia i odległości.",
+      "inLanguage": "pl",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Wymaga JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Jaki spadek DC przyjąć za cel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wiele projektów celuje w około 1% do 2% na trasie, zależnie od kosztu i przepisów."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy większy kabel daje większą produkcję?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Zmniejsza straty na trasie, przy malejącym zysku wraz ze wzrostem przekroju."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy działa dla trójfazowego AC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tak, wybierz trójfazowe AC, aby użyć współczynnika √3."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy zastępuje dobór według obciążalności?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nie: sprawdź sposób ułożenia, temperaturę i zabezpieczenie."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-cabo-solar">
+<a class="skip-link" href="#conteudo">Przejdź do treści</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Darmowe kalkulatory techniczne z elektryki, elektroniki i automatyki przemysłowej.</p>
+    <nav class="site-nav" aria-label="Główna nawigacja">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Strona główna</a><span class="nav-hint">Wybierz według rodzaju pracy</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektryka">
+    <span class="nav-group-label">Elektryka</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spadek napięcia</a><a href="../consumo-energia/">Zużycie energii</a><a href="../corrente-potencia/">Prąd × moc</a><a href="../lei-de-ohm/">Prawo Ohma</a><a href="../corrente-motor/">Prąd silnika</a><a href="../correcao-fator-potencia/">Współczynnik mocy</a><a href="../autonomia-bateria/">Czas pracy na akumulatorze</a><a href="../bitola-cabo-disjuntor/">Kabel i wyłącznik</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronika i czujniki">
+    <span class="nav-group-label">Elektronika i czujniki</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termopara</a><a href="../divisor-tensao-led/">Dzielnik i LED</a><a href="../codigo-resistor/">Kod rezystora</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatyka i PLC">
+    <span class="nav-group-label">Automatyka i PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Skalowanie 4–20 mA</a><a href="../escala-sensores-clp/">Czujniki i PLC</a><a href="../conversor-modbus/">Konwerter Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Fotowoltaika">
+    <span class="nav-group-label">Fotowoltaika</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dobór instalacji PV</a><a href="../paineis-serie-paralelo/">Panele szeregowo/równolegle</a><a href="../faixa-mppt-inversor/">Zakres MPPT</a><a href="../cabo-solar/" aria-current="page">Kabel fotowoltaiczny</a><a href="../fusivel-string-solar/">Bezpiecznik stringu</a><a href="../geracao-solar-economia/">Produkcja i zwrot</a><a href="../potencia-inversor-solar/">Falownik i przewymiarowanie</a><a href="../bateria-solar/">Akumulator fotowoltaiczny</a><a href="../inclinacao-painel-solar/">Nachylenie paneli</a><a href="../sombreamento-solar/">Zacienienie paneli</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Poradniki i podręcznik">
+    <span class="nav-group-label">Poradniki i podręcznik</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Poradnik o multimetrze</a><a href="../guia-alicate-amperimetro/">Poradnik o mierniku cęgowym</a><a href="../guia-ferramentas/">Poradnik o narzędziach</a><a href="../manual-de-campo/">Podręcznik terenowy</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Język"><a href="../../cabo-solar/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/cabo-solar/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/cabo-solar/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/cabo-solar/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/cabo-solar/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/cabo-solar/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/cabo-solar/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="./" hreflang="pl" lang="pl" aria-current="true">🇵🇱 PL</a><a href="../../sv/cabo-solar/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Kabel fotowoltaiczny: spadek i przekrój</h1>
+    <p class="lead">Sprawdź, czy kabel stringu lub falownika traci niewiele napięcia na trasie.</p>
+    <section class="calc" aria-label="Kalkulator">
+      <div class="fields">
+                <div><label for="cs-corrente">Prąd obwodu <span class="unit">(A)</span></label><input id="cs-corrente" type="number" inputmode="decimal" step="any" value="13.2"></div>
+        <div><label for="cs-tensao">Napięcie obwodu <span class="unit">(V)</span></label><input id="cs-tensao" type="number" inputmode="decimal" step="any" value="417"></div>
+        <div><label for="cs-distancia">Odległość w jedną stronę <span class="unit">(m)</span></label><input id="cs-distancia" type="number" inputmode="decimal" step="any" value="30"></div>
+        <div><label for="cs-secao">Przekrój kabla <span class="unit">(mm²)</span></label><input id="cs-secao" type="number" inputmode="decimal" step="any" value="6"></div>
+        <div><label for="cs-limite">Maksymalny pożądany spadek <span class="unit">(%)</span></label><input id="cs-limite" type="number" inputmode="decimal" step="any" value="1.5"></div>
+        <div><label for="cs-material">Materiał</label><select id="cs-material"><option value="cobre">Miedź</option><option value="aluminio">Aluminium</option></select></div>
+        <div><label for="cs-sistema">Obwód</label><select id="cs-sistema"><option value="cc">DC / jednofazowy</option><option value="tri">Trójfazowy AC</option></select></div>
+      <p class="result" id="cs-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Jak to działa</h2>
+    <p class="formula">Spadek DC = 2 × ρ × odległość × prąd ÷ przekrój · minimalny przekrój = 2 × ρ × odległość × prąd ÷ (limit × napięcie)</p>
+    <h2>Przykład</h2>
+    <p>13,2 A, 417 V, 30 m i kabel 6 mm²: przybliżony spadek 2,72 V (0,65%) i straty 36 W.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Powiązane produkty</h2>
+      <p class="affiliate-disclosure">Linki afiliacyjne: mogę otrzymać prowizję od kwalifikujących się zakupów, bez dodatkowych kosztów dla Ciebie.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M14 66 C34 46 52 34 106 24" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/><path d="M20 78 h84" stroke="#33475c" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="22" r="12" fill="#ffd166"/></svg></div>
+          <h3>Kabel fotowoltaiczny</h3>
+          <p>Używaj kabla przystosowanego do DC, UV i temperatury w miejscu instalacji.</p>
+          <a class="affiliate-button" href="https://www.amazon.pl/s?k=kabel+fotowoltaiczny+PV&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Zobacz opcje na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M14 66 C34 46 52 34 106 24" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/><path d="M20 78 h84" stroke="#33475c" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="22" r="12" fill="#ffd166"/></svg></div>
+          <h3>Złącze MC4</h3>
+          <p>Kompatybilność i zaciskanie zapobiegają nagrzewaniu.</p>
+          <a class="affiliate-button" href="https://www.amazon.pl/s?k=z%C5%82%C4%85cze+MC4&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Zobacz opcje na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktyczny poradnik">
+      <h2>Kiedy używać</h2>
+      <p>Używaj na trasach DC paneli i AC falownika, gdy odległość zaczyna kosztować produkcję.</p>
+      <h2>Jak interpretować wynik</h2>
+      <ul class="check-list"><li>Przy wysokim napięciu DC ten sam spadek w woltach waży mniej procentowo.</li><li>Odległość jest w jedną stronę; wzór już uwzględnia przewód tam i z powrotem dla DC/jednofazowego.</li><li>Standardowy przekrój to najbliższy typowy rozmiar powyżej obliczonego minimum.</li><li>Obciążalność, temperatura, grupowanie i zabezpieczenie pozostają obowiązkowe.</li></ul>
+      <h2>Typowe błędy</h2>
+      <ul class="check-list errors"><li>Mierzenie trasy tam i z powrotem i ponowne podwajanie we wzorze.</li><li>Używanie zwykłego kabla bez izolacji odpornej na UV/DC.</li><li>Sprawdzanie tylko spadku i pomijanie obciążalności.</li><li>Używanie prądu jednego panelu na kablu łączącym kilka stringów.</li></ul>
+      <h2>Często zadawane pytania</h2>
+      <div class="faq"><details><summary>Jaki spadek DC przyjąć za cel?</summary><p>Wiele projektów celuje w około 1% do 2% na trasie, zależnie od kosztu i przepisów.</p></details><details><summary>Czy większy kabel daje większą produkcję?</summary><p>Zmniejsza straty na trasie, przy malejącym zysku wraz ze wzrostem przekroju.</p></details><details><summary>Czy działa dla trójfazowego AC?</summary><p>Tak, wybierz trójfazowe AC, aby użyć współczynnika √3.</p></details><details><summary>Czy zastępuje dobór według obciążalności?</summary><p>Nie: sprawdź sposób ułożenia, temperaturę i zabezpieczenie.</p></details></div>
+      <h2>Powiązane kalkulatory</h2>
+      <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Panele szeregowo i równolegle</a></li><li><a href="../fusivel-string-solar/">Bezpiecznik stringu fotowoltaicznego</a></li><li><a href="../queda-de-tensao/">Spadek napięcia i przekrój kabla</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Uwaga o weryfikacji technicznej:</strong> ten kalkulator jest narzędziem pomocniczym i używa uproszczonych wzorów. Sprawdź dane wejściowe i rzeczywiste warunki instalacji oraz stosuj obowiązujące lokalne przepisy i normy przed wykonaniem jakichkolwiek prac. W razie wątpliwości skonsultuj się z wykwalifikowanym specjalistą.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Linki instytucjonalne">
+      <a href="../../sobre.html">O stronie</a>
+      <a href="../../privacidade.html">Prywatność</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — narzędzia obliczeniowe do zastosowań technicznych. Zawsze sprawdzaj wyniki przed zastosowaniem ich w terenie.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de courant moteur triphasé en cv et kW | jediel.com</title>
+<meta name="description" content="Calculez le courant nominal d’un moteur triphasé à partir de la puissance, de la tension, du facteur de puissance et du rendement.">
+<link rel="canonical" href="https://www.jediel.com/fr/corrente-motor/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/corrente-motor/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/corrente-motor/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/corrente-motor/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/corrente-motor/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/corrente-motor/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/corrente-motor/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/corrente-motor/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/corrente-motor/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/corrente-motor/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/corrente-motor/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2563eb">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calculateur de courant moteur triphasé en cv et kW | jediel.com">
+<meta property="og:description" content="Calculez le courant nominal d’un moteur triphasé à partir de la puissance, de la tension, du facteur de puissance et du rendement.">
+<meta property="og:url" content="https://www.jediel.com/fr/corrente-motor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculateur de courant moteur triphasé en cv et kW | jediel.com">
+<meta name="twitter:description" content="Calculez le courant nominal d’un moteur triphasé à partir de la puissance, de la tension, du facteur de puissance et du rendement.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Courant moteur triphasé",
+      "url": "https://www.jediel.com/fr/corrente-motor/",
+      "description": "Calculez le courant nominal d’un moteur triphasé à partir de la puissance, de la tension, du facteur de puissance et du rendement.",
+      "inLanguage": "fr",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quel est le courant d’un moteur de 10 cv à 380 V ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Environ 14.6 A avec FP 0.85 et rendement de 90 %. Vérifiez toujours la plaque signalétique."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le rendement est-il nécessaire ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, si la puissance est la puissance à l’arbre de la plaque, en cv ou kW."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Et pour les moteurs monophasés ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Utilisez le calculateur courant × puissance, sans le facteur √3."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cela remplace-t-il la plaque signalétique ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. C’est une estimation de vérification ; protection et câble suivent la plaque et les normes."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-motor">
+<a class="skip-link" href="#conteudo">Aller au contenu</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calculateurs techniques gratuits pour l’électricité, l’électronique et l’automatisation industrielle.</p>
+    <nav class="site-nav" aria-label="Navigation principale">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Accueil</a><span class="nav-hint">Choisissez par type de travail</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Électricité">
+    <span class="nav-group-label">Électricité</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Chute de tension</a><a href="../consumo-energia/">Consommation d’énergie</a><a href="../corrente-potencia/">Courant × puissance</a><a href="../lei-de-ohm/">Loi d’Ohm</a><a href="../corrente-motor/" aria-current="page">Courant moteur</a><a href="../correcao-fator-potencia/">Facteur de puissance</a><a href="../autonomia-bateria/">Autonomie batterie</a><a href="../bitola-cabo-disjuntor/">Câble et disjoncteur</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Électronique et capteurs">
+    <span class="nav-group-label">Électronique et capteurs</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermocouple</a><a href="../divisor-tensao-led/">Diviseur et LED</a><a href="../codigo-resistor/">Code des résistances</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisation et automate">
+    <span class="nav-group-label">Automatisation et automate</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Mise à l’échelle 4–20 mA</a><a href="../escala-sensores-clp/">Capteurs et automate</a><a href="../conversor-modbus/">Convertisseur Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Énergie solaire">
+    <span class="nav-group-label">Énergie solaire</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionnement solaire</a><a href="../paineis-serie-paralelo/">Panneaux série/parallèle</a><a href="../faixa-mppt-inversor/">Plage MPPT</a><a href="../cabo-solar/">Câble solaire</a><a href="../fusivel-string-solar/">Fusible de chaîne</a><a href="../geracao-solar-economia/">Production et rentabilité</a><a href="../potencia-inversor-solar/">Onduleur et surdimensionnement</a><a href="../bateria-solar/">Batterie solaire</a><a href="../inclinacao-painel-solar/">Inclinaison solaire</a><a href="../sombreamento-solar/">Ombrage solaire</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guides et manuel">
+    <span class="nav-group-label">Guides et manuel</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guide multimètre</a><a href="../guia-alicate-amperimetro/">Guide pince ampèremétrique</a><a href="../guia-ferramentas/">Guide outillage</a><a href="../manual-de-campo/">Manuel de terrain</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Langue"><a href="../../corrente-motor/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/corrente-motor/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/corrente-motor/" hreflang="es" lang="es">🇪🇸 ES</a><a href="./" hreflang="fr" lang="fr" aria-current="true">🇫🇷 FR</a><a href="../../de/corrente-motor/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/corrente-motor/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/corrente-motor/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/corrente-motor/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/corrente-motor/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Courant moteur triphasé</h1>
+    <p class="lead">Estimez le courant de ligne du moteur à partir de la puissance à l’arbre, de la tension, du facteur de puissance et du rendement.</p>
+    <section class="calc" aria-label="Calculateur">
+      <div class="fields">
+        <div><label for="mot-potencia">Puissance du moteur</label><input id="mot-potencia" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="mot-unidade">Unité</label><select id="mot-unidade"><option value="cv" selected>cv (cheval métrique)</option><option value="kw">kW</option><option value="hp">hp</option></select></div>
+        <div><label for="mot-tensao">Tension triphasée <span class="unit">(V)</span></label><input id="mot-tensao" type="number" inputmode="decimal" step="any" value="380"></div>
+        <div><label for="mot-fp">Facteur de puissance</label><input id="mot-fp" type="number" inputmode="decimal" step="any" value="0.85"></div>
+        <div><label for="mot-rendimento">Rendement <span class="unit">(%)</span></label><input id="mot-rendimento" type="number" inputmode="decimal" step="any" value="90"></div>
+      <p class="result" id="mot-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Comment ça marche</h2>
+    <p class="formula">I = P / (√3 × V × FP × η), avec P en watts à l’arbre</p>
+    <h2>Exemple</h2>
+    <p>Un moteur de 10 cv à 380 V, FP 0.85 et rendement de 90 % : environ 14.6 A.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Produits associés</h2>
+      <p class="affiliate-disclosure">Liens d’affiliation : je peux percevoir une commission sur les achats éligibles, sans coût supplémentaire pour vous.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M60 8 a26 26 0 1 1 -18 44" fill="none" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/><rect x="44" y="48" width="34" height="38" rx="8" fill="#2563eb"/><rect x="51" y="56" width="20" height="13" rx="2" fill="#fff"/></svg></div>
+          <h3>Pince ampèremétrique True RMS</h3>
+          <p>Pour mesurer le courant réel du moteur en fonctionnement et le comparer à la plaque signalétique.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=pince+amp%C3%A8rem%C3%A9trique+True+RMS&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="34" y="14" width="52" height="62" rx="7" fill="#2563eb"/><circle cx="60" cy="38" r="13" fill="#fff"/><path d="M60 38 L68 30" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/><path d="M44 64 h32" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Relais thermique moteur</h3>
+          <p>Protection contre les surcharges réglée selon le courant nominal du moteur.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=relais+thermique+moteur&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guide pratique">
+      <h2>Quand l’utiliser</h2>
+      <p>Utilisez-le pour vérifier la plaque du moteur, pré-dimensionner câble, contacteur, relais thermique et disjoncteur, et comparer au courant mesuré.</p>
+      <h2>Comment interpréter le résultat</h2>
+      <ul class="check-list"><li>La puissance saisie est la puissance à l’arbre (plaque), donc le rendement est inclus.</li><li>Le courant réel varie avec la charge mécanique ; un moteur à vide absorbe beaucoup moins, avec un faible FP.</li><li>Réglez la protection thermique à partir du courant de plaque, pas seulement de cette estimation.</li><li>Le démarrage direct peut absorber 6 à 8 fois le courant nominal pendant quelques secondes.</li></ul>
+      <h2>Erreurs fréquentes</h2>
+      <ul class="check-list errors"><li>Utiliser la puissance électrique absorbée comme puissance à l’arbre, en comptant le rendement deux fois.</li><li>Ignorer le facteur de puissance et sous-dimensionner câble et protection.</li><li>Confondre cv et kW : 1 cv = 0.7355 kW.</li><li>Régler le relais thermique selon le courant de démarrage.</li></ul>
+      <h2>Questions fréquentes</h2>
+      <div class="faq"><details><summary>Quel est le courant d’un moteur de 10 cv à 380 V ?</summary><p>Environ 14.6 A avec FP 0.85 et rendement de 90 %. Vérifiez toujours la plaque signalétique.</p></details><details><summary>Le rendement est-il nécessaire ?</summary><p>Oui, si la puissance est la puissance à l’arbre de la plaque, en cv ou kW.</p></details><details><summary>Et pour les moteurs monophasés ?</summary><p>Utilisez le calculateur courant × puissance, sans le facteur √3.</p></details><details><summary>Cela remplace-t-il la plaque signalétique ?</summary><p>Non. C’est une estimation de vérification ; protection et câble suivent la plaque et les normes.</p></details></div>
+      <h2>Calculateurs associés</h2>
+      <ul class="related-links"><li><a href="../corrente-potencia/">Courant × puissance</a></li><li><a href="../correcao-fator-potencia/">Correction du facteur de puissance</a></li><li><a href="../bitola-cabo-disjuntor/">Section de câble et disjoncteur</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Avis de vérification technique :</strong> ce calculateur est un outil d’aide fondé sur des formules simplifiées. Vérifiez les données saisies et les conditions réelles de l’installation, et respectez les codes et normes locaux applicables avant toute intervention. En cas de doute, consultez un professionnel qualifié.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Liens institutionnels">
+      <a href="../../sobre.html">À propos</a>
+      <a href="../../privacidade.html">Confidentialité</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — outils de calcul à usage technique. Vérifiez toujours les résultats avant de les appliquer sur le terrain.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

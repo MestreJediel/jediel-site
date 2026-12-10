@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zakres MPPT falownika: panele w stringu | jediel.com</title>
+<meta name="description" content="Oblicz minimalną i maksymalną liczbę paneli w stringu, korygując Voc w chłodzie i Vmp w cieple dla zakresu MPPT.">
+<link rel="canonical" href="https://www.jediel.com/pl/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/faixa-mppt-inversor/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0ea5e9">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Zakres MPPT falownika: panele w stringu | jediel.com">
+<meta property="og:description" content="Oblicz minimalną i maksymalną liczbę paneli w stringu, korygując Voc w chłodzie i Vmp w cieple dla zakresu MPPT.">
+<meta property="og:url" content="https://www.jediel.com/pl/faixa-mppt-inversor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Zakres MPPT falownika: panele w stringu | jediel.com">
+<meta name="twitter:description" content="Oblicz minimalną i maksymalną liczbę paneli w stringu, korygując Voc w chłodzie i Vmp w cieple dla zakresu MPPT.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Zakres MPPT i panele w stringu",
+      "url": "https://www.jediel.com/pl/faixa-mppt-inversor/",
+      "description": "Oblicz minimalną i maksymalną liczbę paneli w stringu, korygując Voc w chłodzie i Vmp w cieple dla zakresu MPPT.",
+      "inLanguage": "pl",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Wymaga JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Dlaczego korygować dla chłodu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Voc rośnie wraz ze spadkiem temperatury i może uszkodzić wejście."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dlaczego korygować dla ciepła?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vmp spada i string może wyjść poza zakres MPPT."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jakiego współczynnika użyć?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Współczynnika napięciowego Voc/Vmp z karty katalogowej, w %/°C."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy zakres gwarantuje projekt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nie: sprawdź prąd, moc, wejścia i instrukcję falownika."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-faixa-mppt-inversor">
+<a class="skip-link" href="#conteudo">Przejdź do treści</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Darmowe kalkulatory techniczne z elektryki, elektroniki i automatyki przemysłowej.</p>
+    <nav class="site-nav" aria-label="Główna nawigacja">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Strona główna</a><span class="nav-hint">Wybierz według rodzaju pracy</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektryka">
+    <span class="nav-group-label">Elektryka</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spadek napięcia</a><a href="../consumo-energia/">Zużycie energii</a><a href="../corrente-potencia/">Prąd × moc</a><a href="../lei-de-ohm/">Prawo Ohma</a><a href="../corrente-motor/">Prąd silnika</a><a href="../correcao-fator-potencia/">Współczynnik mocy</a><a href="../autonomia-bateria/">Czas pracy na akumulatorze</a><a href="../bitola-cabo-disjuntor/">Kabel i wyłącznik</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronika i czujniki">
+    <span class="nav-group-label">Elektronika i czujniki</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termopara</a><a href="../divisor-tensao-led/">Dzielnik i LED</a><a href="../codigo-resistor/">Kod rezystora</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatyka i PLC">
+    <span class="nav-group-label">Automatyka i PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Skalowanie 4–20 mA</a><a href="../escala-sensores-clp/">Czujniki i PLC</a><a href="../conversor-modbus/">Konwerter Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Fotowoltaika">
+    <span class="nav-group-label">Fotowoltaika</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dobór instalacji PV</a><a href="../paineis-serie-paralelo/">Panele szeregowo/równolegle</a><a href="../faixa-mppt-inversor/" aria-current="page">Zakres MPPT</a><a href="../cabo-solar/">Kabel fotowoltaiczny</a><a href="../fusivel-string-solar/">Bezpiecznik stringu</a><a href="../geracao-solar-economia/">Produkcja i zwrot</a><a href="../potencia-inversor-solar/">Falownik i przewymiarowanie</a><a href="../bateria-solar/">Akumulator fotowoltaiczny</a><a href="../inclinacao-painel-solar/">Nachylenie paneli</a><a href="../sombreamento-solar/">Zacienienie paneli</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Poradniki i podręcznik">
+    <span class="nav-group-label">Poradniki i podręcznik</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Poradnik o multimetrze</a><a href="../guia-alicate-amperimetro/">Poradnik o mierniku cęgowym</a><a href="../guia-ferramentas/">Poradnik o narzędziach</a><a href="../manual-de-campo/">Podręcznik terenowy</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Język"><a href="../../faixa-mppt-inversor/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/faixa-mppt-inversor/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/faixa-mppt-inversor/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/faixa-mppt-inversor/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/faixa-mppt-inversor/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/faixa-mppt-inversor/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/faixa-mppt-inversor/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="./" hreflang="pl" lang="pl" aria-current="true">🇵🇱 PL</a><a href="../../sv/faixa-mppt-inversor/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Zakres MPPT i panele w stringu</h1>
+    <p class="lead">Sprawdź, ile paneli szeregowych mieści się między minimum MPPT, maksimum MPPT a maksymalnym napięciem falownika.</p>
+    <section class="calc" aria-label="Kalkulator">
+      <div class="fields">
+                <div><label for="mp-voc">Voc panelu <span class="unit">(V)</span></label><input id="mp-voc" type="number" inputmode="decimal" step="any" value="49.9"></div>
+        <div><label for="mp-vmp">Vmp panelu <span class="unit">(V)</span></label><input id="mp-vmp" type="number" inputmode="decimal" step="any" value="41.7"></div>
+        <div><label for="mp-coef">Współczynnik napięciowy <span class="unit">(%/°C)</span></label><input id="mp-coef" type="number" inputmode="decimal" step="any" value="-0.27"></div>
+        <div><label for="mp-tmin">Temperatura minimalna <span class="unit">(°C)</span></label><input id="mp-tmin" type="number" inputmode="decimal" step="any" value="-10"></div>
+        <div><label for="mp-tmax">Maksymalna temperatura ogniwa <span class="unit">(°C)</span></label><input id="mp-tmax" type="number" inputmode="decimal" step="any" value="70"></div>
+        <div><label for="mp-vmax">Maksymalne napięcie falownika <span class="unit">(V)</span></label><input id="mp-vmax" type="number" inputmode="decimal" step="any" value="1000"></div>
+        <div><label for="mp-mppt-min">Minimum MPPT <span class="unit">(V)</span></label><input id="mp-mppt-min" type="number" inputmode="decimal" step="any" value="200"></div>
+        <div><label for="mp-mppt-max">Maksimum MPPT <span class="unit">(V)</span></label><input id="mp-mppt-max" type="number" inputmode="decimal" step="any" value="800"></div>
+      <p class="result" id="mp-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Jak to działa</h2>
+    <p class="formula">Voc w chłodzie = Voc × [1 + współcz. × (Tmin − 25)] · Vmp w cieple = Vmp × [1 + współcz. × (Tmax − 25)]</p>
+    <h2>Przykład</h2>
+    <p>Voc 49,9 V, Vmp 41,7 V, współczynnik −0,27%/°C, −10 °C do 70 °C oraz falownik MPPT 200–800 V / maks. 1000 V: przybliżony zakres 6 do 17 paneli.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Powiązane produkty</h2>
+      <p class="affiliate-disclosure">Linki afiliacyjne: mogę otrzymać prowizję od kwalifikujących się zakupów, bez dodatkowych kosztów dla Ciebie.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="14" width="72" height="62" rx="8" fill="#0ea5e9"/><rect x="34" y="24" width="52" height="22" rx="3" fill="#fff"/><path d="M40 62 q10-14 20 0 t20 0" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/><circle cx="86" cy="35" r="4" fill="#3fd0b6"/></svg></div>
+          <h3>Falownik fotowoltaiczny</h3>
+          <p>Sprawdź maksymalne napięcie, zakres MPPT i prąd na wejście.</p>
+          <a class="affiliate-button" href="https://www.amazon.pl/s?k=falownik+fotowoltaiczny&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Zobacz opcje na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#0ea5e9"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Panel fotowoltaiczny</h3>
+          <p>Używaj Voc, Vmp i współczynnika z karty katalogowej.</p>
+          <a class="affiliate-button" href="https://www.amazon.pl/s?k=panel+fotowoltaiczny&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Zobacz opcje na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktyczny poradnik">
+      <h2>Kiedy używać</h2>
+      <p>Używaj przed ostatecznym ustaleniem stringu, aby pozostał powyżej MPPT w cieple i poniżej limitu w chłodzie.</p>
+      <h2>Jak interpretować wynik</h2>
+      <ul class="check-list"><li>Maksimum jest ograniczone mniejszą z wartości: napięcie maks./Voc w chłodzie oraz MPPT maks./Vmp w chłodzie.</li><li>Minimum wynika z minimum MPPT podzielonego przez Vmp w cieple.</li><li>Ujemny współczynnik oznacza wyższe napięcie w chłodzie i niższe w cieple.</li><li>Zostaw zapas na tolerancję paneli i rzeczywiste dane producenta.</li></ul>
+      <h2>Typowe błędy</h2>
+      <ul class="check-list errors"><li>Używanie tylko Voc przy 25 °C.</li><li>Pomijanie niskiego Vmp na gorącym dachu.</li><li>Mylenie bezwzględnego napięcia maksymalnego z zakresem MPPT.</li><li>Używanie współczynnika mocy zamiast napięciowego.</li></ul>
+      <h2>Często zadawane pytania</h2>
+      <div class="faq"><details><summary>Dlaczego korygować dla chłodu?</summary><p>Voc rośnie wraz ze spadkiem temperatury i może uszkodzić wejście.</p></details><details><summary>Dlaczego korygować dla ciepła?</summary><p>Vmp spada i string może wyjść poza zakres MPPT.</p></details><details><summary>Jakiego współczynnika użyć?</summary><p>Współczynnika napięciowego Voc/Vmp z karty katalogowej, w %/°C.</p></details><details><summary>Czy zakres gwarantuje projekt?</summary><p>Nie: sprawdź prąd, moc, wejścia i instrukcję falownika.</p></details></div>
+      <h2>Powiązane kalkulatory</h2>
+      <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Panele szeregowo i równolegle</a></li><li><a href="../potencia-inversor-solar/">Falownik fotowoltaiczny i przewymiarowanie</a></li><li><a href="../cabo-solar/">Kabel fotowoltaiczny: spadek i przekrój</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Uwaga o weryfikacji technicznej:</strong> ten kalkulator jest narzędziem pomocniczym i używa uproszczonych wzorów. Sprawdź dane wejściowe i rzeczywiste warunki instalacji oraz stosuj obowiązujące lokalne przepisy i normy przed wykonaniem jakichkolwiek prac. W razie wątpliwości skonsultuj się z wykwalifikowanym specjalistą.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Linki instytucjonalne">
+      <a href="../../sobre.html">O stronie</a>
+      <a href="../../privacidade.html">Prywatność</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — narzędzia obliczeniowe do zastosowań technicznych. Zawsze sprawdzaj wyniki przed zastosowaniem ich w terenie.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

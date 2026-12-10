@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rechner für Strom eines Drehstrommotors in PS und kW | jediel.com</title>
+<meta name="description" content="Berechnen Sie den Nennstrom eines Drehstrommotors aus Leistung, Spannung, Leistungsfaktor und Wirkungsgrad.">
+<link rel="canonical" href="https://www.jediel.com/de/corrente-motor/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/corrente-motor/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/corrente-motor/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/corrente-motor/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/corrente-motor/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/corrente-motor/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/corrente-motor/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/corrente-motor/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/corrente-motor/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/corrente-motor/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/corrente-motor/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2563eb">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Rechner für Strom eines Drehstrommotors in PS und kW | jediel.com">
+<meta property="og:description" content="Berechnen Sie den Nennstrom eines Drehstrommotors aus Leistung, Spannung, Leistungsfaktor und Wirkungsgrad.">
+<meta property="og:url" content="https://www.jediel.com/de/corrente-motor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Rechner für Strom eines Drehstrommotors in PS und kW | jediel.com">
+<meta name="twitter:description" content="Berechnen Sie den Nennstrom eines Drehstrommotors aus Leistung, Spannung, Leistungsfaktor und Wirkungsgrad.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Strom eines Drehstrommotors",
+      "url": "https://www.jediel.com/de/corrente-motor/",
+      "description": "Berechnen Sie den Nennstrom eines Drehstrommotors aus Leistung, Spannung, Leistungsfaktor und Wirkungsgrad.",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wie hoch ist der Strom eines Motors mit 10 PS bei 380 V?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Etwa 14.6 A bei Leistungsfaktor 0.85 und 90 % Wirkungsgrad. Prüfen Sie immer das Typenschild."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Brauche ich den Wirkungsgrad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, wenn die Leistung Wellenleistung vom Typenschild in PS oder kW ist."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist mit Einphasenmotoren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Verwenden Sie den Rechner Strom × Leistung, ohne den √3-Faktor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ersetzt das das Typenschild?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Es ist eine Prüfschätzung; Schutz und Kabel folgen Typenschild und Normen."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-motor">
+<a class="skip-link" href="#conteudo">Zum Inhalt springen</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Kostenlose technische Rechner für Elektrik, Elektronik und Industrieautomatisierung.</p>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Start</a><span class="nav-hint">Nach Arbeitsart auswählen</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektrik">
+    <span class="nav-group-label">Elektrik</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spannungsfall</a><a href="../consumo-energia/">Energieverbrauch</a><a href="../corrente-potencia/">Strom × Leistung</a><a href="../lei-de-ohm/">Ohmsches Gesetz</a><a href="../corrente-motor/" aria-current="page">Motorstrom</a><a href="../correcao-fator-potencia/">Leistungsfaktor</a><a href="../autonomia-bateria/">Batterielaufzeit</a><a href="../bitola-cabo-disjuntor/">Kabel &amp; Leitungsschutzschalter</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronik &amp; Sensoren">
+    <span class="nav-group-label">Elektronik &amp; Sensoren</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermoelement</a><a href="../divisor-tensao-led/">Teiler &amp; LED</a><a href="../codigo-resistor/">Widerstandscode</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisierung &amp; SPS">
+    <span class="nav-group-label">Automatisierung &amp; SPS</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Skalierung 4–20 mA</a><a href="../escala-sensores-clp/">Sensoren &amp; SPS</a><a href="../conversor-modbus/">Modbus-Umrechner</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solarenergie">
+    <span class="nav-group-label">Solarenergie</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solarauslegung</a><a href="../paineis-serie-paralelo/">Module in Reihe/parallel</a><a href="../faixa-mppt-inversor/">MPPT-Bereich</a><a href="../cabo-solar/">Solarkabel</a><a href="../fusivel-string-solar/">Stringsicherung</a><a href="../geracao-solar-economia/">Erzeugung &amp; Amortisation</a><a href="../potencia-inversor-solar/">Wechselrichter &amp; Überdimensionierung</a><a href="../bateria-solar/">Solarbatterie</a><a href="../inclinacao-painel-solar/">Solarneigung</a><a href="../sombreamento-solar/">Solar-Verschattung</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Ratgeber &amp; Handbuch">
+    <span class="nav-group-label">Ratgeber &amp; Handbuch</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Ratgeber Multimeter</a><a href="../guia-alicate-amperimetro/">Ratgeber Stromzange</a><a href="../guia-ferramentas/">Ratgeber Werkzeuge</a><a href="../manual-de-campo/">Praxishandbuch</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Sprache"><a href="../../corrente-motor/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/corrente-motor/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/corrente-motor/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/corrente-motor/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="./" hreflang="de" lang="de" aria-current="true">🇩🇪 DE</a><a href="../../it/corrente-motor/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/corrente-motor/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/corrente-motor/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/corrente-motor/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Strom eines Drehstrommotors</h1>
+    <p class="lead">Schätzen Sie den Motor-Leitungsstrom aus Wellenleistung, Spannung, Leistungsfaktor und Wirkungsgrad.</p>
+    <section class="calc" aria-label="Rechner">
+      <div class="fields">
+        <div><label for="mot-potencia">Motorleistung</label><input id="mot-potencia" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="mot-unidade">Einheit</label><select id="mot-unidade"><option value="cv" selected>PS (metrisch)</option><option value="kw">kW</option><option value="hp">hp</option></select></div>
+        <div><label for="mot-tensao">Drehstromspannung <span class="unit">(V)</span></label><input id="mot-tensao" type="number" inputmode="decimal" step="any" value="380"></div>
+        <div><label for="mot-fp">Leistungsfaktor</label><input id="mot-fp" type="number" inputmode="decimal" step="any" value="0.85"></div>
+        <div><label for="mot-rendimento">Wirkungsgrad <span class="unit">(%)</span></label><input id="mot-rendimento" type="number" inputmode="decimal" step="any" value="90"></div>
+      <p class="result" id="mot-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>So funktioniert es</h2>
+    <p class="formula">I = P / (√3 × V × Leistungsfaktor × η), mit P als Wellenleistung in Watt</p>
+    <h2>Beispiel</h2>
+    <p>Ein Motor mit 10 PS bei 380 V, Leistungsfaktor 0.85 und 90 % Wirkungsgrad: etwa 14.6 A.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Verwandte Produkte</h2>
+      <p class="affiliate-disclosure">Affiliate-Links: Ich kann für qualifizierte Käufe eine Provision erhalten, ohne zusätzliche Kosten für Sie.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M60 8 a26 26 0 1 1 -18 44" fill="none" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/><rect x="44" y="48" width="34" height="38" rx="8" fill="#2563eb"/><rect x="51" y="56" width="20" height="13" rx="2" fill="#fff"/></svg></div>
+          <h3>True-RMS-Stromzange</h3>
+          <p>Um den tatsächlichen Motorstrom im Betrieb zu messen und mit dem Typenschild zu vergleichen.</p>
+          <a class="affiliate-button" href="https://www.amazon.de/s?k=True+RMS+Stromzange&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Optionen auf Amazon ansehen <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="34" y="14" width="52" height="62" rx="7" fill="#2563eb"/><circle cx="60" cy="38" r="13" fill="#fff"/><path d="M60 38 L68 30" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/><path d="M44 64 h32" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Motor-Überlastrelais</h3>
+          <p>Überlastschutz, eingestellt nach dem Motor-Nennstrom.</p>
+          <a class="affiliate-button" href="https://www.amazon.de/s?k=Motor+%C3%9Cberlastrelais&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Optionen auf Amazon ansehen <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktischer Ratgeber">
+      <h2>Wann verwenden</h2>
+      <p>Verwenden Sie ihn, um das Motortypenschild zu prüfen, Kabel, Schütz, Überlastrelais und Leitungsschutzschalter vorzubemessen und mit dem gemessenen Strom zu vergleichen.</p>
+      <h2>So interpretieren Sie das Ergebnis</h2>
+      <ul class="check-list"><li>Die eingetragene Leistung ist Wellenleistung (Typenschild), daher ist der Wirkungsgrad eingerechnet.</li><li>Der tatsächliche Strom hängt von der mechanischen Last ab; ein unbelasteter Motor nimmt bei niedrigem Leistungsfaktor deutlich weniger auf.</li><li>Stellen Sie den Überlastschutz nach dem Typenschildstrom ein, nicht nur nach dieser Schätzung.</li><li>Direktanlauf kann für wenige Sekunden das 6- bis 8-Fache des Nennstroms ziehen.</li></ul>
+      <h2>Häufige Fehler</h2>
+      <ul class="check-list errors"><li>Elektrische Eingangsleistung als Wellenleistung verwenden und den Wirkungsgrad doppelt zählen.</li><li>Leistungsfaktor ignorieren und Kabel und Schutz zu klein auslegen.</li><li>PS mit kW verwechseln: 1 PS = 0.7355 kW.</li><li>Das Überlastrelais nach dem Anlaufstrom einstellen.</li></ul>
+      <h2>Häufige Fragen</h2>
+      <div class="faq"><details><summary>Wie hoch ist der Strom eines Motors mit 10 PS bei 380 V?</summary><p>Etwa 14.6 A bei Leistungsfaktor 0.85 und 90 % Wirkungsgrad. Prüfen Sie immer das Typenschild.</p></details><details><summary>Brauche ich den Wirkungsgrad?</summary><p>Ja, wenn die Leistung Wellenleistung vom Typenschild in PS oder kW ist.</p></details><details><summary>Was ist mit Einphasenmotoren?</summary><p>Verwenden Sie den Rechner Strom × Leistung, ohne den √3-Faktor.</p></details><details><summary>Ersetzt das das Typenschild?</summary><p>Nein. Es ist eine Prüfschätzung; Schutz und Kabel folgen Typenschild und Normen.</p></details></div>
+      <h2>Verwandte Rechner</h2>
+      <ul class="related-links"><li><a href="../corrente-potencia/">Strom × Leistung</a></li><li><a href="../correcao-fator-potencia/">Leistungsfaktor-Kompensation</a></li><li><a href="../bitola-cabo-disjuntor/">Kabelquerschnitt und Leitungsschutzschalter</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Hinweis zur technischen Prüfung:</strong> dieser Rechner ist ein unterstützendes Werkzeug und verwendet vereinfachte Formeln. Prüfen Sie die Eingabedaten und die tatsächlichen Installationsbedingungen und befolgen Sie die geltenden örtlichen Normen vor jeder Arbeit. Fragen Sie im Zweifel eine qualifizierte Fachkraft.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionelle Links">
+      <a href="../../sobre.html">Über uns</a>
+      <a href="../../privacidade.html">Datenschutz</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — Rechenwerkzeuge für den technischen Einsatz. Prüfen Sie die Ergebnisse immer, bevor Sie sie vor Ort anwenden.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câble solaire CC/CA : chute de tension et section | jediel.com</title>
+<meta name="description" content="Calculez chute de tension, pertes et section minimale du câble solaire CC ou CA à partir du courant, de la tension et de la distance.">
+<link rel="canonical" href="https://www.jediel.com/fr/cabo-solar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/cabo-solar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/cabo-solar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/cabo-solar/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/cabo-solar/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/cabo-solar/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/cabo-solar/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/cabo-solar/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/cabo-solar/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/cabo-solar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/cabo-solar/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#dc2626">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Câble solaire CC/CA : chute de tension et section | jediel.com">
+<meta property="og:description" content="Calculez chute de tension, pertes et section minimale du câble solaire CC ou CA à partir du courant, de la tension et de la distance.">
+<meta property="og:url" content="https://www.jediel.com/fr/cabo-solar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Câble solaire CC/CA : chute de tension et section | jediel.com">
+<meta name="twitter:description" content="Calculez chute de tension, pertes et section minimale du câble solaire CC ou CA à partir du courant, de la tension et de la distance.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Câble solaire : chute et section",
+      "url": "https://www.jediel.com/fr/cabo-solar/",
+      "description": "Calculez chute de tension, pertes et section minimale du câble solaire CC ou CA à partir du courant, de la tension et de la distance.",
+      "inLanguage": "fr",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quelle chute CC viser ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Beaucoup de conceptions visent environ 1 % à 2 % sur le parcours, selon le coût et le code."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un câble plus gros produit-il davantage ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il réduit les pertes du parcours, avec un rendement décroissant quand la section augmente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cela fonctionne-t-il en CA triphasé ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, sélectionnez CA triphasé pour utiliser le facteur √3."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cela remplace-t-il le dimensionnement par courant admissible ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non : vérifiez mode de pose, température et protection."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-cabo-solar">
+<a class="skip-link" href="#conteudo">Aller au contenu</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Calculateurs techniques gratuits pour l’électricité, l’électronique et l’automatisation industrielle.</p>
+    <nav class="site-nav" aria-label="Navigation principale">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Accueil</a><span class="nav-hint">Choisissez par type de travail</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Électricité">
+    <span class="nav-group-label">Électricité</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Chute de tension</a><a href="../consumo-energia/">Consommation d’énergie</a><a href="../corrente-potencia/">Courant × puissance</a><a href="../lei-de-ohm/">Loi d’Ohm</a><a href="../corrente-motor/">Courant moteur</a><a href="../correcao-fator-potencia/">Facteur de puissance</a><a href="../autonomia-bateria/">Autonomie batterie</a><a href="../bitola-cabo-disjuntor/">Câble et disjoncteur</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Électronique et capteurs">
+    <span class="nav-group-label">Électronique et capteurs</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermocouple</a><a href="../divisor-tensao-led/">Diviseur et LED</a><a href="../codigo-resistor/">Code des résistances</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisation et automate">
+    <span class="nav-group-label">Automatisation et automate</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Mise à l’échelle 4–20 mA</a><a href="../escala-sensores-clp/">Capteurs et automate</a><a href="../conversor-modbus/">Convertisseur Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Énergie solaire">
+    <span class="nav-group-label">Énergie solaire</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionnement solaire</a><a href="../paineis-serie-paralelo/">Panneaux série/parallèle</a><a href="../faixa-mppt-inversor/">Plage MPPT</a><a href="../cabo-solar/" aria-current="page">Câble solaire</a><a href="../fusivel-string-solar/">Fusible de chaîne</a><a href="../geracao-solar-economia/">Production et rentabilité</a><a href="../potencia-inversor-solar/">Onduleur et surdimensionnement</a><a href="../bateria-solar/">Batterie solaire</a><a href="../inclinacao-painel-solar/">Inclinaison solaire</a><a href="../sombreamento-solar/">Ombrage solaire</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guides et manuel">
+    <span class="nav-group-label">Guides et manuel</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guide multimètre</a><a href="../guia-alicate-amperimetro/">Guide pince ampèremétrique</a><a href="../guia-ferramentas/">Guide outillage</a><a href="../manual-de-campo/">Manuel de terrain</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Langue"><a href="../../cabo-solar/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/cabo-solar/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/cabo-solar/" hreflang="es" lang="es">🇪🇸 ES</a><a href="./" hreflang="fr" lang="fr" aria-current="true">🇫🇷 FR</a><a href="../../de/cabo-solar/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/cabo-solar/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/cabo-solar/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/cabo-solar/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/cabo-solar/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Câble solaire : chute et section</h1>
+    <p class="lead">Vérifiez si le câble de la chaîne ou de l’onduleur perd peu de tension sur le parcours.</p>
+    <section class="calc" aria-label="Calculateur">
+      <div class="fields">
+                <div><label for="cs-corrente">Courant du circuit <span class="unit">(A)</span></label><input id="cs-corrente" type="number" inputmode="decimal" step="any" value="13.2"></div>
+        <div><label for="cs-tensao">Tension du circuit <span class="unit">(V)</span></label><input id="cs-tensao" type="number" inputmode="decimal" step="any" value="417"></div>
+        <div><label for="cs-distancia">Distance aller simple <span class="unit">(m)</span></label><input id="cs-distancia" type="number" inputmode="decimal" step="any" value="30"></div>
+        <div><label for="cs-secao">Section du câble <span class="unit">(mm²)</span></label><input id="cs-secao" type="number" inputmode="decimal" step="any" value="6"></div>
+        <div><label for="cs-limite">Chute maximale souhaitée <span class="unit">(%)</span></label><input id="cs-limite" type="number" inputmode="decimal" step="any" value="1.5"></div>
+        <div><label for="cs-material">Matériau</label><select id="cs-material"><option value="cobre">Cuivre</option><option value="aluminio">Aluminium</option></select></div>
+        <div><label for="cs-sistema">Circuit</label><select id="cs-sistema"><option value="cc">CC / monophasé</option><option value="tri">CA triphasé</option></select></div>
+      <p class="result" id="cs-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Comment ça marche</h2>
+    <p class="formula">Chute CC = 2 × ρ × distance × courant ÷ section · section minimale = 2 × ρ × distance × courant ÷ (limite × tension)</p>
+    <h2>Exemple</h2>
+    <p>13.2 A, 417 V, 30 m et câble de 6 mm² : chute approximative de 2.72 V (0.65 %) et perte de 36 W.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Produits associés</h2>
+      <p class="affiliate-disclosure">Liens d’affiliation : je peux percevoir une commission sur les achats éligibles, sans coût supplémentaire pour vous.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M14 66 C34 46 52 34 106 24" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/><path d="M20 78 h84" stroke="#33475c" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="22" r="12" fill="#ffd166"/></svg></div>
+          <h3>Câble solaire photovoltaïque</h3>
+          <p>Utilisez un câble prévu pour le courant continu, les UV et la température du site.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=c%C3%A2ble+solaire+photovolta%C3%AFque+10AWG&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M14 66 C34 46 52 34 106 24" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/><path d="M20 78 h84" stroke="#33475c" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="22" r="12" fill="#ffd166"/></svg></div>
+          <h3>Connecteur MC4</h3>
+          <p>Compatibilité et sertissage évitent l’échauffement.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=connecteur+MC4&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guide pratique">
+      <h2>Quand l’utiliser</h2>
+      <p>À utiliser sur les parcours CC des panneaux et CA de l’onduleur lorsque la distance commence à coûter de la production.</p>
+      <h2>Comment interpréter le résultat</h2>
+      <ul class="check-list"><li>À haute tension continue, la même chute en volts pèse moins en pourcentage.</li><li>La distance est en aller simple ; la formule compte déjà l’aller et le retour en CC/monophasé.</li><li>La section normalisée est la section courante immédiatement supérieure au minimum calculé.</li><li>Courant admissible, température, groupement et protection restent obligatoires.</li></ul>
+      <h2>Erreurs fréquentes</h2>
+      <ul class="check-list errors"><li>Mesurer l’aller-retour et doubler encore dans la formule.</li><li>Utiliser un câble ordinaire sans isolation UV/CC.</li><li>Vérifier uniquement la chute en oubliant le courant admissible.</li><li>Utiliser le courant d’un panneau sur un câble reliant plusieurs chaînes.</li></ul>
+      <h2>Questions fréquentes</h2>
+      <div class="faq"><details><summary>Quelle chute CC viser ?</summary><p>Beaucoup de conceptions visent environ 1 % à 2 % sur le parcours, selon le coût et le code.</p></details><details><summary>Un câble plus gros produit-il davantage ?</summary><p>Il réduit les pertes du parcours, avec un rendement décroissant quand la section augmente.</p></details><details><summary>Cela fonctionne-t-il en CA triphasé ?</summary><p>Oui, sélectionnez CA triphasé pour utiliser le facteur √3.</p></details><details><summary>Cela remplace-t-il le dimensionnement par courant admissible ?</summary><p>Non : vérifiez mode de pose, température et protection.</p></details></div>
+      <h2>Calculateurs associés</h2>
+      <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Panneaux en série et en parallèle</a></li><li><a href="../fusivel-string-solar/">Fusible de chaîne solaire</a></li><li><a href="../queda-de-tensao/">Chute de tension et section de câble</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Avis de vérification technique :</strong> ce calculateur est un outil d’aide fondé sur des formules simplifiées. Vérifiez les données saisies et les conditions réelles de l’installation, et respectez les codes et normes locaux applicables avant toute intervention. En cas de doute, consultez un professionnel qualifié.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Liens institutionnels">
+      <a href="../../sobre.html">À propos</a>
+      <a href="../../privacidade.html">Confidentialité</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — outils de calcul à usage technique. Vérifiez toujours les résultats avant de les appliquer sur le terrain.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

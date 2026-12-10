@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moc falownika fotowoltaicznego i przewymiarowanie | jediel.com</title>
+<meta name="description" content="Oblicz stosunek DC/AC, przewymiarowanie paneli i sugerowany zakres falownika dla zainstalowanych kWp.">
+<link rel="canonical" href="https://www.jediel.com/pl/potencia-inversor-solar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/potencia-inversor-solar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/potencia-inversor-solar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/potencia-inversor-solar/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/potencia-inversor-solar/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/potencia-inversor-solar/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/potencia-inversor-solar/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/potencia-inversor-solar/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/potencia-inversor-solar/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/potencia-inversor-solar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/potencia-inversor-solar/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2563eb">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Moc falownika fotowoltaicznego i przewymiarowanie | jediel.com">
+<meta property="og:description" content="Oblicz stosunek DC/AC, przewymiarowanie paneli i sugerowany zakres falownika dla zainstalowanych kWp.">
+<meta property="og:url" content="https://www.jediel.com/pl/potencia-inversor-solar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Moc falownika fotowoltaicznego i przewymiarowanie | jediel.com">
+<meta name="twitter:description" content="Oblicz stosunek DC/AC, przewymiarowanie paneli i sugerowany zakres falownika dla zainstalowanych kWp.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Falownik fotowoltaiczny i przewymiarowanie",
+      "url": "https://www.jediel.com/pl/potencia-inversor-solar/",
+      "description": "Oblicz stosunek DC/AC, przewymiarowanie paneli i sugerowany zakres falownika dla zainstalowanych kWp.",
+      "inLanguage": "pl",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Wymaga JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czy przewymiarowanie jest dobre?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Umiarkowane przewymiarowanie często poprawia wykorzystanie falownika poza szczytem."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jaki stosunek jest typowy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wiele projektów mieści się między 1,10 a 1,30, zależnie od miejsca i producenta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy obcinanie w południe to całkowita strata?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To nieprzetworzona energia szczytowa; porównaj z zyskami na krańcach dnia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy mogę przekroczyć maksimum?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nie: przestrzegaj mocy, napięcia i prądu z instrukcji."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-potencia-inversor-solar">
+<a class="skip-link" href="#conteudo">Przejdź do treści</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Darmowe kalkulatory techniczne z elektryki, elektroniki i automatyki przemysłowej.</p>
+    <nav class="site-nav" aria-label="Główna nawigacja">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Strona główna</a><span class="nav-hint">Wybierz według rodzaju pracy</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektryka">
+    <span class="nav-group-label">Elektryka</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spadek napięcia</a><a href="../consumo-energia/">Zużycie energii</a><a href="../corrente-potencia/">Prąd × moc</a><a href="../lei-de-ohm/">Prawo Ohma</a><a href="../corrente-motor/">Prąd silnika</a><a href="../correcao-fator-potencia/">Współczynnik mocy</a><a href="../autonomia-bateria/">Czas pracy na akumulatorze</a><a href="../bitola-cabo-disjuntor/">Kabel i wyłącznik</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronika i czujniki">
+    <span class="nav-group-label">Elektronika i czujniki</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termopara</a><a href="../divisor-tensao-led/">Dzielnik i LED</a><a href="../codigo-resistor/">Kod rezystora</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatyka i PLC">
+    <span class="nav-group-label">Automatyka i PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Skalowanie 4–20 mA</a><a href="../escala-sensores-clp/">Czujniki i PLC</a><a href="../conversor-modbus/">Konwerter Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Fotowoltaika">
+    <span class="nav-group-label">Fotowoltaika</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dobór instalacji PV</a><a href="../paineis-serie-paralelo/">Panele szeregowo/równolegle</a><a href="../faixa-mppt-inversor/">Zakres MPPT</a><a href="../cabo-solar/">Kabel fotowoltaiczny</a><a href="../fusivel-string-solar/">Bezpiecznik stringu</a><a href="../geracao-solar-economia/">Produkcja i zwrot</a><a href="../potencia-inversor-solar/" aria-current="page">Falownik i przewymiarowanie</a><a href="../bateria-solar/">Akumulator fotowoltaiczny</a><a href="../inclinacao-painel-solar/">Nachylenie paneli</a><a href="../sombreamento-solar/">Zacienienie paneli</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Poradniki i podręcznik">
+    <span class="nav-group-label">Poradniki i podręcznik</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Poradnik o multimetrze</a><a href="../guia-alicate-amperimetro/">Poradnik o mierniku cęgowym</a><a href="../guia-ferramentas/">Poradnik o narzędziach</a><a href="../manual-de-campo/">Podręcznik terenowy</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Język"><a href="../../potencia-inversor-solar/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/potencia-inversor-solar/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/potencia-inversor-solar/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/potencia-inversor-solar/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/potencia-inversor-solar/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/potencia-inversor-solar/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/potencia-inversor-solar/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="./" hreflang="pl" lang="pl" aria-current="true">🇵🇱 PL</a><a href="../../sv/potencia-inversor-solar/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Falownik fotowoltaiczny i przewymiarowanie</h1>
+    <p class="lead">Sprawdź, czy panele pasują do falownika, czy obcinanie mocy w południe będzie nadmierne.</p>
+    <section class="calc" aria-label="Kalkulator">
+      <div class="fields">
+                <div><label for="pi-paineis">Moc paneli <span class="unit">(kWp)</span></label><input id="pi-paineis" type="number" inputmode="decimal" step="any" value="6.6"></div>
+        <div><label for="pi-inversor">Moc falownika <span class="unit">(kW)</span></label><input id="pi-inversor" type="number" inputmode="decimal" step="any" value="5"></div>
+        <div><label for="pi-maximo">Maksymalny stosunek DC/AC producenta <span class="unit">(×)</span></label><input id="pi-maximo" type="number" inputmode="decimal" step="any" value="1.5"></div>
+      <p class="result" id="pi-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Jak to działa</h2>
+    <p class="formula">Stosunek DC/AC = kWp paneli ÷ kW falownika · przewymiarowanie = (stosunek − 1) × 100</p>
+    <h2>Przykład</h2>
+    <p>6,6 kWp na falowniku 5 kW: stosunek 1,32 i przewymiarowanie 32%. Typowy zakres falownika dla stosunku 1,10–1,30: 5,08 do 6,00 kW.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Powiązane produkty</h2>
+      <p class="affiliate-disclosure">Linki afiliacyjne: mogę otrzymać prowizję od kwalifikujących się zakupów, bez dodatkowych kosztów dla Ciebie.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="14" width="72" height="62" rx="8" fill="#2563eb"/><rect x="34" y="24" width="52" height="22" rx="3" fill="#fff"/><path d="M40 62 q10-14 20 0 t20 0" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/><circle cx="86" cy="35" r="4" fill="#3fd0b6"/></svg></div>
+          <h3>Falownik fotowoltaiczny</h3>
+          <p>Sprawdź moc AC, wejścia MPPT i dopuszczalne przewymiarowanie.</p>
+          <a class="affiliate-button" href="https://www.amazon.pl/s?k=falownik+fotowoltaiczny&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Zobacz opcje na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#2563eb"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Panel fotowoltaiczny</h3>
+          <p>Dodaj rzeczywiste kWp zainstalowanych modułów.</p>
+          <a class="affiliate-button" href="https://www.amazon.pl/s?k=panel+fotowoltaiczny&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Zobacz opcje na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktyczny poradnik">
+      <h2>Kiedy używać</h2>
+      <p>Używaj przy porównywaniu ofert i wyborze falownika mniejszego, równego lub większego niż instalacja.</p>
+      <h2>Jak interpretować wynik</h2>
+      <ul class="check-list"><li>Stosunek powyżej 1 pomaga rano, po południu i w dni pochmurne, ale może obcinać szczyt.</li><li>Limit producenta i prąd MPPT znaczą więcej niż ogólne zasady.</li><li>Orientacja wschód/zachód często akceptuje wyższy stosunek niż idealna północ/południe.</li><li>Przewymiarowany falownik może pracować z dala od najlepszej sprawności.</li></ul>
+      <h2>Typowe błędy</h2>
+      <ul class="check-list errors"><li>Dodawanie paneli bez sprawdzenia wejść MPPT.</li><li>Traktowanie przewymiarowania jako zawsze zabronionego.</li><li>Pomijanie limitu mocy DC w instrukcji.</li><li>Wybór tylko według ceny falownika.</li></ul>
+      <h2>Często zadawane pytania</h2>
+      <div class="faq"><details><summary>Czy przewymiarowanie jest dobre?</summary><p>Umiarkowane przewymiarowanie często poprawia wykorzystanie falownika poza szczytem.</p></details><details><summary>Jaki stosunek jest typowy?</summary><p>Wiele projektów mieści się między 1,10 a 1,30, zależnie od miejsca i producenta.</p></details><details><summary>Czy obcinanie w południe to całkowita strata?</summary><p>To nieprzetworzona energia szczytowa; porównaj z zyskami na krańcach dnia.</p></details><details><summary>Czy mogę przekroczyć maksimum?</summary><p>Nie: przestrzegaj mocy, napięcia i prądu z instrukcji.</p></details></div>
+      <h2>Powiązane kalkulatory</h2>
+      <ul class="related-links"><li><a href="../faixa-mppt-inversor/">Zakres MPPT i panele w stringu</a></li><li><a href="../geracao-solar-economia/">Produkcja energii słonecznej, oszczędności i zwrot</a></li><li><a href="../dimensionamento-solar/">Podstawowy dobór instalacji fotowoltaicznej</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Uwaga o weryfikacji technicznej:</strong> ten kalkulator jest narzędziem pomocniczym i używa uproszczonych wzorów. Sprawdź dane wejściowe i rzeczywiste warunki instalacji oraz stosuj obowiązujące lokalne przepisy i normy przed wykonaniem jakichkolwiek prac. W razie wątpliwości skonsultuj się z wykwalifikowanym specjalistą.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Linki instytucjonalne">
+      <a href="../../sobre.html">O stronie</a>
+      <a href="../../privacidade.html">Prywatność</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — narzędzia obliczeniowe do zastosowań technicznych. Zawsze sprawdzaj wyniki przed zastosowaniem ich w terenie.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

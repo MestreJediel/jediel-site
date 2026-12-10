@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkylator för elektrisk ström utifrån effekt | jediel.com</title>
+<meta name="description" content="Beräkna ström i ampere utifrån aktiv effekt, spänning, effektfaktor och verkningsgrad, i enfas- och trefaskretsar.">
+<link rel="canonical" href="https://www.jediel.com/sv/corrente-potencia/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/corrente-potencia/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/corrente-potencia/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/corrente-potencia/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/corrente-potencia/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/corrente-potencia/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/corrente-potencia/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/corrente-potencia/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/corrente-potencia/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/corrente-potencia/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/corrente-potencia/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Kalkylator för elektrisk ström utifrån effekt | jediel.com">
+<meta property="og:description" content="Beräkna ström i ampere utifrån aktiv effekt, spänning, effektfaktor och verkningsgrad, i enfas- och trefaskretsar.">
+<meta property="og:url" content="https://www.jediel.com/sv/corrente-potencia/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kalkylator för elektrisk ström utifrån effekt | jediel.com">
+<meta name="twitter:description" content="Beräkna ström i ampere utifrån aktiv effekt, spänning, effektfaktor och verkningsgrad, i enfas- och trefaskretsar.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Kalkylator för ström utifrån effekt",
+      "url": "https://www.jediel.com/sv/corrente-potencia/",
+      "description": "Beräkna ström i ampere utifrån aktiv effekt, spänning, effektfaktor och verkningsgrad, i enfas- och trefaskretsar.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Kräver JavaScript",
+      "inLanguage": "sv",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hur beräknar jag strömmen för en trefasmotor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dela den aktiva effekten med √3 × huvudspänning × effektfaktor × verkningsgrad. Om effekten är axeleffekt omvandlar verkningsgraden behovet till upptagen elektrisk effekt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vad händer om effektfaktorn minskar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vid samma aktiva effekt och spänning ökar strömmen. Därför ställer laster med låg effektfaktor högre krav på kablar och matning."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "När ska jag använda 100 % verkningsgrad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "När den angivna effekten redan representerar den förbrukade elektriska effekten. Använd verkningsgrad under 100 % när du utgår från nyttig mekanisk effekt, till exempel en motors axeleffekt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan motorns märkström skilja sig från beräkningen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Märkskylten speglar motorns verkliga egenskaper och dess märkvillkor. För installation och skydd ska tillverkarens data gå före en allmän uppskattning."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-corrente">
+<a class="skip-link" href="#conteudo">Hoppa till innehållet</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Gratis tekniska kalkylatorer för el, elektronik och industriell automation.</p>
+    <nav class="site-nav" aria-label="Huvudnavigering">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Hem</a><span class="nav-hint">Välj efter typ av arbete</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="El">
+    <span class="nav-group-label">El</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spänningsfall</a><a href="../consumo-energia/">Energiförbrukning</a><a href="../corrente-potencia/" aria-current="page">Ström × effekt</a><a href="../lei-de-ohm/">Ohms lag</a><a href="../corrente-motor/">Motorström</a><a href="../correcao-fator-potencia/">Effektfaktor</a><a href="../autonomia-bateria/">Batteriets drifttid</a><a href="../bitola-cabo-disjuntor/">Kabel &amp; dvärgbrytare</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronik &amp; sensorer">
+    <span class="nav-group-label">Elektronik &amp; sensorer</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termoelement</a><a href="../divisor-tensao-led/">Spänningsdelare &amp; LED</a><a href="../codigo-resistor/">Resistorkod</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automation &amp; PLC">
+    <span class="nav-group-label">Automation &amp; PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">4–20 mA-skalning</a><a href="../escala-sensores-clp/">Sensorer &amp; PLC</a><a href="../conversor-modbus/">Modbus-omvandlare</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solenergi">
+    <span class="nav-group-label">Solenergi</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solcellsdimensionering</a><a href="../paineis-serie-paralelo/">Paneler i serie/parallell</a><a href="../faixa-mppt-inversor/">MPPT-område</a><a href="../cabo-solar/">Solcellskabel</a><a href="../fusivel-string-solar/">Strängsäkring</a><a href="../geracao-solar-economia/">Produktion &amp; återbetalning</a><a href="../potencia-inversor-solar/">Växelriktare &amp; överdimensionering</a><a href="../bateria-solar/">Solcellsbatteri</a><a href="../inclinacao-painel-solar/">Solpanelens lutning</a><a href="../sombreamento-solar/">Skuggning av solpaneler</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guider &amp; handbok">
+    <span class="nav-group-label">Guider &amp; handbok</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Multimeterguide</a><a href="../guia-alicate-amperimetro/">Guide för tångamperemeter</a><a href="../guia-ferramentas/">Verktygsguide</a><a href="../manual-de-campo/">Fälthandbok</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Språk"><a href="../../corrente-potencia/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/corrente-potencia/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/corrente-potencia/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/corrente-potencia/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/corrente-potencia/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/corrente-potencia/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/corrente-potencia/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/corrente-potencia/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="./" hreflang="sv" lang="sv" aria-current="true">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Kalkylator ström × effekt</h1>
+    <p class="lead">Ange aktiv effekt, spänning, effektfaktor och verkningsgrad för att få strömmen samt skenbar och reaktiv effekt.</p>
+    <section class="calc" aria-label="Kalkylator">
+      <div class="fields">
+        <div><label for="cp-potencia">Aktiv effekt <span class="unit">(W)</span></label><input id="cp-potencia" type="number" inputmode="decimal" step="any" value="5500"></div>
+        <div><label for="cp-tensao">Spänning <span class="unit">(V)</span></label><input id="cp-tensao" type="number" inputmode="decimal" step="any" value="380"></div>
+        <div><label for="cp-fp">Effektfaktor</label><input id="cp-fp" type="number" inputmode="decimal" step="0.01" value="0.85"></div>
+        <div><label for="cp-sistema">System</label><select id="cp-sistema"><option value="tri">Trefas</option><option value="mono">Enfas</option></select></div>
+        <div><label for="cp-rendimento">Verkningsgrad <span class="unit">(%)</span></label><input id="cp-rendimento" type="number" inputmode="decimal" step="any" value="100"></div>
+      <p class="result" id="cp-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Så fungerar det</h2>
+    <p class="formula">Enfas: I = P ÷ (V × effektfaktor × η) · Trefas: I = P ÷ (√3 × V × effektfaktor × η)</p>
+    <h2>Exempel</h2>
+    <p>En trefasmotor på 5500 W vid 380 V, med effektfaktor 0.85 och 100 % verkningsgrad, drar ungefär 9.83 A. Om verkningsgraden är under 100 % stiger strömmen i samma proportion.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Relaterade produkter</h2>
+      <p class="affiliate-disclosure">Affiliatelänkar: jag kan få provision på kvalificerande köp, utan extra kostnad för dig.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<path d="M60 10 a26 26 0 1 0 20 42" fill="none" stroke="#f4842c" stroke-width="11" stroke-linecap="round"/>
+<rect x="42" y="48" width="36" height="36" rx="8" fill="#075fb8"/>
+<rect x="49" y="55" width="22" height="12" rx="2" fill="#dff2ff"/>
+<circle cx="60" cy="76" r="5" fill="#ffd166"/>
+<path d="M60 22 v22" stroke="#e63946" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Tångamperemeter True RMS</h3>
+          <p>För att mäta ström utan att öppna kretsen och validera det beräknade resultatet.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=t%C3%A5ngamperemeter+True+RMS&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="38" y="8" width="44" height="66" rx="10" fill="#ffb703"/>
+<rect x="46" y="16" width="28" height="16" rx="3" fill="#0b3b5e"/>
+<path d="M50 28 l5-7 4 5 5-7 4 5" fill="none" stroke="#3fd0b6" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="60" cy="52" r="12" fill="#33475c"/><path d="M60 52 L67 44" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+<path d="M48 74 Q34 86 22 80 M72 74 Q88 86 98 78" fill="none" stroke="#e63946" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M22 80 l-6-8 M98 78 l7-8" stroke="#33475c" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+          <h3>Digital multimeter True RMS</h3>
+          <p>För att mäta spänning, resistans och kontinuitet; kontrollera säkerhetskategorin som passar mätpunkten.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=digital+multimeter+True+RMS&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktisk guide">
+      <h2>När den ska användas</h2>
+      <p>Använd den när du uppskattar strömmen för en motor, värmare, strömförsörjning, kompressor eller industriell last för att kontrollera kablar, skydd och mätningar med tångamperemeter. Den är särskilt användbar när märkskylten visar effekt men inte tydligt anger strömmen.</p>
+      <h2>Så tolkar du resultatet</h2>
+      <ul class="check-list"><li>Den beräknade strömmen är den uppskattade linjeströmmen för den angivna aktiva effekten.</li><li>En lägre effektfaktor kräver mer ström för att leverera samma aktiva effekt.</li><li>Om den angivna effekten är motorns mekaniska axeleffekt måste verkningsgraden ingå i beräkningen. Om det redan är den elektriska ineffekten, använd 100 % verkningsgrad så att du inte korrigerar två gånger.</li><li>Skenbar effekt, i VA eller kVA, hjälper till att bedöma transformatorer och generatorer; reaktiv effekt, i var eller kvar, hänger samman med effektfaktorn.</li><li>Startström, övertoner, fasobalans och lastvariation ingår inte i den här uppskattningen.</li></ul>
+      <h2>Vanliga misstag</h2>
+      <ul class="check-list errors"><li>Att använda fasspänning i en trefasberäkning som kräver huvudspänning.</li><li>Att bortse från effektfaktorn hos motorer och induktiva laster.</li><li>Att tillämpa verkningsgrad på ett effektvärde som redan är elektrisk ineffekt.</li><li>Att dimensionera skydd enbart utifrån den beräknade strömmen, utan hänsyn till start, driftcykel och tillverkarens data.</li><li>Att blanda ihop aktiv effekt i W eller kW med skenbar effekt i VA eller kVA.</li></ul>
+      <h2>Vanliga frågor</h2>
+      <div class="faq"><details><summary>Hur beräknar jag strömmen för en trefasmotor?</summary><p>Dela den aktiva effekten med √3 × huvudspänning × effektfaktor × verkningsgrad. Om effekten är axeleffekt omvandlar verkningsgraden behovet till upptagen elektrisk effekt.</p></details><details><summary>Vad händer om effektfaktorn minskar?</summary><p>Vid samma aktiva effekt och spänning ökar strömmen. Därför ställer laster med låg effektfaktor högre krav på kablar och matning.</p></details><details><summary>När ska jag använda 100 % verkningsgrad?</summary><p>När den angivna effekten redan representerar den förbrukade elektriska effekten. Använd verkningsgrad under 100 % när du utgår från nyttig mekanisk effekt, till exempel en motors axeleffekt.</p></details><details><summary>Kan motorns märkström skilja sig från beräkningen?</summary><p>Ja. Märkskylten speglar motorns verkliga egenskaper och dess märkvillkor. För installation och skydd ska tillverkarens data gå före en allmän uppskattning.</p></details></div>
+      <h2>Relaterade kalkylatorer</h2>
+      <ul class="related-links"><li><a href="../queda-de-tensao/">Beräkna spänningsfall och kabelarea</a></li><li><a href="../consumo-energia/">Uppskatta energiförbrukning i kWh och månadskostnad</a></li><li><a href="../awg-mm2/">Omvandla AWG-storlek till mm²</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Observera vid teknisk kontroll:</strong> den här kalkylatorn är ett stödverktyg och använder förenklade formler. Kontrollera indata och de verkliga installationsförhållandena och följ gällande lokala regler och standarder innan du utför något arbete. Vid osäkerhet, rådfråga en kvalificerad fackperson.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionella länkar">
+      <a href="../../sobre.html">Om</a>
+      <a href="../../privacidade.html">Integritet</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — beräkningsverktyg för tekniskt bruk. Kontrollera alltid resultaten innan du använder dem i fält.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zacienienie fotowoltaiczne: szacunkowa strata produkcji | jediel.com</title>
+<meta name="description" content="Oszacuj miesięczną stratę produkcji z częściowego zacienienia przy użyciu powierzchni objętej cieniem, blokowania promieniowania i niedopasowania.">
+<link rel="canonical" href="https://www.jediel.com/pl/sombreamento-solar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/sombreamento-solar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/sombreamento-solar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/sombreamento-solar/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/sombreamento-solar/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/sombreamento-solar/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/sombreamento-solar/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/sombreamento-solar/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/sombreamento-solar/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/sombreamento-solar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/sombreamento-solar/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#64748b">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Zacienienie fotowoltaiczne: szacunkowa strata produkcji | jediel.com">
+<meta property="og:description" content="Oszacuj miesięczną stratę produkcji z częściowego zacienienia przy użyciu powierzchni objętej cieniem, blokowania promieniowania i niedopasowania.">
+<meta property="og:url" content="https://www.jediel.com/pl/sombreamento-solar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Zacienienie fotowoltaiczne: szacunkowa strata produkcji | jediel.com">
+<meta name="twitter:description" content="Oszacuj miesięczną stratę produkcji z częściowego zacienienia przy użyciu powierzchni objętej cieniem, blokowania promieniowania i niedopasowania.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Zacienienie i straty produkcji fotowoltaicznej",
+      "url": "https://www.jediel.com/pl/sombreamento-solar/",
+      "description": "Oszacuj miesięczną stratę produkcji z częściowego zacienienia przy użyciu powierzchni objętej cieniem, blokowania promieniowania i niedopasowania.",
+      "inLanguage": "pl",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Wymaga JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czy mały cień może obniżyć wszystko?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Może obniżyć string bez diod obejściowych/optymalizacji, ale diody i MPPT pomagają."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jakiego współczynnika użyć?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Blisko 1 przy elektronice modułowej; 1,3 do 2 jako szacunek dla stringu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy optymalizatory rozwiązują każdy cień?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Zmniejszają niedopasowanie, ale nie tworzą słońca przy silnym blokowaniu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak mierzyć lepiej?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Zapisuj godziny, zdjęcia dachu i produkcję według stringu/falownika."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-sombreamento-solar">
+<a class="skip-link" href="#conteudo">Przejdź do treści</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Darmowe kalkulatory techniczne z elektryki, elektroniki i automatyki przemysłowej.</p>
+    <nav class="site-nav" aria-label="Główna nawigacja">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Strona główna</a><span class="nav-hint">Wybierz według rodzaju pracy</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektryka">
+    <span class="nav-group-label">Elektryka</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spadek napięcia</a><a href="../consumo-energia/">Zużycie energii</a><a href="../corrente-potencia/">Prąd × moc</a><a href="../lei-de-ohm/">Prawo Ohma</a><a href="../corrente-motor/">Prąd silnika</a><a href="../correcao-fator-potencia/">Współczynnik mocy</a><a href="../autonomia-bateria/">Czas pracy na akumulatorze</a><a href="../bitola-cabo-disjuntor/">Kabel i wyłącznik</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronika i czujniki">
+    <span class="nav-group-label">Elektronika i czujniki</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termopara</a><a href="../divisor-tensao-led/">Dzielnik i LED</a><a href="../codigo-resistor/">Kod rezystora</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatyka i PLC">
+    <span class="nav-group-label">Automatyka i PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Skalowanie 4–20 mA</a><a href="../escala-sensores-clp/">Czujniki i PLC</a><a href="../conversor-modbus/">Konwerter Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Fotowoltaika">
+    <span class="nav-group-label">Fotowoltaika</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dobór instalacji PV</a><a href="../paineis-serie-paralelo/">Panele szeregowo/równolegle</a><a href="../faixa-mppt-inversor/">Zakres MPPT</a><a href="../cabo-solar/">Kabel fotowoltaiczny</a><a href="../fusivel-string-solar/">Bezpiecznik stringu</a><a href="../geracao-solar-economia/">Produkcja i zwrot</a><a href="../potencia-inversor-solar/">Falownik i przewymiarowanie</a><a href="../bateria-solar/">Akumulator fotowoltaiczny</a><a href="../inclinacao-painel-solar/">Nachylenie paneli</a><a href="../sombreamento-solar/" aria-current="page">Zacienienie paneli</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Poradniki i podręcznik">
+    <span class="nav-group-label">Poradniki i podręcznik</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Poradnik o multimetrze</a><a href="../guia-alicate-amperimetro/">Poradnik o mierniku cęgowym</a><a href="../guia-ferramentas/">Poradnik o narzędziach</a><a href="../manual-de-campo/">Podręcznik terenowy</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Język"><a href="../../sombreamento-solar/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/sombreamento-solar/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/sombreamento-solar/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/sombreamento-solar/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/sombreamento-solar/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/sombreamento-solar/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/sombreamento-solar/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="./" hreflang="pl" lang="pl" aria-current="true">🇵🇱 PL</a><a href="../../sv/sombreamento-solar/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Zacienienie i straty produkcji fotowoltaicznej</h1>
+    <p class="lead">Sprawdź, ile częściowe zacienienie może odebrać z miesięcznej produkcji, zanim zmienisz układ lub dodasz optymalizatory.</p>
+    <section class="calc" aria-label="Kalkulator">
+      <div class="fields">
+                <div><label for="ss-geracao">Produkcja bez zacienienia <span class="unit">(kWh/miesiąc)</span></label><input id="ss-geracao" type="number" inputmode="decimal" step="any" value="600"></div>
+        <div><label for="ss-area">Panele/powierzchnia objęta cieniem <span class="unit">(%)</span></label><input id="ss-area" type="number" inputmode="decimal" step="any" value="20"></div>
+        <div><label for="ss-bloqueio">Promieniowanie blokowane w cieniu <span class="unit">(%)</span></label><input id="ss-bloqueio" type="number" inputmode="decimal" step="any" value="80"></div>
+        <div><label for="ss-fator">Współczynnik niedopasowania <span class="unit">(×)</span></label><input id="ss-fator" type="number" inputmode="decimal" step="any" value="1.5"></div>
+      <p class="result" id="ss-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Jak to działa</h2>
+    <p class="formula">Strata % ≈ powierzchnia objęta cieniem × blokowanie × współczynnik niedopasowania ÷ 100</p>
+    <h2>Przykład</h2>
+    <p>600 kWh/miesiąc bez zacienienia, 20% objęte cieniem, 80% blokowania i współczynnik 1,5: szacunkowa strata 24%, czyli 144 kWh/miesiąc, pozostawiając 456 kWh/miesiąc.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Powiązane produkty</h2>
+      <p class="affiliate-disclosure">Linki afiliacyjne: mogę otrzymać prowizję od kwalifikujących się zakupów, bez dodatkowych kosztów dla Ciebie.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#64748b"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Optymalizator fotowoltaiczny</h3>
+          <p>Może zmniejszyć stratę z częściowego zacienienia, zależnie od systemu.</p>
+          <a class="affiliate-button" href="https://www.amazon.pl/s?k=optymalizator+paneli+fotowoltaicznych&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Zobacz opcje na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="14" width="72" height="62" rx="8" fill="#64748b"/><rect x="34" y="24" width="52" height="22" rx="3" fill="#fff"/><path d="M40 62 q10-14 20 0 t20 0" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/><circle cx="86" cy="35" r="4" fill="#3fd0b6"/></svg></div>
+          <h3>Mikrofalownik fotowoltaiczny</h3>
+          <p>Działa na moduł i pomaga na zacienionych dachach.</p>
+          <a class="affiliate-button" href="https://www.amazon.pl/s?k=mikrofalownik+fotowoltaiczny&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Zobacz opcje na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktyczny poradnik">
+      <h2>Kiedy używać</h2>
+      <p>Używaj do porównania przycinania, zmiany układu, mikrofalowników i optymalizatorów na zacienionym dachu.</p>
+      <h2>Jak interpretować wynik</h2>
+      <ul class="check-list"><li>Cień na stringu może wpływać na więcej niż zakryta powierzchnia przez niedopasowanie.</li><li>Współczynnik blisko 1 pasuje do mikrofalownika/optymalizatora; wyższy do zwykłego stringu.</li><li>Pora zacienienia ma znaczenie: południe waży więcej niż krańce dnia.</li><li>Wynik jest szacunkiem; symulacja 3D i lokalny pomiar go doprecyzowują.</li></ul>
+      <h2>Typowe błędy</h2>
+      <ul class="check-list errors"><li>Liczenie tylko powierzchni cienia i pomijanie wpływu na string.</li><li>Używanie jednej godziny cienia jako całego miesiąca.</li><li>Obiecywanie zysku z optymalizatora bez porównania kosztu.</li><li>Instalowanie pod cieniem możliwym do uniknięcia zamiast małej zmiany układu.</li></ul>
+      <h2>Często zadawane pytania</h2>
+      <div class="faq"><details><summary>Czy mały cień może obniżyć wszystko?</summary><p>Może obniżyć string bez diod obejściowych/optymalizacji, ale diody i MPPT pomagają.</p></details><details><summary>Jakiego współczynnika użyć?</summary><p>Blisko 1 przy elektronice modułowej; 1,3 do 2 jako szacunek dla stringu.</p></details><details><summary>Czy optymalizatory rozwiązują każdy cień?</summary><p>Zmniejszają niedopasowanie, ale nie tworzą słońca przy silnym blokowaniu.</p></details><details><summary>Jak mierzyć lepiej?</summary><p>Zapisuj godziny, zdjęcia dachu i produkcję według stringu/falownika.</p></details></div>
+      <h2>Powiązane kalkulatory</h2>
+      <ul class="related-links"><li><a href="../geracao-solar-economia/">Produkcja energii słonecznej, oszczędności i zwrot</a></li><li><a href="../inclinacao-painel-solar/">Nachylenie i orientacja paneli fotowoltaicznych</a></li><li><a href="../dimensionamento-solar/">Podstawowy dobór instalacji fotowoltaicznej</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Uwaga o weryfikacji technicznej:</strong> ten kalkulator jest narzędziem pomocniczym i używa uproszczonych wzorów. Sprawdź dane wejściowe i rzeczywiste warunki instalacji oraz stosuj obowiązujące lokalne przepisy i normy przed wykonaniem jakichkolwiek prac. W razie wątpliwości skonsultuj się z wykwalifikowanym specjalistą.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Linki instytucjonalne">
+      <a href="../../sobre.html">O stronie</a>
+      <a href="../../privacidade.html">Prywatność</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — narzędzia obliczeniowe do zastosowań technicznych. Zawsze sprawdzaj wyniki przed zastosowaniem ich w terenie.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

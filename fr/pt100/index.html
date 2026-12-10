@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur Pt100 et Pt1000 : ohms × température | jediel.com</title>
+<meta name="description" content="Convertissez la température en résistance et la résistance en température pour Pt100 et Pt1000 avec les coefficients IEC 60751.">
+<link rel="canonical" href="https://www.jediel.com/fr/pt100/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/pt100/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/pt100/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/pt100/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/pt100/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/pt100/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/pt100/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/pt100/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/pt100/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/pt100/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/pt100/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calculateur Pt100 et Pt1000 : ohms × température | jediel.com">
+<meta property="og:description" content="Convertissez la température en résistance et la résistance en température pour Pt100 et Pt1000 avec les coefficients IEC 60751.">
+<meta property="og:url" content="https://www.jediel.com/fr/pt100/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculateur Pt100 et Pt1000 : ohms × température | jediel.com">
+<meta name="twitter:description" content="Convertissez la température en résistance et la résistance en température pour Pt100 et Pt1000 avec les coefficients IEC 60751.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculateur Pt100 et Pt1000",
+      "url": "https://www.jediel.com/fr/pt100/",
+      "description": "Convertissez la température en résistance et la résistance en température pour Pt100 et Pt1000 avec les coefficients IEC 60751.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "fr",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quelle est la résistance d’une Pt100 à 0 °C ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Une Pt100 vaut 100 Ω à 0 °C. Une Pt1000 vaut 1000 Ω à cette même température."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle est la différence entre Pt100 et Pt1000 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La résistance nominale à 0 °C : 100 Ω pour la Pt100 et 1000 Ω pour la Pt1000. Le choix dépend de l’entrée de l’instrument et de l’application."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi la résistance du câble modifie-t-elle la lecture ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En montage 2 fils, l’instrument mesure le capteur plus les conducteurs. Les montages 3 et 4 fils réduisent ou compensent cet effet selon l’instrument."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je tester une Pt100 au multimètre ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, capteur déconnecté et circuit hors tension. Comparez la résistance mesurée à la température connue du capteur et tenez compte des câbles et contacts."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-pt100">
+<a class="skip-link" href="#conteudo">Aller au contenu</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calculateurs techniques gratuits pour l’électricité, l’électronique et l’automatisation industrielle.</p>
+    <nav class="site-nav" aria-label="Navigation principale">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Accueil</a><span class="nav-hint">Choisissez par type de travail</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Électricité">
+    <span class="nav-group-label">Électricité</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Chute de tension</a><a href="../consumo-energia/">Consommation d’énergie</a><a href="../corrente-potencia/">Courant × puissance</a><a href="../lei-de-ohm/">Loi d’Ohm</a><a href="../corrente-motor/">Courant moteur</a><a href="../correcao-fator-potencia/">Facteur de puissance</a><a href="../autonomia-bateria/">Autonomie batterie</a><a href="../bitola-cabo-disjuntor/">Câble et disjoncteur</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Électronique et capteurs">
+    <span class="nav-group-label">Électronique et capteurs</span>
+    <div class="nav-group-links"><a href="../pt100/" aria-current="page">Pt100/Pt1000</a><a href="../termopar/">Thermocouple</a><a href="../divisor-tensao-led/">Diviseur et LED</a><a href="../codigo-resistor/">Code des résistances</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisation et automate">
+    <span class="nav-group-label">Automatisation et automate</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Mise à l’échelle 4–20 mA</a><a href="../escala-sensores-clp/">Capteurs et automate</a><a href="../conversor-modbus/">Convertisseur Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Énergie solaire">
+    <span class="nav-group-label">Énergie solaire</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionnement solaire</a><a href="../paineis-serie-paralelo/">Panneaux série/parallèle</a><a href="../faixa-mppt-inversor/">Plage MPPT</a><a href="../cabo-solar/">Câble solaire</a><a href="../fusivel-string-solar/">Fusible de chaîne</a><a href="../geracao-solar-economia/">Production et rentabilité</a><a href="../potencia-inversor-solar/">Onduleur et surdimensionnement</a><a href="../bateria-solar/">Batterie solaire</a><a href="../inclinacao-painel-solar/">Inclinaison solaire</a><a href="../sombreamento-solar/">Ombrage solaire</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guides et manuel">
+    <span class="nav-group-label">Guides et manuel</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guide multimètre</a><a href="../guia-alicate-amperimetro/">Guide pince ampèremétrique</a><a href="../guia-ferramentas/">Guide outillage</a><a href="../manual-de-campo/">Manuel de terrain</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Langue"><a href="../../pt100/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/pt100/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/pt100/" hreflang="es" lang="es">🇪🇸 ES</a><a href="./" hreflang="fr" lang="fr" aria-current="true">🇫🇷 FR</a><a href="../../de/pt100/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/pt100/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/pt100/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/pt100/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/pt100/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Calculateur Pt100 / Pt1000</h1>
+    <p class="lead">Convertissez entre température et résistance du capteur dans les deux sens, avec les coefficients IEC 60751.</p>
+    <section class="calc" aria-label="Calculateur">
+      <div class="fields">
+        <div><label for="pt-sensor">Capteur</label><select id="pt-sensor"><option value="100">Pt100 (100 Ω à 0 °C)</option><option value="1000">Pt1000 (1000 Ω à 0 °C)</option></select></div>
+        <div><label for="pt-temp">Température <span class="unit">(°C)</span></label><input id="pt-temp" type="number" inputmode="decimal" step="any" value="100"></div>
+        <div><label for="pt-resistencia">Résistance mesurée <span class="unit">(Ω)</span></label><input id="pt-resistencia" type="number" inputmode="decimal" step="any" value="138.51"></div>
+      <p class="result" id="pt-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Comment ça marche</h2>
+    <p class="formula">R(t) = R₀ × [1 + A·t + B·t²] pour t ≥ 0 °C, avec A = 3.9083×10⁻³ et B = −5.775×10⁻⁷ (IEC 60751) ; sous 0 °C, le terme cubique C s’applique.</p>
+    <h2>Exemple</h2>
+    <p>Une Pt100 à 100 °C a une résistance d’environ 138.51 Ω. Si le multimètre affiche 138.51 Ω aux bornes du capteur (après soustraction de la résistance des fils), la température est d’environ 100 °C.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Produits associés</h2>
+      <p class="affiliate-disclosure">Liens d’affiliation : je peux percevoir une commission sur les achats éligibles, sans coût supplémentaire pour vous.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<path d="M22 78 Q14 50 34 34" fill="none" stroke="#33475c" stroke-width="4" stroke-linecap="round"/>
+<rect x="30" y="26" width="26" height="15" rx="6" transform="rotate(-38 43 33)" fill="#075fb8"/>
+<path d="M52 24 L96 66" stroke="#9fb3c8" stroke-width="7" stroke-linecap="round"/>
+<path d="M88 58 L100 70" stroke="#e63946" stroke-width="8" stroke-linecap="round"/>
+<text x="34" y="84" font-family="sans-serif" font-size="12" font-weight="700" fill="#075fb8">Pt100</text></svg></div>
+          <h3>Capteur Pt100</h3>
+          <p>Pour la mesure de température dans un procédé, une machine ou une tuyauterie, selon le filetage, la sonde et l’étendue du modèle.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=capteur+Pt100&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="18" y="40" width="84" height="8" rx="3" fill="#9fb3c8"/>
+<rect x="38" y="16" width="44" height="58" rx="7" fill="#075fb8"/>
+<rect x="46" y="26" width="28" height="22" rx="3" fill="#ffffff"/>
+<text x="60" y="41" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#075fb8">4–20</text>
+<circle cx="50" cy="60" r="4" fill="#ffd166"/><circle cx="70" cy="60" r="4" fill="#3fd0b6"/>
+<path d="M48 16 V8 M72 16 V8 M48 74 v8 M72 74 v8" stroke="#e8a33d" stroke-width="4" stroke-linecap="round"/></svg></div>
+          <h3>Transmetteur Pt100 4–20 mA</h3>
+          <p>Pour convertir la résistance Pt100 en signal normalisé pour l’automatisation et l’instrumentation.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=transmetteur+Pt100+4-20mA&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guide pratique">
+      <h2>Quand l’utiliser</h2>
+      <p>Utilisez-le pour tester un capteur de température au multimètre, vérifier un transmetteur, simuler une résistance à l’entrée d’un automate ou rechercher une lecture décalée. La conversion aide à décider si la valeur mesurée est cohérente avec la température du procédé ou s’il existe un problème de capteur, de câble ou de configuration.</p>
+      <h2>Comment interpréter le résultat</h2>
+      <ul class="check-list"><li>La résistance calculée est celle de l’élément sensible à la température saisie, hors câbles et connexions.</li><li>En convertissant une résistance mesurée, soustrayez la résistance des fils en montage 2 fils lorsque l’effet est significatif.</li><li>Pt100 et Pt1000 suivent la même variation en pourcentage avec la température ; la Pt1000 a une résistance dix fois plus grande.</li><li>Le calculateur n’inclut ni la tolérance du capteur, ni l’erreur de l’instrument, ni l’auto-échauffement par le courant de mesure, ni la résistance de contact.</li><li>Une lecture en circuit ouvert, en court-circuit ou très hors plage exige l’inspection du capteur et du câblage avant tout ajustement de la mise à l’échelle.</li></ul>
+      <h2>Erreurs fréquentes</h2>
+      <ul class="check-list errors"><li>Sélectionner Pt100 dans l’instrument alors que le capteur installé est une Pt1000, ou l’inverse.</li><li>Mesurer le capteur encore connecté à un autre circuit et interpréter la résistance équivalente comme celle du seul élément.</li><li>Ignorer la résistance des fils en montage 2 fils, surtout avec des câbles longs.</li><li>Confondre les fils de compensation en montage 3 fils ou inverser les paires en montage 4 fils.</li><li>Utiliser un ohmmètre sur un circuit sous tension.</li></ul>
+      <h2>Questions fréquentes</h2>
+      <div class="faq"><details><summary>Quelle est la résistance d’une Pt100 à 0 °C ?</summary><p>Une Pt100 vaut 100 Ω à 0 °C. Une Pt1000 vaut 1000 Ω à cette même température.</p></details><details><summary>Quelle est la différence entre Pt100 et Pt1000 ?</summary><p>La résistance nominale à 0 °C : 100 Ω pour la Pt100 et 1000 Ω pour la Pt1000. Le choix dépend de l’entrée de l’instrument et de l’application.</p></details><details><summary>Pourquoi la résistance du câble modifie-t-elle la lecture ?</summary><p>En montage 2 fils, l’instrument mesure le capteur plus les conducteurs. Les montages 3 et 4 fils réduisent ou compensent cet effet selon l’instrument.</p></details><details><summary>Puis-je tester une Pt100 au multimètre ?</summary><p>Oui, capteur déconnecté et circuit hors tension. Comparez la résistance mesurée à la température connue du capteur et tenez compte des câbles et contacts.</p></details></div>
+      <h2>Calculateurs associés</h2>
+      <ul class="related-links"><li><a href="../termopar/">Convertir les thermocouples type K et J</a></li><li><a href="../escala-4-20ma/">Convertir un signal 4–20 mA en valeur de procédé</a></li><li><a href="../divisor-tensao-led/">Calculer le diviseur de tension et la LED</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Avis de vérification technique :</strong> ce calculateur est un outil d’aide fondé sur des formules simplifiées. Vérifiez les données saisies et les conditions réelles de l’installation, et respectez les codes et normes locaux applicables avant toute intervention. En cas de doute, consultez un professionnel qualifié.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Liens institutionnels">
+      <a href="../../sobre.html">À propos</a>
+      <a href="../../privacidade.html">Confidentialité</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — outils de calcul à usage technique. Vérifiez toujours les résultats avant de les appliquer sur le terrain.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

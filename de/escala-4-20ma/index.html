@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4–20 mA umrechnen: Prozesswert und % des Messbereichs | jediel.com</title>
+<meta name="description" content="Rechnen Sie 4–20 mA in Prozesswert, Prozent des Messbereichs und Spannung an 250 Ω um, oder umgekehrt aus LRV und URV.">
+<link rel="canonical" href="https://www.jediel.com/de/escala-4-20ma/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/escala-4-20ma/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/escala-4-20ma/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/escala-4-20ma/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/escala-4-20ma/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/escala-4-20ma/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/escala-4-20ma/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/escala-4-20ma/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/escala-4-20ma/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/escala-4-20ma/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/escala-4-20ma/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="4–20 mA umrechnen: Prozesswert und % des Messbereichs | jediel.com">
+<meta property="og:description" content="Rechnen Sie 4–20 mA in Prozesswert, Prozent des Messbereichs und Spannung an 250 Ω um, oder umgekehrt aus LRV und URV.">
+<meta property="og:url" content="https://www.jediel.com/de/escala-4-20ma/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="4–20 mA umrechnen: Prozesswert und % des Messbereichs | jediel.com">
+<meta name="twitter:description" content="Rechnen Sie 4–20 mA in Prozesswert, Prozent des Messbereichs und Spannung an 250 Ω um, oder umgekehrt aus LRV und URV.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Rechner für die Skalierung 4–20 mA",
+      "url": "https://www.jediel.com/de/escala-4-20ma/",
+      "description": "Rechnen Sie 4–20 mA in Prozesswert, Prozent des Messbereichs und Spannung an 250 Ω um, oder umgekehrt aus LRV und URV.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was sind 12 mA in einer 4–20-mA-Skala?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das sind 50 % der Messspanne, also der Mittelpunkt zwischen LRV und URV. In einem Bereich von 0 bis 10 bar entsprechen 12 mA 5 bar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Warum beginnt das Signal bei 4 mA und nicht bei 0 mA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Der lebende Nullpunkt lässt den minimalen Prozesswert von einem Fehler wie Kabelbruch oder Versorgungsausfall unterscheiden, bei dem der Strom gegen 0 mA geht."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wofür ist der 250-Ω-Widerstand?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Er wandelt 4–20 mA in 1–5 V für Eingänge um, die Spannung lesen. Der Rechner zeigt die Spannung zum eingetragenen Strom."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich den Rechner mit umgekehrtem Bereich verwenden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die lineare Beziehung bleibt durch LRV und URV definiert, aber prüfen Sie, ob Messumformer, SPS und Leitsystem den umgekehrten Bereich gleich akzeptieren und interpretieren."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-escala">
+<a class="skip-link" href="#conteudo">Zum Inhalt springen</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Kostenlose technische Rechner für Elektrik, Elektronik und Industrieautomatisierung.</p>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Start</a><span class="nav-hint">Nach Arbeitsart auswählen</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektrik">
+    <span class="nav-group-label">Elektrik</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spannungsfall</a><a href="../consumo-energia/">Energieverbrauch</a><a href="../corrente-potencia/">Strom × Leistung</a><a href="../lei-de-ohm/">Ohmsches Gesetz</a><a href="../corrente-motor/">Motorstrom</a><a href="../correcao-fator-potencia/">Leistungsfaktor</a><a href="../autonomia-bateria/">Batterielaufzeit</a><a href="../bitola-cabo-disjuntor/">Kabel &amp; Leitungsschutzschalter</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronik &amp; Sensoren">
+    <span class="nav-group-label">Elektronik &amp; Sensoren</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermoelement</a><a href="../divisor-tensao-led/">Teiler &amp; LED</a><a href="../codigo-resistor/">Widerstandscode</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisierung &amp; SPS">
+    <span class="nav-group-label">Automatisierung &amp; SPS</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/" aria-current="page">Skalierung 4–20 mA</a><a href="../escala-sensores-clp/">Sensoren &amp; SPS</a><a href="../conversor-modbus/">Modbus-Umrechner</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solarenergie">
+    <span class="nav-group-label">Solarenergie</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solarauslegung</a><a href="../paineis-serie-paralelo/">Module in Reihe/parallel</a><a href="../faixa-mppt-inversor/">MPPT-Bereich</a><a href="../cabo-solar/">Solarkabel</a><a href="../fusivel-string-solar/">Stringsicherung</a><a href="../geracao-solar-economia/">Erzeugung &amp; Amortisation</a><a href="../potencia-inversor-solar/">Wechselrichter &amp; Überdimensionierung</a><a href="../bateria-solar/">Solarbatterie</a><a href="../inclinacao-painel-solar/">Solarneigung</a><a href="../sombreamento-solar/">Solar-Verschattung</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Ratgeber &amp; Handbuch">
+    <span class="nav-group-label">Ratgeber &amp; Handbuch</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Ratgeber Multimeter</a><a href="../guia-alicate-amperimetro/">Ratgeber Stromzange</a><a href="../guia-ferramentas/">Ratgeber Werkzeuge</a><a href="../manual-de-campo/">Praxishandbuch</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Sprache"><a href="../../escala-4-20ma/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/escala-4-20ma/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/escala-4-20ma/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/escala-4-20ma/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="./" hreflang="de" lang="de" aria-current="true">🇩🇪 DE</a><a href="../../it/escala-4-20ma/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/escala-4-20ma/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/escala-4-20ma/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/escala-4-20ma/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Rechner für die Skalierung 4–20 mA</h1>
+    <p class="lead">Tragen Sie Anfang (LRV) und Ende (URV) des Messbereichs ein, um zwischen Schleifenstrom und Prozesswert umzurechnen.</p>
+    <section class="calc" aria-label="Rechner">
+      <div class="fields">
+        <div><label for="e-lrv">Bereichsanfang (LRV)</label><input id="e-lrv" type="number" inputmode="decimal" step="any" value="0"></div>
+        <div><label for="e-urv">Bereichsende (URV)</label><input id="e-urv" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="e-ma">Schleifenstrom <span class="unit">(mA)</span></label><input id="e-ma" type="number" inputmode="decimal" step="any" value="13.6"></div>
+        <div><label for="e-pv">Prozesswert</label><input id="e-pv" type="number" inputmode="decimal" step="any" value="6"></div>
+      <p class="result" id="e-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>So funktioniert es</h2>
+    <p class="formula">PV = LRV + (I − 4) ÷ 16 × (URV − LRV) &nbsp;·&nbsp; I = 4 + (PV − LRV) ÷ (URV − LRV) × 16</p>
+    <h2>Beispiel</h2>
+    <p>An einem Druckmessumformer 0 bis 10 bar entsprechen 13.6 mA 6 bar (60 % der Messspanne). An einem 250-Ω-Widerstand erzeugt dieses Signal 3.40 V am SPS-Eingang.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Verwandte Produkte</h2>
+      <p class="affiliate-disclosure">Affiliate-Links: Ich kann für qualifizierte Käufe eine Provision erhalten, ohne zusätzliche Kosten für Sie.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="18" y="40" width="84" height="8" rx="3" fill="#9fb3c8"/>
+<rect x="38" y="16" width="44" height="58" rx="7" fill="#075fb8"/>
+<rect x="46" y="26" width="28" height="22" rx="3" fill="#ffffff"/>
+<text x="60" y="41" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#075fb8">4–20</text>
+<circle cx="50" cy="60" r="4" fill="#ffd166"/><circle cx="70" cy="60" r="4" fill="#3fd0b6"/>
+<path d="M48 16 V8 M72 16 V8 M48 74 v8 M72 74 v8" stroke="#e8a33d" stroke-width="4" stroke-linecap="round"/></svg></div>
+          <h3>Messumformer 4–20 mA</h3>
+          <p>Um die Prozessgröße in ein Norm-Stromsignal für SPS, Anzeige oder Schreiber umzuwandeln.</p>
+          <a class="affiliate-button" href="https://www.amazon.de/s?k=4-20mA+Messumformer&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Optionen auf Amazon ansehen <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="36" y="10" width="48" height="68" rx="10" fill="#007f6e"/>
+<rect x="44" y="18" width="32" height="24" rx="3" fill="#eafff8"/>
+<path d="M47 36 L55 27 L62 32 L72 22" fill="none" stroke="#e63946" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="50" cy="54" r="5" fill="#ffd166"/><circle cx="64" cy="54" r="5" fill="#ffffff"/><circle cx="57" cy="68" r="5" fill="#33475c"/>
+<path d="M84 30 Q102 36 100 54 M84 62 Q100 68 96 80" fill="none" stroke="#33475c" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+          <h3>Kalibrator für 4–20-mA-Schleifen</h3>
+          <p>Um Schleifensignale zu simulieren und zu lesen, während Eingänge, Skalierung und Verdrahtung geprüft werden.</p>
+          <a class="affiliate-button" href="https://www.amazon.de/s?k=4-20mA+Schleifenkalibrator&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Optionen auf Amazon ansehen <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktischer Ratgeber">
+      <h2>Wann verwenden</h2>
+      <p>Verwenden Sie ihn beim Kalibrieren und bei der Fehlersuche an Druck-, Füllstand-, Durchfluss- und Temperatur-Messumformern sowie beim Prüfen des Analogeingangs von SPS, Anzeige oder Schreiber. Der Rechner zeigt schnell, welcher Strom für einen Prozesswert erscheinen sollte und welcher Messwert zum in der Schleife gemessenen Strom gehört.</p>
+      <h2>So interpretieren Sie das Ergebnis</h2>
+      <ul class="check-list"><li>4 mA steht für den Anfang des konfigurierten Bereichs (LRV) und 20 mA für das Bereichsende (URV).</li><li>12 mA ist die Mitte des Messbereichs, unabhängig von der Prozesseinheit.</li><li>Der Prozentsatz der Messspanne erleichtert den Vergleich von Messumformer, SPS und Leitsystem, auch wenn sie unterschiedliche Einheiten anzeigen.</li><li>Mit einem 250-Ω-Widerstand erzeugen 4 mA 1 V und 20 mA 5 V und bilden das 1–5-V-Signal, das manche Eingänge verwenden.</li><li>Strom außerhalb des 4–20-mA-Bereichs kann Sättigung, einen Fehler, eine Alarmkonfiguration oder ein Schleifenproblem anzeigen; interpretieren Sie ihn nicht automatisch als normalen Prozesswert.</li></ul>
+      <h2>Häufige Fehler</h2>
+      <ul class="check-list errors"><li>Unterschiedliche LRV- und URV-Werte in Messumformer und SPS konfigurieren.</li><li>0 mA als minimalen Prozesswert behandeln: In einer 4–20-mA-Schleife zeigt 0 mA normalerweise einen offenen Stromkreis, Versorgungsausfall oder Fehler an.</li><li>Strom mit dem Multimeter parallel messen, statt es in Reihe einzufügen oder eine zur Schleife passende Methode zu verwenden.</li><li>Den Spannungsfall von Barrieren, Trennverstärkern, Anzeigen und dem Analogeingang selbst vergessen.</li><li>Den Messbereich des Messumformers ändern, ohne die Skalierung in Steuerung und Leitsystem zu aktualisieren.</li></ul>
+      <h2>Häufige Fragen</h2>
+      <div class="faq"><details><summary>Was sind 12 mA in einer 4–20-mA-Skala?</summary><p>Das sind 50 % der Messspanne, also der Mittelpunkt zwischen LRV und URV. In einem Bereich von 0 bis 10 bar entsprechen 12 mA 5 bar.</p></details><details><summary>Warum beginnt das Signal bei 4 mA und nicht bei 0 mA?</summary><p>Der lebende Nullpunkt lässt den minimalen Prozesswert von einem Fehler wie Kabelbruch oder Versorgungsausfall unterscheiden, bei dem der Strom gegen 0 mA geht.</p></details><details><summary>Wofür ist der 250-Ω-Widerstand?</summary><p>Er wandelt 4–20 mA in 1–5 V für Eingänge um, die Spannung lesen. Der Rechner zeigt die Spannung zum eingetragenen Strom.</p></details><details><summary>Kann ich den Rechner mit umgekehrtem Bereich verwenden?</summary><p>Die lineare Beziehung bleibt durch LRV und URV definiert, aber prüfen Sie, ob Messumformer, SPS und Leitsystem den umgekehrten Bereich gleich akzeptieren und interpretieren.</p></details></div>
+      <h2>Verwandte Rechner</h2>
+      <ul class="related-links"><li><a href="../pt100/">Pt100-/Pt1000-Widerstand in Temperatur umrechnen</a></li><li><a href="../termopar/">Millivolt des Thermoelements in Temperatur umrechnen</a></li><li><a href="../divisor-tensao-led/">Spannungsteiler und LED-Widerstand berechnen</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Hinweis zur technischen Prüfung:</strong> dieser Rechner ist ein unterstützendes Werkzeug und verwendet vereinfachte Formeln. Prüfen Sie die Eingabedaten und die tatsächlichen Installationsbedingungen und befolgen Sie die geltenden örtlichen Normen vor jeder Arbeit. Fragen Sie im Zweifel eine qualifizierte Fachkraft.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionelle Links">
+      <a href="../../sobre.html">Über uns</a>
+      <a href="../../privacidade.html">Datenschutz</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — Rechenwerkzeuge für den technischen Einsatz. Prüfen Sie die Ergebnisse immer, bevor Sie sie vor Ort anwenden.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

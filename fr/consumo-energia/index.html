@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de consommation en kWh et coût mensuel | jediel.com</title>
+<meta name="description" content="Découvrez combien de kWh un appareil consomme par jour et par mois et estimez le coût à partir de la puissance, des heures d’utilisation et de votre tarif d’électricité.">
+<link rel="canonical" href="https://www.jediel.com/fr/consumo-energia/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/consumo-energia/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/consumo-energia/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/consumo-energia/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/consumo-energia/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/consumo-energia/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/consumo-energia/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/consumo-energia/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/consumo-energia/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/consumo-energia/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/consumo-energia/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calculateur de consommation en kWh et coût mensuel | jediel.com">
+<meta property="og:description" content="Découvrez combien de kWh un appareil consomme par jour et par mois et estimez le coût à partir de la puissance, des heures d’utilisation et de votre tarif d’électricité.">
+<meta property="og:url" content="https://www.jediel.com/fr/consumo-energia/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculateur de consommation en kWh et coût mensuel | jediel.com">
+<meta name="twitter:description" content="Découvrez combien de kWh un appareil consomme par jour et par mois et estimez le coût à partir de la puissance, des heures d’utilisation et de votre tarif d’électricité.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculateur de consommation d’énergie et de coût",
+      "url": "https://www.jediel.com/fr/consumo-energia/",
+      "description": "Découvrez combien de kWh un appareil consomme par jour et par mois et estimez le coût à partir de la puissance, des heures d’utilisation et de votre tarif d’électricité.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "fr",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment calculer la consommation d’un appareil en kWh ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divisez la puissance en watts par 1000 pour obtenir des kW et multipliez par les heures d’utilisation. Par exemple, 1500 W pendant 8 heures équivalent à 12 kWh."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel tarif dois-je saisir ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Utilisez la valeur en $/kWh de votre facture ou contrat. Pour une estimation plus proche du total, certains divisent le montant variable de la facture par les kWh consommés, mais cela mélange taxes et autres postes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi le résultat peut-il différer de la facture d’électricité ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Parce que la facture peut inclure taxes, surcharges, redevances d’éclairage public, frais de puissance et d’autres charges. De plus, beaucoup d’appareils font varier leur puissance en fonctionnement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Les climatiseurs et réfrigérateurs consomment-ils toujours leur puissance de plaque ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pas nécessairement. Le compresseur et les commandes peuvent moduler ou s’arrêter, donc la puissance moyenne sur la journée peut être inférieure au maximum indiqué."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-consumo">
+<a class="skip-link" href="#conteudo">Aller au contenu</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calculateurs techniques gratuits pour l’électricité, l’électronique et l’automatisation industrielle.</p>
+    <nav class="site-nav" aria-label="Navigation principale">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Accueil</a><span class="nav-hint">Choisissez par type de travail</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Électricité">
+    <span class="nav-group-label">Électricité</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Chute de tension</a><a href="../consumo-energia/" aria-current="page">Consommation d’énergie</a><a href="../corrente-potencia/">Courant × puissance</a><a href="../lei-de-ohm/">Loi d’Ohm</a><a href="../corrente-motor/">Courant moteur</a><a href="../correcao-fator-potencia/">Facteur de puissance</a><a href="../autonomia-bateria/">Autonomie batterie</a><a href="../bitola-cabo-disjuntor/">Câble et disjoncteur</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Électronique et capteurs">
+    <span class="nav-group-label">Électronique et capteurs</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermocouple</a><a href="../divisor-tensao-led/">Diviseur et LED</a><a href="../codigo-resistor/">Code des résistances</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisation et automate">
+    <span class="nav-group-label">Automatisation et automate</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Mise à l’échelle 4–20 mA</a><a href="../escala-sensores-clp/">Capteurs et automate</a><a href="../conversor-modbus/">Convertisseur Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Énergie solaire">
+    <span class="nav-group-label">Énergie solaire</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionnement solaire</a><a href="../paineis-serie-paralelo/">Panneaux série/parallèle</a><a href="../faixa-mppt-inversor/">Plage MPPT</a><a href="../cabo-solar/">Câble solaire</a><a href="../fusivel-string-solar/">Fusible de chaîne</a><a href="../geracao-solar-economia/">Production et rentabilité</a><a href="../potencia-inversor-solar/">Onduleur et surdimensionnement</a><a href="../bateria-solar/">Batterie solaire</a><a href="../inclinacao-painel-solar/">Inclinaison solaire</a><a href="../sombreamento-solar/">Ombrage solaire</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guides et manuel">
+    <span class="nav-group-label">Guides et manuel</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guide multimètre</a><a href="../guia-alicate-amperimetro/">Guide pince ampèremétrique</a><a href="../guia-ferramentas/">Guide outillage</a><a href="../manual-de-campo/">Manuel de terrain</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Langue"><a href="../../consumo-energia/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/consumo-energia/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/consumo-energia/" hreflang="es" lang="es">🇪🇸 ES</a><a href="./" hreflang="fr" lang="fr" aria-current="true">🇫🇷 FR</a><a href="../../de/consumo-energia/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/consumo-energia/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/consumo-energia/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/consumo-energia/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/consumo-energia/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Calculateur de consommation d’énergie et de coût</h1>
+    <p class="lead">Saisissez la puissance de l’appareil, le temps d’utilisation et le tarif d’électricité pour estimer la consommation et le coût mensuel.</p>
+    <section class="calc" aria-label="Calculateur">
+      <div class="fields">
+        <div><label for="ce-potencia">Puissance <span class="unit">(W)</span></label><input id="ce-potencia" type="number" inputmode="decimal" step="any" value="1500"></div>
+        <div><label for="ce-horas">Heures d’utilisation par jour <span class="unit">(h/jour)</span></label><input id="ce-horas" type="number" inputmode="decimal" step="any" value="8"></div>
+        <div><label for="ce-dias">Jours d’utilisation par mois <span class="unit">(jours)</span></label><input id="ce-dias" type="number" inputmode="decimal" step="any" value="22"></div>
+        <div><label for="ce-tarifa">Tarif d’électricité <span class="unit">($/kWh)</span></label><input id="ce-tarifa" type="number" inputmode="decimal" step="any" value="0.95"></div>
+      <p class="result" id="ce-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Comment ça marche</h2>
+    <p class="formula">Consommation (kWh) = puissance (W) ÷ 1000 × heures d’utilisation · Coût = consommation (kWh) × tarif ($/kWh)</p>
+    <h2>Exemple</h2>
+    <p>Un appareil de 1500 W fonctionnant 8 h par jour, 22 jours par mois, consomme 264 kWh/mois. À un tarif de $0.95/kWh, le coût estimé est de $250.80/mois, hors taxes et surcharges.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Produits associés</h2>
+      <p class="affiliate-disclosure">Liens d’affiliation : je peux percevoir une commission sur les achats éligibles, sans coût supplémentaire pour vous.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<path d="M48 8 v12 M72 8 v12" stroke="#5b6b7c" stroke-width="6" stroke-linecap="round"/>
+<rect x="34" y="20" width="52" height="58" rx="10" fill="#ffffff" stroke="#b9c8d8" stroke-width="3"/>
+<rect x="43" y="29" width="34" height="17" rx="3" fill="#0b3b5e"/>
+<path d="M48 41 l5-8 3 6 5-8 3 6 5-8" fill="none" stroke="#3fd0b6" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="52" cy="62" r="4" fill="#33475c"/><circle cx="68" cy="62" r="4" fill="#33475c"/>
+<path d="M96 30 L86 48 h7 L84 66 L102 44 h-8 L100 30 Z" fill="#ffd166"/></svg></div>
+          <h3>Compteur de consommation électrique à brancher</h3>
+          <p>Pour mesurer la puissance et la consommation d’un appareil et les comparer à l’estimation du calculateur.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=prise+compteur+consommation+%C3%A9lectrique&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<path d="M48 10 v12 M72 10 v12" stroke="#5b6b7c" stroke-width="6" stroke-linecap="round"/>
+<rect x="32" y="22" width="56" height="56" rx="14" fill="#007f6e"/>
+<circle cx="50" cy="52" r="4.5" fill="#ffffff"/><circle cx="70" cy="52" r="4.5" fill="#ffffff"/>
+<path d="M48 38 a17 17 0 0 1 24 0 M53 43 a10 10 0 0 1 14 0" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="60" cy="68" r="3.5" fill="#ffd166"/></svg></div>
+          <h3>Prise connectée avec mesure de consommation</h3>
+          <p>Pour suivre la consommation et automatiser les horaires ; vérifiez la puissance maximale supportée.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=prise+connect%C3%A9e+mesure+consommation&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guide pratique">
+      <h2>Quand l’utiliser</h2>
+      <p>Utilisez-le pour estimer le coût de fonctionnement d’une douche, d’une climatisation, d’un moteur, d’une pompe, d’un éclairage, d’un chauffage ou de tout appareil avant de le remplacer ou de modifier sa durée de fonctionnement. Il aide aussi à vérifier si une consommation mensuelle élevée peut venir d’une charge précise.</p>
+      <h2>Comment interpréter le résultat</h2>
+      <ul class="check-list"><li>La consommation quotidienne montre l’effet du temps de fonctionnement ; la consommation mensuelle multiplie cet usage par le nombre de jours saisi.</li><li>Le coût est une estimation fondée sur le tarif saisi. La facture réelle peut inclure taxes, surcharges, redevances d’éclairage public, frais de puissance et autres postes selon le contrat.</li><li>Si l’appareil s’allume et s’éteint par thermostat ou régulation, la puissance de la plaque signalétique ne représente pas la consommation moyenne sur toute la période. Dans ce cas, saisissez une puissance moyenne ou réduisez les heures équivalentes.</li><li>La puissance en watts n’est pas la consommation : la consommation en kWh dépend de la durée pendant laquelle cette puissance est maintenue.</li></ul>
+      <h2>Erreurs fréquentes</h2>
+      <ul class="check-list errors"><li>Utiliser la puissance maximale de la plaque comme si l’appareil fonctionnait toujours à pleine charge.</li><li>Oublier la consommation en veille des alimentations, commandes et appareils qui restent sous tension.</li><li>Comparer directement le résultat à la facture sans tenir compte des taxes, surcharges et autres frais.</li><li>Saisir le tarif en cents alors que le champ demande des dollars par kWh.</li><li>Compter 30 jours pour une charge utilisée uniquement en semaine.</li></ul>
+      <h2>Questions fréquentes</h2>
+      <div class="faq"><details><summary>Comment calculer la consommation d’un appareil en kWh ?</summary><p>Divisez la puissance en watts par 1000 pour obtenir des kW et multipliez par les heures d’utilisation. Par exemple, 1500 W pendant 8 heures équivalent à 12 kWh.</p></details><details><summary>Quel tarif dois-je saisir ?</summary><p>Utilisez la valeur en $/kWh de votre facture ou contrat. Pour une estimation plus proche du total, certains divisent le montant variable de la facture par les kWh consommés, mais cela mélange taxes et autres postes.</p></details><details><summary>Pourquoi le résultat peut-il différer de la facture d’électricité ?</summary><p>Parce que la facture peut inclure taxes, surcharges, redevances d’éclairage public, frais de puissance et d’autres charges. De plus, beaucoup d’appareils font varier leur puissance en fonctionnement.</p></details><details><summary>Les climatiseurs et réfrigérateurs consomment-ils toujours leur puissance de plaque ?</summary><p>Pas nécessairement. Le compresseur et les commandes peuvent moduler ou s’arrêter, donc la puissance moyenne sur la journée peut être inférieure au maximum indiqué.</p></details></div>
+      <h2>Calculateurs associés</h2>
+      <ul class="related-links"><li><a href="../corrente-potencia/">Calculer le courant à partir de la puissance</a></li><li><a href="../queda-de-tensao/">Vérifier la chute de tension et la section du câble</a></li><li><a href="../awg-mm2/">Convertir AWG en mm²</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Avis de vérification technique :</strong> ce calculateur est un outil d’aide fondé sur des formules simplifiées. Vérifiez les données saisies et les conditions réelles de l’installation, et respectez les codes et normes locaux applicables avant toute intervention. En cas de doute, consultez un professionnel qualifié.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Liens institutionnels">
+      <a href="../../sobre.html">À propos</a>
+      <a href="../../privacidade.html">Confidentialité</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — outils de calcul à usage technique. Vérifiez toujours les résultats avant de les appliquer sur le terrain.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

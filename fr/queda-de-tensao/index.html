@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de chute de tension : section de câble en mm² | jediel.com</title>
+<meta name="description" content="Calculez la chute de tension en volts et en %, la tension à la charge et la section minimale de câble en mm² pour circuits monophasés, biphasés, en courant continu et triphasés.">
+<link rel="canonical" href="https://www.jediel.com/fr/queda-de-tensao/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/queda-de-tensao/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/queda-de-tensao/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/queda-de-tensao/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/queda-de-tensao/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/queda-de-tensao/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/queda-de-tensao/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/queda-de-tensao/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/queda-de-tensao/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/queda-de-tensao/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/queda-de-tensao/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calculateur de chute de tension : section de câble en mm² | jediel.com">
+<meta property="og:description" content="Calculez la chute de tension en volts et en %, la tension à la charge et la section minimale de câble en mm² pour circuits monophasés, biphasés, en courant continu et triphasés.">
+<meta property="og:url" content="https://www.jediel.com/fr/queda-de-tensao/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculateur de chute de tension : section de câble en mm² | jediel.com">
+<meta name="twitter:description" content="Calculez la chute de tension en volts et en %, la tension à la charge et la section minimale de câble en mm² pour circuits monophasés, biphasés, en courant continu et triphasés.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculateur de chute de tension et de section de câble",
+      "url": "https://www.jediel.com/fr/queda-de-tensao/",
+      "description": "Calculez la chute de tension en volts et en %, la tension à la charge et la section minimale de câble en mm² pour circuits monophasés, biphasés, en courant continu et triphasés.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "fr",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "La distance est-elle en aller simple ou aller-retour ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Saisissez uniquement la distance en aller simple, du tableau ou de la source à la charge. Dans le calcul monophasé, biphasé ou en courant continu, le facteur 2 représente déjà les conducteurs aller et retour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "La limite de 4 % s’applique-t-elle à tout circuit ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sur cette page, 4 % est la référence utilisée pour indiquer la section minimale. La limite applicable dépend du type de circuit, de la conception et des codes et normes locaux en vigueur ; vérifiez avant l’installation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Augmenter la section du câble réduit-il la chute de tension ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. À tension, courant, distance et matériau inchangés, la chute est inversement proportionnelle à la section : une section plus grande a une résistance par mètre plus faible."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi l’aluminium exige-t-il généralement une section plus grande que le cuivre ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Parce que sa résistivité est plus élevée. Pour la même chute, un conducteur en aluminium nécessite une section plus grande, ainsi que des bornes et accessoires compatibles."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-queda">
+<a class="skip-link" href="#conteudo">Aller au contenu</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calculateurs techniques gratuits pour l’électricité, l’électronique et l’automatisation industrielle.</p>
+    <nav class="site-nav" aria-label="Navigation principale">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Accueil</a><span class="nav-hint">Choisissez par type de travail</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Électricité">
+    <span class="nav-group-label">Électricité</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/" aria-current="page">Chute de tension</a><a href="../consumo-energia/">Consommation d’énergie</a><a href="../corrente-potencia/">Courant × puissance</a><a href="../lei-de-ohm/">Loi d’Ohm</a><a href="../corrente-motor/">Courant moteur</a><a href="../correcao-fator-potencia/">Facteur de puissance</a><a href="../autonomia-bateria/">Autonomie batterie</a><a href="../bitola-cabo-disjuntor/">Câble et disjoncteur</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Électronique et capteurs">
+    <span class="nav-group-label">Électronique et capteurs</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermocouple</a><a href="../divisor-tensao-led/">Diviseur et LED</a><a href="../codigo-resistor/">Code des résistances</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisation et automate">
+    <span class="nav-group-label">Automatisation et automate</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Mise à l’échelle 4–20 mA</a><a href="../escala-sensores-clp/">Capteurs et automate</a><a href="../conversor-modbus/">Convertisseur Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Énergie solaire">
+    <span class="nav-group-label">Énergie solaire</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionnement solaire</a><a href="../paineis-serie-paralelo/">Panneaux série/parallèle</a><a href="../faixa-mppt-inversor/">Plage MPPT</a><a href="../cabo-solar/">Câble solaire</a><a href="../fusivel-string-solar/">Fusible de chaîne</a><a href="../geracao-solar-economia/">Production et rentabilité</a><a href="../potencia-inversor-solar/">Onduleur et surdimensionnement</a><a href="../bateria-solar/">Batterie solaire</a><a href="../inclinacao-painel-solar/">Inclinaison solaire</a><a href="../sombreamento-solar/">Ombrage solaire</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guides et manuel">
+    <span class="nav-group-label">Guides et manuel</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guide multimètre</a><a href="../guia-alicate-amperimetro/">Guide pince ampèremétrique</a><a href="../guia-ferramentas/">Guide outillage</a><a href="../manual-de-campo/">Manuel de terrain</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Langue"><a href="../../queda-de-tensao/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/queda-de-tensao/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/queda-de-tensao/" hreflang="es" lang="es">🇪🇸 ES</a><a href="./" hreflang="fr" lang="fr" aria-current="true">🇫🇷 FR</a><a href="../../de/queda-de-tensao/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/queda-de-tensao/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/queda-de-tensao/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/queda-de-tensao/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/queda-de-tensao/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Calculateur de chute de tension et de section de câble</h1>
+    <p class="lead">Saisissez la tension, le courant, la distance (aller simple uniquement) et la section du câble pour voir la chute de tension et la section minimale recommandée selon le critère de 4 %.</p>
+    <section class="calc" aria-label="Calculateur">
+      <div class="fields">
+        <div><label for="qt-tensao">Tension du circuit <span class="unit">(V)</span></label><input id="qt-tensao" type="number" inputmode="decimal" step="any" value="220"></div>
+        <div><label for="qt-corrente">Courant de la charge <span class="unit">(A)</span></label><input id="qt-corrente" type="number" inputmode="decimal" step="any" value="20"></div>
+        <div><label for="qt-distancia">Distance, aller simple <span class="unit">(m)</span></label><input id="qt-distancia" type="number" inputmode="decimal" step="any" value="30"></div>
+        <div><label for="qt-secao">Section du câble <span class="unit">(mm²)</span></label><input id="qt-secao" type="number" inputmode="decimal" step="any" value="6"></div>
+        <div><label for="qt-material">Matériau du conducteur</label><select id="qt-material"><option value="cobre">Cuivre</option><option value="aluminio">Aluminium</option></select></div>
+        <div><label for="qt-sistema">Système</label><select id="qt-sistema"><option value="mono">Monophasé / biphasé / courant continu</option><option value="tri">Triphasé</option></select></div>
+      <p class="result" id="qt-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Comment ça marche</h2>
+    <p class="formula">ΔV = k × ρ × L × I ÷ S · k = 2 (monophasé/biphasé/CC) ou √3 (triphasé) · ρ cuivre ≈ 0.0206 Ω·mm²/m et aluminium ≈ 0.0339 Ω·mm²/m à ~70 °C</p>
+    <h2>Exemple</h2>
+    <p>À 220 V, 20 A, 30 m de distance et câble en cuivre de 6 mm², la chute est d’environ 4.12 V (1.87 %), dans la limite de 4 % utilisée comme référence pour les circuits terminaux. La section doit aussi satisfaire le courant admissible et la protection du circuit.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Produits associés</h2>
+      <p class="affiliate-disclosure">Liens d’affiliation : je peux percevoir une commission sur les achats éligibles, sans coût supplémentaire pour vous.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<circle cx="42" cy="46" r="27" fill="none" stroke="#075fb8" stroke-width="10"/>
+<circle cx="42" cy="46" r="14" fill="none" stroke="#f4842c" stroke-width="8"/>
+<path d="M64 62 Q88 70 96 52" fill="none" stroke="#075fb8" stroke-width="9" stroke-linecap="round"/>
+<path d="M96 52 l10-8 M97 55 l12-3 M95 49 l8-11" stroke="#e8a33d" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+          <h3>Câble électrique souple 6 mm²</h3>
+          <p>Pour les circuits où le calcul indique cette section ; vérifiez le matériau, l’isolation, la longueur et le courant admissible avant l’achat.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=c%C3%A2ble+%C3%A9lectrique+souple+6mm2&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<path d="M60 10 a26 26 0 1 0 20 42" fill="none" stroke="#f4842c" stroke-width="11" stroke-linecap="round"/>
+<rect x="42" y="48" width="36" height="36" rx="8" fill="#075fb8"/>
+<rect x="49" y="55" width="22" height="12" rx="2" fill="#dff2ff"/>
+<circle cx="60" cy="76" r="5" fill="#ffd166"/>
+<path d="M60 22 v22" stroke="#e63946" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Pince ampèremétrique True RMS</h3>
+          <p>Pour mesurer le courant réel de la charge et vérifier la valeur utilisée dans le calcul de dimensionnement.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=pince+amp%C3%A8rem%C3%A9trique+True+RMS&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guide pratique">
+      <h2>Quand l’utiliser</h2>
+      <p>Utilisez ce calculateur pour dimensionner ou vérifier un circuit long, alimenter un moteur, une pompe, un éclairage ou une charge éloignée du tableau, et pour rechercher une tension faible en bout de câble. Il aide à comparer les sections normalisées avant l’achat et à distinguer un problème de section d’autres causes, comme une connexion desserrée ou une tension déjà faible à la source.</p>
+      <h2>Comment interpréter le résultat</h2>
+      <ul class="check-list"><li>La chute en volts montre ce qui est perdu sur le parcours ; le pourcentage compare cette perte à la tension du circuit.</li><li>La tension à la charge est la tension de la source moins la chute calculée. Mesurez aussi à la source : si elle est déjà faible, un câble plus gros ne corrigera pas l’alimentation.</li><li>La section minimale affichée ne satisfait que le critère de chute de tension adopté sur cette page. La section finale doit aussi respecter le courant admissible, la protection, la température, le mode de pose et les conditions réelles du circuit.</li><li>Au démarrage du moteur, le courant transitoire peut produire une chute plus importante que celle calculée avec le courant nominal.</li></ul>
+      <h2>Erreurs fréquentes</h2>
+      <ul class="check-list errors"><li>Saisir la distance aller-retour : ici la distance est en aller simple uniquement, car le facteur de la formule tient déjà compte du conducteur de retour en monophasé, biphasé ou courant continu.</li><li>Utiliser le courant du disjoncteur au lieu du courant réel ou de calcul de la charge.</li><li>Confondre la tension phase-neutre avec la tension entre phases dans un système triphasé.</li><li>Choisir le câble uniquement selon la chute de tension et oublier le courant admissible, la protection, l’échauffement et la chute aux connexions.</li><li>Appliquer le résultat à un câble en aluminium sans vérifier les bornes et la compatibilité des matériaux.</li></ul>
+      <h2>Questions fréquentes</h2>
+      <div class="faq"><details><summary>La distance est-elle en aller simple ou aller-retour ?</summary><p>Saisissez uniquement la distance en aller simple, du tableau ou de la source à la charge. Dans le calcul monophasé, biphasé ou en courant continu, le facteur 2 représente déjà les conducteurs aller et retour.</p></details><details><summary>La limite de 4 % s’applique-t-elle à tout circuit ?</summary><p>Sur cette page, 4 % est la référence utilisée pour indiquer la section minimale. La limite applicable dépend du type de circuit, de la conception et des codes et normes locaux en vigueur ; vérifiez avant l’installation.</p></details><details><summary>Augmenter la section du câble réduit-il la chute de tension ?</summary><p>Oui. À tension, courant, distance et matériau inchangés, la chute est inversement proportionnelle à la section : une section plus grande a une résistance par mètre plus faible.</p></details><details><summary>Pourquoi l’aluminium exige-t-il généralement une section plus grande que le cuivre ?</summary><p>Parce que sa résistivité est plus élevée. Pour la même chute, un conducteur en aluminium nécessite une section plus grande, ainsi que des bornes et accessoires compatibles.</p></details></div>
+      <h2>Calculateurs associés</h2>
+      <ul class="related-links"><li><a href="../corrente-potencia/">Calculer le courant à partir de la puissance</a></li><li><a href="../awg-mm2/">Convertir le calibre AWG en mm²</a></li><li><a href="../consumo-energia/">Estimer la consommation d’énergie et le coût</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Avis de vérification technique :</strong> ce calculateur est un outil d’aide fondé sur des formules simplifiées. Vérifiez les données saisies et les conditions réelles de l’installation, et respectez les codes et normes locaux applicables avant toute intervention. En cas de doute, consultez un professionnel qualifié.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Liens institutionnels">
+      <a href="../../sobre.html">À propos</a>
+      <a href="../../privacidade.html">Confidentialité</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — outils de calcul à usage technique. Vérifiez toujours les résultats avant de les appliquer sur le terrain.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

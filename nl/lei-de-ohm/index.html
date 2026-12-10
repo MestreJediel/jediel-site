@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator wet van Ohm en vermogen: V, I, R en W | jediel.com</title>
+<meta name="description" content="Bereken spanning, stroom, weerstand en vermogen met de wet van Ohm uit twee bekende waarden.">
+<link rel="canonical" href="https://www.jediel.com/nl/lei-de-ohm/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/lei-de-ohm/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/lei-de-ohm/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/lei-de-ohm/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/lei-de-ohm/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/lei-de-ohm/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/lei-de-ohm/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/lei-de-ohm/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/lei-de-ohm/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/lei-de-ohm/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/lei-de-ohm/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#d97706">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calculator wet van Ohm en vermogen: V, I, R en W | jediel.com">
+<meta property="og:description" content="Bereken spanning, stroom, weerstand en vermogen met de wet van Ohm uit twee bekende waarden.">
+<meta property="og:url" content="https://www.jediel.com/nl/lei-de-ohm/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculator wet van Ohm en vermogen: V, I, R en W | jediel.com">
+<meta name="twitter:description" content="Bereken spanning, stroom, weerstand en vermogen met de wet van Ohm uit twee bekende waarden.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculator wet van Ohm en vermogen",
+      "url": "https://www.jediel.com/nl/lei-de-ohm/",
+      "description": "Bereken spanning, stroom, weerstand en vermogen met de wet van Ohm uit twee bekende waarden.",
+      "inLanguage": "nl",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wat is de formule van de wet van Ohm?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "V = R × I, dus I = V/R en R = V/I."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hoe bereken ik vermogen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "P = V × I, ook P = R × I² en P = V²/R."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Werkt het voor AC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Voor resistieve belastingen met RMS-waarden. Houd bij spoelen of condensatoren rekening met impedantie en arbeidsfactor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welke weerstandsmarge moet ik gebruiken?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kies in de praktijk een nominaal vermogen van minstens tweemaal het gedissipeerde vermogen, afhankelijk van temperatuur en luchtstroom."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-ohm">
+<a class="skip-link" href="#conteudo">Naar de inhoud</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Gratis technische calculators voor elektriciteit, elektronica en industriële automatisering.</p>
+    <nav class="site-nav" aria-label="Hoofdnavigatie">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Startpagina</a><span class="nav-hint">Kies op soort werk</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektrotechniek">
+    <span class="nav-group-label">Elektrotechniek</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spanningsval</a><a href="../consumo-energia/">Energieverbruik</a><a href="../corrente-potencia/">Stroom × vermogen</a><a href="../lei-de-ohm/" aria-current="page">Wet van Ohm</a><a href="../corrente-motor/">Motorstroom</a><a href="../correcao-fator-potencia/">Arbeidsfactor</a><a href="../autonomia-bateria/">Batterij-autonomie</a><a href="../bitola-cabo-disjuntor/">Kabel en automaat</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronica en sensoren">
+    <span class="nav-group-label">Elektronica en sensoren</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermokoppel</a><a href="../divisor-tensao-led/">Spanningsdeler en led</a><a href="../codigo-resistor/">Weerstandscode</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisering en PLC">
+    <span class="nav-group-label">Automatisering en PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">4–20 mA-schaling</a><a href="../escala-sensores-clp/">Sensoren en PLC</a><a href="../conversor-modbus/">Modbus-omzetter</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Zonne-energie">
+    <span class="nav-group-label">Zonne-energie</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">PV-dimensionering</a><a href="../paineis-serie-paralelo/">Panelen in serie/parallel</a><a href="../faixa-mppt-inversor/">MPPT-bereik</a><a href="../cabo-solar/">PV-kabel</a><a href="../fusivel-string-solar/">Stringzekering</a><a href="../geracao-solar-economia/">Opbrengst en terugverdientijd</a><a href="../potencia-inversor-solar/">Omvormer en overdimensionering</a><a href="../bateria-solar/">PV-batterij</a><a href="../inclinacao-painel-solar/">Hellingshoek PV</a><a href="../sombreamento-solar/">Beschaduwing PV</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Gidsen en handboek">
+    <span class="nav-group-label">Gidsen en handboek</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Multimetergids</a><a href="../guia-alicate-amperimetro/">Stroomtangengids</a><a href="../guia-ferramentas/">Gereedschapsgids</a><a href="../manual-de-campo/">Praktijkhandboek</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Taal"><a href="../../lei-de-ohm/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/lei-de-ohm/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/lei-de-ohm/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/lei-de-ohm/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/lei-de-ohm/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/lei-de-ohm/" hreflang="it" lang="it">🇮🇹 IT</a><a href="./" hreflang="nl" lang="nl" aria-current="true">🇳🇱 NL</a><a href="../../pl/lei-de-ohm/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/lei-de-ohm/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Calculator wet van Ohm en vermogen</h1>
+    <p class="lead">Voer twee bekende waarden in en krijg spanning, stroom, weerstand en vermogen.</p>
+    <section class="calc" aria-label="Calculator">
+      <div class="fields">
+        <div><label for="ohm-modo">Bekende waarden</label><select id="ohm-modo"><option value="vr" selected>Spanning + weerstand</option><option value="vi">Spanning + stroom</option><option value="ir">Stroom + weerstand</option><option value="vp">Spanning + vermogen</option><option value="ip">Stroom + vermogen</option><option value="rp">Weerstand + vermogen</option></select></div>
+        <div><label for="ohm-a">Eerste waarde</label><input id="ohm-a" type="number" inputmode="decimal" step="any" value="12"></div>
+        <div><label for="ohm-b">Tweede waarde</label><input id="ohm-b" type="number" inputmode="decimal" step="any" value="6"></div>
+      <p class="result" id="ohm-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Hoe het werkt</h2>
+    <p class="formula">V = R × I · P = V × I = R × I² = V² / R</p>
+    <h2>Voorbeeld</h2>
+    <p>Met 12 V over een weerstand van 6 Ω is de stroom 2 A en het gedissipeerde vermogen 24 W.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Gerelateerde producten</h2>
+      <p class="affiliate-disclosure">Affiliatelinks: ik kan een commissie verdienen op in aanmerking komende aankopen, zonder extra kosten voor jou.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="38" y="8" width="44" height="74" rx="9" fill="#d97706"/><rect x="46" y="16" width="28" height="18" rx="3" fill="#fff"/><circle cx="60" cy="56" r="13" fill="#fff"/><path d="M60 56 L68 47" stroke="#d97706" stroke-width="4" stroke-linecap="round"/></svg></div>
+          <h3>Digitale multimeter True RMS</h3>
+          <p>Om spanning, stroom en weerstand betrouwbaar te meten op de werkbank en in het veld.</p>
+          <a class="affiliate-button" href="https://www.amazon.nl/s?k=digitale+multimeter+true+RMS&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Bekijk opties op Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="16" y="24" width="88" height="48" rx="8" fill="#d97706"/><rect x="24" y="34" width="34" height="18" rx="3" fill="#fff"/><circle cx="76" cy="43" r="8" fill="#ffd166"/><circle cx="94" cy="43" r="8" fill="#33475c"/><path d="M24 64 h56" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div>
+          <h3>Instelbare laboratoriumvoeding</h3>
+          <p>Om circuits te voeden en stroom en vermogen bij een geregelde spanning te controleren.</p>
+          <a class="affiliate-button" href="https://www.amazon.nl/s?k=instelbare+laboratoriumvoeding&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Bekijk opties op Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktijkgids">
+      <h2>Wanneer te gebruiken</h2>
+      <p>Gebruik dit om een weerstand te dimensioneren, een DC-belasting te controleren, de voedingsstroom te schatten of het nominale vermogen van een component te verifiëren.</p>
+      <h2>Het resultaat interpreteren</h2>
+      <ul class="check-list"><li>Resultaten gelden voor een resistieve belasting of DC-equivalente waarden.</li><li>Het berekende vermogen wordt in het element gedissipeerd of verbruikt; kies onderdelen met marge.</li><li>De weerstand van lampen, motoren en halfgeleiders verandert met temperatuur en werkpunt.</li><li>Gebruik voor AC met reactantie impedantie en arbeidsfactor, niet alleen weerstand.</li></ul>
+      <h2>Veelgemaakte fouten</h2>
+      <ul class="check-list errors"><li>De voedingsspanning gebruiken zonder kabel- en contactspanningsval.</li><li>Een weerstand op waarde kiezen en het maximale vermogen vergeten.</li><li>Piek- en RMS-waarden bij AC door elkaar halen.</li><li>Weerstand meten op een circuit onder spanning.</li></ul>
+      <h2>Veelgestelde vragen</h2>
+      <div class="faq"><details><summary>Wat is de formule van de wet van Ohm?</summary><p>V = R × I, dus I = V/R en R = V/I.</p></details><details><summary>Hoe bereken ik vermogen?</summary><p>P = V × I, ook P = R × I² en P = V²/R.</p></details><details><summary>Werkt het voor AC?</summary><p>Voor resistieve belastingen met RMS-waarden. Houd bij spoelen of condensatoren rekening met impedantie en arbeidsfactor.</p></details><details><summary>Welke weerstandsmarge moet ik gebruiken?</summary><p>Kies in de praktijk een nominaal vermogen van minstens tweemaal het gedissipeerde vermogen, afhankelijk van temperatuur en luchtstroom.</p></details></div>
+      <h2>Gerelateerde calculators</h2>
+      <ul class="related-links"><li><a href="../divisor-tensao-led/">Spanningsdeler en led</a></li><li><a href="../codigo-resistor/">Kleurcode van weerstanden</a></li><li><a href="../corrente-potencia/">Stroom × vermogen</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Technische controlewaarschuwing:</strong> deze calculator is een hulpmiddel en gebruikt vereenvoudigde formules. Controleer de ingevoerde gegevens en de werkelijke installatieomstandigheden en volg de toepasselijke lokale voorschriften en normen voordat je werkzaamheden uitvoert. Raadpleeg bij twijfel een gekwalificeerde vakpersoon.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionele links">
+      <a href="../../sobre.html">Over</a>
+      <a href="../../privacidade.html">Privacy</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — rekentools voor technisch gebruik. Controleer de resultaten altijd voordat je ze in de praktijk toepast.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar-Stringsicherung: Strom und Schutz | jediel.com</title>
+<meta name="description" content="Schätzen Sie die gPV-Sicherung pro String, den Auslegungsstrom und den Rückstrom aus anderen parallelen Strings.">
+<link rel="canonical" href="https://www.jediel.com/de/fusivel-string-solar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/fusivel-string-solar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/fusivel-string-solar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/fusivel-string-solar/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/fusivel-string-solar/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/fusivel-string-solar/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/fusivel-string-solar/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/fusivel-string-solar/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/fusivel-string-solar/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/fusivel-string-solar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/fusivel-string-solar/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#7c3aed">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Solar-Stringsicherung: Strom und Schutz | jediel.com">
+<meta property="og:description" content="Schätzen Sie die gPV-Sicherung pro String, den Auslegungsstrom und den Rückstrom aus anderen parallelen Strings.">
+<meta property="og:url" content="https://www.jediel.com/de/fusivel-string-solar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solar-Stringsicherung: Strom und Schutz | jediel.com">
+<meta name="twitter:description" content="Schätzen Sie die gPV-Sicherung pro String, den Auslegungsstrom und den Rückstrom aus anderen parallelen Strings.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Solar-Stringsicherung",
+      "url": "https://www.jediel.com/de/fusivel-string-solar/",
+      "description": "Schätzen Sie die gPV-Sicherung pro String, den Auslegungsstrom und den Rückstrom aus anderen parallelen Strings.",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wann ist eine Sicherung pro String nötig?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wenn der Rückstrom aus anderen Strings die Modul-/Kabelgrenze überschreiten kann."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Warum 1.56 × Isc?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Übliche Praxis: 1.25 × 1.25 für Einstrahlung und Dauerbetrieb."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich einen DC-Leitungsschutzschalter verwenden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nur ein für PV geeignetes Modell mit passender Spannung und Charakteristik."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist mit zwei Strings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oft erfordert der Rückstrom keine Sicherung, aber prüfen Sie Modul, Kabel und Norm."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-fusivel-string-solar">
+<a class="skip-link" href="#conteudo">Zum Inhalt springen</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Kostenlose technische Rechner für Elektrik, Elektronik und Industrieautomatisierung.</p>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Start</a><span class="nav-hint">Nach Arbeitsart auswählen</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektrik">
+    <span class="nav-group-label">Elektrik</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spannungsfall</a><a href="../consumo-energia/">Energieverbrauch</a><a href="../corrente-potencia/">Strom × Leistung</a><a href="../lei-de-ohm/">Ohmsches Gesetz</a><a href="../corrente-motor/">Motorstrom</a><a href="../correcao-fator-potencia/">Leistungsfaktor</a><a href="../autonomia-bateria/">Batterielaufzeit</a><a href="../bitola-cabo-disjuntor/">Kabel &amp; Leitungsschutzschalter</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronik &amp; Sensoren">
+    <span class="nav-group-label">Elektronik &amp; Sensoren</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermoelement</a><a href="../divisor-tensao-led/">Teiler &amp; LED</a><a href="../codigo-resistor/">Widerstandscode</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisierung &amp; SPS">
+    <span class="nav-group-label">Automatisierung &amp; SPS</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Skalierung 4–20 mA</a><a href="../escala-sensores-clp/">Sensoren &amp; SPS</a><a href="../conversor-modbus/">Modbus-Umrechner</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solarenergie">
+    <span class="nav-group-label">Solarenergie</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solarauslegung</a><a href="../paineis-serie-paralelo/">Module in Reihe/parallel</a><a href="../faixa-mppt-inversor/">MPPT-Bereich</a><a href="../cabo-solar/">Solarkabel</a><a href="../fusivel-string-solar/" aria-current="page">Stringsicherung</a><a href="../geracao-solar-economia/">Erzeugung &amp; Amortisation</a><a href="../potencia-inversor-solar/">Wechselrichter &amp; Überdimensionierung</a><a href="../bateria-solar/">Solarbatterie</a><a href="../inclinacao-painel-solar/">Solarneigung</a><a href="../sombreamento-solar/">Solar-Verschattung</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Ratgeber &amp; Handbuch">
+    <span class="nav-group-label">Ratgeber &amp; Handbuch</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Ratgeber Multimeter</a><a href="../guia-alicate-amperimetro/">Ratgeber Stromzange</a><a href="../guia-ferramentas/">Ratgeber Werkzeuge</a><a href="../manual-de-campo/">Praxishandbuch</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Sprache"><a href="../../fusivel-string-solar/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/fusivel-string-solar/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/fusivel-string-solar/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/fusivel-string-solar/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="./" hreflang="de" lang="de" aria-current="true">🇩🇪 DE</a><a href="../../it/fusivel-string-solar/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/fusivel-string-solar/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/fusivel-string-solar/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/fusivel-string-solar/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Solar-Stringsicherung</h1>
+    <p class="lead">Prüfen Sie, wann parallele Strings Strom in einen fehlerhaften String zurückspeisen können.</p>
+    <section class="calc" aria-label="Rechner">
+      <div class="fields">
+                <div><label for="fs-isc">Modul-/String-Isc <span class="unit">(A)</span></label><input id="fs-isc" type="number" inputmode="decimal" step="any" value="14"></div>
+        <div><label for="fs-paralelo">Parallele Strings</label><input id="fs-paralelo" type="number" inputmode="decimal" step="any" value="3"></div>
+        <div><label for="fs-maximo">Maximale Modulsicherung <span class="unit">(A)</span></label><input id="fs-maximo" type="number" inputmode="decimal" step="any" value="25"></div>
+        <div><label for="fs-fator">Auslegungsfaktor <span class="unit">(×)</span></label><input id="fs-fator" type="number" inputmode="decimal" step="any" value="1.56"></div>
+      <p class="result" id="fs-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>So funktioniert es</h2>
+    <p class="formula">Auslegungsstrom = 1.56 × Isc · Rückstrom = (Strings − 1) × 1.25 × Isc</p>
+    <h2>Beispiel</h2>
+    <p>Isc 14 A, 3 Strings und maximale Modulsicherung 25 A: 21.8 A Auslegung, empfohlene Sicherung 25 A und geschätzter Rückstrom 35 A.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Verwandte Produkte</h2>
+      <p class="affiliate-disclosure">Affiliate-Links: Ich kann für qualifizierte Käufe eine Provision erhalten, ohne zusätzliche Kosten für Sie.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="30" y="28" width="60" height="34" rx="7" fill="#7c3aed"/><path d="M12 45 h18 M90 45 h18 M42 45 q6-12 12 0 t12 0 t12 0" fill="none" stroke="#33475c" stroke-width="5" stroke-linecap="round"/><path d="M60 18 l-6 12 h12 z" fill="#ffd166"/></svg></div>
+          <h3>Solar-gPV-Sicherung</h3>
+          <p>Verwenden Sie eine PV-Sicherung, ausgelegt für die DC-Spannung des Generators.</p>
+          <a class="affiliate-button" href="https://www.amazon.de/s?k=Solar+gPV+Sicherung&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Optionen auf Amazon ansehen <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="30" y="28" width="60" height="34" rx="7" fill="#7c3aed"/><path d="M12 45 h18 M90 45 h18 M42 45 q6-12 12 0 t12 0 t12 0" fill="none" stroke="#33475c" stroke-width="5" stroke-linecap="round"/><path d="M60 18 l-6 12 h12 z" fill="#ffd166"/></svg></div>
+          <h3>Solar-Anschlusskasten (Combiner Box)</h3>
+          <p>Prüfen Sie Schutz, Überspannungsschutz und maximale Spannung.</p>
+          <a class="affiliate-button" href="https://www.amazon.de/s?k=Solar+Anschlusskasten+Combiner+Box&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Optionen auf Amazon ansehen <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktischer Ratgeber">
+      <h2>Wann verwenden</h2>
+      <p>Verwenden Sie es in Generatoren mit parallelen Strings, Anschlusskästen und zusammengeführten Wechselrichter-Eingängen.</p>
+      <h2>So interpretieren Sie das Ergebnis</h2>
+      <ul class="check-list"><li>Die empfohlene Sicherung ist der nächste übliche Wert über dem Auslegungsstrom, ohne das Modulmaximum zu überschreiten.</li><li>Ein Rückstrom oberhalb der maximalen Modulsicherung zeigt, dass ein Stringschutz nötig ist.</li><li>Faktor 1.56 verbindet in üblicher Praxis 1.25 Einstrahlung und 1.25 Dauerbetrieb.</li><li>Spannung von Sicherung und Halter muss über der maximalen Generator-Spannung liegen.</li></ul>
+      <h2>Häufige Fehler</h2>
+      <ul class="check-list errors"><li>Eine gewöhnliche AC-Sicherung in einem PV-DC-Stromkreis verwenden.</li><li>Die maximale Modulsicherung überschreiten.</li><li>Rückstrom bei drei oder mehr Strings ignorieren.</li><li>Nur das Kabel schützen und die Modulgrenze vergessen.</li></ul>
+      <h2>Häufige Fragen</h2>
+      <div class="faq"><details><summary>Wann ist eine Sicherung pro String nötig?</summary><p>Wenn der Rückstrom aus anderen Strings die Modul-/Kabelgrenze überschreiten kann.</p></details><details><summary>Warum 1.56 × Isc?</summary><p>Übliche Praxis: 1.25 × 1.25 für Einstrahlung und Dauerbetrieb.</p></details><details><summary>Kann ich einen DC-Leitungsschutzschalter verwenden?</summary><p>Nur ein für PV geeignetes Modell mit passender Spannung und Charakteristik.</p></details><details><summary>Was ist mit zwei Strings?</summary><p>Oft erfordert der Rückstrom keine Sicherung, aber prüfen Sie Modul, Kabel und Norm.</p></details></div>
+      <h2>Verwandte Rechner</h2>
+      <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Module in Reihe und parallel</a></li><li><a href="../cabo-solar/">Solarkabel: Spannungsfall und Querschnitt</a></li><li><a href="../faixa-mppt-inversor/">MPPT-Bereich und Module pro String</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Hinweis zur technischen Prüfung:</strong> dieser Rechner ist ein unterstützendes Werkzeug und verwendet vereinfachte Formeln. Prüfen Sie die Eingabedaten und die tatsächlichen Installationsbedingungen und befolgen Sie die geltenden örtlichen Normen vor jeder Arbeit. Fragen Sie im Zweifel eine qualifizierte Fachkraft.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionelle Links">
+      <a href="../../sobre.html">Über uns</a>
+      <a href="../../privacidade.html">Datenschutz</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — Rechenwerkzeuge für den technischen Einsatz. Prüfen Sie die Ergebnisse immer, bevor Sie sie vor Ort anwenden.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

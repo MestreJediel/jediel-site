@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator Pt100 en Pt1000: ohm × temperatuur | jediel.com</title>
+<meta name="description" content="Reken temperatuur om naar weerstand en weerstand naar temperatuur voor Pt100 en Pt1000 met de IEC 60751-coëfficiënten.">
+<link rel="canonical" href="https://www.jediel.com/nl/pt100/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/pt100/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/pt100/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/pt100/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/pt100/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/pt100/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/pt100/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/pt100/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/pt100/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/pt100/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/pt100/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calculator Pt100 en Pt1000: ohm × temperatuur | jediel.com">
+<meta property="og:description" content="Reken temperatuur om naar weerstand en weerstand naar temperatuur voor Pt100 en Pt1000 met de IEC 60751-coëfficiënten.">
+<meta property="og:url" content="https://www.jediel.com/nl/pt100/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculator Pt100 en Pt1000: ohm × temperatuur | jediel.com">
+<meta name="twitter:description" content="Reken temperatuur om naar weerstand en weerstand naar temperatuur voor Pt100 en Pt1000 met de IEC 60751-coëfficiënten.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculator Pt100 en Pt1000",
+      "url": "https://www.jediel.com/nl/pt100/",
+      "description": "Reken temperatuur om naar weerstand en weerstand naar temperatuur voor Pt100 en Pt1000 met de IEC 60751-coëfficiënten.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "nl",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wat is de weerstand van een Pt100 bij 0 °C?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Een Pt100 is 100 Ω bij 0 °C. Een Pt1000 is 1000 Ω bij diezelfde temperatuur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wat is het verschil tussen Pt100 en Pt1000?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De nominale weerstand bij 0 °C: 100 Ω voor de Pt100 en 1000 Ω voor de Pt1000. De keuze hangt af van de instrumentingang en de toepassing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Waarom verandert kabelweerstand de uitlezing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bij een tweedraads aansluiting meet het instrument de sensor plus de geleiders. Drie- en vierdraads aansluitingen verminderen of compenseren dit effect afhankelijk van het instrument."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan ik een Pt100 met een multimeter testen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, met de sensor losgekoppeld en het circuit spanningsloos. Vergelijk de gemeten weerstand met de bekende sensortemperatuur en houd rekening met kabels en contacten."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-pt100">
+<a class="skip-link" href="#conteudo">Naar de inhoud</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Gratis technische calculators voor elektriciteit, elektronica en industriële automatisering.</p>
+    <nav class="site-nav" aria-label="Hoofdnavigatie">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Startpagina</a><span class="nav-hint">Kies op soort werk</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektrotechniek">
+    <span class="nav-group-label">Elektrotechniek</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spanningsval</a><a href="../consumo-energia/">Energieverbruik</a><a href="../corrente-potencia/">Stroom × vermogen</a><a href="../lei-de-ohm/">Wet van Ohm</a><a href="../corrente-motor/">Motorstroom</a><a href="../correcao-fator-potencia/">Arbeidsfactor</a><a href="../autonomia-bateria/">Batterij-autonomie</a><a href="../bitola-cabo-disjuntor/">Kabel en automaat</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronica en sensoren">
+    <span class="nav-group-label">Elektronica en sensoren</span>
+    <div class="nav-group-links"><a href="../pt100/" aria-current="page">Pt100/Pt1000</a><a href="../termopar/">Thermokoppel</a><a href="../divisor-tensao-led/">Spanningsdeler en led</a><a href="../codigo-resistor/">Weerstandscode</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisering en PLC">
+    <span class="nav-group-label">Automatisering en PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">4–20 mA-schaling</a><a href="../escala-sensores-clp/">Sensoren en PLC</a><a href="../conversor-modbus/">Modbus-omzetter</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Zonne-energie">
+    <span class="nav-group-label">Zonne-energie</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">PV-dimensionering</a><a href="../paineis-serie-paralelo/">Panelen in serie/parallel</a><a href="../faixa-mppt-inversor/">MPPT-bereik</a><a href="../cabo-solar/">PV-kabel</a><a href="../fusivel-string-solar/">Stringzekering</a><a href="../geracao-solar-economia/">Opbrengst en terugverdientijd</a><a href="../potencia-inversor-solar/">Omvormer en overdimensionering</a><a href="../bateria-solar/">PV-batterij</a><a href="../inclinacao-painel-solar/">Hellingshoek PV</a><a href="../sombreamento-solar/">Beschaduwing PV</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Gidsen en handboek">
+    <span class="nav-group-label">Gidsen en handboek</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Multimetergids</a><a href="../guia-alicate-amperimetro/">Stroomtangengids</a><a href="../guia-ferramentas/">Gereedschapsgids</a><a href="../manual-de-campo/">Praktijkhandboek</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Taal"><a href="../../pt100/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/pt100/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/pt100/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/pt100/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/pt100/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/pt100/" hreflang="it" lang="it">🇮🇹 IT</a><a href="./" hreflang="nl" lang="nl" aria-current="true">🇳🇱 NL</a><a href="../../pl/pt100/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/pt100/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Calculator Pt100 / Pt1000</h1>
+    <p class="lead">Reken in beide richtingen om tussen sensortemperatuur en weerstand, met de IEC 60751-coëfficiënten.</p>
+    <section class="calc" aria-label="Calculator">
+      <div class="fields">
+        <div><label for="pt-sensor">Sensor</label><select id="pt-sensor"><option value="100">Pt100 (100 Ω bij 0 °C)</option><option value="1000">Pt1000 (1000 Ω bij 0 °C)</option></select></div>
+        <div><label for="pt-temp">Temperatuur <span class="unit">(°C)</span></label><input id="pt-temp" type="number" inputmode="decimal" step="any" value="100"></div>
+        <div><label for="pt-resistencia">Gemeten weerstand <span class="unit">(Ω)</span></label><input id="pt-resistencia" type="number" inputmode="decimal" step="any" value="138.51"></div>
+      <p class="result" id="pt-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Hoe het werkt</h2>
+    <p class="formula">R(t) = R₀ × [1 + A·t + B·t²] voor t ≥ 0 °C, met A = 3,9083×10⁻³ en B = −5,775×10⁻⁷ (IEC 60751); onder 0 °C geldt de kubische term C.</p>
+    <h2>Voorbeeld</h2>
+    <p>Een Pt100 bij 100 °C heeft een weerstand van ongeveer 138,51 Ω. Als de multimeter 138,51 Ω aan de sensorklemmen toont (na aftrek van de snoerweerstand), is de temperatuur ongeveer 100 °C.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Gerelateerde producten</h2>
+      <p class="affiliate-disclosure">Affiliatelinks: ik kan een commissie verdienen op in aanmerking komende aankopen, zonder extra kosten voor jou.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<path d="M22 78 Q14 50 34 34" fill="none" stroke="#33475c" stroke-width="4" stroke-linecap="round"/>
+<rect x="30" y="26" width="26" height="15" rx="6" transform="rotate(-38 43 33)" fill="#075fb8"/>
+<path d="M52 24 L96 66" stroke="#9fb3c8" stroke-width="7" stroke-linecap="round"/>
+<path d="M88 58 L100 70" stroke="#e63946" stroke-width="8" stroke-linecap="round"/>
+<text x="34" y="84" font-family="sans-serif" font-size="12" font-weight="700" fill="#075fb8">Pt100</text></svg></div>
+          <h3>Pt100-sensor</h3>
+          <p>Voor temperatuurmeting in een proces, machine of leiding, volgens schroefdraad, sonde en bereik van het model.</p>
+          <a class="affiliate-button" href="https://www.amazon.nl/s?k=Pt100+sensor&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Bekijk opties op Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="18" y="40" width="84" height="8" rx="3" fill="#9fb3c8"/>
+<rect x="38" y="16" width="44" height="58" rx="7" fill="#075fb8"/>
+<rect x="46" y="26" width="28" height="22" rx="3" fill="#ffffff"/>
+<text x="60" y="41" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#075fb8">4–20</text>
+<circle cx="50" cy="60" r="4" fill="#ffd166"/><circle cx="70" cy="60" r="4" fill="#3fd0b6"/>
+<path d="M48 16 V8 M72 16 V8 M48 74 v8 M72 74 v8" stroke="#e8a33d" stroke-width="4" stroke-linecap="round"/></svg></div>
+          <h3>Pt100-transmitter 4–20 mA</h3>
+          <p>Om Pt100-weerstand om te zetten in een standaardsignaal voor automatisering en instrumentatie.</p>
+          <a class="affiliate-button" href="https://www.amazon.nl/s?k=Pt100+transmitter+4-20mA&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Bekijk opties op Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktijkgids">
+      <h2>Wanneer te gebruiken</h2>
+      <p>Gebruik dit om een temperatuursensor met een multimeter te testen, een transmitter te controleren, weerstand aan een PLC-ingang te simuleren of een afwijkende uitlezing te onderzoeken. De omrekening helpt bepalen of de gemeten waarde overeenkomt met de procestemperatuur of dat er een probleem is met sensor, kabel of configuratie.</p>
+      <h2>Het resultaat interpreteren</h2>
+      <ul class="check-list"><li>De berekende weerstand is die van het sensorelement bij de ingevoerde temperatuur, exclusief kabels en verbindingen.</li><li>Trek bij het omrekenen van gemeten weerstand de snoerweerstand af wanneer je een tweedraads aansluiting gebruikt en het effect aanzienlijk is.</li><li>Pt100 en Pt1000 volgen dezelfde procentuele verandering met temperatuur; de Pt1000 heeft tien keer de weerstand.</li><li>De calculator omvat geen sensortolerantie, instrumentfout, zelfopwarming door de meetstroom of contactweerstand.</li><li>Een open, kortgesloten of ver buiten bereik liggende uitlezing vraagt inspectie van sensor en bedrading vóór aanpassing van de schaling.</li></ul>
+      <h2>Veelgemaakte fouten</h2>
+      <ul class="check-list errors"><li>Pt100 in het instrument selecteren terwijl de geïnstalleerde sensor een Pt1000 is, of omgekeerd.</li><li>De sensor meten terwijl hij nog op een ander circuit is aangesloten en de equivalente weerstand interpreteren alsof het alleen het element was.</li><li>Snoerweerstand negeren in een tweedraads aansluiting, vooral bij lange kabels.</li><li>De compensatiedraden in een driedraads aansluiting door elkaar halen of de paren in een vierdraads aansluiting verwisselen.</li><li>Een ohmmeter gebruiken op een circuit onder spanning.</li></ul>
+      <h2>Veelgestelde vragen</h2>
+      <div class="faq"><details><summary>Wat is de weerstand van een Pt100 bij 0 °C?</summary><p>Een Pt100 is 100 Ω bij 0 °C. Een Pt1000 is 1000 Ω bij diezelfde temperatuur.</p></details><details><summary>Wat is het verschil tussen Pt100 en Pt1000?</summary><p>De nominale weerstand bij 0 °C: 100 Ω voor de Pt100 en 1000 Ω voor de Pt1000. De keuze hangt af van de instrumentingang en de toepassing.</p></details><details><summary>Waarom verandert kabelweerstand de uitlezing?</summary><p>Bij een tweedraads aansluiting meet het instrument de sensor plus de geleiders. Drie- en vierdraads aansluitingen verminderen of compenseren dit effect afhankelijk van het instrument.</p></details><details><summary>Kan ik een Pt100 met een multimeter testen?</summary><p>Ja, met de sensor losgekoppeld en het circuit spanningsloos. Vergelijk de gemeten weerstand met de bekende sensortemperatuur en houd rekening met kabels en contacten.</p></details></div>
+      <h2>Gerelateerde calculators</h2>
+      <ul class="related-links"><li><a href="../termopar/">Reken thermokoppels type K en J om</a></li><li><a href="../escala-4-20ma/">Reken een 4–20 mA-signaal om naar proceswaarde</a></li><li><a href="../divisor-tensao-led/">Bereken spanningsdeler en led</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Technische controlewaarschuwing:</strong> deze calculator is een hulpmiddel en gebruikt vereenvoudigde formules. Controleer de ingevoerde gegevens en de werkelijke installatieomstandigheden en volg de toepasselijke lokale voorschriften en normen voordat je werkzaamheden uitvoert. Raadpleeg bij twijfel een gekwalificeerde vakpersoon.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionele links">
+      <a href="../../sobre.html">Over</a>
+      <a href="../../privacidade.html">Privacy</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — rekentools voor technisch gebruik. Controleer de resultaten altijd voordat je ze in de praktijk toepast.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

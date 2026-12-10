@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konwerter Modbus: rejestry, hex, INT32 i FLOAT32 | jediel.com</title>
+<meta name="description" content="Przelicz dwa rejestry Modbus na hex, UINT32, INT32, INT16 i FLOAT32 z zamianą słów.">
+<link rel="canonical" href="https://www.jediel.com/pl/conversor-modbus/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/conversor-modbus/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/conversor-modbus/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/conversor-modbus/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/conversor-modbus/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/conversor-modbus/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/conversor-modbus/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/conversor-modbus/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/conversor-modbus/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/conversor-modbus/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/conversor-modbus/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#4f46e5">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Konwerter Modbus: rejestry, hex, INT32 i FLOAT32 | jediel.com">
+<meta property="og:description" content="Przelicz dwa rejestry Modbus na hex, UINT32, INT32, INT16 i FLOAT32 z zamianą słów.">
+<meta property="og:url" content="https://www.jediel.com/pl/conversor-modbus/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Konwerter Modbus: rejestry, hex, INT32 i FLOAT32 | jediel.com">
+<meta name="twitter:description" content="Przelicz dwa rejestry Modbus na hex, UINT32, INT32, INT16 i FLOAT32 z zamianą słów.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Konwerter Modbus i rejestrów",
+      "url": "https://www.jediel.com/pl/conversor-modbus/",
+      "description": "Przelicz dwa rejestry Modbus na hex, UINT32, INT32, INT16 i FLOAT32 z zamianą słów.",
+      "inLanguage": "pl",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Wymaga JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Jak odczytać Modbus FLOAT32?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Odczytaj 2 kolejne rejestry i złóż IEEE 754 w kolejności słów z instrukcji."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czym jest zamiana słów?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Odwróceniem dwóch rejestrów 16-bitowych przed interpretacją liczby zmiennoprzecinkowej."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy 65535 może być −1?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tak, jako INT16 ze znakiem; jako UINT16 jest to 65535."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dlaczego wartość jest mnożona?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wiele urządzeń używa liczb całkowitych skalowanych, aby uniknąć liczb zmiennoprzecinkowych."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-modbus">
+<a class="skip-link" href="#conteudo">Przejdź do treści</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Darmowe kalkulatory techniczne z elektryki, elektroniki i automatyki przemysłowej.</p>
+    <nav class="site-nav" aria-label="Główna nawigacja">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Strona główna</a><span class="nav-hint">Wybierz według rodzaju pracy</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektryka">
+    <span class="nav-group-label">Elektryka</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spadek napięcia</a><a href="../consumo-energia/">Zużycie energii</a><a href="../corrente-potencia/">Prąd × moc</a><a href="../lei-de-ohm/">Prawo Ohma</a><a href="../corrente-motor/">Prąd silnika</a><a href="../correcao-fator-potencia/">Współczynnik mocy</a><a href="../autonomia-bateria/">Czas pracy na akumulatorze</a><a href="../bitola-cabo-disjuntor/">Kabel i wyłącznik</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronika i czujniki">
+    <span class="nav-group-label">Elektronika i czujniki</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termopara</a><a href="../divisor-tensao-led/">Dzielnik i LED</a><a href="../codigo-resistor/">Kod rezystora</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatyka i PLC">
+    <span class="nav-group-label">Automatyka i PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Skalowanie 4–20 mA</a><a href="../escala-sensores-clp/">Czujniki i PLC</a><a href="../conversor-modbus/" aria-current="page">Konwerter Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Fotowoltaika">
+    <span class="nav-group-label">Fotowoltaika</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dobór instalacji PV</a><a href="../paineis-serie-paralelo/">Panele szeregowo/równolegle</a><a href="../faixa-mppt-inversor/">Zakres MPPT</a><a href="../cabo-solar/">Kabel fotowoltaiczny</a><a href="../fusivel-string-solar/">Bezpiecznik stringu</a><a href="../geracao-solar-economia/">Produkcja i zwrot</a><a href="../potencia-inversor-solar/">Falownik i przewymiarowanie</a><a href="../bateria-solar/">Akumulator fotowoltaiczny</a><a href="../inclinacao-painel-solar/">Nachylenie paneli</a><a href="../sombreamento-solar/">Zacienienie paneli</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Poradniki i podręcznik">
+    <span class="nav-group-label">Poradniki i podręcznik</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Poradnik o multimetrze</a><a href="../guia-alicate-amperimetro/">Poradnik o mierniku cęgowym</a><a href="../guia-ferramentas/">Poradnik o narzędziach</a><a href="../manual-de-campo/">Podręcznik terenowy</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Język"><a href="../../conversor-modbus/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/conversor-modbus/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/conversor-modbus/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/conversor-modbus/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/conversor-modbus/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/conversor-modbus/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/conversor-modbus/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="./" hreflang="pl" lang="pl" aria-current="true">🇵🇱 PL</a><a href="../../sv/conversor-modbus/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Konwerter Modbus i rejestrów</h1>
+    <p class="lead">Wpisz dwa rejestry 16-bitowe i zobacz zapis szesnastkowy, liczby całkowite oraz zmiennoprzecinkowe w obu kolejnościach słów.</p>
+    <section class="calc" aria-label="Kalkulator">
+      <div class="fields">
+        <div><label for="mb-reg1">Rejestr 1 (dziesiętnie)</label><input id="mb-reg1" type="number" inputmode="decimal" step="any" value="16840"></div>
+        <div><label for="mb-reg2">Rejestr 2 (dziesiętnie)</label><input id="mb-reg2" type="number" inputmode="decimal" step="any" value="0"></div>
+      <p class="result" id="mb-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Jak to działa</h2>
+    <p class="formula">IEEE 754 FLOAT32 używa 2 rejestrów; kolejność słów zmienia interpretowaną wartość</p>
+    <h2>Przykład</h2>
+    <p>Rejestry 16840 (0x41C8) i 0 tworzą FLOAT32 = 25,0 w kolejności bezpośredniej.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Powiązane produkty</h2>
+      <p class="affiliate-disclosure">Linki afiliacyjne: mogę otrzymać prowizję od kwalifikujących się zakupów, bez dodatkowych kosztów dla Ciebie.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="22" width="92" height="48" rx="7" fill="#4f46e5"/><path d="M26 34 h10 M26 47 h10 M26 60 h10 M84 34 h10 M84 47 h10 M84 60 h10" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="46" r="10" fill="#ffd166"/></svg></div>
+          <h3>Konwerter USB RS485</h3>
+          <p>Do komunikacji ze sterownikiem PLC, napędem i miernikiem Modbus RTU z komputera.</p>
+          <a class="affiliate-button" href="https://www.amazon.pl/s?k=konwerter+USB+RS485&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Zobacz opcje na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="16" width="72" height="58" rx="8" fill="#4f46e5"/><rect x="33" y="25" width="54" height="22" rx="3" fill="#fff"/><text x="60" y="41" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#4f46e5">FP 0,95</text><circle cx="42" cy="60" r="5" fill="#ffd166"/><circle cx="60" cy="60" r="5" fill="#3fd0b6"/><circle cx="78" cy="60" r="5" fill="#fff"/></svg></div>
+          <h3>Brama Modbus</h3>
+          <p>Do integracji sieci szeregowej RS485 z Ethernetem i systemami nadrzędnymi.</p>
+          <a class="affiliate-button" href="https://www.amazon.pl/s?k=brama+Modbus&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Zobacz opcje na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktyczny poradnik">
+      <h2>Kiedy używać</h2>
+      <p>Używaj przy odczycie napędu, miernika energii, sterownika PLC lub przetwornika Modbus zwracającego surowe rejestry.</p>
+      <h2>Jak interpretować wynik</h2>
+      <ul class="check-list"><li>Sprawdź w instrukcji bezpośrednią lub zamienioną kolejność słów.</li><li>Ujemne INT16 pojawia się jako wysokie UINT16: 65535 równa się −1.</li><li>Współczynnik skali jest typowy: 1234 może oznaczać 12,34 według mapy Modbus.</li><li>Adresowanie rejestrów może być od 0 lub od 1 zależnie od producenta.</li></ul>
+      <h2>Typowe błędy</h2>
+      <ul class="check-list errors"><li>Interpretowanie FLOAT32 przy złej kolejności słów.</li><li>Pomijanie współczynnika skali i miejsc dziesiętnych z instrukcji.</li><li>Mylenie adresu 40001 z rejestrem 0 bez sprawdzenia konwencji.</li><li>Odczytywanie złego rejestru z powodu przesunięcia o jeden adres.</li></ul>
+      <h2>Często zadawane pytania</h2>
+      <div class="faq"><details><summary>Jak odczytać Modbus FLOAT32?</summary><p>Odczytaj 2 kolejne rejestry i złóż IEEE 754 w kolejności słów z instrukcji.</p></details><details><summary>Czym jest zamiana słów?</summary><p>Odwróceniem dwóch rejestrów 16-bitowych przed interpretacją liczby zmiennoprzecinkowej.</p></details><details><summary>Czy 65535 może być −1?</summary><p>Tak, jako INT16 ze znakiem; jako UINT16 jest to 65535.</p></details><details><summary>Dlaczego wartość jest mnożona?</summary><p>Wiele urządzeń używa liczb całkowitych skalowanych, aby uniknąć liczb zmiennoprzecinkowych.</p></details></div>
+      <h2>Powiązane kalkulatory</h2>
+      <ul class="related-links"><li><a href="../escala-sensores-clp/">Skalowanie czujnika i sterownika PLC</a></li><li><a href="../escala-4-20ma/">Skalowanie 4–20 mA</a></li><li><a href="../guia-ferramentas/">Poradnik zakupu narzędzi</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Uwaga o weryfikacji technicznej:</strong> ten kalkulator jest narzędziem pomocniczym i używa uproszczonych wzorów. Sprawdź dane wejściowe i rzeczywiste warunki instalacji oraz stosuj obowiązujące lokalne przepisy i normy przed wykonaniem jakichkolwiek prac. W razie wątpliwości skonsultuj się z wykwalifikowanym specjalistą.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Linki instytucjonalne">
+      <a href="../../sobre.html">O stronie</a>
+      <a href="../../privacidade.html">Prywatność</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — narzędzia obliczeniowe do zastosowań technicznych. Zawsze sprawdzaj wyniki przed zastosowaniem ich w terenie.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

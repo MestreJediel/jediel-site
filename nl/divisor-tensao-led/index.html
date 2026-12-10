@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator spanningsdeler en ledweerstand | jediel.com</title>
+<meta name="description" content="Bereken Vout van een resistieve deler en de serieweerstand voor een led, inclusief de standaard E12-waarde en aandacht voor belasting en vermogen.">
+<link rel="canonical" href="https://www.jediel.com/nl/divisor-tensao-led/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/divisor-tensao-led/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/divisor-tensao-led/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/divisor-tensao-led/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/divisor-tensao-led/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/divisor-tensao-led/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/divisor-tensao-led/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/divisor-tensao-led/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/divisor-tensao-led/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/divisor-tensao-led/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/divisor-tensao-led/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calculator spanningsdeler en ledweerstand | jediel.com">
+<meta property="og:description" content="Bereken Vout van een resistieve deler en de serieweerstand voor een led, inclusief de standaard E12-waarde en aandacht voor belasting en vermogen.">
+<meta property="og:url" content="https://www.jediel.com/nl/divisor-tensao-led/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculator spanningsdeler en ledweerstand | jediel.com">
+<meta name="twitter:description" content="Bereken Vout van een resistieve deler en de serieweerstand voor een led, inclusief de standaard E12-waarde en aandacht voor belasting en vermogen.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculator spanningsdeler en ledweerstand",
+      "url": "https://www.jediel.com/nl/divisor-tensao-led/",
+      "description": "Bereken Vout van een resistieve deler en de serieweerstand voor een led, inclusief de standaard E12-waarde en aandacht voor belasting en vermogen.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "nl",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kan een spanningsdeler een circuit voeden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hij is vooral geschikt voor signalen en referenties met een lichte, bekende belasting. Gebruik om een belasting met aanzienlijke of wisselende stroom te voeden een regelaar of een geschikte voeding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Waarom verandert de delerspanning wanneer de belasting wordt aangesloten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Omdat de belasting parallel aan R2 staat en de equivalente weerstand verandert, waardoor de delerverhouding wijzigt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hoe kies ik de standaardweerstand voor de led?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bereken R = (Vin − Vf) ÷ I en kies een nabije standaardwaarde. De eerstvolgende hogere waarde verlaagt de stroom; controleer daarna helderheid en gedissipeerd vermogen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan ik meerdere leds in serie aansluiten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, door de doorlaatspanningen van de leds in de berekening op te tellen, zolang de voeding voldoende spanning heeft en ze allemaal op dezelfde stroom draaien."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-divisor">
+<a class="skip-link" href="#conteudo">Naar de inhoud</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Gratis technische calculators voor elektriciteit, elektronica en industriële automatisering.</p>
+    <nav class="site-nav" aria-label="Hoofdnavigatie">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Startpagina</a><span class="nav-hint">Kies op soort werk</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektrotechniek">
+    <span class="nav-group-label">Elektrotechniek</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spanningsval</a><a href="../consumo-energia/">Energieverbruik</a><a href="../corrente-potencia/">Stroom × vermogen</a><a href="../lei-de-ohm/">Wet van Ohm</a><a href="../corrente-motor/">Motorstroom</a><a href="../correcao-fator-potencia/">Arbeidsfactor</a><a href="../autonomia-bateria/">Batterij-autonomie</a><a href="../bitola-cabo-disjuntor/">Kabel en automaat</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronica en sensoren">
+    <span class="nav-group-label">Elektronica en sensoren</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermokoppel</a><a href="../divisor-tensao-led/" aria-current="page">Spanningsdeler en led</a><a href="../codigo-resistor/">Weerstandscode</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisering en PLC">
+    <span class="nav-group-label">Automatisering en PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">4–20 mA-schaling</a><a href="../escala-sensores-clp/">Sensoren en PLC</a><a href="../conversor-modbus/">Modbus-omzetter</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Zonne-energie">
+    <span class="nav-group-label">Zonne-energie</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">PV-dimensionering</a><a href="../paineis-serie-paralelo/">Panelen in serie/parallel</a><a href="../faixa-mppt-inversor/">MPPT-bereik</a><a href="../cabo-solar/">PV-kabel</a><a href="../fusivel-string-solar/">Stringzekering</a><a href="../geracao-solar-economia/">Opbrengst en terugverdientijd</a><a href="../potencia-inversor-solar/">Omvormer en overdimensionering</a><a href="../bateria-solar/">PV-batterij</a><a href="../inclinacao-painel-solar/">Hellingshoek PV</a><a href="../sombreamento-solar/">Beschaduwing PV</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Gidsen en handboek">
+    <span class="nav-group-label">Gidsen en handboek</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Multimetergids</a><a href="../guia-alicate-amperimetro/">Stroomtangengids</a><a href="../guia-ferramentas/">Gereedschapsgids</a><a href="../manual-de-campo/">Praktijkhandboek</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Taal"><a href="../../divisor-tensao-led/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/divisor-tensao-led/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/divisor-tensao-led/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/divisor-tensao-led/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/divisor-tensao-led/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/divisor-tensao-led/" hreflang="it" lang="it">🇮🇹 IT</a><a href="./" hreflang="nl" lang="nl" aria-current="true">🇳🇱 NL</a><a href="../../pl/divisor-tensao-led/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/divisor-tensao-led/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Spanningsdeler en ledweerstand</h1>
+    <p class="lead">Twee snelle werkbankberekeningen: de uitgang van een resistieve spanningsdeler en de serieweerstand om een led te voeden.</p>
+    <section class="calc" aria-label="Calculator">
+      <div class="fields">
+        <div><label for="dv-vin">Deler: ingangsspanning <span class="unit">(V)</span></label><input id="dv-vin" type="number" inputmode="decimal" step="any" value="24"></div>
+        <div><label for="dv-r1">Deler: R1 (ingangszijde) <span class="unit">(Ω)</span></label><input id="dv-r1" type="number" inputmode="decimal" step="any" value="10000"></div>
+        <div><label for="dv-r2">Deler: R2 (massazijde) <span class="unit">(Ω)</span></label><input id="dv-r2" type="number" inputmode="decimal" step="any" value="3300"></div>
+      <p class="result" id="dv-resultado" aria-live="polite"></p>
+      <div class="fields" style="margin-top:1rem">
+        <div><label for="led-vin">Led: voedingsspanning <span class="unit">(V)</span></label><input id="led-vin" type="number" inputmode="decimal" step="any" value="12"></div>
+        <div><label for="led-vf">Led: doorlaatspanning (Vf) <span class="unit">(V)</span></label><input id="led-vf" type="number" inputmode="decimal" step="any" value="3.2"></div>
+        <div><label for="led-corrente">Led: gewenste stroom <span class="unit">(mA)</span></label><input id="led-corrente" type="number" inputmode="decimal" step="any" value="20"></div>
+      </div>
+      <p class="result" id="led-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Hoe het werkt</h2>
+    <p class="formula">Deler: Vout = Vin × R2 ÷ (R1 + R2) · Led: R = (Vin − Vf) ÷ I</p>
+    <h2>Voorbeeld</h2>
+    <p>Met 24 V, R1 = 10 kΩ en R2 = 3,3 kΩ is de deleruitgang ongeveer 5,95 V. Voor een led van 3,2 V en 20 mA gevoed uit 12 V is de berekende weerstand 440 Ω; de eerstvolgende standaard E12-waarde is 470 Ω.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Gerelateerde producten</h2>
+      <p class="affiliate-disclosure">Affiliatelinks: ik kan een commissie verdienen op in aanmerking komende aankopen, zonder extra kosten voor jou.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<path d="M30 46 a11 13 0 0 1 22 0 v8 H30 Z" fill="#e63946"/>
+<path d="M37 54 v20 M45 54 v15" stroke="#5b6b7c" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M62 46 a11 13 0 0 1 22 0 v8 H62 Z" fill="#2a9d4a"/>
+<path d="M69 54 v20 M77 54 v15" stroke="#5b6b7c" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="88" y="58" width="24" height="11" rx="5" transform="rotate(24 100 63)" fill="#e8c39e"/>
+<path d="M94 56 l4 12 M101 59 l4 12" stroke="#b5651d" stroke-width="3"/>
+<path d="M24 24 l4 6 M41 16 v8 M58 24 l-4 6" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+          <h3>Led- en weerstandsset</h3>
+          <p>Om ledcircuits met verschillende weerstandswaarden te bouwen en te testen.</p>
+          <a class="affiliate-button" href="https://www.amazon.nl/s?k=led+weerstand+set&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Bekijk opties op Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="14" y="24" width="92" height="50" rx="8" fill="#33475c"/>
+<rect x="22" y="33" width="30" height="16" rx="3" fill="#0b3b5e"/>
+<rect x="58" y="33" width="30" height="16" rx="3" fill="#0b3b5e"/>
+<text x="37" y="45" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#3fd0b6">12.0</text>
+<text x="73" y="45" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#ffd166">2.0A</text>
+<circle cx="34" cy="63" r="7" fill="#9fb3c8"/><circle cx="58" cy="63" r="7" fill="#9fb3c8"/>
+<circle cx="82" cy="63" r="5" fill="#e63946"/><circle cx="96" cy="63" r="5" fill="#1b2430"/>
+<path d="M82 68 Q80 84 66 84 M96 68 Q98 84 84 84" fill="none" stroke="#e63946" stroke-width="3"/></svg></div>
+          <h3>Instelbare laboratoriumvoeding</h3>
+          <p>Om prototypes te voeden met geregelde spanning en stroombegrenzing tijdens tests.</p>
+          <a class="affiliate-button" href="https://www.amazon.nl/s?k=instelbare+laboratoriumvoeding&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Bekijk opties op Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktijkgids">
+      <h2>Wanneer te gebruiken</h2>
+      <p>Gebruik dit op de werkbank om een signaal aan een analoge ingang aan te passen, een referentiespanning te verlagen of de serieweerstand voor een indicatieled te dimensioneren. Beide berekeningen zijn snel, maar het resultaat is alleen geldig als rekening wordt gehouden met de belasting op de uitgang en het gedissipeerde vermogen.</p>
+      <h2>Het resultaat interpreteren</h2>
+      <ul class="check-list"><li>Bij een onbelaste deler hangt de uitgang af van de verhouding tussen R2 en de som R1 + R2.</li><li>Als de op de uitgang aangesloten ingang stroom opneemt, staat die parallel aan R2 en verlaagt die de berekende spanning. Ingangen met hoge impedantie beïnvloeden de deler minder.</li><li>Voor de led neemt de weerstand het verschil tussen de voeding en de doorlaatspanning Vf; dat verschil gedeeld door de gewenste stroom geeft de weerstand.</li><li>De eerstvolgende E12-waarde boven de berekende kiezen verlaagt de ledstroom licht. Een lagere waarde verhoogt de stroom.</li><li>Controleer het in de weerstand gedissipeerde vermogen en kies een component met voldoende capaciteit en marge voor de toepassing.</li></ul>
+      <h2>Veelgemaakte fouten</h2>
+      <ul class="check-list errors"><li>Een resistieve deler als voeding gebruiken voor een belasting die wisselende stroom opneemt.</li><li>De ingangsimpedantie van de PLC, microcontroller of het instrument op de deler negeren.</li><li>Een generieke Vf gebruiken zonder het led-datasheet bij de gewenste stroom te controleren.</li><li>Leds parallel aansluiten met één weerstand en een gelijke stroomverdeling verwachten.</li><li>Vergeten het nominale vermogen en de opwarming van de weerstand te controleren.</li></ul>
+      <h2>Veelgestelde vragen</h2>
+      <div class="faq"><details><summary>Kan een spanningsdeler een circuit voeden?</summary><p>Hij is vooral geschikt voor signalen en referenties met een lichte, bekende belasting. Gebruik om een belasting met aanzienlijke of wisselende stroom te voeden een regelaar of een geschikte voeding.</p></details><details><summary>Waarom verandert de delerspanning wanneer de belasting wordt aangesloten?</summary><p>Omdat de belasting parallel aan R2 staat en de equivalente weerstand verandert, waardoor de delerverhouding wijzigt.</p></details><details><summary>Hoe kies ik de standaardweerstand voor de led?</summary><p>Bereken R = (Vin − Vf) ÷ I en kies een nabije standaardwaarde. De eerstvolgende hogere waarde verlaagt de stroom; controleer daarna helderheid en gedissipeerd vermogen.</p></details><details><summary>Kan ik meerdere leds in serie aansluiten?</summary><p>Ja, door de doorlaatspanningen van de leds in de berekening op te tellen, zolang de voeding voldoende spanning heeft en ze allemaal op dezelfde stroom draaien.</p></details></div>
+      <h2>Gerelateerde calculators</h2>
+      <ul class="related-links"><li><a href="../escala-4-20ma/">Reken 4–20 mA en spanning over 250 Ω om</a></li><li><a href="../corrente-potencia/">Bereken stroom uit vermogen</a></li><li><a href="../pt100/">Reken Pt100-weerstand om naar temperatuur</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Technische controlewaarschuwing:</strong> deze calculator is een hulpmiddel en gebruikt vereenvoudigde formules. Controleer de ingevoerde gegevens en de werkelijke installatieomstandigheden en volg de toepasselijke lokale voorschriften en normen voordat je werkzaamheden uitvoert. Raadpleeg bij twijfel een gekwalificeerde vakpersoon.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionele links">
+      <a href="../../sobre.html">Over</a>
+      <a href="../../privacidade.html">Privacy</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — rekentools voor technisch gebruik. Controleer de resultaten altijd voordat je ze in de praktijk toepast.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

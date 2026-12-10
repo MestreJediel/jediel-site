@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Säkring för solcellssträng: ström och skydd | jediel.com</title>
+<meta name="description" content="Uppskatta gPV-säkring per sträng, dimensioneringsström och bakmatning från andra parallella strängar.">
+<link rel="canonical" href="https://www.jediel.com/sv/fusivel-string-solar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/fusivel-string-solar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/fusivel-string-solar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/fusivel-string-solar/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/fusivel-string-solar/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/fusivel-string-solar/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/fusivel-string-solar/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/fusivel-string-solar/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/fusivel-string-solar/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/fusivel-string-solar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/fusivel-string-solar/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#7c3aed">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Säkring för solcellssträng: ström och skydd | jediel.com">
+<meta property="og:description" content="Uppskatta gPV-säkring per sträng, dimensioneringsström och bakmatning från andra parallella strängar.">
+<meta property="og:url" content="https://www.jediel.com/sv/fusivel-string-solar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Säkring för solcellssträng: ström och skydd | jediel.com">
+<meta name="twitter:description" content="Uppskatta gPV-säkring per sträng, dimensioneringsström och bakmatning från andra parallella strängar.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Säkring för solcellssträng",
+      "url": "https://www.jediel.com/sv/fusivel-string-solar/",
+      "description": "Uppskatta gPV-säkring per sträng, dimensioneringsström och bakmatning från andra parallella strängar.",
+      "inLanguage": "sv",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Kräver JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "När behövs en säkring per sträng?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "När bakmatning från andra strängar kan överstiga panelens/kabelns gräns."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Varför 1.56 × Isc?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vanlig praxis: 1.25 × 1.25 för instrålning och kontinuerlig drift."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jag använda en DC-dvärgbrytare?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Endast en modell godkänd för PV med lämplig spänning och kurva."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Och två strängar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ofta kräver bakmatningen ingen säkring, men kontrollera panel, kabel och regler."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-fusivel-string-solar">
+<a class="skip-link" href="#conteudo">Hoppa till innehållet</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Gratis tekniska kalkylatorer för el, elektronik och industriell automation.</p>
+    <nav class="site-nav" aria-label="Huvudnavigering">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Hem</a><span class="nav-hint">Välj efter typ av arbete</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="El">
+    <span class="nav-group-label">El</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spänningsfall</a><a href="../consumo-energia/">Energiförbrukning</a><a href="../corrente-potencia/">Ström × effekt</a><a href="../lei-de-ohm/">Ohms lag</a><a href="../corrente-motor/">Motorström</a><a href="../correcao-fator-potencia/">Effektfaktor</a><a href="../autonomia-bateria/">Batteriets drifttid</a><a href="../bitola-cabo-disjuntor/">Kabel &amp; dvärgbrytare</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronik &amp; sensorer">
+    <span class="nav-group-label">Elektronik &amp; sensorer</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termoelement</a><a href="../divisor-tensao-led/">Spänningsdelare &amp; LED</a><a href="../codigo-resistor/">Resistorkod</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automation &amp; PLC">
+    <span class="nav-group-label">Automation &amp; PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">4–20 mA-skalning</a><a href="../escala-sensores-clp/">Sensorer &amp; PLC</a><a href="../conversor-modbus/">Modbus-omvandlare</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solenergi">
+    <span class="nav-group-label">Solenergi</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solcellsdimensionering</a><a href="../paineis-serie-paralelo/">Paneler i serie/parallell</a><a href="../faixa-mppt-inversor/">MPPT-område</a><a href="../cabo-solar/">Solcellskabel</a><a href="../fusivel-string-solar/" aria-current="page">Strängsäkring</a><a href="../geracao-solar-economia/">Produktion &amp; återbetalning</a><a href="../potencia-inversor-solar/">Växelriktare &amp; överdimensionering</a><a href="../bateria-solar/">Solcellsbatteri</a><a href="../inclinacao-painel-solar/">Solpanelens lutning</a><a href="../sombreamento-solar/">Skuggning av solpaneler</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guider &amp; handbok">
+    <span class="nav-group-label">Guider &amp; handbok</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Multimeterguide</a><a href="../guia-alicate-amperimetro/">Guide för tångamperemeter</a><a href="../guia-ferramentas/">Verktygsguide</a><a href="../manual-de-campo/">Fälthandbok</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Språk"><a href="../../fusivel-string-solar/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/fusivel-string-solar/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/fusivel-string-solar/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/fusivel-string-solar/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/fusivel-string-solar/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/fusivel-string-solar/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/fusivel-string-solar/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/fusivel-string-solar/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="./" hreflang="sv" lang="sv" aria-current="true">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Säkring för solcellssträng</h1>
+    <p class="lead">Kontrollera när parallella strängar kan mata ström bakåt in i en felaktig sträng.</p>
+    <section class="calc" aria-label="Kalkylator">
+      <div class="fields">
+                <div><label for="fs-isc">Panelens/strängens Isc <span class="unit">(A)</span></label><input id="fs-isc" type="number" inputmode="decimal" step="any" value="14"></div>
+        <div><label for="fs-paralelo">Parallella strängar</label><input id="fs-paralelo" type="number" inputmode="decimal" step="any" value="3"></div>
+        <div><label for="fs-maximo">Panelens största säkring <span class="unit">(A)</span></label><input id="fs-maximo" type="number" inputmode="decimal" step="any" value="25"></div>
+        <div><label for="fs-fator">Dimensioneringsfaktor <span class="unit">(×)</span></label><input id="fs-fator" type="number" inputmode="decimal" step="any" value="1.56"></div>
+      <p class="result" id="fs-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Så fungerar det</h2>
+    <p class="formula">Dimensioneringsström = 1.56 × Isc · bakmatning = (strängar − 1) × 1.25 × Isc</p>
+    <h2>Exempel</h2>
+    <p>Isc 14 A, 3 strängar och panelens största säkring 25 A: 21.8 A dimensionering, föreslagen säkring 25 A och uppskattad bakmatning 35 A.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Relaterade produkter</h2>
+      <p class="affiliate-disclosure">Affiliatelänkar: jag kan få provision på kvalificerande köp, utan extra kostnad för dig.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="30" y="28" width="60" height="34" rx="7" fill="#7c3aed"/><path d="M12 45 h18 M90 45 h18 M42 45 q6-12 12 0 t12 0 t12 0" fill="none" stroke="#33475c" stroke-width="5" stroke-linecap="round"/><path d="M60 18 l-6 12 h12 z" fill="#ffd166"/></svg></div>
+          <h3>gPV-säkring för solceller</h3>
+          <p>Använd en PV-säkring godkänd för anläggningens DC-spänning.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=gPV+s%C3%A4kring+solceller&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="30" y="28" width="60" height="34" rx="7" fill="#7c3aed"/><path d="M12 45 h18 M90 45 h18 M42 45 q6-12 12 0 t12 0 t12 0" fill="none" stroke="#33475c" stroke-width="5" stroke-linecap="round"/><path d="M60 18 l-6 12 h12 z" fill="#ffd166"/></svg></div>
+          <h3>Kopplingsbox för solceller</h3>
+          <p>Kontrollera skydd, överspänningsskydd och maxspänning.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=kopplingsbox+solceller&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktisk guide">
+      <h2>När den ska användas</h2>
+      <p>Använd i anläggningar med parallella strängar, kopplingsboxar och kombinerade växelriktaringångar.</p>
+      <h2>Så tolkar du resultatet</h2>
+      <ul class="check-list"><li>Den föreslagna säkringen är nästa vanliga värde över dimensioneringsströmmen, utan att överstiga panelens maximum.</li><li>Bakmatning över panelens största säkring visar att strängskydd behövs.</li><li>Faktorn 1.56 kombinerar 1.25 för instrålning och 1.25 för kontinuerlig användning i vanlig praxis.</li><li>Säkringens och hållarens spänning måste överstiga anläggningens maxspänning.</li></ul>
+      <h2>Vanliga misstag</h2>
+      <ul class="check-list errors"><li>Att använda en vanlig AC-säkring i en PV DC-krets.</li><li>Att överskrida panelens största säkringsvärde.</li><li>Att bortse från bakmatning med tre eller fler strängar.</li><li>Att bara skydda kabeln och glömma modulens gräns.</li></ul>
+      <h2>Vanliga frågor</h2>
+      <div class="faq"><details><summary>När behövs en säkring per sträng?</summary><p>När bakmatning från andra strängar kan överstiga panelens/kabelns gräns.</p></details><details><summary>Varför 1.56 × Isc?</summary><p>Vanlig praxis: 1.25 × 1.25 för instrålning och kontinuerlig drift.</p></details><details><summary>Kan jag använda en DC-dvärgbrytare?</summary><p>Endast en modell godkänd för PV med lämplig spänning och kurva.</p></details><details><summary>Och två strängar?</summary><p>Ofta kräver bakmatningen ingen säkring, men kontrollera panel, kabel och regler.</p></details></div>
+      <h2>Relaterade kalkylatorer</h2>
+      <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Paneler i serie och parallell</a></li><li><a href="../cabo-solar/">Solcellskabel: spänningsfall och area</a></li><li><a href="../faixa-mppt-inversor/">MPPT-område och paneler per sträng</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Observera vid teknisk kontroll:</strong> den här kalkylatorn är ett stödverktyg och använder förenklade formler. Kontrollera indata och de verkliga installationsförhållandena och följ gällande lokala regler och standarder innan du utför något arbete. Vid osäkerhet, rådfråga en kvalificerad fackperson.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionella länkar">
+      <a href="../../sobre.html">Om</a>
+      <a href="../../privacidade.html">Integritet</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — beräkningsverktyg för tekniskt bruk. Kontrollera alltid resultaten innan du använder dem i fält.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

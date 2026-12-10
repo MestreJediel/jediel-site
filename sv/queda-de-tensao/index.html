@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkylator för spänningsfall: kabelarea i mm² | jediel.com</title>
+<meta name="description" content="Beräkna spänningsfall i volt och %, spänning vid lasten och minsta kabelarea i mm² för enfas-, tvåfas-, DC- och trefaskretsar.">
+<link rel="canonical" href="https://www.jediel.com/sv/queda-de-tensao/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/queda-de-tensao/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/queda-de-tensao/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/queda-de-tensao/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/queda-de-tensao/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/queda-de-tensao/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/queda-de-tensao/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/queda-de-tensao/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/queda-de-tensao/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/queda-de-tensao/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/queda-de-tensao/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Kalkylator för spänningsfall: kabelarea i mm² | jediel.com">
+<meta property="og:description" content="Beräkna spänningsfall i volt och %, spänning vid lasten och minsta kabelarea i mm² för enfas-, tvåfas-, DC- och trefaskretsar.">
+<meta property="og:url" content="https://www.jediel.com/sv/queda-de-tensao/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kalkylator för spänningsfall: kabelarea i mm² | jediel.com">
+<meta name="twitter:description" content="Beräkna spänningsfall i volt och %, spänning vid lasten och minsta kabelarea i mm² för enfas-, tvåfas-, DC- och trefaskretsar.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Kalkylator för spänningsfall och kabelarea",
+      "url": "https://www.jediel.com/sv/queda-de-tensao/",
+      "description": "Beräkna spänningsfall i volt och %, spänning vid lasten och minsta kabelarea i mm² för enfas-, tvåfas-, DC- och trefaskretsar.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Kräver JavaScript",
+      "inLanguage": "sv",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Är avståndet enkel väg eller tur och retur?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ange bara avståndet enkel väg, från elcentralen eller källan till lasten. I beräkningen för enfas, tvåfas eller DC representerar faktorn 2 redan fram- och återledaren."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gäller gränsen 4 % för alla kretsar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "På den här sidan är 4 % referensen för att ange minsta area. Den tillämpliga gränsen beror på kretstyp, projektering och gällande lokala regler och standarder; kontrollera före installation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Minskar större kabelarea spänningsfallet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Med oförändrad spänning, ström, avstånd och material är spänningsfallet omvänt proportionellt mot arean: större area ger lägre resistans per meter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Varför kräver aluminium vanligtvis större area än koppar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Eftersom dess resistivitet är högre. För samma spänningsfall behöver en aluminiumledare större area samt kompatibla anslutningar och tillbehör."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-queda">
+<a class="skip-link" href="#conteudo">Hoppa till innehållet</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Gratis tekniska kalkylatorer för el, elektronik och industriell automation.</p>
+    <nav class="site-nav" aria-label="Huvudnavigering">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Hem</a><span class="nav-hint">Välj efter typ av arbete</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="El">
+    <span class="nav-group-label">El</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/" aria-current="page">Spänningsfall</a><a href="../consumo-energia/">Energiförbrukning</a><a href="../corrente-potencia/">Ström × effekt</a><a href="../lei-de-ohm/">Ohms lag</a><a href="../corrente-motor/">Motorström</a><a href="../correcao-fator-potencia/">Effektfaktor</a><a href="../autonomia-bateria/">Batteriets drifttid</a><a href="../bitola-cabo-disjuntor/">Kabel &amp; dvärgbrytare</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronik &amp; sensorer">
+    <span class="nav-group-label">Elektronik &amp; sensorer</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termoelement</a><a href="../divisor-tensao-led/">Spänningsdelare &amp; LED</a><a href="../codigo-resistor/">Resistorkod</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automation &amp; PLC">
+    <span class="nav-group-label">Automation &amp; PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">4–20 mA-skalning</a><a href="../escala-sensores-clp/">Sensorer &amp; PLC</a><a href="../conversor-modbus/">Modbus-omvandlare</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solenergi">
+    <span class="nav-group-label">Solenergi</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solcellsdimensionering</a><a href="../paineis-serie-paralelo/">Paneler i serie/parallell</a><a href="../faixa-mppt-inversor/">MPPT-område</a><a href="../cabo-solar/">Solcellskabel</a><a href="../fusivel-string-solar/">Strängsäkring</a><a href="../geracao-solar-economia/">Produktion &amp; återbetalning</a><a href="../potencia-inversor-solar/">Växelriktare &amp; överdimensionering</a><a href="../bateria-solar/">Solcellsbatteri</a><a href="../inclinacao-painel-solar/">Solpanelens lutning</a><a href="../sombreamento-solar/">Skuggning av solpaneler</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guider &amp; handbok">
+    <span class="nav-group-label">Guider &amp; handbok</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Multimeterguide</a><a href="../guia-alicate-amperimetro/">Guide för tångamperemeter</a><a href="../guia-ferramentas/">Verktygsguide</a><a href="../manual-de-campo/">Fälthandbok</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Språk"><a href="../../queda-de-tensao/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/queda-de-tensao/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/queda-de-tensao/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/queda-de-tensao/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/queda-de-tensao/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/queda-de-tensao/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/queda-de-tensao/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/queda-de-tensao/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="./" hreflang="sv" lang="sv" aria-current="true">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Kalkylator för spänningsfall och kabelarea</h1>
+    <p class="lead">Ange spänning, ström, avstånd (endast enkel väg) och kabelarea för att se spänningsfallet och den minsta rekommenderade arean enligt 4 %-kriteriet.</p>
+    <section class="calc" aria-label="Kalkylator">
+      <div class="fields">
+        <div><label for="qt-tensao">Kretsspänning <span class="unit">(V)</span></label><input id="qt-tensao" type="number" inputmode="decimal" step="any" value="220"></div>
+        <div><label for="qt-corrente">Lastström <span class="unit">(A)</span></label><input id="qt-corrente" type="number" inputmode="decimal" step="any" value="20"></div>
+        <div><label for="qt-distancia">Avstånd, enkel väg <span class="unit">(m)</span></label><input id="qt-distancia" type="number" inputmode="decimal" step="any" value="30"></div>
+        <div><label for="qt-secao">Kabelarea <span class="unit">(mm²)</span></label><input id="qt-secao" type="number" inputmode="decimal" step="any" value="6"></div>
+        <div><label for="qt-material">Ledarmaterial</label><select id="qt-material"><option value="cobre">Koppar</option><option value="aluminio">Aluminium</option></select></div>
+        <div><label for="qt-sistema">System</label><select id="qt-sistema"><option value="mono">Enfas / tvåfas / DC</option><option value="tri">Trefas</option></select></div>
+      <p class="result" id="qt-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Så fungerar det</h2>
+    <p class="formula">ΔV = k × ρ × L × I ÷ S · k = 2 (enfas/tvåfas/DC) eller √3 (trefas) · ρ koppar ≈ 0.0206 Ω·mm²/m och aluminium ≈ 0.0339 Ω·mm²/m vid ~70 °C</p>
+    <h2>Exempel</h2>
+    <p>Vid 220 V, 20 A, 30 m avstånd och kopparkabel på 6 mm² är spänningsfallet ungefär 4.12 V (1.87 %), inom gränsen 4 % som används som referens för slutkretsar. Arean måste också uppfylla strömförmåga och kretsskydd.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Relaterade produkter</h2>
+      <p class="affiliate-disclosure">Affiliatelänkar: jag kan få provision på kvalificerande köp, utan extra kostnad för dig.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<circle cx="42" cy="46" r="27" fill="none" stroke="#075fb8" stroke-width="10"/>
+<circle cx="42" cy="46" r="14" fill="none" stroke="#f4842c" stroke-width="8"/>
+<path d="M64 62 Q88 70 96 52" fill="none" stroke="#075fb8" stroke-width="9" stroke-linecap="round"/>
+<path d="M96 52 l10-8 M97 55 l12-3 M95 49 l8-11" stroke="#e8a33d" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+          <h3>Flexibel elkabel 6 mm²</h3>
+          <p>För kretsar där beräkningen anger den här arean; kontrollera material, isolering, längd och strömförmåga före köp.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=flexibel+elkabel+6mm2&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<path d="M60 10 a26 26 0 1 0 20 42" fill="none" stroke="#f4842c" stroke-width="11" stroke-linecap="round"/>
+<rect x="42" y="48" width="36" height="36" rx="8" fill="#075fb8"/>
+<rect x="49" y="55" width="22" height="12" rx="2" fill="#dff2ff"/>
+<circle cx="60" cy="76" r="5" fill="#ffd166"/>
+<path d="M60 22 v22" stroke="#e63946" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Tångamperemeter True RMS</h3>
+          <p>För att mäta den verkliga lastströmmen och kontrollera värdet i dimensioneringsberäkningen.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=t%C3%A5ngamperemeter+True+RMS&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktisk guide">
+      <h2>När den ska användas</h2>
+      <p>Använd kalkylatorn vid dimensionering eller kontroll av en lång krets, matning av motor, pump, belysning eller last långt från elcentralen samt vid undersökning av låg spänning i kabelns ände. Den hjälper till att jämföra standardareor före köp och skilja ett problem med kabelarea från andra orsaker, till exempel en lös anslutning eller spänning som redan är låg vid källan.</p>
+      <h2>Så tolkar du resultatet</h2>
+      <ul class="check-list"><li>Spänningsfallet i volt visar hur mycket som förloras längs vägen; procenten jämför förlusten med kretsspänningen.</li><li>Spänningen vid lasten är källspänningen minus det beräknade spänningsfallet. Mät även vid källan: om den redan är låg löser en större kabel inte matningen.</li><li>Den visade minsta arean uppfyller bara spänningsfallskriteriet på den här sidan. Den slutliga arean måste också klara strömförmåga, skydd, temperatur, förläggningssätt och kretsens verkliga förhållanden.</li><li>Vid motorstart kan den transienta strömmen ge större spänningsfall än det som beräknats med märkströmmen.</li></ul>
+      <h2>Vanliga misstag</h2>
+      <ul class="check-list errors"><li>Att ange avståndet tur och retur: här är avståndet endast enkel väg, eftersom formelfaktorn redan tar hänsyn till återledaren i enfas-, tvåfas- eller DC-kretsar.</li><li>Att använda dvärgbrytarens ström i stället för den verkliga eller dimensionerande lastströmmen.</li><li>Att blanda ihop fasspänning med huvudspänning i ett trefassystem.</li><li>Att välja kabel enbart efter spänningsfall och glömma strömförmåga, skydd, uppvärmning och spänningsfall vid anslutningar.</li><li>Att tillämpa resultatet på aluminiumkabel utan att kontrollera anslutningar och materialkompatibilitet.</li></ul>
+      <h2>Vanliga frågor</h2>
+      <div class="faq"><details><summary>Är avståndet enkel väg eller tur och retur?</summary><p>Ange bara avståndet enkel väg, från elcentralen eller källan till lasten. I beräkningen för enfas, tvåfas eller DC representerar faktorn 2 redan fram- och återledaren.</p></details><details><summary>Gäller gränsen 4 % för alla kretsar?</summary><p>På den här sidan är 4 % referensen för att ange minsta area. Den tillämpliga gränsen beror på kretstyp, projektering och gällande lokala regler och standarder; kontrollera före installation.</p></details><details><summary>Minskar större kabelarea spänningsfallet?</summary><p>Ja. Med oförändrad spänning, ström, avstånd och material är spänningsfallet omvänt proportionellt mot arean: större area ger lägre resistans per meter.</p></details><details><summary>Varför kräver aluminium vanligtvis större area än koppar?</summary><p>Eftersom dess resistivitet är högre. För samma spänningsfall behöver en aluminiumledare större area samt kompatibla anslutningar och tillbehör.</p></details></div>
+      <h2>Relaterade kalkylatorer</h2>
+      <ul class="related-links"><li><a href="../corrente-potencia/">Beräkna ström utifrån effekt</a></li><li><a href="../awg-mm2/">Omvandla AWG-storlek till mm²</a></li><li><a href="../consumo-energia/">Uppskatta energiförbrukning och kostnad</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Observera vid teknisk kontroll:</strong> den här kalkylatorn är ett stödverktyg och använder förenklade formler. Kontrollera indata och de verkliga installationsförhållandena och följ gällande lokala regler och standarder innan du utför något arbete. Vid osäkerhet, rådfråga en kvalificerad fackperson.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionella länkar">
+      <a href="../../sobre.html">Om</a>
+      <a href="../../privacidade.html">Integritet</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — beräkningsverktyg för tekniskt bruk. Kontrollera alltid resultaten innan du använder dem i fält.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

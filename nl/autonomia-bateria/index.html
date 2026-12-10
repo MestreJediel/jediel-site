@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batterij-autonomiecalculator in uren (Ah en W) | jediel.com</title>
+<meta name="description" content="Bereken hoe lang een batterij de belasting voedt, met ontladingsdiepte en omvormerrendement.">
+<link rel="canonical" href="https://www.jediel.com/nl/autonomia-bateria/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/autonomia-bateria/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/autonomia-bateria/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/autonomia-bateria/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/autonomia-bateria/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/autonomia-bateria/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/autonomia-bateria/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/autonomia-bateria/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/autonomia-bateria/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/autonomia-bateria/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/autonomia-bateria/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#059669">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Batterij-autonomiecalculator in uren (Ah en W) | jediel.com">
+<meta property="og:description" content="Bereken hoe lang een batterij de belasting voedt, met ontladingsdiepte en omvormerrendement.">
+<meta property="og:url" content="https://www.jediel.com/nl/autonomia-bateria/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Batterij-autonomiecalculator in uren (Ah en W) | jediel.com">
+<meta name="twitter:description" content="Bereken hoe lang een batterij de belasting voedt, met ontladingsdiepte en omvormerrendement.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Batterij-autonomie",
+      "url": "https://www.jediel.com/nl/autonomia-bateria/",
+      "description": "Bereken hoe lang een batterij de belasting voedt, met ontladingsdiepte en omvormerrendement.",
+      "inLanguage": "nl",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hoe lang houdt een batterij van 100 Ah het vol bij 100 W?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bij 12 V, 50% ontlading en 85% omvormerrendement ongeveer 5,1 uur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wat is ontladingsdiepte?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Het deel van de capaciteit dat wordt onttrokken vóór het opladen; een lagere DoD betekent een langere levensduur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Batterijen in serie of parallel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Serie telt de spanning op, met dezelfde Ah; parallel telt de Ah op, met dezelfde spanning."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Moet ik de omvormer meerekenen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja: een rendement onder 100% en het eigen verbruik verminderen de autonomie."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-bateria">
+<a class="skip-link" href="#conteudo">Naar de inhoud</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Gratis technische calculators voor elektriciteit, elektronica en industriële automatisering.</p>
+    <nav class="site-nav" aria-label="Hoofdnavigatie">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Startpagina</a><span class="nav-hint">Kies op soort werk</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektrotechniek">
+    <span class="nav-group-label">Elektrotechniek</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spanningsval</a><a href="../consumo-energia/">Energieverbruik</a><a href="../corrente-potencia/">Stroom × vermogen</a><a href="../lei-de-ohm/">Wet van Ohm</a><a href="../corrente-motor/">Motorstroom</a><a href="../correcao-fator-potencia/">Arbeidsfactor</a><a href="../autonomia-bateria/" aria-current="page">Batterij-autonomie</a><a href="../bitola-cabo-disjuntor/">Kabel en automaat</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronica en sensoren">
+    <span class="nav-group-label">Elektronica en sensoren</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermokoppel</a><a href="../divisor-tensao-led/">Spanningsdeler en led</a><a href="../codigo-resistor/">Weerstandscode</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisering en PLC">
+    <span class="nav-group-label">Automatisering en PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">4–20 mA-schaling</a><a href="../escala-sensores-clp/">Sensoren en PLC</a><a href="../conversor-modbus/">Modbus-omzetter</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Zonne-energie">
+    <span class="nav-group-label">Zonne-energie</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">PV-dimensionering</a><a href="../paineis-serie-paralelo/">Panelen in serie/parallel</a><a href="../faixa-mppt-inversor/">MPPT-bereik</a><a href="../cabo-solar/">PV-kabel</a><a href="../fusivel-string-solar/">Stringzekering</a><a href="../geracao-solar-economia/">Opbrengst en terugverdientijd</a><a href="../potencia-inversor-solar/">Omvormer en overdimensionering</a><a href="../bateria-solar/">PV-batterij</a><a href="../inclinacao-painel-solar/">Hellingshoek PV</a><a href="../sombreamento-solar/">Beschaduwing PV</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Gidsen en handboek">
+    <span class="nav-group-label">Gidsen en handboek</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Multimetergids</a><a href="../guia-alicate-amperimetro/">Stroomtangengids</a><a href="../guia-ferramentas/">Gereedschapsgids</a><a href="../manual-de-campo/">Praktijkhandboek</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Taal"><a href="../../autonomia-bateria/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/autonomia-bateria/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/autonomia-bateria/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/autonomia-bateria/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/autonomia-bateria/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/autonomia-bateria/" hreflang="it" lang="it">🇮🇹 IT</a><a href="./" hreflang="nl" lang="nl" aria-current="true">🇳🇱 NL</a><a href="../../pl/autonomia-bateria/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/autonomia-bateria/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Batterij-autonomie</h1>
+    <p class="lead">Schat de back-uptijd op basis van Ah-capaciteit, spanning, belasting en ontladingsdiepte.</p>
+    <section class="calc" aria-label="Calculator">
+      <div class="fields">
+        <div><label for="bat-capacidade">Batterijcapaciteit <span class="unit">(Ah)</span></label><input id="bat-capacidade" type="number" inputmode="decimal" step="any" value="100"></div>
+        <div><label for="bat-tensao">Batterijspanning <span class="unit">(V)</span></label><input id="bat-tensao" type="number" inputmode="decimal" step="any" value="12"></div>
+        <div><label for="bat-carga">Belastingsvermogen <span class="unit">(W)</span></label><input id="bat-carga" type="number" inputmode="decimal" step="any" value="100"></div>
+        <div><label for="bat-profundidade">Ontladingsdiepte <span class="unit">(%)</span></label><input id="bat-profundidade" type="number" inputmode="decimal" step="any" value="50"></div>
+        <div><label for="bat-eficiencia">Rendement van de omvormer <span class="unit">(%)</span></label><input id="bat-eficiencia" type="number" inputmode="decimal" step="any" value="85"></div>
+      <p class="result" id="bat-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Hoe het werkt</h2>
+    <p class="formula">Bruikbare energie = Ah × V × DoD × η · uren = bruikbare Wh / belasting (W)</p>
+    <h2>Voorbeeld</h2>
+    <p>Een batterij van 100 Ah en 12 V bij 50% ontlading en 85% omvormerrendement: 510 bruikbare Wh, oftewel 5,1 uur bij een belasting van 100 W.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Gerelateerde producten</h2>
+      <p class="affiliate-disclosure">Affiliatelinks: ik kan een commissie verdienen op in aanmerking komende aankopen, zonder extra kosten voor jou.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="16" y="26" width="82" height="46" rx="8" fill="#059669"/><rect x="98" y="40" width="8" height="18" rx="3" fill="#33475c"/><rect x="24" y="34" width="46" height="30" rx="4" fill="#ffd166"/><text x="84" y="56" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#fff">Ah</text></svg></div>
+          <h3>Deep-cyclebatterij</h3>
+          <p>Voor UPS, zonne-energie en back-up, op Ah en bankspanning.</p>
+          <a class="affiliate-button" href="https://www.amazon.nl/s?k=deep+cycle+batterij&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Bekijk opties op Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="16" y="22" width="88" height="50" rx="8" fill="#059669"/><path d="M24 47 q9-18 18 0 t18 0 t18 0 t18 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="94" cy="32" r="4" fill="#ffd166"/></svg></div>
+          <h3>Omvormer met zuivere sinus</h3>
+          <p>Zet batterijspanning om naar wisselspanning voor gevoelige belastingen en motoren.</p>
+          <a class="affiliate-button" href="https://www.amazon.nl/s?k=omvormer+zuivere+sinus&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Bekijk opties op Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktijkgids">
+      <h2>Wanneer te gebruiken</h2>
+      <p>Gebruik dit om UPS-systemen, PV-batterijbanken, noodverlichting en back-up voor automatisering of telecom te dimensioneren.</p>
+      <h2>Het resultaat interpreteren</h2>
+      <ul class="check-list"><li>Niet alle nominale capaciteit kan worden gebruikt zonder de levensduur van de batterij te verkorten.</li><li>Loodzuur werkt meestal bij 50% ontlading; lithium laat meer toe, volgens de fabrikant.</li><li>De batterijstroom stijgt naarmate de spanning daalt; kabels en zekering moeten daarop worden afgestemd.</li><li>Lage temperatuur en verouderde batterijen verminderen de werkelijke autonomie.</li></ul>
+      <h2>Veelgemaakte fouten</h2>
+      <ul class="check-list errors"><li>Ah delen door belastingswatts zonder om te rekenen naar Wh.</li><li>Een loodzuurbatterij routinematig 100% gebruiken.</li><li>Het omvormerrendement en het eigen verbruik vergeten.</li><li>Dimensioneren op de gemiddelde belasting en de aanloopstoot negeren.</li></ul>
+      <h2>Veelgestelde vragen</h2>
+      <div class="faq"><details><summary>Hoe lang houdt een batterij van 100 Ah het vol bij 100 W?</summary><p>Bij 12 V, 50% ontlading en 85% omvormerrendement ongeveer 5,1 uur.</p></details><details><summary>Wat is ontladingsdiepte?</summary><p>Het deel van de capaciteit dat wordt onttrokken vóór het opladen; een lagere DoD betekent een langere levensduur.</p></details><details><summary>Batterijen in serie of parallel?</summary><p>Serie telt de spanning op, met dezelfde Ah; parallel telt de Ah op, met dezelfde spanning.</p></details><details><summary>Moet ik de omvormer meerekenen?</summary><p>Ja: een rendement onder 100% en het eigen verbruik verminderen de autonomie.</p></details></div>
+      <h2>Gerelateerde calculators</h2>
+      <ul class="related-links"><li><a href="../dimensionamento-solar/">Basisdimensionering zonne-energie</a></li><li><a href="../consumo-energia/">Energieverbruik</a></li><li><a href="../lei-de-ohm/">Calculator wet van Ohm en vermogen</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Technische controlewaarschuwing:</strong> deze calculator is een hulpmiddel en gebruikt vereenvoudigde formules. Controleer de ingevoerde gegevens en de werkelijke installatieomstandigheden en volg de toepasselijke lokale voorschriften en normen voordat je werkzaamheden uitvoert. Raadpleeg bij twijfel een gekwalificeerde vakpersoon.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionele links">
+      <a href="../../sobre.html">Over</a>
+      <a href="../../privacidade.html">Privacy</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — rekentools voor technisch gebruik. Controleer de resultaten altijd voordat je ze in de praktijk toepast.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

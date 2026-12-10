@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rechner für Skalierung von Sensor und SPS: Signal in physikalischen Wert | jediel.com</title>
+<meta name="description" content="Rechnen Sie das Analogsignal in physikalischen Wert, Prozent und Zählwert des SPS-Eingangs um.">
+<link rel="canonical" href="https://www.jediel.com/de/escala-sensores-clp/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/escala-sensores-clp/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/escala-sensores-clp/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/escala-sensores-clp/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/escala-sensores-clp/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/escala-sensores-clp/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/escala-sensores-clp/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/escala-sensores-clp/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/escala-sensores-clp/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/escala-sensores-clp/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/escala-sensores-clp/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d9488">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Rechner für Skalierung von Sensor und SPS: Signal in physikalischen Wert | jediel.com">
+<meta property="og:description" content="Rechnen Sie das Analogsignal in physikalischen Wert, Prozent und Zählwert des SPS-Eingangs um.">
+<meta property="og:url" content="https://www.jediel.com/de/escala-sensores-clp/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Rechner für Skalierung von Sensor und SPS: Signal in physikalischen Wert | jediel.com">
+<meta name="twitter:description" content="Rechnen Sie das Analogsignal in physikalischen Wert, Prozent und Zählwert des SPS-Eingangs um.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Skalierung von Sensor und SPS",
+      "url": "https://www.jediel.com/de/escala-sensores-clp/",
+      "description": "Rechnen Sie das Analogsignal in physikalischen Wert, Prozent und Zählwert des SPS-Eingangs um.",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was sind 12 mA bei 0–10 bar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "5 bar, die Hälfte des Bereichs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Warum 27648?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nominaler Zählwert vieler Siemens-Analogmodule am nominalen Maximum."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Funktioniert das für 0–10 V?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja: Tragen Sie Signal-Minimum 0 und Maximum 10 ein."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sind 3.6 mA ein Fehler?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bei vielen Messumformern bedeutet unter 4 mA Fehler oder Bereichsunterschreitung; prüfen Sie das Handbuch."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-clp">
+<a class="skip-link" href="#conteudo">Zum Inhalt springen</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Kostenlose technische Rechner für Elektrik, Elektronik und Industrieautomatisierung.</p>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Start</a><span class="nav-hint">Nach Arbeitsart auswählen</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektrik">
+    <span class="nav-group-label">Elektrik</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spannungsfall</a><a href="../consumo-energia/">Energieverbrauch</a><a href="../corrente-potencia/">Strom × Leistung</a><a href="../lei-de-ohm/">Ohmsches Gesetz</a><a href="../corrente-motor/">Motorstrom</a><a href="../correcao-fator-potencia/">Leistungsfaktor</a><a href="../autonomia-bateria/">Batterielaufzeit</a><a href="../bitola-cabo-disjuntor/">Kabel &amp; Leitungsschutzschalter</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronik &amp; Sensoren">
+    <span class="nav-group-label">Elektronik &amp; Sensoren</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermoelement</a><a href="../divisor-tensao-led/">Teiler &amp; LED</a><a href="../codigo-resistor/">Widerstandscode</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisierung &amp; SPS">
+    <span class="nav-group-label">Automatisierung &amp; SPS</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Skalierung 4–20 mA</a><a href="../escala-sensores-clp/" aria-current="page">Sensoren &amp; SPS</a><a href="../conversor-modbus/">Modbus-Umrechner</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solarenergie">
+    <span class="nav-group-label">Solarenergie</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solarauslegung</a><a href="../paineis-serie-paralelo/">Module in Reihe/parallel</a><a href="../faixa-mppt-inversor/">MPPT-Bereich</a><a href="../cabo-solar/">Solarkabel</a><a href="../fusivel-string-solar/">Stringsicherung</a><a href="../geracao-solar-economia/">Erzeugung &amp; Amortisation</a><a href="../potencia-inversor-solar/">Wechselrichter &amp; Überdimensionierung</a><a href="../bateria-solar/">Solarbatterie</a><a href="../inclinacao-painel-solar/">Solarneigung</a><a href="../sombreamento-solar/">Solar-Verschattung</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Ratgeber &amp; Handbuch">
+    <span class="nav-group-label">Ratgeber &amp; Handbuch</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Ratgeber Multimeter</a><a href="../guia-alicate-amperimetro/">Ratgeber Stromzange</a><a href="../guia-ferramentas/">Ratgeber Werkzeuge</a><a href="../manual-de-campo/">Praxishandbuch</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Sprache"><a href="../../escala-sensores-clp/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/escala-sensores-clp/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/escala-sensores-clp/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/escala-sensores-clp/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="./" hreflang="de" lang="de" aria-current="true">🇩🇪 DE</a><a href="../../it/escala-sensores-clp/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/escala-sensores-clp/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/escala-sensores-clp/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/escala-sensores-clp/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Skalierung von Sensor und SPS</h1>
+    <p class="lead">Rechnen Sie das Sensorsignal in physikalischen Wert und Analog-Zählwert um, um den SPS-Eingang zu konfigurieren.</p>
+    <section class="calc" aria-label="Rechner">
+      <div class="fields">
+        <div><label for="clp-sinal-min">Signal-Minimum</label><input id="clp-sinal-min" type="number" inputmode="decimal" step="any" value="4"></div>
+        <div><label for="clp-sinal-max">Signal-Maximum</label><input id="clp-sinal-max" type="number" inputmode="decimal" step="any" value="20"></div>
+        <div><label for="clp-valor">Signalwert</label><input id="clp-valor" type="number" inputmode="decimal" step="any" value="12"></div>
+        <div><label for="clp-eng-min">Physikalischer Minimalwert</label><input id="clp-eng-min" type="number" inputmode="decimal" step="any" value="0"></div>
+        <div><label for="clp-eng-max">Physikalischer Maximalwert</label><input id="clp-eng-max" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="clp-contagem">Maximaler SPS-Zählwert</label><select id="clp-contagem"><option value="27648" selected>27648 (Siemens)</option><option value="32000">32000</option><option value="32767">32767</option><option value="65535">65535</option><option value="10000">10000</option></select></div>
+      <p class="result" id="clp-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>So funktioniert es</h2>
+    <p class="formula">Anteil = (Signal − Min) / (Max − Min) · physikalischer Wert = Min + Anteil × Messspanne</p>
+    <h2>Beispiel</h2>
+    <p>12 mA in einem 4–20-mA-Bereich für 0–10 bar: 5 bar, 50 % und Zählwert 13824 an einem Eingang 0–27648.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Verwandte Produkte</h2>
+      <p class="affiliate-disclosure">Affiliate-Links: Ich kann für qualifizierte Käufe eine Provision erhalten, ohne zusätzliche Kosten für Sie.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="18" y="40" width="84" height="8" rx="3" fill="#9fb3c8"/><rect x="38" y="16" width="44" height="58" rx="7" fill="#0d9488"/><rect x="46" y="26" width="28" height="22" rx="3" fill="#fff"/><text x="60" y="41" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#0d9488">4–20</text><circle cx="50" cy="60" r="4" fill="#ffd166"/><circle cx="70" cy="60" r="4" fill="#3fd0b6"/></svg></div>
+          <h3>Messumformer 4–20 mA</h3>
+          <p>Um die Prozessgröße als industrielles Normsignal an die SPS zu senden.</p>
+          <a class="affiliate-button" href="https://www.amazon.de/s?k=4-20mA+Messumformer&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Optionen auf Amazon ansehen <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="22" width="92" height="48" rx="7" fill="#0d9488"/><path d="M26 34 h10 M26 47 h10 M26 60 h10 M84 34 h10 M84 47 h10 M84 60 h10" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="46" r="10" fill="#ffd166"/></svg></div>
+          <h3>Drucksensor 4–20 mA</h3>
+          <p>Prüfen Sie Druckbereich, Gewinde und Versorgung für die Anwendung.</p>
+          <a class="affiliate-button" href="https://www.amazon.de/s?k=Druckmessumformer+4-20mA&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Optionen auf Amazon ansehen <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktischer Ratgeber">
+      <h2>Wann verwenden</h2>
+      <p>Verwenden Sie ihn bei der Inbetriebnahme eines Messumformers, beim Prüfen der SPS/HMI-Skalierung und bei der Diagnose unerwarteter Messwerte.</p>
+      <h2>So interpretieren Sie das Ergebnis</h2>
+      <ul class="check-list"><li>Signal unter Minimum oder über Maximum bedeutet Bereichsunter- oder -überschreitung oder Fehler, je nach Konfiguration.</li><li>Der Zählwert hängt vom Analogmodul ab; Siemens verwendet bei vielen Modulen nominal 27648.</li><li>Die physikalische Einheit ist die Prozesseinheit: bar, °C, m³/h, Füllstand usw.</li><li>Prüfen Sie, ob der Eingang passend zum Sensor für Strom oder Spannung konfiguriert ist.</li></ul>
+      <h2>Häufige Fehler</h2>
+      <ul class="check-list errors"><li>4–20 mA skalieren, als wäre es 0–20 mA.</li><li>Physikalische Min-/Max-Werte bei umgekehrten Sensoren unbeabsichtigt vertauschen.</li><li>Einen Zählbereich eines anderen SPS-Herstellers verwenden.</li><li>Versorgung des Messumformers und Lastwiderstand vergessen, falls zutreffend.</li></ul>
+      <h2>Häufige Fragen</h2>
+      <div class="faq"><details><summary>Was sind 12 mA bei 0–10 bar?</summary><p>5 bar, die Hälfte des Bereichs.</p></details><details><summary>Warum 27648?</summary><p>Nominaler Zählwert vieler Siemens-Analogmodule am nominalen Maximum.</p></details><details><summary>Funktioniert das für 0–10 V?</summary><p>Ja: Tragen Sie Signal-Minimum 0 und Maximum 10 ein.</p></details><details><summary>Sind 3.6 mA ein Fehler?</summary><p>Bei vielen Messumformern bedeutet unter 4 mA Fehler oder Bereichsunterschreitung; prüfen Sie das Handbuch.</p></details></div>
+      <h2>Verwandte Rechner</h2>
+      <ul class="related-links"><li><a href="../escala-4-20ma/">Skalierung 4–20 mA</a></li><li><a href="../conversor-modbus/">Modbus- und Register-Umrechner</a></li><li><a href="../pt100/">Pt100/Pt1000</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Hinweis zur technischen Prüfung:</strong> dieser Rechner ist ein unterstützendes Werkzeug und verwendet vereinfachte Formeln. Prüfen Sie die Eingabedaten und die tatsächlichen Installationsbedingungen und befolgen Sie die geltenden örtlichen Normen vor jeder Arbeit. Fragen Sie im Zweifel eine qualifizierte Fachkraft.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionelle Links">
+      <a href="../../sobre.html">Über uns</a>
+      <a href="../../privacidade.html">Datenschutz</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — Rechenwerkzeuge für den technischen Einsatz. Prüfen Sie die Ergebnisse immer, bevor Sie sie vor Ort anwenden.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

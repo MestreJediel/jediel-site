@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertisseur Modbus : registres, hex, INT32 et FLOAT32 | jediel.com</title>
+<meta name="description" content="Convertissez deux registres Modbus en hex, UINT32, INT32, INT16 et FLOAT32 avec inversion des mots.">
+<link rel="canonical" href="https://www.jediel.com/fr/conversor-modbus/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/conversor-modbus/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/conversor-modbus/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/conversor-modbus/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/conversor-modbus/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/conversor-modbus/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/conversor-modbus/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/conversor-modbus/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/conversor-modbus/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/conversor-modbus/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/conversor-modbus/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#4f46e5">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Convertisseur Modbus : registres, hex, INT32 et FLOAT32 | jediel.com">
+<meta property="og:description" content="Convertissez deux registres Modbus en hex, UINT32, INT32, INT16 et FLOAT32 avec inversion des mots.">
+<meta property="og:url" content="https://www.jediel.com/fr/conversor-modbus/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Convertisseur Modbus : registres, hex, INT32 et FLOAT32 | jediel.com">
+<meta name="twitter:description" content="Convertissez deux registres Modbus en hex, UINT32, INT32, INT16 et FLOAT32 avec inversion des mots.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Convertisseur Modbus et registres",
+      "url": "https://www.jediel.com/fr/conversor-modbus/",
+      "description": "Convertissez deux registres Modbus en hex, UINT32, INT32, INT16 et FLOAT32 avec inversion des mots.",
+      "inLanguage": "fr",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment lire un FLOAT32 Modbus ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lisez 2 registres consécutifs et assemblez l’IEEE 754 dans l’ordre de mots du manuel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qu’est-ce que l’inversion des mots ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Inverser les deux registres 16 bits avant d’interpréter le flottant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "65535 peuvent-ils valoir −1 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, en INT16 signé ; en UINT16, c’est 65535."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi la valeur est-elle multipliée ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De nombreux appareils utilisent des entiers mis à l’échelle pour éviter le flottant."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-modbus">
+<a class="skip-link" href="#conteudo">Aller au contenu</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calculateurs techniques gratuits pour l’électricité, l’électronique et l’automatisation industrielle.</p>
+    <nav class="site-nav" aria-label="Navigation principale">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Accueil</a><span class="nav-hint">Choisissez par type de travail</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Électricité">
+    <span class="nav-group-label">Électricité</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Chute de tension</a><a href="../consumo-energia/">Consommation d’énergie</a><a href="../corrente-potencia/">Courant × puissance</a><a href="../lei-de-ohm/">Loi d’Ohm</a><a href="../corrente-motor/">Courant moteur</a><a href="../correcao-fator-potencia/">Facteur de puissance</a><a href="../autonomia-bateria/">Autonomie batterie</a><a href="../bitola-cabo-disjuntor/">Câble et disjoncteur</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Électronique et capteurs">
+    <span class="nav-group-label">Électronique et capteurs</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermocouple</a><a href="../divisor-tensao-led/">Diviseur et LED</a><a href="../codigo-resistor/">Code des résistances</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisation et automate">
+    <span class="nav-group-label">Automatisation et automate</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Mise à l’échelle 4–20 mA</a><a href="../escala-sensores-clp/">Capteurs et automate</a><a href="../conversor-modbus/" aria-current="page">Convertisseur Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Énergie solaire">
+    <span class="nav-group-label">Énergie solaire</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionnement solaire</a><a href="../paineis-serie-paralelo/">Panneaux série/parallèle</a><a href="../faixa-mppt-inversor/">Plage MPPT</a><a href="../cabo-solar/">Câble solaire</a><a href="../fusivel-string-solar/">Fusible de chaîne</a><a href="../geracao-solar-economia/">Production et rentabilité</a><a href="../potencia-inversor-solar/">Onduleur et surdimensionnement</a><a href="../bateria-solar/">Batterie solaire</a><a href="../inclinacao-painel-solar/">Inclinaison solaire</a><a href="../sombreamento-solar/">Ombrage solaire</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guides et manuel">
+    <span class="nav-group-label">Guides et manuel</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guide multimètre</a><a href="../guia-alicate-amperimetro/">Guide pince ampèremétrique</a><a href="../guia-ferramentas/">Guide outillage</a><a href="../manual-de-campo/">Manuel de terrain</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Langue"><a href="../../conversor-modbus/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/conversor-modbus/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/conversor-modbus/" hreflang="es" lang="es">🇪🇸 ES</a><a href="./" hreflang="fr" lang="fr" aria-current="true">🇫🇷 FR</a><a href="../../de/conversor-modbus/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/conversor-modbus/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/conversor-modbus/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/conversor-modbus/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/conversor-modbus/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Convertisseur Modbus et registres</h1>
+    <p class="lead">Saisissez deux registres 16 bits et voyez l’hexadécimal, les entiers et le flottant dans les deux ordres de mots.</p>
+    <section class="calc" aria-label="Calculateur">
+      <div class="fields">
+        <div><label for="mb-reg1">Registre 1 (décimal)</label><input id="mb-reg1" type="number" inputmode="decimal" step="any" value="16840"></div>
+        <div><label for="mb-reg2">Registre 2 (décimal)</label><input id="mb-reg2" type="number" inputmode="decimal" step="any" value="0"></div>
+      <p class="result" id="mb-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Comment ça marche</h2>
+    <p class="formula">Le FLOAT32 IEEE 754 utilise 2 registres ; l’ordre des mots change la valeur interprétée</p>
+    <h2>Exemple</h2>
+    <p>Les registres 16840 (0x41C8) et 0 forment FLOAT32 = 25.0 en ordre direct.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Produits associés</h2>
+      <p class="affiliate-disclosure">Liens d’affiliation : je peux percevoir une commission sur les achats éligibles, sans coût supplémentaire pour vous.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="22" width="92" height="48" rx="7" fill="#4f46e5"/><path d="M26 34 h10 M26 47 h10 M26 60 h10 M84 34 h10 M84 47 h10 M84 60 h10" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="46" r="10" fill="#ffd166"/></svg></div>
+          <h3>Convertisseur USB RS485</h3>
+          <p>Pour communiquer avec automate, variateur et compteur Modbus RTU depuis un ordinateur.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=convertisseur+USB+RS485&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="16" width="72" height="58" rx="8" fill="#4f46e5"/><rect x="33" y="25" width="54" height="22" rx="3" fill="#fff"/><text x="60" y="41" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#4f46e5">FP 0,95</text><circle cx="42" cy="60" r="5" fill="#ffd166"/><circle cx="60" cy="60" r="5" fill="#3fd0b6"/><circle cx="78" cy="60" r="5" fill="#fff"/></svg></div>
+          <h3>Passerelle Modbus</h3>
+          <p>Pour intégrer un réseau série RS485 à Ethernet et aux systèmes de supervision.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=passerelle+Modbus&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guide pratique">
+      <h2>Quand l’utiliser</h2>
+      <p>À utiliser pour lire un variateur, un compteur d’énergie, un automate ou un transmetteur Modbus renvoyant des registres bruts.</p>
+      <h2>Comment interpréter le résultat</h2>
+      <ul class="check-list"><li>Vérifiez dans le manuel l’ordre des mots, direct ou inversé.</li><li>Un INT16 négatif apparaît comme un UINT16 élevé : 65535 équivalent à −1.</li><li>Le facteur d’échelle est courant : 1234 peuvent signifier 12.34 selon la cartographie Modbus.</li><li>L’adressage des registres peut commencer à 0 ou à 1 selon le fabricant.</li></ul>
+      <h2>Erreurs fréquentes</h2>
+      <ul class="check-list errors"><li>Interpréter le FLOAT32 avec le mauvais ordre de mots.</li><li>Oublier le facteur d’échelle et les décimales du manuel.</li><li>Confondre l’adresse 40001 avec le registre 0 sans vérifier la convention.</li><li>Lire le mauvais registre à cause d’un décalage d’une adresse.</li></ul>
+      <h2>Questions fréquentes</h2>
+      <div class="faq"><details><summary>Comment lire un FLOAT32 Modbus ?</summary><p>Lisez 2 registres consécutifs et assemblez l’IEEE 754 dans l’ordre de mots du manuel.</p></details><details><summary>Qu’est-ce que l’inversion des mots ?</summary><p>Inverser les deux registres 16 bits avant d’interpréter le flottant.</p></details><details><summary>65535 peuvent-ils valoir −1 ?</summary><p>Oui, en INT16 signé ; en UINT16, c’est 65535.</p></details><details><summary>Pourquoi la valeur est-elle multipliée ?</summary><p>De nombreux appareils utilisent des entiers mis à l’échelle pour éviter le flottant.</p></details></div>
+      <h2>Calculateurs associés</h2>
+      <ul class="related-links"><li><a href="../escala-sensores-clp/">Mise à l’échelle capteurs et automate</a></li><li><a href="../escala-4-20ma/">Mise à l’échelle 4–20 mA</a></li><li><a href="../guia-ferramentas/">Guide d’achat outillage</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Avis de vérification technique :</strong> ce calculateur est un outil d’aide fondé sur des formules simplifiées. Vérifiez les données saisies et les conditions réelles de l’installation, et respectez les codes et normes locaux applicables avant toute intervention. En cas de doute, consultez un professionnel qualifié.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Liens institutionnels">
+      <a href="../../sobre.html">À propos</a>
+      <a href="../../privacidade.html">Confidentialité</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — outils de calcul à usage technique. Vérifiez toujours les résultats avant de les appliquer sur le terrain.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

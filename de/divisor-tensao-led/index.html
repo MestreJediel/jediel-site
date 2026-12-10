@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rechner für Spannungsteiler und LED-Widerstand | jediel.com</title>
+<meta name="description" content="Berechnen Sie Vout eines Widerstandsteilers und den Vorwiderstand für eine LED, einschließlich Normwert E12 und mit Blick auf Last und Leistung.">
+<link rel="canonical" href="https://www.jediel.com/de/divisor-tensao-led/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/divisor-tensao-led/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/divisor-tensao-led/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/divisor-tensao-led/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/divisor-tensao-led/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/divisor-tensao-led/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/divisor-tensao-led/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/divisor-tensao-led/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/divisor-tensao-led/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/divisor-tensao-led/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/divisor-tensao-led/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Rechner für Spannungsteiler und LED-Widerstand | jediel.com">
+<meta property="og:description" content="Berechnen Sie Vout eines Widerstandsteilers und den Vorwiderstand für eine LED, einschließlich Normwert E12 und mit Blick auf Last und Leistung.">
+<meta property="og:url" content="https://www.jediel.com/de/divisor-tensao-led/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Rechner für Spannungsteiler und LED-Widerstand | jediel.com">
+<meta name="twitter:description" content="Berechnen Sie Vout eines Widerstandsteilers und den Vorwiderstand für eine LED, einschließlich Normwert E12 und mit Blick auf Last und Leistung.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Rechner für Spannungsteiler und LED-Widerstand",
+      "url": "https://www.jediel.com/de/divisor-tensao-led/",
+      "description": "Berechnen Sie Vout eines Widerstandsteilers und den Vorwiderstand für eine LED, einschließlich Normwert E12 und mit Blick auf Last und Leistung.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kann ein Spannungsteiler eine Schaltung versorgen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Er eignet sich vor allem für Signale und Referenzen mit leichter, bekannter Last. Um eine Last mit erheblichem oder schwankendem Strom zu versorgen, verwenden Sie einen Regler oder ein geeignetes Netzgerät."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Warum ändert sich die Teilerspannung, wenn die Last angeschlossen wird?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Weil die Last parallel zu R2 liegt und den Ersatzwiderstand verändert, was das Teilerverhältnis ändert."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie wähle ich den Normwiderstand für die LED?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Berechnen Sie R = (Vin − Vf) ÷ I und wählen Sie einen nahen Normwert. Der nächsthöhere Wert senkt den Strom; prüfen Sie dann Helligkeit und Verlustleistung."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich mehrere LEDs in Reihe schalten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, indem Sie die Durchlassspannungen der LEDs in der Berechnung addieren, solange die Versorgung genug Spannung hat und alle mit demselben Strom laufen."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-divisor">
+<a class="skip-link" href="#conteudo">Zum Inhalt springen</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Kostenlose technische Rechner für Elektrik, Elektronik und Industrieautomatisierung.</p>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Start</a><span class="nav-hint">Nach Arbeitsart auswählen</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektrik">
+    <span class="nav-group-label">Elektrik</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spannungsfall</a><a href="../consumo-energia/">Energieverbrauch</a><a href="../corrente-potencia/">Strom × Leistung</a><a href="../lei-de-ohm/">Ohmsches Gesetz</a><a href="../corrente-motor/">Motorstrom</a><a href="../correcao-fator-potencia/">Leistungsfaktor</a><a href="../autonomia-bateria/">Batterielaufzeit</a><a href="../bitola-cabo-disjuntor/">Kabel &amp; Leitungsschutzschalter</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronik &amp; Sensoren">
+    <span class="nav-group-label">Elektronik &amp; Sensoren</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermoelement</a><a href="../divisor-tensao-led/" aria-current="page">Teiler &amp; LED</a><a href="../codigo-resistor/">Widerstandscode</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisierung &amp; SPS">
+    <span class="nav-group-label">Automatisierung &amp; SPS</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Skalierung 4–20 mA</a><a href="../escala-sensores-clp/">Sensoren &amp; SPS</a><a href="../conversor-modbus/">Modbus-Umrechner</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solarenergie">
+    <span class="nav-group-label">Solarenergie</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solarauslegung</a><a href="../paineis-serie-paralelo/">Module in Reihe/parallel</a><a href="../faixa-mppt-inversor/">MPPT-Bereich</a><a href="../cabo-solar/">Solarkabel</a><a href="../fusivel-string-solar/">Stringsicherung</a><a href="../geracao-solar-economia/">Erzeugung &amp; Amortisation</a><a href="../potencia-inversor-solar/">Wechselrichter &amp; Überdimensionierung</a><a href="../bateria-solar/">Solarbatterie</a><a href="../inclinacao-painel-solar/">Solarneigung</a><a href="../sombreamento-solar/">Solar-Verschattung</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Ratgeber &amp; Handbuch">
+    <span class="nav-group-label">Ratgeber &amp; Handbuch</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Ratgeber Multimeter</a><a href="../guia-alicate-amperimetro/">Ratgeber Stromzange</a><a href="../guia-ferramentas/">Ratgeber Werkzeuge</a><a href="../manual-de-campo/">Praxishandbuch</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Sprache"><a href="../../divisor-tensao-led/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/divisor-tensao-led/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/divisor-tensao-led/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/divisor-tensao-led/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="./" hreflang="de" lang="de" aria-current="true">🇩🇪 DE</a><a href="../../it/divisor-tensao-led/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/divisor-tensao-led/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/divisor-tensao-led/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/divisor-tensao-led/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Spannungsteiler und LED-Widerstand</h1>
+    <p class="lead">Zwei schnelle Laborberechnungen: Ausgang eines ohmschen Spannungsteilers und Vorwiderstand zur Versorgung einer LED.</p>
+    <section class="calc" aria-label="Rechner">
+      <div class="fields">
+        <div><label for="dv-vin">Teiler: Eingangsspannung <span class="unit">(V)</span></label><input id="dv-vin" type="number" inputmode="decimal" step="any" value="24"></div>
+        <div><label for="dv-r1">Teiler: R1 (Eingangsseite) <span class="unit">(Ω)</span></label><input id="dv-r1" type="number" inputmode="decimal" step="any" value="10000"></div>
+        <div><label for="dv-r2">Teiler: R2 (Masseseite) <span class="unit">(Ω)</span></label><input id="dv-r2" type="number" inputmode="decimal" step="any" value="3300"></div>
+      <p class="result" id="dv-resultado" aria-live="polite"></p>
+      <div class="fields" style="margin-top:1rem">
+        <div><label for="led-vin">LED: Versorgungsspannung <span class="unit">(V)</span></label><input id="led-vin" type="number" inputmode="decimal" step="any" value="12"></div>
+        <div><label for="led-vf">LED: Durchlassspannung (Vf) <span class="unit">(V)</span></label><input id="led-vf" type="number" inputmode="decimal" step="any" value="3.2"></div>
+        <div><label for="led-corrente">LED: gewünschter Strom <span class="unit">(mA)</span></label><input id="led-corrente" type="number" inputmode="decimal" step="any" value="20"></div>
+      </div>
+      <p class="result" id="led-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>So funktioniert es</h2>
+    <p class="formula">Teiler: Vout = Vin × R2 ÷ (R1 + R2) · LED: R = (Vin − Vf) ÷ I</p>
+    <h2>Beispiel</h2>
+    <p>Bei 24 V, R1 = 10 kΩ und R2 = 3.3 kΩ beträgt der Teilerausgang etwa 5.95 V. Für eine LED mit 3.2 V und 20 mA, versorgt aus 12 V, beträgt der berechnete Widerstand 440 Ω; der nächste Normwert E12 ist 470 Ω.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Verwandte Produkte</h2>
+      <p class="affiliate-disclosure">Affiliate-Links: Ich kann für qualifizierte Käufe eine Provision erhalten, ohne zusätzliche Kosten für Sie.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<path d="M30 46 a11 13 0 0 1 22 0 v8 H30 Z" fill="#e63946"/>
+<path d="M37 54 v20 M45 54 v15" stroke="#5b6b7c" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M62 46 a11 13 0 0 1 22 0 v8 H62 Z" fill="#2a9d4a"/>
+<path d="M69 54 v20 M77 54 v15" stroke="#5b6b7c" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="88" y="58" width="24" height="11" rx="5" transform="rotate(24 100 63)" fill="#e8c39e"/>
+<path d="M94 56 l4 12 M101 59 l4 12" stroke="#b5651d" stroke-width="3"/>
+<path d="M24 24 l4 6 M41 16 v8 M58 24 l-4 6" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+          <h3>LED- und Widerstandsset</h3>
+          <p>Um LED-Schaltungen mit unterschiedlichen Widerstandswerten aufzubauen und zu testen.</p>
+          <a class="affiliate-button" href="https://www.amazon.de/s?k=LED+Widerstandsset&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Optionen auf Amazon ansehen <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="14" y="24" width="92" height="50" rx="8" fill="#33475c"/>
+<rect x="22" y="33" width="30" height="16" rx="3" fill="#0b3b5e"/>
+<rect x="58" y="33" width="30" height="16" rx="3" fill="#0b3b5e"/>
+<text x="37" y="45" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#3fd0b6">12.0</text>
+<text x="73" y="45" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#ffd166">2.0A</text>
+<circle cx="34" cy="63" r="7" fill="#9fb3c8"/><circle cx="58" cy="63" r="7" fill="#9fb3c8"/>
+<circle cx="82" cy="63" r="5" fill="#e63946"/><circle cx="96" cy="63" r="5" fill="#1b2430"/>
+<path d="M82 68 Q80 84 66 84 M96 68 Q98 84 84 84" fill="none" stroke="#e63946" stroke-width="3"/></svg></div>
+          <h3>Einstellbares Labornetzgerät</h3>
+          <p>Um Prototypen mit geregelter Spannung und Strombegrenzung während Tests zu versorgen.</p>
+          <a class="affiliate-button" href="https://www.amazon.de/s?k=einstellbares+Labornetzger%C3%A4t&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Optionen auf Amazon ansehen <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktischer Ratgeber">
+      <h2>Wann verwenden</h2>
+      <p>Verwenden Sie ihn im Labor, um ein Signal an einen Analogeingang anzupassen, eine Referenzspannung zu senken oder den Vorwiderstand für eine Anzeige-LED zu bemessen. Beide Berechnungen sind schnell, aber das Ergebnis gilt nur, wenn die am Ausgang angeschlossene Last und die Verlustleistung berücksichtigt werden.</p>
+      <h2>So interpretieren Sie das Ergebnis</h2>
+      <ul class="check-list"><li>Beim unbelasteten Teiler hängt der Ausgang vom Verhältnis zwischen R2 und der Summe R1 + R2 ab.</li><li>Zieht der am Ausgang angeschlossene Eingang Strom, liegt er parallel zu R2 und senkt die berechnete Spannung. Hochohmige Eingänge beeinflussen den Teiler weniger.</li><li>Bei der LED übernimmt der Widerstand die Differenz zwischen Versorgung und Durchlassspannung Vf; diese Differenz geteilt durch den gewünschten Strom ergibt den Widerstand.</li><li>Der nächsthöhere E12-Wert über dem berechneten senkt den LED-Strom leicht. Ein niedrigerer Wert erhöht den Strom.</li><li>Prüfen Sie die im Widerstand umgesetzte Leistung und wählen Sie ein Bauteil mit ausreichender Belastbarkeit und Reserve für die Anwendung.</li></ul>
+      <h2>Häufige Fehler</h2>
+      <ul class="check-list errors"><li>Einen ohmschen Teiler als Netzgerät für eine Last mit schwankendem Strom verwenden.</li><li>Die Eingangsimpedanz von SPS, Mikrocontroller oder Messgerät am Teiler ignorieren.</li><li>Ein allgemeines Vf verwenden, ohne das LED-Datenblatt beim gewünschten Strom zu prüfen.</li><li>LEDs parallel mit einem einzigen Widerstand schalten und gleiche Stromaufteilung erwarten.</li><li>Belastbarkeit und Erwärmung des Widerstands zu prüfen vergessen.</li></ul>
+      <h2>Häufige Fragen</h2>
+      <div class="faq"><details><summary>Kann ein Spannungsteiler eine Schaltung versorgen?</summary><p>Er eignet sich vor allem für Signale und Referenzen mit leichter, bekannter Last. Um eine Last mit erheblichem oder schwankendem Strom zu versorgen, verwenden Sie einen Regler oder ein geeignetes Netzgerät.</p></details><details><summary>Warum ändert sich die Teilerspannung, wenn die Last angeschlossen wird?</summary><p>Weil die Last parallel zu R2 liegt und den Ersatzwiderstand verändert, was das Teilerverhältnis ändert.</p></details><details><summary>Wie wähle ich den Normwiderstand für die LED?</summary><p>Berechnen Sie R = (Vin − Vf) ÷ I und wählen Sie einen nahen Normwert. Der nächsthöhere Wert senkt den Strom; prüfen Sie dann Helligkeit und Verlustleistung.</p></details><details><summary>Kann ich mehrere LEDs in Reihe schalten?</summary><p>Ja, indem Sie die Durchlassspannungen der LEDs in der Berechnung addieren, solange die Versorgung genug Spannung hat und alle mit demselben Strom laufen.</p></details></div>
+      <h2>Verwandte Rechner</h2>
+      <ul class="related-links"><li><a href="../escala-4-20ma/">4–20 mA und Spannung an 250 Ω umrechnen</a></li><li><a href="../corrente-potencia/">Strom aus Leistung berechnen</a></li><li><a href="../pt100/">Pt100-Widerstand in Temperatur umrechnen</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Hinweis zur technischen Prüfung:</strong> dieser Rechner ist ein unterstützendes Werkzeug und verwendet vereinfachte Formeln. Prüfen Sie die Eingabedaten und die tatsächlichen Installationsbedingungen und befolgen Sie die geltenden örtlichen Normen vor jeder Arbeit. Fragen Sie im Zweifel eine qualifizierte Fachkraft.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionelle Links">
+      <a href="../../sobre.html">Über uns</a>
+      <a href="../../privacidade.html">Datenschutz</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — Rechenwerkzeuge für den technischen Einsatz. Prüfen Sie die Ergebnisse immer, bevor Sie sie vor Ort anwenden.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

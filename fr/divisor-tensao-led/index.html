@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur diviseur de tension et résistance LED | jediel.com</title>
+<meta name="description" content="Calculez Vout d’un diviseur résistif et la résistance série pour une LED, avec la valeur normalisée E12 et l’attention à la charge et à la puissance.">
+<link rel="canonical" href="https://www.jediel.com/fr/divisor-tensao-led/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/divisor-tensao-led/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/divisor-tensao-led/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/divisor-tensao-led/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/divisor-tensao-led/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/divisor-tensao-led/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/divisor-tensao-led/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/divisor-tensao-led/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/divisor-tensao-led/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/divisor-tensao-led/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/divisor-tensao-led/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calculateur diviseur de tension et résistance LED | jediel.com">
+<meta property="og:description" content="Calculez Vout d’un diviseur résistif et la résistance série pour une LED, avec la valeur normalisée E12 et l’attention à la charge et à la puissance.">
+<meta property="og:url" content="https://www.jediel.com/fr/divisor-tensao-led/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculateur diviseur de tension et résistance LED | jediel.com">
+<meta name="twitter:description" content="Calculez Vout d’un diviseur résistif et la résistance série pour une LED, avec la valeur normalisée E12 et l’attention à la charge et à la puissance.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculateur diviseur de tension et résistance LED",
+      "url": "https://www.jediel.com/fr/divisor-tensao-led/",
+      "description": "Calculez Vout d’un diviseur résistif et la résistance série pour une LED, avec la valeur normalisée E12 et l’attention à la charge et à la puissance.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "fr",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Un diviseur de tension peut-il alimenter un circuit ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il convient surtout aux signaux et références avec une charge légère et connue. Pour alimenter une charge à courant important ou variable, utilisez un régulateur ou une alimentation adaptée."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi la tension du diviseur change-t-elle quand la charge est connectée ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Parce que la charge se place en parallèle avec R2 et modifie la résistance équivalente, ce qui change le rapport du diviseur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment choisir la résistance normalisée pour la LED ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Calculez R = (Vin − Vf) ÷ I et choisissez une valeur normalisée proche. La valeur supérieure réduit le courant ; vérifiez ensuite la luminosité et la puissance dissipée."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je connecter plusieurs LED en série ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, en additionnant les tensions directes des LED dans le calcul, à condition que l’alimentation ait une tension suffisante et que toutes fonctionnent au même courant."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-divisor">
+<a class="skip-link" href="#conteudo">Aller au contenu</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calculateurs techniques gratuits pour l’électricité, l’électronique et l’automatisation industrielle.</p>
+    <nav class="site-nav" aria-label="Navigation principale">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Accueil</a><span class="nav-hint">Choisissez par type de travail</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Électricité">
+    <span class="nav-group-label">Électricité</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Chute de tension</a><a href="../consumo-energia/">Consommation d’énergie</a><a href="../corrente-potencia/">Courant × puissance</a><a href="../lei-de-ohm/">Loi d’Ohm</a><a href="../corrente-motor/">Courant moteur</a><a href="../correcao-fator-potencia/">Facteur de puissance</a><a href="../autonomia-bateria/">Autonomie batterie</a><a href="../bitola-cabo-disjuntor/">Câble et disjoncteur</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Électronique et capteurs">
+    <span class="nav-group-label">Électronique et capteurs</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermocouple</a><a href="../divisor-tensao-led/" aria-current="page">Diviseur et LED</a><a href="../codigo-resistor/">Code des résistances</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisation et automate">
+    <span class="nav-group-label">Automatisation et automate</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Mise à l’échelle 4–20 mA</a><a href="../escala-sensores-clp/">Capteurs et automate</a><a href="../conversor-modbus/">Convertisseur Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Énergie solaire">
+    <span class="nav-group-label">Énergie solaire</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionnement solaire</a><a href="../paineis-serie-paralelo/">Panneaux série/parallèle</a><a href="../faixa-mppt-inversor/">Plage MPPT</a><a href="../cabo-solar/">Câble solaire</a><a href="../fusivel-string-solar/">Fusible de chaîne</a><a href="../geracao-solar-economia/">Production et rentabilité</a><a href="../potencia-inversor-solar/">Onduleur et surdimensionnement</a><a href="../bateria-solar/">Batterie solaire</a><a href="../inclinacao-painel-solar/">Inclinaison solaire</a><a href="../sombreamento-solar/">Ombrage solaire</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guides et manuel">
+    <span class="nav-group-label">Guides et manuel</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guide multimètre</a><a href="../guia-alicate-amperimetro/">Guide pince ampèremétrique</a><a href="../guia-ferramentas/">Guide outillage</a><a href="../manual-de-campo/">Manuel de terrain</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Langue"><a href="../../divisor-tensao-led/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/divisor-tensao-led/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/divisor-tensao-led/" hreflang="es" lang="es">🇪🇸 ES</a><a href="./" hreflang="fr" lang="fr" aria-current="true">🇫🇷 FR</a><a href="../../de/divisor-tensao-led/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/divisor-tensao-led/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/divisor-tensao-led/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/divisor-tensao-led/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/divisor-tensao-led/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Diviseur de tension et résistance LED</h1>
+    <p class="lead">Deux calculs rapides de laboratoire : la sortie d’un diviseur de tension résistif et la résistance série pour alimenter une LED.</p>
+    <section class="calc" aria-label="Calculateur">
+      <div class="fields">
+        <div><label for="dv-vin">Diviseur : tension d’entrée <span class="unit">(V)</span></label><input id="dv-vin" type="number" inputmode="decimal" step="any" value="24"></div>
+        <div><label for="dv-r1">Diviseur : R1 (côté entrée) <span class="unit">(Ω)</span></label><input id="dv-r1" type="number" inputmode="decimal" step="any" value="10000"></div>
+        <div><label for="dv-r2">Diviseur : R2 (côté masse) <span class="unit">(Ω)</span></label><input id="dv-r2" type="number" inputmode="decimal" step="any" value="3300"></div>
+      <p class="result" id="dv-resultado" aria-live="polite"></p>
+      <div class="fields" style="margin-top:1rem">
+        <div><label for="led-vin">LED : tension d’alimentation <span class="unit">(V)</span></label><input id="led-vin" type="number" inputmode="decimal" step="any" value="12"></div>
+        <div><label for="led-vf">LED : tension directe (Vf) <span class="unit">(V)</span></label><input id="led-vf" type="number" inputmode="decimal" step="any" value="3.2"></div>
+        <div><label for="led-corrente">LED : courant souhaité <span class="unit">(mA)</span></label><input id="led-corrente" type="number" inputmode="decimal" step="any" value="20"></div>
+      </div>
+      <p class="result" id="led-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Comment ça marche</h2>
+    <p class="formula">Diviseur : Vout = Vin × R2 ÷ (R1 + R2) · LED : R = (Vin − Vf) ÷ I</p>
+    <h2>Exemple</h2>
+    <p>Avec 24 V, R1 = 10 kΩ et R2 = 3.3 kΩ, la sortie du diviseur est d’environ 5.95 V. Pour une LED de 3.2 V, 20 mA alimentée en 12 V, la résistance calculée est de 440 Ω ; la valeur normalisée E12 suivante est 470 Ω.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Produits associés</h2>
+      <p class="affiliate-disclosure">Liens d’affiliation : je peux percevoir une commission sur les achats éligibles, sans coût supplémentaire pour vous.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<path d="M30 46 a11 13 0 0 1 22 0 v8 H30 Z" fill="#e63946"/>
+<path d="M37 54 v20 M45 54 v15" stroke="#5b6b7c" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M62 46 a11 13 0 0 1 22 0 v8 H62 Z" fill="#2a9d4a"/>
+<path d="M69 54 v20 M77 54 v15" stroke="#5b6b7c" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="88" y="58" width="24" height="11" rx="5" transform="rotate(24 100 63)" fill="#e8c39e"/>
+<path d="M94 56 l4 12 M101 59 l4 12" stroke="#b5651d" stroke-width="3"/>
+<path d="M24 24 l4 6 M41 16 v8 M58 24 l-4 6" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+          <h3>Kit LED et résistances</h3>
+          <p>Pour réaliser et tester des circuits LED avec différentes valeurs de résistance.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=kit+LED+r%C3%A9sistances&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="14" y="24" width="92" height="50" rx="8" fill="#33475c"/>
+<rect x="22" y="33" width="30" height="16" rx="3" fill="#0b3b5e"/>
+<rect x="58" y="33" width="30" height="16" rx="3" fill="#0b3b5e"/>
+<text x="37" y="45" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#3fd0b6">12.0</text>
+<text x="73" y="45" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#ffd166">2.0A</text>
+<circle cx="34" cy="63" r="7" fill="#9fb3c8"/><circle cx="58" cy="63" r="7" fill="#9fb3c8"/>
+<circle cx="82" cy="63" r="5" fill="#e63946"/><circle cx="96" cy="63" r="5" fill="#1b2430"/>
+<path d="M82 68 Q80 84 66 84 M96 68 Q98 84 84 84" fill="none" stroke="#e63946" stroke-width="3"/></svg></div>
+          <h3>Alimentation de laboratoire réglable</h3>
+          <p>Pour alimenter des prototypes avec tension contrôlée et limitation de courant pendant les essais.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=alimentation+de+laboratoire+r%C3%A9glable&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guide pratique">
+      <h2>Quand l’utiliser</h2>
+      <p>Utilisez-le au laboratoire pour adapter un signal à une entrée analogique, réduire une tension de référence ou dimensionner la résistance série d’une LED témoin. Les deux calculs sont rapides, mais le résultat n’est valable qu’en tenant compte de la charge connectée à la sortie et de la puissance dissipée.</p>
+      <h2>Comment interpréter le résultat</h2>
+      <ul class="check-list"><li>Dans un diviseur à vide, la sortie dépend du rapport entre R2 et la somme R1 + R2.</li><li>Si l’entrée connectée à la sortie absorbe du courant, elle se place en parallèle avec R2 et réduit la tension calculée. Les entrées à haute impédance affectent moins le diviseur.</li><li>Pour la LED, la résistance prend la différence entre l’alimentation et la tension directe Vf ; cette différence divisée par le courant souhaité donne la résistance.</li><li>Choisir la valeur E12 immédiatement supérieure à celle calculée réduit légèrement le courant de la LED. Une valeur inférieure augmente le courant.</li><li>Vérifiez la puissance dissipée dans la résistance et choisissez un composant avec une capacité et une marge adaptées à l’application.</li></ul>
+      <h2>Erreurs fréquentes</h2>
+      <ul class="check-list errors"><li>Utiliser un diviseur résistif comme alimentation pour une charge à courant variable.</li><li>Ignorer l’impédance d’entrée de l’automate, du microcontrôleur ou de l’instrument connecté au diviseur.</li><li>Utiliser un Vf générique sans vérifier la fiche technique de la LED au courant souhaité.</li><li>Connecter des LED en parallèle avec une seule résistance en espérant un partage égal du courant.</li><li>Oublier de vérifier la puissance admissible de la résistance et son échauffement.</li></ul>
+      <h2>Questions fréquentes</h2>
+      <div class="faq"><details><summary>Un diviseur de tension peut-il alimenter un circuit ?</summary><p>Il convient surtout aux signaux et références avec une charge légère et connue. Pour alimenter une charge à courant important ou variable, utilisez un régulateur ou une alimentation adaptée.</p></details><details><summary>Pourquoi la tension du diviseur change-t-elle quand la charge est connectée ?</summary><p>Parce que la charge se place en parallèle avec R2 et modifie la résistance équivalente, ce qui change le rapport du diviseur.</p></details><details><summary>Comment choisir la résistance normalisée pour la LED ?</summary><p>Calculez R = (Vin − Vf) ÷ I et choisissez une valeur normalisée proche. La valeur supérieure réduit le courant ; vérifiez ensuite la luminosité et la puissance dissipée.</p></details><details><summary>Puis-je connecter plusieurs LED en série ?</summary><p>Oui, en additionnant les tensions directes des LED dans le calcul, à condition que l’alimentation ait une tension suffisante et que toutes fonctionnent au même courant.</p></details></div>
+      <h2>Calculateurs associés</h2>
+      <ul class="related-links"><li><a href="../escala-4-20ma/">Convertir 4–20 mA et la tension aux bornes de 250 Ω</a></li><li><a href="../corrente-potencia/">Calculer le courant à partir de la puissance</a></li><li><a href="../pt100/">Convertir la résistance Pt100 en température</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Avis de vérification technique :</strong> ce calculateur est un outil d’aide fondé sur des formules simplifiées. Vérifiez les données saisies et les conditions réelles de l’installation, et respectez les codes et normes locaux applicables avant toute intervention. En cas de doute, consultez un professionnel qualifié.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Liens institutionnels">
+      <a href="../../sobre.html">À propos</a>
+      <a href="../../privacidade.html">Confidentialité</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — outils de calcul à usage technique. Vérifiez toujours les résultats avant de les appliquer sur le terrain.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

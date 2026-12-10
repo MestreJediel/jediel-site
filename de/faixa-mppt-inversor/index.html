@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPPT-Bereich des Wechselrichters: Module pro String | jediel.com</title>
+<meta name="description" content="Berechnen Sie die Mindest- und Höchstzahl der Module pro String und korrigieren Sie Voc bei Kälte und Vmp bei Hitze für den MPPT-Bereich.">
+<link rel="canonical" href="https://www.jediel.com/de/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/faixa-mppt-inversor/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0ea5e9">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="MPPT-Bereich des Wechselrichters: Module pro String | jediel.com">
+<meta property="og:description" content="Berechnen Sie die Mindest- und Höchstzahl der Module pro String und korrigieren Sie Voc bei Kälte und Vmp bei Hitze für den MPPT-Bereich.">
+<meta property="og:url" content="https://www.jediel.com/de/faixa-mppt-inversor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MPPT-Bereich des Wechselrichters: Module pro String | jediel.com">
+<meta name="twitter:description" content="Berechnen Sie die Mindest- und Höchstzahl der Module pro String und korrigieren Sie Voc bei Kälte und Vmp bei Hitze für den MPPT-Bereich.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "MPPT-Bereich und Module pro String",
+      "url": "https://www.jediel.com/de/faixa-mppt-inversor/",
+      "description": "Berechnen Sie die Mindest- und Höchstzahl der Module pro String und korrigieren Sie Voc bei Kälte und Vmp bei Hitze für den MPPT-Bereich.",
+      "inLanguage": "de",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Warum für Kälte korrigieren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Voc steigt, wenn die Temperatur sinkt, und kann den Eingang beschädigen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Warum für Hitze korrigieren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vmp sinkt, und der String kann den MPPT-Bereich verlassen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welchen Koeffizienten sollte ich verwenden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Der Spannungskoeffizient von Voc/Vmp aus dem Datenblatt, in %/°C."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Garantiert der Bereich die Auslegung?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein: Prüfen Sie Strom, Leistung, Eingänge und Wechselrichterhandbuch."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-faixa-mppt-inversor">
+<a class="skip-link" href="#conteudo">Zum Inhalt springen</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Kostenlose technische Rechner für Elektrik, Elektronik und Industrieautomatisierung.</p>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Start</a><span class="nav-hint">Nach Arbeitsart auswählen</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektrik">
+    <span class="nav-group-label">Elektrik</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spannungsfall</a><a href="../consumo-energia/">Energieverbrauch</a><a href="../corrente-potencia/">Strom × Leistung</a><a href="../lei-de-ohm/">Ohmsches Gesetz</a><a href="../corrente-motor/">Motorstrom</a><a href="../correcao-fator-potencia/">Leistungsfaktor</a><a href="../autonomia-bateria/">Batterielaufzeit</a><a href="../bitola-cabo-disjuntor/">Kabel &amp; Leitungsschutzschalter</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronik &amp; Sensoren">
+    <span class="nav-group-label">Elektronik &amp; Sensoren</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermoelement</a><a href="../divisor-tensao-led/">Teiler &amp; LED</a><a href="../codigo-resistor/">Widerstandscode</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisierung &amp; SPS">
+    <span class="nav-group-label">Automatisierung &amp; SPS</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Skalierung 4–20 mA</a><a href="../escala-sensores-clp/">Sensoren &amp; SPS</a><a href="../conversor-modbus/">Modbus-Umrechner</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solarenergie">
+    <span class="nav-group-label">Solarenergie</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solarauslegung</a><a href="../paineis-serie-paralelo/">Module in Reihe/parallel</a><a href="../faixa-mppt-inversor/" aria-current="page">MPPT-Bereich</a><a href="../cabo-solar/">Solarkabel</a><a href="../fusivel-string-solar/">Stringsicherung</a><a href="../geracao-solar-economia/">Erzeugung &amp; Amortisation</a><a href="../potencia-inversor-solar/">Wechselrichter &amp; Überdimensionierung</a><a href="../bateria-solar/">Solarbatterie</a><a href="../inclinacao-painel-solar/">Solarneigung</a><a href="../sombreamento-solar/">Solar-Verschattung</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Ratgeber &amp; Handbuch">
+    <span class="nav-group-label">Ratgeber &amp; Handbuch</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Ratgeber Multimeter</a><a href="../guia-alicate-amperimetro/">Ratgeber Stromzange</a><a href="../guia-ferramentas/">Ratgeber Werkzeuge</a><a href="../manual-de-campo/">Praxishandbuch</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Sprache"><a href="../../faixa-mppt-inversor/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/faixa-mppt-inversor/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/faixa-mppt-inversor/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/faixa-mppt-inversor/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="./" hreflang="de" lang="de" aria-current="true">🇩🇪 DE</a><a href="../../it/faixa-mppt-inversor/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/faixa-mppt-inversor/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/faixa-mppt-inversor/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/faixa-mppt-inversor/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>MPPT-Bereich und Module pro String</h1>
+    <p class="lead">Finden Sie heraus, wie viele Module in Reihe zwischen MPPT-Minimum, MPPT-Maximum und maximaler Wechselrichterspannung passen.</p>
+    <section class="calc" aria-label="Rechner">
+      <div class="fields">
+                <div><label for="mp-voc">Modul-Voc <span class="unit">(V)</span></label><input id="mp-voc" type="number" inputmode="decimal" step="any" value="49.9"></div>
+        <div><label for="mp-vmp">Modul-Vmp <span class="unit">(V)</span></label><input id="mp-vmp" type="number" inputmode="decimal" step="any" value="41.7"></div>
+        <div><label for="mp-coef">Spannungskoeffizient <span class="unit">(%/°C)</span></label><input id="mp-coef" type="number" inputmode="decimal" step="any" value="-0.27"></div>
+        <div><label for="mp-tmin">Mindesttemperatur <span class="unit">(°C)</span></label><input id="mp-tmin" type="number" inputmode="decimal" step="any" value="-10"></div>
+        <div><label for="mp-tmax">Maximale Zelltemperatur <span class="unit">(°C)</span></label><input id="mp-tmax" type="number" inputmode="decimal" step="any" value="70"></div>
+        <div><label for="mp-vmax">Maximale Wechselrichterspannung <span class="unit">(V)</span></label><input id="mp-vmax" type="number" inputmode="decimal" step="any" value="1000"></div>
+        <div><label for="mp-mppt-min">MPPT-Minimum <span class="unit">(V)</span></label><input id="mp-mppt-min" type="number" inputmode="decimal" step="any" value="200"></div>
+        <div><label for="mp-mppt-max">MPPT-Maximum <span class="unit">(V)</span></label><input id="mp-mppt-max" type="number" inputmode="decimal" step="any" value="800"></div>
+      <p class="result" id="mp-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>So funktioniert es</h2>
+    <p class="formula">Voc kalt = Voc × [1 + Koeff. × (Tmin − 25)] · Vmp heiß = Vmp × [1 + Koeff. × (Tmax − 25)]</p>
+    <h2>Beispiel</h2>
+    <p>Voc 49.9 V, Vmp 41.7 V, Koeffizient −0.27%/°C, −10 °C bis 70 °C und Wechselrichter 200–800 V MPPT/1000 V max.: ungefähre Spanne von 6 bis 17 Modulen.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Verwandte Produkte</h2>
+      <p class="affiliate-disclosure">Affiliate-Links: Ich kann für qualifizierte Käufe eine Provision erhalten, ohne zusätzliche Kosten für Sie.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="14" width="72" height="62" rx="8" fill="#0ea5e9"/><rect x="34" y="24" width="52" height="22" rx="3" fill="#fff"/><path d="M40 62 q10-14 20 0 t20 0" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/><circle cx="86" cy="35" r="4" fill="#3fd0b6"/></svg></div>
+          <h3>Solar-Wechselrichter</h3>
+          <p>Prüfen Sie maximale Spannung, MPPT-Bereich und Strom pro Eingang.</p>
+          <a class="affiliate-button" href="https://www.amazon.de/s?k=Solar+Wechselrichter&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Optionen auf Amazon ansehen <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#0ea5e9"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Solarmodul</h3>
+          <p>Verwenden Sie Voc, Vmp und Koeffizient aus dem Datenblatt.</p>
+          <a class="affiliate-button" href="https://www.amazon.de/s?k=Solarmodul&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Optionen auf Amazon ansehen <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktischer Ratgeber">
+      <h2>Wann verwenden</h2>
+      <p>Verwenden Sie es vor der Festlegung eines Strings, damit er bei Hitze über dem MPPT und bei Kälte unter der Grenze bleibt.</p>
+      <h2>So interpretieren Sie das Ergebnis</h2>
+      <ul class="check-list"><li>Das Maximum wird durch den kleineren Wert aus Maximalspannung/Voc kalt und MPPT-Max./Vmp kalt begrenzt.</li><li>Das Minimum ergibt sich aus MPPT-Minimum geteilt durch Vmp heiß.</li><li>Ein negativer Koeffizient bedeutet höhere Spannung bei Kälte und niedrigere bei Hitze.</li><li>Lassen Sie Reserve für Modultoleranz und tatsächliche Herstellerdaten.</li></ul>
+      <h2>Häufige Fehler</h2>
+      <ul class="check-list errors"><li>Nur Voc bei 25 °C verwenden.</li><li>Niedriges Vmp auf heißem Dach ignorieren.</li><li>Absolute Maximalspannung mit dem MPPT-Bereich verwechseln.</li><li>Leistungskoeffizient statt Spannungskoeffizient verwenden.</li></ul>
+      <h2>Häufige Fragen</h2>
+      <div class="faq"><details><summary>Warum für Kälte korrigieren?</summary><p>Voc steigt, wenn die Temperatur sinkt, und kann den Eingang beschädigen.</p></details><details><summary>Warum für Hitze korrigieren?</summary><p>Vmp sinkt, und der String kann den MPPT-Bereich verlassen.</p></details><details><summary>Welchen Koeffizienten sollte ich verwenden?</summary><p>Der Spannungskoeffizient von Voc/Vmp aus dem Datenblatt, in %/°C.</p></details><details><summary>Garantiert der Bereich die Auslegung?</summary><p>Nein: Prüfen Sie Strom, Leistung, Eingänge und Wechselrichterhandbuch.</p></details></div>
+      <h2>Verwandte Rechner</h2>
+      <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Module in Reihe und parallel</a></li><li><a href="../potencia-inversor-solar/">Solar-Wechselrichter und Überdimensionierung</a></li><li><a href="../cabo-solar/">Solarkabel: Spannungsfall und Querschnitt</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Hinweis zur technischen Prüfung:</strong> dieser Rechner ist ein unterstützendes Werkzeug und verwendet vereinfachte Formeln. Prüfen Sie die Eingabedaten und die tatsächlichen Installationsbedingungen und befolgen Sie die geltenden örtlichen Normen vor jeder Arbeit. Fragen Sie im Zweifel eine qualifizierte Fachkraft.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionelle Links">
+      <a href="../../sobre.html">Über uns</a>
+      <a href="../../privacidade.html">Datenschutz</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — Rechenwerkzeuge für den technischen Einsatz. Prüfen Sie die Ergebnisse immer, bevor Sie sie vor Ort anwenden.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

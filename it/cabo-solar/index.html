@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cavo solare CC/CA: caduta di tensione e sezione | jediel.com</title>
+<meta name="description" content="Calcola caduta di tensione, perdita e sezione minima del cavo solare CC o CA da corrente, tensione e distanza.">
+<link rel="canonical" href="https://www.jediel.com/it/cabo-solar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/cabo-solar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/cabo-solar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/cabo-solar/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/cabo-solar/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/cabo-solar/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/cabo-solar/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/cabo-solar/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/cabo-solar/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/cabo-solar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/cabo-solar/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#dc2626">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Cavo solare CC/CA: caduta di tensione e sezione | jediel.com">
+<meta property="og:description" content="Calcola caduta di tensione, perdita e sezione minima del cavo solare CC o CA da corrente, tensione e distanza.">
+<meta property="og:url" content="https://www.jediel.com/it/cabo-solar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cavo solare CC/CA: caduta di tensione e sezione | jediel.com">
+<meta name="twitter:description" content="Calcola caduta di tensione, perdita e sezione minima del cavo solare CC o CA da corrente, tensione e distanza.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Cavo solare: caduta e sezione",
+      "url": "https://www.jediel.com/it/cabo-solar/",
+      "description": "Calcola caduta di tensione, perdita e sezione minima del cavo solare CC o CA da corrente, tensione e distanza.",
+      "inLanguage": "it",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Richiede JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quale caduta CC devo puntare?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Molti progetti puntano a circa l'1%–2% sulla tratta, a seconda di costo e norme."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un cavo più grande produce di più?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Riduce la perdita sulla tratta, con rendimento decrescente all'aumentare della sezione."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Funziona per CA trifase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì, seleziona CA trifase per usare il fattore √3."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sostituisce il dimensionamento per portata?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No: verifica metodo di installazione, temperatura e protezione."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-cabo-solar">
+<a class="skip-link" href="#conteudo">Vai al contenuto</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Calcolatrici tecniche gratuite per elettricità, elettronica e automazione industriale.</p>
+    <nav class="site-nav" aria-label="Navigazione principale">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Home</a><span class="nav-hint">Scegli in base al tipo di lavoro</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elettricità">
+    <span class="nav-group-label">Elettricità</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Caduta di tensione</a><a href="../consumo-energia/">Consumo di energia</a><a href="../corrente-potencia/">Corrente × potenza</a><a href="../lei-de-ohm/">Legge di Ohm</a><a href="../corrente-motor/">Corrente del motore</a><a href="../correcao-fator-potencia/">Fattore di potenza</a><a href="../autonomia-bateria/">Autonomia della batteria</a><a href="../bitola-cabo-disjuntor/">Cavo e interruttore</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elettronica e sensori">
+    <span class="nav-group-label">Elettronica e sensori</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termocoppia</a><a href="../divisor-tensao-led/">Partitore e LED</a><a href="../codigo-resistor/">Codice resistore</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automazione e PLC">
+    <span class="nav-group-label">Automazione e PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Scala 4–20 mA</a><a href="../escala-sensores-clp/">Sensori e PLC</a><a href="../conversor-modbus/">Convertitore Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Energia solare">
+    <span class="nav-group-label">Energia solare</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionamento solare</a><a href="../paineis-serie-paralelo/">Pannelli serie/parallelo</a><a href="../faixa-mppt-inversor/">Intervallo MPPT</a><a href="../cabo-solar/" aria-current="page">Cavo solare</a><a href="../fusivel-string-solar/">Fusibile di stringa</a><a href="../geracao-solar-economia/">Produzione e rientro</a><a href="../potencia-inversor-solar/">Inverter e sovradimensionamento</a><a href="../bateria-solar/">Batteria solare</a><a href="../inclinacao-painel-solar/">Inclinazione solare</a><a href="../sombreamento-solar/">Ombreggiamento solare</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guide e manuale">
+    <span class="nav-group-label">Guide e manuale</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guida al multimetro</a><a href="../guia-alicate-amperimetro/">Guida alla pinza amperometrica</a><a href="../guia-ferramentas/">Guida agli utensili</a><a href="../manual-de-campo/">Manuale da Campo</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Lingua"><a href="../../cabo-solar/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/cabo-solar/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/cabo-solar/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/cabo-solar/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/cabo-solar/" hreflang="de" lang="de">🇩🇪 DE</a><a href="./" hreflang="it" lang="it" aria-current="true">🇮🇹 IT</a><a href="../../nl/cabo-solar/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/cabo-solar/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/cabo-solar/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Cavo solare: caduta e sezione</h1>
+    <p class="lead">Verifica se il cavo della stringa o dell'inverter perde poca tensione lungo il percorso.</p>
+    <section class="calc" aria-label="Calcolatrice">
+      <div class="fields">
+                <div><label for="cs-corrente">Corrente del circuito <span class="unit">(A)</span></label><input id="cs-corrente" type="number" inputmode="decimal" step="any" value="13.2"></div>
+        <div><label for="cs-tensao">Tensione del circuito <span class="unit">(V)</span></label><input id="cs-tensao" type="number" inputmode="decimal" step="any" value="417"></div>
+        <div><label for="cs-distancia">Distanza di sola andata <span class="unit">(m)</span></label><input id="cs-distancia" type="number" inputmode="decimal" step="any" value="30"></div>
+        <div><label for="cs-secao">Sezione del cavo <span class="unit">(mm²)</span></label><input id="cs-secao" type="number" inputmode="decimal" step="any" value="6"></div>
+        <div><label for="cs-limite">Caduta massima desiderata <span class="unit">(%)</span></label><input id="cs-limite" type="number" inputmode="decimal" step="any" value="1.5"></div>
+        <div><label for="cs-material">Materiale</label><select id="cs-material"><option value="cobre">Rame</option><option value="aluminio">Alluminio</option></select></div>
+        <div><label for="cs-sistema">Circuito</label><select id="cs-sistema"><option value="cc">CC / monofase</option><option value="tri">CA trifase</option></select></div>
+      <p class="result" id="cs-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Come funziona</h2>
+    <p class="formula">Caduta CC = 2 × ρ × distanza × corrente ÷ sezione · sezione minima = 2 × ρ × distanza × corrente ÷ (limite × tensione)</p>
+    <h2>Esempio</h2>
+    <p>13,2 A, 417 V, 30 m e cavo da 6 mm²: caduta approssimativa di 2,72 V (0,65%) e perdita di 36 W.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Prodotti correlati</h2>
+      <p class="affiliate-disclosure">Link di affiliazione: potrei ricevere una commissione sugli acquisti idonei, senza costi aggiuntivi per te.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M14 66 C34 46 52 34 106 24" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/><path d="M20 78 h84" stroke="#33475c" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="22" r="12" fill="#ffd166"/></svg></div>
+          <h3>Cavo solare fotovoltaico</h3>
+          <p>Usa un cavo adatto a CC, UV e temperatura del luogo.</p>
+          <a class="affiliate-button" href="https://www.amazon.it/s?k=cavo+solare+fotovoltaico+10AWG&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Vedi le opzioni su Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M14 66 C34 46 52 34 106 24" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/><path d="M20 78 h84" stroke="#33475c" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="22" r="12" fill="#ffd166"/></svg></div>
+          <h3>Connettore MC4</h3>
+          <p>Compatibilità e crimpatura prevengono il riscaldamento.</p>
+          <a class="affiliate-button" href="https://www.amazon.it/s?k=connettore+MC4&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Vedi le opzioni su Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guida pratica">
+      <h2>Quando usarla</h2>
+      <p>Usala sulle tratte CC dei pannelli e CA dell'inverter quando la distanza inizia a costare produzione.</p>
+      <h2>Come interpretare il risultato</h2>
+      <ul class="check-list"><li>A tensione CC elevata, la stessa caduta in volt pesa meno in percentuale.</li><li>La distanza è di sola andata; la formula conta già andata e ritorno per CC/monofase.</li><li>La sezione standard è la prima sezione comune superiore al minimo calcolato.</li><li>Portata, temperatura, raggruppamento e protezione restano obbligatori.</li></ul>
+      <h2>Errori comuni</h2>
+      <ul class="check-list errors"><li>Misurare andata e ritorno e raddoppiare ancora nella formula.</li><li>Usare un cavo comune senza isolamento per UV/CC.</li><li>Verificare solo la caduta e dimenticare la portata.</li><li>Usare la corrente di un solo pannello su un cavo che unisce più stringhe.</li></ul>
+      <h2>Domande frequenti</h2>
+      <div class="faq"><details><summary>Quale caduta CC devo puntare?</summary><p>Molti progetti puntano a circa l'1%–2% sulla tratta, a seconda di costo e norme.</p></details><details><summary>Un cavo più grande produce di più?</summary><p>Riduce la perdita sulla tratta, con rendimento decrescente all'aumentare della sezione.</p></details><details><summary>Funziona per CA trifase?</summary><p>Sì, seleziona CA trifase per usare il fattore √3.</p></details><details><summary>Sostituisce il dimensionamento per portata?</summary><p>No: verifica metodo di installazione, temperatura e protezione.</p></details></div>
+      <h2>Calcolatrici correlate</h2>
+      <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Pannelli in serie e in parallelo</a></li><li><a href="../fusivel-string-solar/">Fusibile per stringa solare</a></li><li><a href="../queda-de-tensao/">Caduta di tensione e sezione del cavo</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Avviso di verifica tecnica:</strong> questa calcolatrice è uno strumento di supporto e utilizza formule semplificate. Verifica i dati inseriti e le condizioni reali di installazione e segui le norme e i regolamenti locali applicabili prima di eseguire qualsiasi lavoro. In caso di dubbio, consulta un professionista qualificato.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Link istituzionali">
+      <a href="../../sobre.html">Chi siamo</a>
+      <a href="../../privacidade.html">Privacy</a>
+      <a href="../../contato.html">Contatti</a>
+    </nav>
+    <p>jediel.com — strumenti di calcolo per uso tecnico. Verifica sempre i risultati prima di applicarli sul campo.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

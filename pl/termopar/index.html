@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator termopar typu K i J: mV × temperatura | jediel.com</title>
+<meta name="description" content="Przelicz temperaturę na miliwolty i miliwolty na temperaturę dla termopar typu K i J, wraz z kompensacją temperatury zimnego końca.">
+<link rel="canonical" href="https://www.jediel.com/pl/termopar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/termopar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/termopar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/termopar/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/termopar/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/termopar/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/termopar/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/termopar/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/termopar/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/termopar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/termopar/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Kalkulator termopar typu K i J: mV × temperatura | jediel.com">
+<meta property="og:description" content="Przelicz temperaturę na miliwolty i miliwolty na temperaturę dla termopar typu K i J, wraz z kompensacją temperatury zimnego końca.">
+<meta property="og:url" content="https://www.jediel.com/pl/termopar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kalkulator termopar typu K i J: mV × temperatura | jediel.com">
+<meta name="twitter:description" content="Przelicz temperaturę na miliwolty i miliwolty na temperaturę dla termopar typu K i J, wraz z kompensacją temperatury zimnego końca.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Kalkulator termopar typu K i J",
+      "url": "https://www.jediel.com/pl/termopar/",
+      "description": "Przelicz temperaturę na miliwolty i miliwolty na temperaturę dla termopar typu K i J, wraz z kompensacją temperatury zimnego końca.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Wymaga JavaScript",
+      "inLanguage": "pl",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Dlaczego termopara nie mierzy napięcia z tabeli przy 0 °C?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ponieważ generowane napięcie zależy od różnicy między gorącym a zimnym końcem. Jeśli zaciski mają 25 °C, przyrząd otrzymuje napięcie odpowiadające tej różnicy i kompensuje resztę."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Co oznacza pomiar 0 mV na termoparze?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oznacza, że koniec pomiarowy i zimny koniec mają tę samą temperaturę. Jeśli zaciski mają 25 °C, proces też będzie bliski 25 °C."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy mogę zastąpić termoparę typu K typem J?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nie bez rekonfiguracji przyrządu i sprawdzenia zakresu, kabla kompensacyjnego oraz zastosowania. Każdy typ ma własną zależność między temperaturą a miliwoltami."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Co wskazuje odczyt spadający, gdy piec się nagrzewa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Typową przyczyną jest odwrócona polaryzacja. Sprawdź też typ skonfigurowany w sterowniku oraz identyfikację przewodów."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-termopar">
+<a class="skip-link" href="#conteudo">Przejdź do treści</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Darmowe kalkulatory techniczne z elektryki, elektroniki i automatyki przemysłowej.</p>
+    <nav class="site-nav" aria-label="Główna nawigacja">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Strona główna</a><span class="nav-hint">Wybierz według rodzaju pracy</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektryka">
+    <span class="nav-group-label">Elektryka</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spadek napięcia</a><a href="../consumo-energia/">Zużycie energii</a><a href="../corrente-potencia/">Prąd × moc</a><a href="../lei-de-ohm/">Prawo Ohma</a><a href="../corrente-motor/">Prąd silnika</a><a href="../correcao-fator-potencia/">Współczynnik mocy</a><a href="../autonomia-bateria/">Czas pracy na akumulatorze</a><a href="../bitola-cabo-disjuntor/">Kabel i wyłącznik</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronika i czujniki">
+    <span class="nav-group-label">Elektronika i czujniki</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/" aria-current="page">Termopara</a><a href="../divisor-tensao-led/">Dzielnik i LED</a><a href="../codigo-resistor/">Kod rezystora</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatyka i PLC">
+    <span class="nav-group-label">Automatyka i PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Skalowanie 4–20 mA</a><a href="../escala-sensores-clp/">Czujniki i PLC</a><a href="../conversor-modbus/">Konwerter Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Fotowoltaika">
+    <span class="nav-group-label">Fotowoltaika</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dobór instalacji PV</a><a href="../paineis-serie-paralelo/">Panele szeregowo/równolegle</a><a href="../faixa-mppt-inversor/">Zakres MPPT</a><a href="../cabo-solar/">Kabel fotowoltaiczny</a><a href="../fusivel-string-solar/">Bezpiecznik stringu</a><a href="../geracao-solar-economia/">Produkcja i zwrot</a><a href="../potencia-inversor-solar/">Falownik i przewymiarowanie</a><a href="../bateria-solar/">Akumulator fotowoltaiczny</a><a href="../inclinacao-painel-solar/">Nachylenie paneli</a><a href="../sombreamento-solar/">Zacienienie paneli</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Poradniki i podręcznik">
+    <span class="nav-group-label">Poradniki i podręcznik</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Poradnik o multimetrze</a><a href="../guia-alicate-amperimetro/">Poradnik o mierniku cęgowym</a><a href="../guia-ferramentas/">Poradnik o narzędziach</a><a href="../manual-de-campo/">Podręcznik terenowy</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Język"><a href="../../termopar/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/termopar/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/termopar/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/termopar/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/termopar/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/termopar/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/termopar/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="./" hreflang="pl" lang="pl" aria-current="true">🇵🇱 PL</a><a href="../../sv/termopar/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Kalkulator termopar typu K i J</h1>
+    <p class="lead">Przeliczaj między temperaturą a napięciem termopary, już z uwzględnieniem temperatury zimnego końca (zaciski przyrządu).</p>
+    <section class="calc" aria-label="Kalkulator">
+      <div class="fields">
+        <div><label for="tc-tipo">Typ termopary</label><select id="tc-tipo"><option value="K">Typ K</option><option value="J">Typ J</option></select></div>
+        <div><label for="tc-temp">Temperatura procesu <span class="unit">(°C)</span></label><input id="tc-temp" type="number" inputmode="decimal" step="any" value="300"></div>
+        <div><label for="tc-junta">Temperatura zimnego końca <span class="unit">(°C)</span></label><input id="tc-junta" type="number" inputmode="decimal" step="any" value="25"></div>
+        <div><label for="tc-mv">Zmierzone napięcie <span class="unit">(mV)</span></label><input id="tc-mv" type="number" inputmode="decimal" step="any" value="11.209"></div>
+      <p class="result" id="tc-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Jak to działa</h2>
+    <p class="formula">V zmierzone = V(T procesu) − V(T zimnego końca), gdzie V(T) z wielomianów skali ITS-90 (NIST).</p>
+    <h2>Przykład</h2>
+    <p>Termopara typu K przy 300 °C generuje 12,209 mV względem 0 °C. Przy zimnym końcu 25 °C przyrząd mierzy około 11,209 mV i wewnętrznie kompensuje różnicę.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Powiązane produkty</h2>
+      <p class="affiliate-disclosure">Linki afiliacyjne: mogę otrzymać prowizję od kwalifikujących się zakupów, bez dodatkowych kosztów dla Ciebie.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="14" y="34" width="26" height="22" rx="5" fill="#ffd166"/>
+<path d="M22 34 V24 M32 34 V24" stroke="#5b6b7c" stroke-width="4" stroke-linecap="round"/>
+<path d="M40 40 Q66 30 88 42 M40 50 Q66 58 88 42" fill="none" stroke="#e63946" stroke-width="4" stroke-linecap="round"/>
+<path d="M40 45 Q66 45 88 42" fill="none" stroke="#075fb8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="94" cy="42" r="7" fill="#f4842c"/>
+<path d="M94 22 q6 8 0 14 q-6-6 0-14 M106 30 q5 7 0 12 q-5-5 0-12" fill="#ffb703"/></svg></div>
+          <h3>Termopara typu K</h3>
+          <p>Do wymiany lub pomiaru temperatury, przy sprawdzeniu zakresu, izolacji, długości i typu złącza.</p>
+          <a class="affiliate-button" href="https://www.amazon.pl/s?k=termopara+typu+K&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Zobacz opcje na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="30" y="14" width="46" height="62" rx="10" fill="#f4842c"/>
+<rect x="39" y="22" width="28" height="18" rx="3" fill="#0b3b5e"/>
+<text x="53" y="36" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#3fd0b6">300°</text>
+<circle cx="45" cy="54" r="5" fill="#ffffff"/><circle cx="61" cy="54" r="5" fill="#ffd166"/>
+<path d="M76 30 Q98 34 96 54 Q94 70 106 74" fill="none" stroke="#33475c" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="108" cy="74" r="4.5" fill="#e63946"/></svg></div>
+          <h3>Cyfrowy termometr termoparowy</h3>
+          <p>Do odczytu temperatury kompatybilną sondą i sprawdzenia sygnału miliwoltowego.</p>
+          <a class="affiliate-button" href="https://www.amazon.pl/s?k=termometr+cyfrowy+termoparowy&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Zobacz opcje na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktyczny poradnik">
+      <h2>Kiedy używać</h2>
+      <p>Używaj go do sprawdzania termopary multimetrem w miliwoltach, symulowania sygnału do sterownika, weryfikacji kompensacji zimnego końca i badania przesuniętego odczytu temperatury. Pokazuje napięcie, które przyrząd rzeczywiście otrzymuje na zaciskach, nie tylko wartość tabelaryczną względem 0 °C.</p>
+      <h2>Jak interpretować wynik</h2>
+      <ul class="check-list"><li>Zmierzone napięcie zależy od różnicy między końcem pomiarowym a zimnym końcem na zaciskach przyrządu.</li><li>Jeśli zmierzona napięcie wynosi 0 mV, temperatura procesu równa się temperaturze zimnego końca, niekoniecznie 0 °C.</li><li>Przyrząd wewnętrznie dodaje kompensację zimnego końca, aby wyświetlić temperaturę procesu.</li><li>Odwrócona polaryzacja zwykle sprawia, że odczyt porusza się w przeciwnym kierunku, gdy proces się nagrzewa.</li><li>Szum, uziemienie, łączenia z nieodpowiednich materiałów i kabel kompensacyjny innego typu mogą wprowadzać błąd, ponieważ sygnał ma tylko kilka miliwoltów.</li></ul>
+      <h2>Typowe błędy</h2>
+      <ul class="check-list errors"><li>Bezpośrednie porównywanie zmierzonego napięcia z tabelą odniesioną do 0 °C bez uwzględnienia zimnego końca.</li><li>Używanie kabla kompensacyjnego lub złącza innego typu niż termopara.</li><li>Odwracanie polaryzacji przewodów.</li><li>Konfigurowanie sterownika na typ J przy zainstalowanym czujniku typu K lub odwrotnie.</li><li>Mierzenie miliwoltów przewodami pomiarowymi i połączeniami o bardzo różnych temperaturach bez zauważenia wpływu dodatkowych złączy.</li></ul>
+      <h2>Często zadawane pytania</h2>
+      <div class="faq"><details><summary>Dlaczego termopara nie mierzy napięcia z tabeli przy 0 °C?</summary><p>Ponieważ generowane napięcie zależy od różnicy między gorącym a zimnym końcem. Jeśli zaciski mają 25 °C, przyrząd otrzymuje napięcie odpowiadające tej różnicy i kompensuje resztę.</p></details><details><summary>Co oznacza pomiar 0 mV na termoparze?</summary><p>Oznacza, że koniec pomiarowy i zimny koniec mają tę samą temperaturę. Jeśli zaciski mają 25 °C, proces też będzie bliski 25 °C.</p></details><details><summary>Czy mogę zastąpić termoparę typu K typem J?</summary><p>Nie bez rekonfiguracji przyrządu i sprawdzenia zakresu, kabla kompensacyjnego oraz zastosowania. Każdy typ ma własną zależność między temperaturą a miliwoltami.</p></details><details><summary>Co wskazuje odczyt spadający, gdy piec się nagrzewa?</summary><p>Typową przyczyną jest odwrócona polaryzacja. Sprawdź też typ skonfigurowany w sterowniku oraz identyfikację przewodów.</p></details></div>
+      <h2>Powiązane kalkulatory</h2>
+      <ul class="related-links"><li><a href="../pt100/">Przelicz Pt100/Pt1000 na temperaturę</a></li><li><a href="../escala-4-20ma/">Skaluj przetwornik 4–20 mA</a></li><li><a href="../divisor-tensao-led/">Oblicz dzielnik napięcia i rezystor diody LED</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Uwaga o weryfikacji technicznej:</strong> ten kalkulator jest narzędziem pomocniczym i używa
+      uproszczonych wzorów. Sprawdź dane wejściowe i rzeczywiste warunki instalacji oraz stosuj obowiązujące
+      lokalne przepisy i normy przed wykonaniem jakichkolwiek prac. W razie wątpliwości skonsultuj się z wykwalifikowanym specjalistą.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Linki instytucjonalne">
+      <a href="../../sobre.html">O stronie</a>
+      <a href="../../privacidade.html">Prywatność</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — narzędzia obliczeniowe do zastosowań technicznych. Zawsze sprawdzaj wyniki przed zastosowaniem ich w terenie.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkylator för trefasmotorström i hk och kW | jediel.com</title>
+<meta name="description" content="Beräkna trefasmotorns märkström utifrån effekt, spänning, effektfaktor och verkningsgrad.">
+<link rel="canonical" href="https://www.jediel.com/sv/corrente-motor/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/corrente-motor/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/corrente-motor/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/corrente-motor/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/corrente-motor/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/corrente-motor/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/corrente-motor/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/corrente-motor/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/corrente-motor/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/corrente-motor/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/corrente-motor/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2563eb">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Kalkylator för trefasmotorström i hk och kW | jediel.com">
+<meta property="og:description" content="Beräkna trefasmotorns märkström utifrån effekt, spänning, effektfaktor och verkningsgrad.">
+<meta property="og:url" content="https://www.jediel.com/sv/corrente-motor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kalkylator för trefasmotorström i hk och kW | jediel.com">
+<meta name="twitter:description" content="Beräkna trefasmotorns märkström utifrån effekt, spänning, effektfaktor och verkningsgrad.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Trefasmotorström",
+      "url": "https://www.jediel.com/sv/corrente-motor/",
+      "description": "Beräkna trefasmotorns märkström utifrån effekt, spänning, effektfaktor och verkningsgrad.",
+      "inLanguage": "sv",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Kräver JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Vad är strömmen för en motor på 10 cv vid 380 V?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cirka 14.6 A vid effektfaktor 0.85 och 90 % verkningsgrad. Kontrollera alltid märkskylten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Behöver jag verkningsgraden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, om effekten är axeleffekt från märkskylten i cv eller kW."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Och enfasiga motorer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Använd kalkylatorn ström × effekt, utan faktorn √3."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ersätter detta märkskylten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nej. Det är en kontrolluppskattning; skydd och kabel följer märkskylt och regler."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-motor">
+<a class="skip-link" href="#conteudo">Hoppa till innehållet</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Gratis tekniska kalkylatorer för el, elektronik och industriell automation.</p>
+    <nav class="site-nav" aria-label="Huvudnavigering">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Hem</a><span class="nav-hint">Välj efter typ av arbete</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="El">
+    <span class="nav-group-label">El</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spänningsfall</a><a href="../consumo-energia/">Energiförbrukning</a><a href="../corrente-potencia/">Ström × effekt</a><a href="../lei-de-ohm/">Ohms lag</a><a href="../corrente-motor/" aria-current="page">Motorström</a><a href="../correcao-fator-potencia/">Effektfaktor</a><a href="../autonomia-bateria/">Batteriets drifttid</a><a href="../bitola-cabo-disjuntor/">Kabel &amp; dvärgbrytare</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronik &amp; sensorer">
+    <span class="nav-group-label">Elektronik &amp; sensorer</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termoelement</a><a href="../divisor-tensao-led/">Spänningsdelare &amp; LED</a><a href="../codigo-resistor/">Resistorkod</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automation &amp; PLC">
+    <span class="nav-group-label">Automation &amp; PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">4–20 mA-skalning</a><a href="../escala-sensores-clp/">Sensorer &amp; PLC</a><a href="../conversor-modbus/">Modbus-omvandlare</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solenergi">
+    <span class="nav-group-label">Solenergi</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solcellsdimensionering</a><a href="../paineis-serie-paralelo/">Paneler i serie/parallell</a><a href="../faixa-mppt-inversor/">MPPT-område</a><a href="../cabo-solar/">Solcellskabel</a><a href="../fusivel-string-solar/">Strängsäkring</a><a href="../geracao-solar-economia/">Produktion &amp; återbetalning</a><a href="../potencia-inversor-solar/">Växelriktare &amp; överdimensionering</a><a href="../bateria-solar/">Solcellsbatteri</a><a href="../inclinacao-painel-solar/">Solpanelens lutning</a><a href="../sombreamento-solar/">Skuggning av solpaneler</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guider &amp; handbok">
+    <span class="nav-group-label">Guider &amp; handbok</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Multimeterguide</a><a href="../guia-alicate-amperimetro/">Guide för tångamperemeter</a><a href="../guia-ferramentas/">Verktygsguide</a><a href="../manual-de-campo/">Fälthandbok</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Språk"><a href="../../corrente-motor/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/corrente-motor/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/corrente-motor/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/corrente-motor/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/corrente-motor/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/corrente-motor/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/corrente-motor/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/corrente-motor/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="./" hreflang="sv" lang="sv" aria-current="true">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Trefasmotorström</h1>
+    <p class="lead">Uppskatta motorns linjeström utifrån axeleffekt, spänning, effektfaktor och verkningsgrad.</p>
+    <section class="calc" aria-label="Kalkylator">
+      <div class="fields">
+        <div><label for="mot-potencia">Motoreffekt</label><input id="mot-potencia" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="mot-unidade">Enhet</label><select id="mot-unidade"><option value="cv" selected>cv (metrisk hk)</option><option value="kw">kW</option><option value="hp">hp</option></select></div>
+        <div><label for="mot-tensao">Trefasspänning <span class="unit">(V)</span></label><input id="mot-tensao" type="number" inputmode="decimal" step="any" value="380"></div>
+        <div><label for="mot-fp">Effektfaktor</label><input id="mot-fp" type="number" inputmode="decimal" step="any" value="0.85"></div>
+        <div><label for="mot-rendimento">Verkningsgrad <span class="unit">(%)</span></label><input id="mot-rendimento" type="number" inputmode="decimal" step="any" value="90"></div>
+      <p class="result" id="mot-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Så fungerar det</h2>
+    <p class="formula">I = P / (√3 × V × effektfaktor × η), med P som axelwatt</p>
+    <h2>Exempel</h2>
+    <p>En motor på 10 cv vid 380 V, effektfaktor 0.85 och 90 % verkningsgrad: cirka 14.6 A.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Relaterade produkter</h2>
+      <p class="affiliate-disclosure">Affiliatelänkar: jag kan få provision på kvalificerande köp, utan extra kostnad för dig.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M60 8 a26 26 0 1 1 -18 44" fill="none" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/><rect x="44" y="48" width="34" height="38" rx="8" fill="#2563eb"/><rect x="51" y="56" width="20" height="13" rx="2" fill="#fff"/></svg></div>
+          <h3>Tångamperemeter True RMS</h3>
+          <p>För att mäta motorns verkliga ström i drift och jämföra med märkskylten.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=t%C3%A5ngamperemeter+True+RMS&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="34" y="14" width="52" height="62" rx="7" fill="#2563eb"/><circle cx="60" cy="38" r="13" fill="#fff"/><path d="M60 38 L68 30" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/><path d="M44 64 h32" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Överlastrelä för motor</h3>
+          <p>Överlastskydd inställt efter motorns märkström.</p>
+          <a class="affiliate-button" href="https://www.amazon.se/s?k=%C3%B6verlastrel%C3%A4+motor&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Se alternativ på Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktisk guide">
+      <h2>När den ska användas</h2>
+      <p>Använd den för att kontrollera motorns märkskylt, fördimensionera kabel, kontaktor, överlastrelä och dvärgbrytare samt jämföra med uppmätt ström.</p>
+      <h2>Så tolkar du resultatet</h2>
+      <ul class="check-list"><li>Den angivna effekten är axeleffekt (märkskylt), så verkningsgraden ingår.</li><li>Den verkliga strömmen varierar med den mekaniska lasten; en obelastad motor drar mycket mindre vid låg effektfaktor.</li><li>Ställ in överlastskyddet efter märkskyltens ström, inte bara efter den här uppskattningen.</li><li>Direktstart kan dra 6 till 8 gånger märkströmmen i några sekunder.</li></ul>
+      <h2>Vanliga misstag</h2>
+      <ul class="check-list errors"><li>Att använda elektrisk ineffekt som axeleffekt och räkna verkningsgraden två gånger.</li><li>Att bortse från effektfaktorn och underdimensionera kabel och skydd.</li><li>Att blanda ihop cv med kW: 1 cv = 0.7355 kW.</li><li>Att ställa in överlastreläet efter startströmmen.</li></ul>
+      <h2>Vanliga frågor</h2>
+      <div class="faq"><details><summary>Vad är strömmen för en motor på 10 cv vid 380 V?</summary><p>Cirka 14.6 A vid effektfaktor 0.85 och 90 % verkningsgrad. Kontrollera alltid märkskylten.</p></details><details><summary>Behöver jag verkningsgraden?</summary><p>Ja, om effekten är axeleffekt från märkskylten i cv eller kW.</p></details><details><summary>Och enfasiga motorer?</summary><p>Använd kalkylatorn ström × effekt, utan faktorn √3.</p></details><details><summary>Ersätter detta märkskylten?</summary><p>Nej. Det är en kontrolluppskattning; skydd och kabel följer märkskylt och regler.</p></details></div>
+      <h2>Relaterade kalkylatorer</h2>
+      <ul class="related-links"><li><a href="../corrente-potencia/">Ström × effekt</a></li><li><a href="../correcao-fator-potencia/">Effektfaktorkorrigering</a></li><li><a href="../bitola-cabo-disjuntor/">Kabelarea och dvärgbrytare</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Observera vid teknisk kontroll:</strong> den här kalkylatorn är ett stödverktyg och använder förenklade formler. Kontrollera indata och de verkliga installationsförhållandena och följ gällande lokala regler och standarder innan du utför något arbete. Vid osäkerhet, rådfråga en kvalificerad fackperson.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionella länkar">
+      <a href="../../sobre.html">Om</a>
+      <a href="../../privacidade.html">Integritet</a>
+      <a href="../../contato.html">Kontakt</a>
+    </nav>
+    <p>jediel.com — beräkningsverktyg för tekniskt bruk. Kontrollera alltid resultaten innan du använder dem i fält.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

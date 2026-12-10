@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plage MPPT de l’onduleur : panneaux par chaîne | jediel.com</title>
+<meta name="description" content="Calculez le minimum et le maximum de panneaux par chaîne en corrigeant Voc au froid et Vmp à la chaleur pour la plage MPPT.">
+<link rel="canonical" href="https://www.jediel.com/fr/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/faixa-mppt-inversor/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0ea5e9">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Plage MPPT de l’onduleur : panneaux par chaîne | jediel.com">
+<meta property="og:description" content="Calculez le minimum et le maximum de panneaux par chaîne en corrigeant Voc au froid et Vmp à la chaleur pour la plage MPPT.">
+<meta property="og:url" content="https://www.jediel.com/fr/faixa-mppt-inversor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Plage MPPT de l’onduleur : panneaux par chaîne | jediel.com">
+<meta name="twitter:description" content="Calculez le minimum et le maximum de panneaux par chaîne en corrigeant Voc au froid et Vmp à la chaleur pour la plage MPPT.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Plage MPPT et panneaux par chaîne",
+      "url": "https://www.jediel.com/fr/faixa-mppt-inversor/",
+      "description": "Calculez le minimum et le maximum de panneaux par chaîne en corrigeant Voc au froid et Vmp à la chaleur pour la plage MPPT.",
+      "inLanguage": "fr",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Pourquoi corriger pour le froid ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Voc augmente quand la température baisse et peut endommager l’entrée."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi corriger pour la chaleur ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vmp baisse et la chaîne peut sortir de la plage MPPT."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel coefficient utiliser ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le coefficient de tension Voc/Vmp de la fiche technique, en %/°C."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "La plage garantit-elle la conception ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non : vérifiez courant, puissance, entrées et manuel de l’onduleur."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-faixa-mppt-inversor">
+<a class="skip-link" href="#conteudo">Aller au contenu</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Calculateurs techniques gratuits pour l’électricité, l’électronique et l’automatisation industrielle.</p>
+    <nav class="site-nav" aria-label="Navigation principale">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Accueil</a><span class="nav-hint">Choisissez par type de travail</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Électricité">
+    <span class="nav-group-label">Électricité</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Chute de tension</a><a href="../consumo-energia/">Consommation d’énergie</a><a href="../corrente-potencia/">Courant × puissance</a><a href="../lei-de-ohm/">Loi d’Ohm</a><a href="../corrente-motor/">Courant moteur</a><a href="../correcao-fator-potencia/">Facteur de puissance</a><a href="../autonomia-bateria/">Autonomie batterie</a><a href="../bitola-cabo-disjuntor/">Câble et disjoncteur</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Électronique et capteurs">
+    <span class="nav-group-label">Électronique et capteurs</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermocouple</a><a href="../divisor-tensao-led/">Diviseur et LED</a><a href="../codigo-resistor/">Code des résistances</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisation et automate">
+    <span class="nav-group-label">Automatisation et automate</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Mise à l’échelle 4–20 mA</a><a href="../escala-sensores-clp/">Capteurs et automate</a><a href="../conversor-modbus/">Convertisseur Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Énergie solaire">
+    <span class="nav-group-label">Énergie solaire</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionnement solaire</a><a href="../paineis-serie-paralelo/">Panneaux série/parallèle</a><a href="../faixa-mppt-inversor/" aria-current="page">Plage MPPT</a><a href="../cabo-solar/">Câble solaire</a><a href="../fusivel-string-solar/">Fusible de chaîne</a><a href="../geracao-solar-economia/">Production et rentabilité</a><a href="../potencia-inversor-solar/">Onduleur et surdimensionnement</a><a href="../bateria-solar/">Batterie solaire</a><a href="../inclinacao-painel-solar/">Inclinaison solaire</a><a href="../sombreamento-solar/">Ombrage solaire</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guides et manuel">
+    <span class="nav-group-label">Guides et manuel</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guide multimètre</a><a href="../guia-alicate-amperimetro/">Guide pince ampèremétrique</a><a href="../guia-ferramentas/">Guide outillage</a><a href="../manual-de-campo/">Manuel de terrain</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Langue"><a href="../../faixa-mppt-inversor/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/faixa-mppt-inversor/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/faixa-mppt-inversor/" hreflang="es" lang="es">🇪🇸 ES</a><a href="./" hreflang="fr" lang="fr" aria-current="true">🇫🇷 FR</a><a href="../../de/faixa-mppt-inversor/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/faixa-mppt-inversor/" hreflang="it" lang="it">🇮🇹 IT</a><a href="../../nl/faixa-mppt-inversor/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/faixa-mppt-inversor/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/faixa-mppt-inversor/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Plage MPPT et panneaux par chaîne</h1>
+    <p class="lead">Trouvez combien de panneaux en série tiennent entre le minimum MPPT, le maximum MPPT et la tension maximale de l’onduleur.</p>
+    <section class="calc" aria-label="Calculateur">
+      <div class="fields">
+                <div><label for="mp-voc">Voc du panneau <span class="unit">(V)</span></label><input id="mp-voc" type="number" inputmode="decimal" step="any" value="49.9"></div>
+        <div><label for="mp-vmp">Vmp du panneau <span class="unit">(V)</span></label><input id="mp-vmp" type="number" inputmode="decimal" step="any" value="41.7"></div>
+        <div><label for="mp-coef">Coefficient de tension <span class="unit">(%/°C)</span></label><input id="mp-coef" type="number" inputmode="decimal" step="any" value="-0.27"></div>
+        <div><label for="mp-tmin">Température minimale <span class="unit">(°C)</span></label><input id="mp-tmin" type="number" inputmode="decimal" step="any" value="-10"></div>
+        <div><label for="mp-tmax">Température maximale de la cellule <span class="unit">(°C)</span></label><input id="mp-tmax" type="number" inputmode="decimal" step="any" value="70"></div>
+        <div><label for="mp-vmax">Tension maximale de l’onduleur <span class="unit">(V)</span></label><input id="mp-vmax" type="number" inputmode="decimal" step="any" value="1000"></div>
+        <div><label for="mp-mppt-min">Minimum MPPT <span class="unit">(V)</span></label><input id="mp-mppt-min" type="number" inputmode="decimal" step="any" value="200"></div>
+        <div><label for="mp-mppt-max">Maximum MPPT <span class="unit">(V)</span></label><input id="mp-mppt-max" type="number" inputmode="decimal" step="any" value="800"></div>
+      <p class="result" id="mp-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Comment ça marche</h2>
+    <p class="formula">Voc froid = Voc × [1 + coeff. × (Tmin − 25)] · Vmp chaud = Vmp × [1 + coeff. × (Tmax − 25)]</p>
+    <h2>Exemple</h2>
+    <p>Voc 49.9 V, Vmp 41.7 V, coefficient −0.27 %/°C, −10 °C à 70 °C et MPPT 200–800 V / onduleur max 1000 V : plage approximative de 6 à 17 panneaux.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Produits associés</h2>
+      <p class="affiliate-disclosure">Liens d’affiliation : je peux percevoir une commission sur les achats éligibles, sans coût supplémentaire pour vous.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="14" width="72" height="62" rx="8" fill="#0ea5e9"/><rect x="34" y="24" width="52" height="22" rx="3" fill="#fff"/><path d="M40 62 q10-14 20 0 t20 0" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/><circle cx="86" cy="35" r="4" fill="#3fd0b6"/></svg></div>
+          <h3>Onduleur solaire</h3>
+          <p>Vérifiez la tension maximale, la plage MPPT et le courant par entrée.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=onduleur+solaire&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#0ea5e9"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Panneau solaire</h3>
+          <p>Utilisez Voc, Vmp et le coefficient de la fiche technique.</p>
+          <a class="affiliate-button" href="https://www.amazon.fr/s?k=panneau+solaire&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Voir les options sur Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guide pratique">
+      <h2>Quand l’utiliser</h2>
+      <p>À utiliser avant de finaliser une chaîne pour qu’elle reste au-dessus du MPPT à la chaleur et sous la limite au froid.</p>
+      <h2>Comment interpréter le résultat</h2>
+      <ul class="check-list"><li>Le maximum est limité par le plus petit de tension max/Voc froid et MPPT max/Vmp froid.</li><li>Le minimum vient du minimum MPPT divisé par Vmp chaud.</li><li>Un coefficient négatif signifie une tension plus élevée au froid et plus faible à la chaleur.</li><li>Laissez une marge pour la tolérance du panneau et les données réelles du fabricant.</li></ul>
+      <h2>Erreurs fréquentes</h2>
+      <ul class="check-list errors"><li>Utiliser uniquement Voc à 25 °C.</li><li>Ignorer le faible Vmp sur un toit chaud.</li><li>Confondre la tension maximale absolue avec la plage MPPT.</li><li>Utiliser le coefficient de puissance au lieu du coefficient de tension.</li></ul>
+      <h2>Questions fréquentes</h2>
+      <div class="faq"><details><summary>Pourquoi corriger pour le froid ?</summary><p>Voc augmente quand la température baisse et peut endommager l’entrée.</p></details><details><summary>Pourquoi corriger pour la chaleur ?</summary><p>Vmp baisse et la chaîne peut sortir de la plage MPPT.</p></details><details><summary>Quel coefficient utiliser ?</summary><p>Le coefficient de tension Voc/Vmp de la fiche technique, en %/°C.</p></details><details><summary>La plage garantit-elle la conception ?</summary><p>Non : vérifiez courant, puissance, entrées et manuel de l’onduleur.</p></details></div>
+      <h2>Calculateurs associés</h2>
+      <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Panneaux en série et en parallèle</a></li><li><a href="../potencia-inversor-solar/">Onduleur solaire et surdimensionnement</a></li><li><a href="../cabo-solar/">Câble solaire : chute et section</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Avis de vérification technique :</strong> ce calculateur est un outil d’aide fondé sur des formules simplifiées. Vérifiez les données saisies et les conditions réelles de l’installation, et respectez les codes et normes locaux applicables avant toute intervention. En cas de doute, consultez un professionnel qualifié.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Liens institutionnels">
+      <a href="../../sobre.html">À propos</a>
+      <a href="../../privacidade.html">Confidentialité</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — outils de calcul à usage technique. Vérifiez toujours les résultats avant de les appliquer sur le terrain.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

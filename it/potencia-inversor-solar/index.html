@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potenza dell'inverter solare e sovradimensionamento | jediel.com</title>
+<meta name="description" content="Calcola rapporto CC/CA, sovradimensionamento dei pannelli e intervallo inverter suggerito per i kWp installati.">
+<link rel="canonical" href="https://www.jediel.com/it/potencia-inversor-solar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/potencia-inversor-solar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/potencia-inversor-solar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/potencia-inversor-solar/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/potencia-inversor-solar/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/potencia-inversor-solar/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/potencia-inversor-solar/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/potencia-inversor-solar/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/potencia-inversor-solar/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/potencia-inversor-solar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/potencia-inversor-solar/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2563eb">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Potenza dell&#x27;inverter solare e sovradimensionamento | jediel.com">
+<meta property="og:description" content="Calcola rapporto CC/CA, sovradimensionamento dei pannelli e intervallo inverter suggerito per i kWp installati.">
+<meta property="og:url" content="https://www.jediel.com/it/potencia-inversor-solar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Potenza dell&#x27;inverter solare e sovradimensionamento | jediel.com">
+<meta name="twitter:description" content="Calcola rapporto CC/CA, sovradimensionamento dei pannelli e intervallo inverter suggerito per i kWp installati.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Inverter solare e sovradimensionamento",
+      "url": "https://www.jediel.com/it/potencia-inversor-solar/",
+      "description": "Calcola rapporto CC/CA, sovradimensionamento dei pannelli e intervallo inverter suggerito per i kWp installati.",
+      "inLanguage": "it",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Richiede JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Il sovradimensionamento è buono?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un sovradimensionamento moderato spesso migliora l'uso dell'inverter fuori dal picco."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quale rapporto è comune?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Molti progetti si collocano tra 1,10 e 1,30, a seconda di sito e produttore."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Il clipping a mezzogiorno è una perdita totale?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "È energia di picco non convertita; confrontala con i guadagni ai bordi della giornata."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso superare il massimo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No: rispetta potenza, tensione e corrente del manuale."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-potencia-inversor-solar">
+<a class="skip-link" href="#conteudo">Vai al contenuto</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Calcolatrici tecniche gratuite per elettricità, elettronica e automazione industriale.</p>
+    <nav class="site-nav" aria-label="Navigazione principale">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Home</a><span class="nav-hint">Scegli in base al tipo di lavoro</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elettricità">
+    <span class="nav-group-label">Elettricità</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Caduta di tensione</a><a href="../consumo-energia/">Consumo di energia</a><a href="../corrente-potencia/">Corrente × potenza</a><a href="../lei-de-ohm/">Legge di Ohm</a><a href="../corrente-motor/">Corrente del motore</a><a href="../correcao-fator-potencia/">Fattore di potenza</a><a href="../autonomia-bateria/">Autonomia della batteria</a><a href="../bitola-cabo-disjuntor/">Cavo e interruttore</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elettronica e sensori">
+    <span class="nav-group-label">Elettronica e sensori</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termocoppia</a><a href="../divisor-tensao-led/">Partitore e LED</a><a href="../codigo-resistor/">Codice resistore</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automazione e PLC">
+    <span class="nav-group-label">Automazione e PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Scala 4–20 mA</a><a href="../escala-sensores-clp/">Sensori e PLC</a><a href="../conversor-modbus/">Convertitore Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Energia solare">
+    <span class="nav-group-label">Energia solare</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionamento solare</a><a href="../paineis-serie-paralelo/">Pannelli serie/parallelo</a><a href="../faixa-mppt-inversor/">Intervallo MPPT</a><a href="../cabo-solar/">Cavo solare</a><a href="../fusivel-string-solar/">Fusibile di stringa</a><a href="../geracao-solar-economia/">Produzione e rientro</a><a href="../potencia-inversor-solar/" aria-current="page">Inverter e sovradimensionamento</a><a href="../bateria-solar/">Batteria solare</a><a href="../inclinacao-painel-solar/">Inclinazione solare</a><a href="../sombreamento-solar/">Ombreggiamento solare</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guide e manuale">
+    <span class="nav-group-label">Guide e manuale</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guida al multimetro</a><a href="../guia-alicate-amperimetro/">Guida alla pinza amperometrica</a><a href="../guia-ferramentas/">Guida agli utensili</a><a href="../manual-de-campo/">Manuale da Campo</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Lingua"><a href="../../potencia-inversor-solar/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/potencia-inversor-solar/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/potencia-inversor-solar/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/potencia-inversor-solar/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/potencia-inversor-solar/" hreflang="de" lang="de">🇩🇪 DE</a><a href="./" hreflang="it" lang="it" aria-current="true">🇮🇹 IT</a><a href="../../nl/potencia-inversor-solar/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/potencia-inversor-solar/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/potencia-inversor-solar/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Inverter solare e sovradimensionamento</h1>
+    <p class="lead">Verifica se i pannelli sono adatti all'inverter o se il clipping a mezzogiorno sarà eccessivo.</p>
+    <section class="calc" aria-label="Calcolatrice">
+      <div class="fields">
+                <div><label for="pi-paineis">Potenza dei pannelli <span class="unit">(kWp)</span></label><input id="pi-paineis" type="number" inputmode="decimal" step="any" value="6.6"></div>
+        <div><label for="pi-inversor">Potenza dell'inverter <span class="unit">(kW)</span></label><input id="pi-inversor" type="number" inputmode="decimal" step="any" value="5"></div>
+        <div><label for="pi-maximo">Rapporto CC/CA massimo del produttore <span class="unit">(×)</span></label><input id="pi-maximo" type="number" inputmode="decimal" step="any" value="1.5"></div>
+      <p class="result" id="pi-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Come funziona</h2>
+    <p class="formula">Rapporto CC/CA = kWp pannelli ÷ kW inverter · sovradimensionamento = (rapporto − 1) × 100</p>
+    <h2>Esempio</h2>
+    <p>6,6 kWp su un inverter da 5 kW: rapporto 1,32 e sovradimensionamento 32%. Intervallo inverter usuale per rapporto 1,10–1,30: da 5,08 a 6,00 kW.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Prodotti correlati</h2>
+      <p class="affiliate-disclosure">Link di affiliazione: potrei ricevere una commissione sugli acquisti idonei, senza costi aggiuntivi per te.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="14" width="72" height="62" rx="8" fill="#2563eb"/><rect x="34" y="24" width="52" height="22" rx="3" fill="#fff"/><path d="M40 62 q10-14 20 0 t20 0" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/><circle cx="86" cy="35" r="4" fill="#3fd0b6"/></svg></div>
+          <h3>Inverter solare</h3>
+          <p>Verifica potenza CA, ingressi MPPT e sovradimensionamento consentito.</p>
+          <a class="affiliate-button" href="https://www.amazon.it/s?k=inverter+solare&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Vedi le opzioni su Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#2563eb"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Pannello solare</h3>
+          <p>Somma i kWp reali dei moduli installati.</p>
+          <a class="affiliate-button" href="https://www.amazon.it/s?k=pannello+solare&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Vedi le opzioni su Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guida pratica">
+      <h2>Quando usarla</h2>
+      <p>Usala quando confronti preventivi e scegli un inverter più piccolo, uguale o più grande del campo.</p>
+      <h2>Come interpretare il risultato</h2>
+      <ul class="check-list"><li>Un rapporto sopra 1 aiuta mattina, pomeriggio e giornate nuvolose, ma può tagliare il picco.</li><li>Limite del produttore e corrente MPPT contano più delle regole generali.</li><li>L'orientamento est/ovest spesso accetta un rapporto più alto rispetto a nord/sud ideale.</li><li>Un inverter sovradimensionato può lavorare lontano dal miglior rendimento.</li></ul>
+      <h2>Errori comuni</h2>
+      <ul class="check-list errors"><li>Aggiungere pannelli senza verificare gli ingressi MPPT.</li><li>Trattare il sovradimensionamento come sempre vietato.</li><li>Ignorare il limite di potenza CC nel manuale.</li><li>Scegliere solo in base al prezzo dell'inverter.</li></ul>
+      <h2>Domande frequenti</h2>
+      <div class="faq"><details><summary>Il sovradimensionamento è buono?</summary><p>Un sovradimensionamento moderato spesso migliora l'uso dell'inverter fuori dal picco.</p></details><details><summary>Quale rapporto è comune?</summary><p>Molti progetti si collocano tra 1,10 e 1,30, a seconda di sito e produttore.</p></details><details><summary>Il clipping a mezzogiorno è una perdita totale?</summary><p>È energia di picco non convertita; confrontala con i guadagni ai bordi della giornata.</p></details><details><summary>Posso superare il massimo?</summary><p>No: rispetta potenza, tensione e corrente del manuale.</p></details></div>
+      <h2>Calcolatrici correlate</h2>
+      <ul class="related-links"><li><a href="../faixa-mppt-inversor/">Intervallo MPPT e pannelli per stringa</a></li><li><a href="../geracao-solar-economia/">Produzione solare, risparmio e rientro</a></li><li><a href="../dimensionamento-solar/">Dimensionamento solare di base</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Avviso di verifica tecnica:</strong> questa calcolatrice è uno strumento di supporto e utilizza formule semplificate. Verifica i dati inseriti e le condizioni reali di installazione e segui le norme e i regolamenti locali applicabili prima di eseguire qualsiasi lavoro. In caso di dubbio, consulta un professionista qualificato.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Link istituzionali">
+      <a href="../../sobre.html">Chi siamo</a>
+      <a href="../../privacidade.html">Privacy</a>
+      <a href="../../contato.html">Contatti</a>
+    </nav>
+    <p>jediel.com — strumenti di calcolo per uso tecnico. Verifica sempre i risultati prima di applicarli sul campo.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

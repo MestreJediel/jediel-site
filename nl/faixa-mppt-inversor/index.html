@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPPT-bereik omvormer: panelen per string | jediel.com</title>
+<meta name="description" content="Bereken het minimum- en maximumaantal panelen per string met correctie van Voc bij kou en Vmp bij hitte voor het MPPT-bereik.">
+<link rel="canonical" href="https://www.jediel.com/nl/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/faixa-mppt-inversor/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0ea5e9">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="MPPT-bereik omvormer: panelen per string | jediel.com">
+<meta property="og:description" content="Bereken het minimum- en maximumaantal panelen per string met correctie van Voc bij kou en Vmp bij hitte voor het MPPT-bereik.">
+<meta property="og:url" content="https://www.jediel.com/nl/faixa-mppt-inversor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MPPT-bereik omvormer: panelen per string | jediel.com">
+<meta name="twitter:description" content="Bereken het minimum- en maximumaantal panelen per string met correctie van Voc bij kou en Vmp bij hitte voor het MPPT-bereik.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "MPPT-bereik en panelen per string",
+      "url": "https://www.jediel.com/nl/faixa-mppt-inversor/",
+      "description": "Bereken het minimum- en maximumaantal panelen per string met correctie van Voc bij kou en Vmp bij hitte voor het MPPT-bereik.",
+      "inLanguage": "nl",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Waarom corrigeren voor kou?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Voc stijgt naarmate de temperatuur daalt en kan de ingang beschadigen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Waarom corrigeren voor hitte?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vmp daalt en de string kan het MPPT-bereik verlaten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welke coëfficiënt moet ik gebruiken?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De spanningscoëfficiënt van Voc/Vmp uit het datasheet, in %/°C."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Garandeert het bereik het ontwerp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nee: controleer stroom, vermogen, ingangen en de omvormerhandleiding."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-faixa-mppt-inversor">
+<a class="skip-link" href="#conteudo">Naar de inhoud</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Gratis technische calculators voor elektriciteit, elektronica en industriële automatisering.</p>
+    <nav class="site-nav" aria-label="Hoofdnavigatie">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Startpagina</a><span class="nav-hint">Kies op soort werk</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elektrotechniek">
+    <span class="nav-group-label">Elektrotechniek</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Spanningsval</a><a href="../consumo-energia/">Energieverbruik</a><a href="../corrente-potencia/">Stroom × vermogen</a><a href="../lei-de-ohm/">Wet van Ohm</a><a href="../corrente-motor/">Motorstroom</a><a href="../correcao-fator-potencia/">Arbeidsfactor</a><a href="../autonomia-bateria/">Batterij-autonomie</a><a href="../bitola-cabo-disjuntor/">Kabel en automaat</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elektronica en sensoren">
+    <span class="nav-group-label">Elektronica en sensoren</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermokoppel</a><a href="../divisor-tensao-led/">Spanningsdeler en led</a><a href="../codigo-resistor/">Weerstandscode</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatisering en PLC">
+    <span class="nav-group-label">Automatisering en PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">4–20 mA-schaling</a><a href="../escala-sensores-clp/">Sensoren en PLC</a><a href="../conversor-modbus/">Modbus-omzetter</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Zonne-energie">
+    <span class="nav-group-label">Zonne-energie</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">PV-dimensionering</a><a href="../paineis-serie-paralelo/">Panelen in serie/parallel</a><a href="../faixa-mppt-inversor/" aria-current="page">MPPT-bereik</a><a href="../cabo-solar/">PV-kabel</a><a href="../fusivel-string-solar/">Stringzekering</a><a href="../geracao-solar-economia/">Opbrengst en terugverdientijd</a><a href="../potencia-inversor-solar/">Omvormer en overdimensionering</a><a href="../bateria-solar/">PV-batterij</a><a href="../inclinacao-painel-solar/">Hellingshoek PV</a><a href="../sombreamento-solar/">Beschaduwing PV</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Gidsen en handboek">
+    <span class="nav-group-label">Gidsen en handboek</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Multimetergids</a><a href="../guia-alicate-amperimetro/">Stroomtangengids</a><a href="../guia-ferramentas/">Gereedschapsgids</a><a href="../manual-de-campo/">Praktijkhandboek</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Taal"><a href="../../faixa-mppt-inversor/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/faixa-mppt-inversor/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/faixa-mppt-inversor/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/faixa-mppt-inversor/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/faixa-mppt-inversor/" hreflang="de" lang="de">🇩🇪 DE</a><a href="../../it/faixa-mppt-inversor/" hreflang="it" lang="it">🇮🇹 IT</a><a href="./" hreflang="nl" lang="nl" aria-current="true">🇳🇱 NL</a><a href="../../pl/faixa-mppt-inversor/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/faixa-mppt-inversor/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>MPPT-bereik en panelen per string</h1>
+    <p class="lead">Bepaal hoeveel panelen in serie passen tussen MPPT-minimum, MPPT-maximum en maximale omvormerspanning.</p>
+    <section class="calc" aria-label="Calculator">
+      <div class="fields">
+                <div><label for="mp-voc">Voc van paneel <span class="unit">(V)</span></label><input id="mp-voc" type="number" inputmode="decimal" step="any" value="49.9"></div>
+        <div><label for="mp-vmp">Vmp van paneel <span class="unit">(V)</span></label><input id="mp-vmp" type="number" inputmode="decimal" step="any" value="41.7"></div>
+        <div><label for="mp-coef">Spanningscoëfficiënt <span class="unit">(%/°C)</span></label><input id="mp-coef" type="number" inputmode="decimal" step="any" value="-0.27"></div>
+        <div><label for="mp-tmin">Minimumtemperatuur <span class="unit">(°C)</span></label><input id="mp-tmin" type="number" inputmode="decimal" step="any" value="-10"></div>
+        <div><label for="mp-tmax">Maximale celtemperatuur <span class="unit">(°C)</span></label><input id="mp-tmax" type="number" inputmode="decimal" step="any" value="70"></div>
+        <div><label for="mp-vmax">Maximale omvormerspanning <span class="unit">(V)</span></label><input id="mp-vmax" type="number" inputmode="decimal" step="any" value="1000"></div>
+        <div><label for="mp-mppt-min">MPPT-minimum <span class="unit">(V)</span></label><input id="mp-mppt-min" type="number" inputmode="decimal" step="any" value="200"></div>
+        <div><label for="mp-mppt-max">MPPT-maximum <span class="unit">(V)</span></label><input id="mp-mppt-max" type="number" inputmode="decimal" step="any" value="800"></div>
+      <p class="result" id="mp-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Hoe het werkt</h2>
+    <p class="formula">Koude Voc = Voc × [1 + coëff. × (Tmin − 25)] · Hete Vmp = Vmp × [1 + coëff. × (Tmax − 25)]</p>
+    <h2>Voorbeeld</h2>
+    <p>Voc 49,9 V, Vmp 41,7 V, coëfficiënt −0,27%/°C, −10 °C tot 70 °C en omvormer met 200–800 V MPPT/1000 V max.: benaderend bereik van 6 tot 17 panelen.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Gerelateerde producten</h2>
+      <p class="affiliate-disclosure">Affiliatelinks: ik kan een commissie verdienen op in aanmerking komende aankopen, zonder extra kosten voor jou.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="14" width="72" height="62" rx="8" fill="#0ea5e9"/><rect x="34" y="24" width="52" height="22" rx="3" fill="#fff"/><path d="M40 62 q10-14 20 0 t20 0" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/><circle cx="86" cy="35" r="4" fill="#3fd0b6"/></svg></div>
+          <h3>PV-omvormer</h3>
+          <p>Controleer maximale spanning, MPPT-bereik en stroom per ingang.</p>
+          <a class="affiliate-button" href="https://www.amazon.nl/s?k=PV+omvormer&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Bekijk opties op Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#0ea5e9"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Zonnepaneel</h3>
+          <p>Gebruik Voc, Vmp en coëfficiënt uit het datasheet.</p>
+          <a class="affiliate-button" href="https://www.amazon.nl/s?k=zonnepaneel&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Bekijk opties op Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Praktijkgids">
+      <h2>Wanneer te gebruiken</h2>
+      <p>Gebruik dit voordat je een string definitief maakt, zodat die bij hitte boven MPPT blijft en bij kou onder de limiet.</p>
+      <h2>Het resultaat interpreteren</h2>
+      <ul class="check-list"><li>Het maximum wordt begrensd door de laagste van max. spanning/koude Voc en MPPT-max./koude Vmp.</li><li>Het minimum komt uit het MPPT-minimum gedeeld door de hete Vmp.</li><li>Een negatieve coëfficiënt betekent hogere spanning bij kou en lagere bij hitte.</li><li>Laat marge voor paneeltolerantie en werkelijke fabrikantgegevens.</li></ul>
+      <h2>Veelgemaakte fouten</h2>
+      <ul class="check-list errors"><li>Alleen Voc bij 25 °C gebruiken.</li><li>Lage Vmp op een heet dak negeren.</li><li>Absolute maximumspanning met het MPPT-bereik verwarren.</li><li>De vermogenscoëfficiënt gebruiken in plaats van de spanningscoëfficiënt.</li></ul>
+      <h2>Veelgestelde vragen</h2>
+      <div class="faq"><details><summary>Waarom corrigeren voor kou?</summary><p>Voc stijgt naarmate de temperatuur daalt en kan de ingang beschadigen.</p></details><details><summary>Waarom corrigeren voor hitte?</summary><p>Vmp daalt en de string kan het MPPT-bereik verlaten.</p></details><details><summary>Welke coëfficiënt moet ik gebruiken?</summary><p>De spanningscoëfficiënt van Voc/Vmp uit het datasheet, in %/°C.</p></details><details><summary>Garandeert het bereik het ontwerp?</summary><p>Nee: controleer stroom, vermogen, ingangen en de omvormerhandleiding.</p></details></div>
+      <h2>Gerelateerde calculators</h2>
+      <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Panelen in serie en parallel</a></li><li><a href="../potencia-inversor-solar/">PV-omvormer en overdimensionering</a></li><li><a href="../cabo-solar/">PV-kabel: spanningsval en doorsnede</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Technische controlewaarschuwing:</strong> deze calculator is een hulpmiddel en gebruikt vereenvoudigde formules. Controleer de ingevoerde gegevens en de werkelijke installatieomstandigheden en volg de toepasselijke lokale voorschriften en normen voordat je werkzaamheden uitvoert. Raadpleeg bij twijfel een gekwalificeerde vakpersoon.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutionele links">
+      <a href="../../sobre.html">Over</a>
+      <a href="../../privacidade.html">Privacy</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — rekentools voor technisch gebruik. Controleer de resultaten altijd voordat je ze in de praktijk toepast.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

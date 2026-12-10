@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcolatrice partitore di tensione e resistore per LED | jediel.com</title>
+<meta name="description" content="Calcola Vout di un partitore resistivo e il resistore in serie per un LED, incluso il valore standard E12 e l&#x27;attenzione a carico e potenza.">
+<link rel="canonical" href="https://www.jediel.com/it/divisor-tensao-led/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/divisor-tensao-led/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/divisor-tensao-led/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/divisor-tensao-led/">
+<link rel="alternate" hreflang="fr" href="https://www.jediel.com/fr/divisor-tensao-led/">
+<link rel="alternate" hreflang="de" href="https://www.jediel.com/de/divisor-tensao-led/">
+<link rel="alternate" hreflang="it" href="https://www.jediel.com/it/divisor-tensao-led/">
+<link rel="alternate" hreflang="nl" href="https://www.jediel.com/nl/divisor-tensao-led/">
+<link rel="alternate" hreflang="pl" href="https://www.jediel.com/pl/divisor-tensao-led/">
+<link rel="alternate" hreflang="sv" href="https://www.jediel.com/sv/divisor-tensao-led/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/divisor-tensao-led/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calcolatrice partitore di tensione e resistore per LED | jediel.com">
+<meta property="og:description" content="Calcola Vout di un partitore resistivo e il resistore in serie per un LED, incluso il valore standard E12 e l&#x27;attenzione a carico e potenza.">
+<meta property="og:url" content="https://www.jediel.com/it/divisor-tensao-led/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calcolatrice partitore di tensione e resistore per LED | jediel.com">
+<meta name="twitter:description" content="Calcola Vout di un partitore resistivo e il resistore in serie per un LED, incluso il valore standard E12 e l&#x27;attenzione a carico e potenza.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calcolatrice partitore di tensione e resistore per LED",
+      "url": "https://www.jediel.com/it/divisor-tensao-led/",
+      "description": "Calcola Vout di un partitore resistivo e il resistore in serie per un LED, incluso il valore standard E12 e l'attenzione a carico e potenza.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Richiede JavaScript",
+      "inLanguage": "it",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Un partitore di tensione può alimentare un circuito?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "È adatto principalmente a segnali e riferimenti con carico leggero e noto. Per alimentare un carico con corrente significativa o variabile, usa un regolatore o un alimentatore adatto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Perché la tensione del partitore cambia quando si collega il carico?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Perché il carico si trova in parallelo con R2 e cambia la resistenza equivalente, alterando il rapporto del partitore."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come scelgo il resistore standard per il LED?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Calcola R = (Vin − Vf) ÷ I e scegli un valore standard vicino. Il valore successivo più alto riduce la corrente; poi verifica luminosità e potenza dissipata."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso collegare più LED in serie?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì, sommando le tensioni dirette dei LED nel calcolo, purché l'alimentazione abbia tensione sufficiente e tutti funzionino alla stessa corrente."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-divisor">
+<a class="skip-link" href="#conteudo">Vai al contenuto</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calcolatrici tecniche gratuite per elettricità, elettronica e automazione industriale.</p>
+    <nav class="site-nav" aria-label="Navigazione principale">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Home</a><span class="nav-hint">Scegli in base al tipo di lavoro</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elettricità">
+    <span class="nav-group-label">Elettricità</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Caduta di tensione</a><a href="../consumo-energia/">Consumo di energia</a><a href="../corrente-potencia/">Corrente × potenza</a><a href="../lei-de-ohm/">Legge di Ohm</a><a href="../corrente-motor/">Corrente del motore</a><a href="../correcao-fator-potencia/">Fattore di potenza</a><a href="../autonomia-bateria/">Autonomia della batteria</a><a href="../bitola-cabo-disjuntor/">Cavo e interruttore</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Elettronica e sensori">
+    <span class="nav-group-label">Elettronica e sensori</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termocoppia</a><a href="../divisor-tensao-led/" aria-current="page">Partitore e LED</a><a href="../codigo-resistor/">Codice resistore</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automazione e PLC">
+    <span class="nav-group-label">Automazione e PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Scala 4–20 mA</a><a href="../escala-sensores-clp/">Sensori e PLC</a><a href="../conversor-modbus/">Convertitore Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Energia solare">
+    <span class="nav-group-label">Energia solare</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionamento solare</a><a href="../paineis-serie-paralelo/">Pannelli serie/parallelo</a><a href="../faixa-mppt-inversor/">Intervallo MPPT</a><a href="../cabo-solar/">Cavo solare</a><a href="../fusivel-string-solar/">Fusibile di stringa</a><a href="../geracao-solar-economia/">Produzione e rientro</a><a href="../potencia-inversor-solar/">Inverter e sovradimensionamento</a><a href="../bateria-solar/">Batteria solare</a><a href="../inclinacao-painel-solar/">Inclinazione solare</a><a href="../sombreamento-solar/">Ombreggiamento solare</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guide e manuale">
+    <span class="nav-group-label">Guide e manuale</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guida al multimetro</a><a href="../guia-alicate-amperimetro/">Guida alla pinza amperometrica</a><a href="../guia-ferramentas/">Guida agli utensili</a><a href="../manual-de-campo/">Manuale da Campo</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Lingua"><a href="../../divisor-tensao-led/" hreflang="pt-BR" lang="pt-BR">🇧🇷 PT</a><a href="../../en/divisor-tensao-led/" hreflang="en" lang="en">🇺🇸 EN</a><a href="../../es/divisor-tensao-led/" hreflang="es" lang="es">🇪🇸 ES</a><a href="../../fr/divisor-tensao-led/" hreflang="fr" lang="fr">🇫🇷 FR</a><a href="../../de/divisor-tensao-led/" hreflang="de" lang="de">🇩🇪 DE</a><a href="./" hreflang="it" lang="it" aria-current="true">🇮🇹 IT</a><a href="../../nl/divisor-tensao-led/" hreflang="nl" lang="nl">🇳🇱 NL</a><a href="../../pl/divisor-tensao-led/" hreflang="pl" lang="pl">🇵🇱 PL</a><a href="../../sv/divisor-tensao-led/" hreflang="sv" lang="sv">🇸🇪 SV</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Partitore di tensione e resistore per LED</h1>
+    <p class="lead">Due calcoli rapidi da banco: l'uscita di un partitore resistivo di tensione e il resistore in serie per alimentare un LED.</p>
+    <section class="calc" aria-label="Calcolatrice">
+      <div class="fields">
+        <div><label for="dv-vin">Partitore: tensione di ingresso <span class="unit">(V)</span></label><input id="dv-vin" type="number" inputmode="decimal" step="any" value="24"></div>
+        <div><label for="dv-r1">Partitore: R1 (lato ingresso) <span class="unit">(Ω)</span></label><input id="dv-r1" type="number" inputmode="decimal" step="any" value="10000"></div>
+        <div><label for="dv-r2">Partitore: R2 (lato massa) <span class="unit">(Ω)</span></label><input id="dv-r2" type="number" inputmode="decimal" step="any" value="3300"></div>
+      <p class="result" id="dv-resultado" aria-live="polite"></p>
+      <div class="fields" style="margin-top:1rem">
+        <div><label for="led-vin">LED: tensione di alimentazione <span class="unit">(V)</span></label><input id="led-vin" type="number" inputmode="decimal" step="any" value="12"></div>
+        <div><label for="led-vf">LED: tensione diretta (Vf) <span class="unit">(V)</span></label><input id="led-vf" type="number" inputmode="decimal" step="any" value="3.2"></div>
+        <div><label for="led-corrente">LED: corrente desiderata <span class="unit">(mA)</span></label><input id="led-corrente" type="number" inputmode="decimal" step="any" value="20"></div>
+      </div>
+      <p class="result" id="led-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Come funziona</h2>
+    <p class="formula">Partitore: Vout = Vin × R2 ÷ (R1 + R2) · LED: R = (Vin − Vf) ÷ I</p>
+    <h2>Esempio</h2>
+    <p>Con 24 V, R1 = 10 kΩ e R2 = 3,3 kΩ, l'uscita del partitore è circa 5,95 V. Per un LED da 3,2 V, 20 mA alimentato a 12 V, il resistore calcolato è 440 Ω; il valore standard E12 successivo è 470 Ω.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
+      <h2 id="related-products">Prodotti correlati</h2>
+      <p class="affiliate-disclosure">Link di affiliazione: potrei ricevere una commissione sugli acquisti idonei, senza costi aggiuntivi per te.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<path d="M30 46 a11 13 0 0 1 22 0 v8 H30 Z" fill="#e63946"/>
+<path d="M37 54 v20 M45 54 v15" stroke="#5b6b7c" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M62 46 a11 13 0 0 1 22 0 v8 H62 Z" fill="#2a9d4a"/>
+<path d="M69 54 v20 M77 54 v15" stroke="#5b6b7c" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="88" y="58" width="24" height="11" rx="5" transform="rotate(24 100 63)" fill="#e8c39e"/>
+<path d="M94 56 l4 12 M101 59 l4 12" stroke="#b5651d" stroke-width="3"/>
+<path d="M24 24 l4 6 M41 16 v8 M58 24 l-4 6" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+          <h3>Kit LED e resistori</h3>
+          <p>Per realizzare e provare circuiti LED con diversi valori di resistenza.</p>
+          <a class="affiliate-button" href="https://www.amazon.it/s?k=kit+LED+e+resistori&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Vedi le opzioni su Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false">
+<rect x="14" y="24" width="92" height="50" rx="8" fill="#33475c"/>
+<rect x="22" y="33" width="30" height="16" rx="3" fill="#0b3b5e"/>
+<rect x="58" y="33" width="30" height="16" rx="3" fill="#0b3b5e"/>
+<text x="37" y="45" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#3fd0b6">12.0</text>
+<text x="73" y="45" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#ffd166">2.0A</text>
+<circle cx="34" cy="63" r="7" fill="#9fb3c8"/><circle cx="58" cy="63" r="7" fill="#9fb3c8"/>
+<circle cx="82" cy="63" r="5" fill="#e63946"/><circle cx="96" cy="63" r="5" fill="#1b2430"/>
+<path d="M82 68 Q80 84 66 84 M96 68 Q98 84 84 84" fill="none" stroke="#e63946" stroke-width="3"/></svg></div>
+          <h3>Alimentatore da banco regolabile</h3>
+          <p>Per alimentare prototipi con tensione controllata e limitazione di corrente durante le prove.</p>
+          <a class="affiliate-button" href="https://www.amazon.it/s?k=alimentatore+da+banco+regolabile&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Vedi le opzioni su Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guida pratica">
+      <h2>Quando usarla</h2>
+      <p>Usala al banco per adattare un segnale a un ingresso analogico, ridurre una tensione di riferimento o dimensionare il resistore in serie per un LED indicatore. Entrambi i calcoli sono rapidi, ma il risultato è valido solo tenendo conto del carico collegato all'uscita e della potenza dissipata.</p>
+      <h2>Come interpretare il risultato</h2>
+      <ul class="check-list"><li>In un partitore a vuoto, l'uscita dipende dal rapporto tra R2 e la somma R1 + R2.</li><li>Se l'ingresso collegato all'uscita assorbe corrente, si trova in parallelo con R2 e riduce la tensione calcolata. Gli ingressi ad alta impedenza influenzano meno il partitore.</li><li>Per il LED, il resistore assorbe la differenza tra alimentazione e tensione diretta Vf; quella differenza divisa per la corrente desiderata dà la resistenza.</li><li>Scegliere il valore E12 successivo sopra quello calcolato riduce leggermente la corrente del LED. Un valore inferiore aumenta la corrente.</li><li>Verifica la potenza dissipata nel resistore e scegli un componente con capacità e margine adeguati all'applicazione.</li></ul>
+      <h2>Errori comuni</h2>
+      <ul class="check-list errors"><li>Usare un partitore resistivo come alimentatore per un carico che assorbe corrente variabile.</li><li>Ignorare l'impedenza di ingresso di PLC, microcontrollore o strumento collegato al partitore.</li><li>Usare una Vf generica senza verificare la scheda tecnica del LED alla corrente desiderata.</li><li>Collegare LED in parallelo con un unico resistore e aspettarsi una ripartizione uguale della corrente.</li><li>Dimenticare di verificare potenza nominale e riscaldamento del resistore.</li></ul>
+      <h2>Domande frequenti</h2>
+      <div class="faq"><details><summary>Un partitore di tensione può alimentare un circuito?</summary><p>È adatto principalmente a segnali e riferimenti con carico leggero e noto. Per alimentare un carico con corrente significativa o variabile, usa un regolatore o un alimentatore adatto.</p></details><details><summary>Perché la tensione del partitore cambia quando si collega il carico?</summary><p>Perché il carico si trova in parallelo con R2 e cambia la resistenza equivalente, alterando il rapporto del partitore.</p></details><details><summary>Come scelgo il resistore standard per il LED?</summary><p>Calcola R = (Vin − Vf) ÷ I e scegli un valore standard vicino. Il valore successivo più alto riduce la corrente; poi verifica luminosità e potenza dissipata.</p></details><details><summary>Posso collegare più LED in serie?</summary><p>Sì, sommando le tensioni dirette dei LED nel calcolo, purché l'alimentazione abbia tensione sufficiente e tutti funzionino alla stessa corrente.</p></details></div>
+      <h2>Calcolatrici correlate</h2>
+      <ul class="related-links"><li><a href="../escala-4-20ma/">Converti 4–20 mA e tensione su 250 Ω</a></li><li><a href="../corrente-potencia/">Calcola la corrente dalla potenza</a></li><li><a href="../pt100/">Converti la resistenza Pt100 in temperatura</a></li></ul>
+    </section>
+
+
+    <div class="aviso" role="note">
+      <strong>Avviso di verifica tecnica:</strong> questa calcolatrice è uno strumento di supporto e utilizza formule semplificate. Verifica i dati inseriti e le condizioni reali di installazione e segui le norme e i regolamenti locali applicabili prima di eseguire qualsiasi lavoro. In caso di dubbio, consulta un professionista qualificato.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Link istituzionali">
+      <a href="../../sobre.html">Chi siamo</a>
+      <a href="../../privacidade.html">Privacy</a>
+      <a href="../../contato.html">Contatti</a>
+    </nav>
+    <p>jediel.com — strumenti di calcolo per uso tecnico. Verifica sempre i risultati prima di applicarli sul campo.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
