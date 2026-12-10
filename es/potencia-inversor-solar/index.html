@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potencia del inversor solar y oversizing | jediel.com</title>
+<meta name="description" content="Calcula relación CC/CA, oversizing de paneles y rango sugerido de inversor para el kWp instalado.">
+<link rel="canonical" href="https://www.jediel.com/es/potencia-inversor-solar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/potencia-inversor-solar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/potencia-inversor-solar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/potencia-inversor-solar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/potencia-inversor-solar/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2563eb">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Potencia del inversor solar y oversizing | jediel.com">
+<meta property="og:description" content="Calcula relación CC/CA, oversizing de paneles y rango sugerido de inversor para el kWp instalado.">
+<meta property="og:url" content="https://www.jediel.com/es/potencia-inversor-solar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Potencia del inversor solar y oversizing | jediel.com">
+<meta name="twitter:description" content="Calcula relación CC/CA, oversizing de paneles y rango sugerido de inversor para el kWp instalado.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Inversor solar y oversizing",
+      "url": "https://www.jediel.com/es/potencia-inversor-solar/",
+      "description": "Calcula relación CC/CA, oversizing de paneles y rango sugerido de inversor para el kWp instalado.",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requiere JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Oversizing es bueno?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Moderado, suele mejorar el uso del inversor fuera del pico."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué relación es común?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Muchos proyectos quedan entre 1,10 y 1,30, según lugar y fabricante."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El corte al mediodía es pérdida total?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es energía no convertida en pico; compárala con ganancia en bordes del día."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo pasar el máximo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No: respeta potencia, tensión y corriente del manual."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-potencia-inversor-solar">
+<a class="skip-link" href="#conteudo">Saltar al contenido</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas de electricidad, electrónica y automatización industrial.</p>
+    <nav class="site-nav" aria-label="Navegación principal">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Inicio</a><span class="nav-hint">Elige por tipo de trabajo</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Eléctrica">
+    <span class="nav-group-label">Eléctrica</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Caída de tensión</a><a href="../consumo-energia/">Consumo de energía</a><a href="../corrente-potencia/">Corriente × potencia</a><a href="../lei-de-ohm/">Ley de Ohm</a><a href="../corrente-motor/">Corriente de motor</a><a href="../correcao-fator-potencia/">Factor de potencia</a><a href="../autonomia-bateria/">Autonomía de batería</a><a href="../bitola-cabo-disjuntor/">Cable e interruptor</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Electrónica y sensores">
+    <span class="nav-group-label">Electrónica y sensores</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termopar</a><a href="../divisor-tensao-led/">Divisor y LED</a><a href="../codigo-resistor/">Código de resistencia</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatización y PLC">
+    <span class="nav-group-label">Automatización y PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Escala 4–20 mA</a><a href="../escala-sensores-clp/">Sensores y PLC</a><a href="../conversor-modbus/">Conversor Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Generación solar">
+    <span class="nav-group-label">Generación solar</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionamiento solar</a><a href="../paineis-serie-paralelo/">Paneles serie/paralelo</a><a href="../faixa-mppt-inversor/">Rango MPPT</a><a href="../cabo-solar/">Cable solar</a><a href="../fusivel-string-solar/">Fusible de string</a><a href="../geracao-solar-economia/">Generación y payback</a><a href="../potencia-inversor-solar/" aria-current="page">Inversor y oversizing</a><a href="../bateria-solar/">Batería solar</a><a href="../inclinacao-painel-solar/">Inclinación solar</a><a href="../sombreamento-solar/">Sombreado solar</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guías y manual">
+    <span class="nav-group-label">Guías y manual</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guía de multímetro</a><a href="../guia-alicate-amperimetro/">Guía de pinza amperimétrica</a><a href="../guia-ferramentas/">Guía de herramientas</a><a href="../manual-de-campo/">Manual de Campo</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="../../potencia-inversor-solar/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="../../en/potencia-inversor-solar/" hreflang="en" lang="en">EN</a> | <a href="./" hreflang="es" lang="es" aria-current="true">ES</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Inversor solar y oversizing</h1>
+    <p class="lead">Mira si los paneles casan con el inversor o habrá corte excesivo al mediodía.</p>
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+                <div><label for="pi-paineis">Potencia de paneles <span class="unit">(kWp)</span></label><input id="pi-paineis" type="number" inputmode="decimal" step="any" value="6.6"></div>
+        <div><label for="pi-inversor">Potencia del inversor <span class="unit">(kW)</span></label><input id="pi-inversor" type="number" inputmode="decimal" step="any" value="5"></div>
+        <div><label for="pi-maximo">Relación CC/CA máxima del fabricante <span class="unit">(×)</span></label><input id="pi-maximo" type="number" inputmode="decimal" step="any" value="1.5"></div>
+      <p class="result" id="pi-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Cómo funciona</h2>
+    <p class="formula">Relación CC/CA = kWp de paneles ÷ kW del inversor · oversizing = (relación − 1) × 100</p>
+    <h2>Ejemplo</h2>
+    <p>6,6 kWp en inversor de 5 kW: relación 1,32 y oversizing de 32%. Rango usual de inversor para relación 1,10–1,30: 5,08 a 6,00 kW.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="productos-relacionados">
+      <h2 id="productos-relacionados">Productos relacionados</h2>
+      <p class="affiliate-disclosure">Enlaces de afiliado: puedo recibir una comisión por compras que cumplan los requisitos, sin coste adicional para ti.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="14" width="72" height="62" rx="8" fill="#2563eb"/><rect x="34" y="24" width="52" height="22" rx="3" fill="#fff"/><path d="M40 62 q10-14 20 0 t20 0" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/><circle cx="86" cy="35" r="4" fill="#3fd0b6"/></svg></div>
+          <h3>Inversor solar</h3>
+          <p>Verifica potencia CA, entradas MPPT y oversizing permitido.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=solar+inverter&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opciones en Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#2563eb"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Panel solar</h3>
+          <p>Suma el kWp real de los módulos instalados.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=solar+panel&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opciones en Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guía práctica">
+      <h2>Cuándo usar</h2>
+      <p>Úsala al comparar propuestas y decidir inversor menor, igual o mayor que el arreglo.</p>
+      <h2>Cómo interpretar el resultado</h2>
+      <ul class="check-list"><li>Relación sobre 1 ayuda mañana, tarde y días nublados, pero puede cortar pico.</li><li>El límite del fabricante y corriente por MPPT mandan más que la regla general.</li><li>Orientación este/oeste suele aceptar relación mayor que norte/sur ideal.</li><li>Un inversor muy grande puede trabajar lejos del mejor rendimiento.</li></ul>
+      <h2>Errores comunes</h2>
+      <ul class="check-list errors"><li>Sumar paneles sin verificar entradas MPPT.</li><li>Tratar oversizing como prohibido siempre.</li><li>Ignorar límite de potencia CC del manual.</li><li>Elegir solo por precio del inversor.</li></ul>
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq"><details><summary>¿Oversizing es bueno?</summary><p>Moderado, suele mejorar el uso del inversor fuera del pico.</p></details><details><summary>¿Qué relación es común?</summary><p>Muchos proyectos quedan entre 1,10 y 1,30, según lugar y fabricante.</p></details><details><summary>¿El corte al mediodía es pérdida total?</summary><p>Es energía no convertida en pico; compárala con ganancia en bordes del día.</p></details><details><summary>¿Puedo pasar el máximo?</summary><p>No: respeta potencia, tensión y corriente del manual.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../faixa-mppt-inversor/">Rango MPPT y paneles por string</a></li><li><a href="../geracao-solar-economia/">Generación solar, ahorro y payback</a></li><li><a href="../dimensionamento-solar/">Dimensionamiento solar básico</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de verificación técnica:</strong> esta calculadora es una herramienta de apoyo y usa fórmulas simplificadas. Verifica los datos de entrada, las condiciones reales de la instalación y las normas locales aplicables antes de realizar cualquier trabajo. Ante la duda, consulta a un profesional cualificado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../../sobre.html">Acerca de</a>
+      <a href="../../privacidade.html">Privacidad</a>
+      <a href="../../contato.html">Contacto</a>
+    </nav>
+    <p>jediel.com — herramientas de cálculo para uso técnico. Verifica siempre los resultados antes de aplicarlos en campo.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
