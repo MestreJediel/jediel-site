@@ -11,6 +11,10 @@
 <link rel="alternate" hreflang="es" href="https://www.jediel.com/es/termopar/">
 <link rel="alternate" hreflang="x-default" href="https://www.jediel.com/termopar/">
 <link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -131,20 +135,7 @@
     <h2>Example</h2>
     <p>A type K thermocouple at 300 °C generates 12.209 mV relative to 0 °C. With the cold junction at 25 °C, the instrument measures approximately 11.209 mV and compensates for the difference internally.</p>
 
-    <section class="guide" data-seo-content aria-label="Practical guide">
-      <h2>When to use</h2>
-      <p>Use it to check a thermocouple with a multimeter in millivolts, simulate a signal into a controller, verify cold-junction compensation and investigate an offset temperature reading. It shows the voltage the instrument actually receives at its terminals, not just the tabulated value relative to 0 °C.</p>
-      <h2>How to interpret the result</h2>
-      <ul class="check-list"><li>The measured voltage depends on the difference between the measuring junction and the cold junction at the instrument terminals.</li><li>If the measured voltage is 0 mV, the process temperature equals the cold-junction temperature, not necessarily 0 °C.</li><li>The instrument internally adds cold-junction compensation to display the process temperature.</li><li>Reversed polarity tends to make the reading move in the opposite direction as the process heats up.</li><li>Noise, grounding, splices with unsuitable materials and extension cable of another type can introduce error because the signal is only a few millivolts.</li></ul>
-      <h2>Common mistakes</h2>
-      <ul class="check-list errors"><li>Comparing the measured voltage directly with the table referenced to 0 °C without considering the cold junction.</li><li>Using extension cable or a connector of a different type from the thermocouple.</li><li>Reversing the conductor polarity.</li><li>Configuring the controller for type J with a type K sensor installed, or vice versa.</li><li>Measuring millivolts with test leads and connections at very different temperatures without noticing the effect of the additional junctions.</li></ul>
-      <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>Why doesn't the thermocouple measure the table voltage at 0 °C?</summary><p>Because the generated voltage depends on the difference between the hot junction and the cold junction. If the terminals are at 25 °C, the instrument receives the voltage corresponding to that difference and compensates for the rest.</p></details><details><summary>What does measuring 0 mV on the thermocouple mean?</summary><p>It means the measuring junction and the cold junction are at the same temperature. If the terminals are at 25 °C, the process will also be close to 25 °C.</p></details><details><summary>Can I replace a type K thermocouple with type J?</summary><p>Not without reconfiguring the instrument and checking range, extension cable and application. Each type has its own relationship between temperature and millivolts.</p></details><details><summary>What does a reading that falls as the furnace heats up indicate?</summary><p>A common cause is reversed polarity. Also check the type configured in the controller and the conductor identification.</p></details></div>
-      <h2>Related calculators</h2>
-      <ul class="related-links"><li><a href="../pt100/">Convert Pt100/Pt1000 to temperature</a></li><li><a href="../escala-4-20ma/">Scale a 4–20 mA transmitter</a></li><li><a href="../divisor-tensao-led/">Calculate voltage divider and LED resistor</a></li></ul>
-    </section>
-
-    <section class="affiliate-products" aria-labelledby="related-products">
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
       <h2 id="related-products">Related products</h2>
       <p class="affiliate-disclosure">Affiliate links: I may earn a commission on qualifying purchases, at no additional cost to you.</p>
       <div class="affiliate-grid">
@@ -174,6 +165,20 @@
         </article>
       </div>
     </section>
+
+    <section class="guide" data-seo-content aria-label="Practical guide">
+      <h2>When to use</h2>
+      <p>Use it to check a thermocouple with a multimeter in millivolts, simulate a signal into a controller, verify cold-junction compensation and investigate an offset temperature reading. It shows the voltage the instrument actually receives at its terminals, not just the tabulated value relative to 0 °C.</p>
+      <h2>How to interpret the result</h2>
+      <ul class="check-list"><li>The measured voltage depends on the difference between the measuring junction and the cold junction at the instrument terminals.</li><li>If the measured voltage is 0 mV, the process temperature equals the cold-junction temperature, not necessarily 0 °C.</li><li>The instrument internally adds cold-junction compensation to display the process temperature.</li><li>Reversed polarity tends to make the reading move in the opposite direction as the process heats up.</li><li>Noise, grounding, splices with unsuitable materials and extension cable of another type can introduce error because the signal is only a few millivolts.</li></ul>
+      <h2>Common mistakes</h2>
+      <ul class="check-list errors"><li>Comparing the measured voltage directly with the table referenced to 0 °C without considering the cold junction.</li><li>Using extension cable or a connector of a different type from the thermocouple.</li><li>Reversing the conductor polarity.</li><li>Configuring the controller for type J with a type K sensor installed, or vice versa.</li><li>Measuring millivolts with test leads and connections at very different temperatures without noticing the effect of the additional junctions.</li></ul>
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>Why doesn't the thermocouple measure the table voltage at 0 °C?</summary><p>Because the generated voltage depends on the difference between the hot junction and the cold junction. If the terminals are at 25 °C, the instrument receives the voltage corresponding to that difference and compensates for the rest.</p></details><details><summary>What does measuring 0 mV on the thermocouple mean?</summary><p>It means the measuring junction and the cold junction are at the same temperature. If the terminals are at 25 °C, the process will also be close to 25 °C.</p></details><details><summary>Can I replace a type K thermocouple with type J?</summary><p>Not without reconfiguring the instrument and checking range, extension cable and application. Each type has its own relationship between temperature and millivolts.</p></details><details><summary>What does a reading that falls as the furnace heats up indicate?</summary><p>A common cause is reversed polarity. Also check the type configured in the controller and the conductor identification.</p></details></div>
+      <h2>Related calculators</h2>
+      <ul class="related-links"><li><a href="../pt100/">Convert Pt100/Pt1000 to temperature</a></li><li><a href="../escala-4-20ma/">Scale a 4–20 mA transmitter</a></li><li><a href="../divisor-tensao-led/">Calculate voltage divider and LED resistor</a></li></ul>
+    </section>
+
 
     <div class="aviso" role="note">
       <strong>Technical check notice:</strong> this calculator is a supporting tool and uses
