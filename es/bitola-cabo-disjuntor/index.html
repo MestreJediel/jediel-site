@@ -11,6 +11,10 @@
 <link rel="alternate" hreflang="es" href="https://www.jediel.com/es/bitola-cabo-disjuntor/">
 <link rel="alternate" hreflang="x-default" href="https://www.jediel.com/bitola-cabo-disjuntor/">
 <link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#dc2626">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
@@ -90,25 +94,28 @@
     <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
     <p class="tagline">Calculadoras técnicas gratuitas de electricidad, electrónica y automatización industrial.</p>
     <nav class="site-nav" aria-label="Navegación principal">
-        <a href="../">Inicio</a>
-        <a href="../queda-de-tensao/">Caída de tensión</a>
-        <a href="../consumo-energia/">Consumo de energía</a>
-        <a href="../corrente-potencia/">Corriente × potencia</a>
-        <a href="../escala-4-20ma/">Escala 4–20 mA</a>
-        <a href="../pt100/">Pt100/Pt1000</a>
-        <a href="../termopar/">Termopar</a>
-        <a href="../divisor-tensao-led/">Divisor y LED</a>
-        <a href="../awg-mm2/">AWG × mm²</a>
-        <a href="../lei-de-ohm/">Ley de Ohm</a>
-        <a href="../codigo-resistor/">Código de resistencia</a>
-        <a href="../corrente-motor/">Corriente de motor</a>
-        <a href="../correcao-fator-potencia/">Factor de potencia</a>
-        <a href="../autonomia-bateria/">Autonomía de batería</a>
-        <a href="../bitola-cabo-disjuntor/" aria-current="page">Cable e interruptor</a>
-        <a href="../dimensionamento-solar/">Dimensionamiento solar</a>
-        <a href="../escala-sensores-clp/">Sensores y PLC</a>
-        <a href="../conversor-modbus/">Conversor Modbus</a>
-    </nav>
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Inicio</a><span class="nav-hint">Elige por tipo de trabajo</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Eléctrica">
+    <span class="nav-group-label">Eléctrica</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Caída de tensión</a><a href="../consumo-energia/">Consumo de energía</a><a href="../corrente-potencia/">Corriente × potencia</a><a href="../lei-de-ohm/">Ley de Ohm</a><a href="../corrente-motor/">Corriente de motor</a><a href="../correcao-fator-potencia/">Factor de potencia</a><a href="../autonomia-bateria/">Autonomía de batería</a><a href="../bitola-cabo-disjuntor/" aria-current="page">Cable e interruptor</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Electrónica y sensores">
+    <span class="nav-group-label">Electrónica y sensores</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termopar</a><a href="../divisor-tensao-led/">Divisor y LED</a><a href="../codigo-resistor/">Código de resistencia</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatización y PLC">
+    <span class="nav-group-label">Automatización y PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Escala 4–20 mA</a><a href="../escala-sensores-clp/">Sensores y PLC</a><a href="../conversor-modbus/">Conversor Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Generación solar">
+    <span class="nav-group-label">Generación solar</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionamiento solar</a><a href="../paineis-serie-paralelo/">Paneles serie/paralelo</a><a href="../faixa-mppt-inversor/">Rango MPPT</a><a href="../cabo-solar/">Cable solar</a><a href="../fusivel-string-solar/">Fusible de string</a><a href="../geracao-solar-economia/">Generación y payback</a><a href="../potencia-inversor-solar/">Inversor y oversizing</a><a href="../bateria-solar/">Batería solar</a><a href="../inclinacao-painel-solar/">Inclinación solar</a><a href="../sombreamento-solar/">Sombreado solar</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guías y manual">
+    <span class="nav-group-label">Guías y manual</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guía de multímetro</a><a href="../guia-alicate-amperimetro/">Guía de pinza amperimétrica</a><a href="../guia-ferramentas/">Guía de herramientas</a><a href="../manual-de-campo/">Manual de Campo</a></div>
+  </div>
+</nav>
     <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="../../bitola-cabo-disjuntor/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="../../en/bitola-cabo-disjuntor/" hreflang="en" lang="en">EN</a> | <a href="./" hreflang="es" lang="es" aria-current="true">ES</a></nav>
   </div>
 </header>
@@ -130,20 +137,7 @@
     <h2>Ejemplo</h2>
     <p>Carga de 20 A en 220 V a 15 m: cable de 2,5 mm² e interruptor de 20 A, con caída aproximada de 2,2%.</p>
 
-    <section class="guide" data-seo-content aria-label="Guía práctica">
-      <h2>Cuándo usar</h2>
-      <p>Úsala como estimación inicial para circuito de tomas, iluminación, motor o alimentador corto antes del proyecto final.</p>
-      <h2>Cómo interpretar el resultado</h2>
-      <ul class="check-list"><li>La capacidad es aproximada para cobre PVC en método común; el método de instalación cambia el valor.</li><li>Distancia larga puede exigir mayor sección por la caída, aun con corriente baja.</li><li>El interruptor protege el cable y no debe superar su capacidad.</li><li>Temperatura, agrupamiento y aislamiento exigen factores de la norma local.</li></ul>
-      <h2>Errores comunes</h2>
-      <ul class="check-list errors"><li>Elegir interruptor mayor que lo que soporta el cable.</li><li>Ignorar distancia y caída de tensión.</li><li>Usar tabla de otro método de instalación.</li><li>Olvidar la corriente de arranque del motor al elegir la curva.</li></ul>
-      <h2>Preguntas frecuentes</h2>
-      <div class="faq"><details><summary>¿Qué cable uso para 20 A?</summary><p>En esta estimación, 2,5 mm² en condiciones comunes y distancia corta; verifica método y norma.</p></details><details><summary>¿El interruptor puede superar la carga?</summary><p>Puede ser el comercial inmediato superior si no supera la capacidad del cable.</p></details><details><summary>¿Por qué importa la distancia?</summary><p>La caída crece con la longitud y puede pasar de 4%.</p></details><details><summary>¿Esto sustituye el proyecto eléctrico?</summary><p>No. Es predimensionamiento; la instalación final sigue la norma local y un profesional cualificado.</p></details></div>
-      <h2>Calculadoras relacionadas</h2>
-      <ul class="related-links"><li><a href="../queda-de-tensao/">Caída de tensión</a></li><li><a href="../corrente-motor/">Corriente de motor trifásico</a></li><li><a href="../awg-mm2/">AWG × mm²</a></li></ul>
-    </section>
-
-    <section class="affiliate-products" aria-labelledby="productos-relacionados">
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="productos-relacionados">
       <h2 id="productos-relacionados">Productos relacionados</h2>
       <p class="affiliate-disclosure">Enlaces de afiliado: puedo recibir una comisión por compras que cumplan los requisitos, sin coste adicional para ti.</p>
       <div class="affiliate-grid">
@@ -161,6 +155,20 @@
         </article>
       </div>
     </section>
+
+    <section class="guide" data-seo-content aria-label="Guía práctica">
+      <h2>Cuándo usar</h2>
+      <p>Úsala como estimación inicial para circuito de tomas, iluminación, motor o alimentador corto antes del proyecto final.</p>
+      <h2>Cómo interpretar el resultado</h2>
+      <ul class="check-list"><li>La capacidad es aproximada para cobre PVC en método común; el método de instalación cambia el valor.</li><li>Distancia larga puede exigir mayor sección por la caída, aun con corriente baja.</li><li>El interruptor protege el cable y no debe superar su capacidad.</li><li>Temperatura, agrupamiento y aislamiento exigen factores de la norma local.</li></ul>
+      <h2>Errores comunes</h2>
+      <ul class="check-list errors"><li>Elegir interruptor mayor que lo que soporta el cable.</li><li>Ignorar distancia y caída de tensión.</li><li>Usar tabla de otro método de instalación.</li><li>Olvidar la corriente de arranque del motor al elegir la curva.</li></ul>
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq"><details><summary>¿Qué cable uso para 20 A?</summary><p>En esta estimación, 2,5 mm² en condiciones comunes y distancia corta; verifica método y norma.</p></details><details><summary>¿El interruptor puede superar la carga?</summary><p>Puede ser el comercial inmediato superior si no supera la capacidad del cable.</p></details><details><summary>¿Por qué importa la distancia?</summary><p>La caída crece con la longitud y puede pasar de 4%.</p></details><details><summary>¿Esto sustituye el proyecto eléctrico?</summary><p>No. Es predimensionamiento; la instalación final sigue la norma local y un profesional cualificado.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../queda-de-tensao/">Caída de tensión</a></li><li><a href="../corrente-motor/">Corriente de motor trifásico</a></li><li><a href="../awg-mm2/">AWG × mm²</a></li></ul>
+    </section>
+
 
     <div class="aviso" role="note">
       <strong>Aviso de verificación técnica:</strong> esta calculadora es una herramienta de apoyo y usa fórmulas simplificadas. Verifica los datos de entrada, las condiciones reales de la instalación y las normas locales aplicables antes de realizar cualquier trabajo. Ante la duda, consulta a un profesional cualificado.
