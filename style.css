@@ -314,3 +314,34 @@ footer.site p{margin:0;max-width:46rem}
   *,*::before,*::after{transition:none !important}
   .card:hover,nav.site-nav a:hover{transform:none}
 }
+
+/* ---------- Conteúdo SEO e guias ---------- */
+.guide{max-width:52rem}
+.guide h2{color:var(--page-ink)}
+.check-list{margin:.6rem 0 1rem;padding-left:1.25rem}
+.check-list li{margin:.42rem 0;padding-left:.15rem}
+.check-list li::marker{color:var(--page);font-weight:800}
+.check-list.errors li::marker{color:var(--orange)}
+.faq{display:grid;gap:.65rem;margin:.8rem 0 1.2rem}
+.faq details{background:var(--surface);border:1px solid var(--border);border-left:.4rem solid var(--page);border-radius:14px;padding:.85rem 1rem;box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;font-weight:800;color:var(--text)}
+.faq summary:hover{color:var(--page-ink)}
+.faq p{color:var(--muted);margin:.65rem 0 .15rem}
+.related-links{display:flex;flex-wrap:wrap;gap:.55rem;list-style:none;margin:.7rem 0 1.3rem;padding:0}
+.related-links a{display:inline-block;padding:.5rem .85rem;border-radius:999px;background:var(--page-soft);border:1px solid var(--border);font-weight:700;text-decoration:none}
+.related-links a:hover{border-color:var(--page);text-decoration:underline}
+.categories{margin:1.8rem 0 .4rem}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem}
+.category{--cat:#075fb8;--cat-soft:#e3f0ff;background:var(--surface);border:1px solid var(--border);border-top:.45rem solid var(--cat);border-radius:20px;padding:1.1rem 1.15rem;box-shadow:var(--shadow)}
+.category h3{margin:.1rem 0 .45rem;font-size:1.08rem}
+.category p{color:var(--muted);margin:0 0 .7rem}
+.category ul{margin:0;padding-left:1.15rem}
+.category li{margin:.35rem 0}
+.category li::marker{color:var(--cat);font-weight:800}
+.category a{font-weight:700;text-decoration:none}
+.category a:hover{text-decoration:underline}
+.category-automacao{--cat:#009b84;--cat-soft:#d9f4ee}
+.category-eletronica{--cat:#1da35f;--cat-soft:#dcf5e5}
+@media (prefers-color-scheme:dark){
+  .category{--cat-soft:#17324f}
+}
