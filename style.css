@@ -358,6 +358,27 @@ footer.site p{margin:0;max-width:46rem}
 .affiliate-card p{color:var(--muted);margin:0 0 1rem}
 .affiliate-button{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;margin-top:auto;padding:.65rem 1rem;border:2px solid var(--page);border-radius:999px;background:var(--page-soft);color:var(--page-ink);font-weight:800;text-align:center;text-decoration:none}
 .affiliate-button:hover{border-color:var(--page-ink);text-decoration:underline}
+/* Versão discreta nas calculadoras, após o resultado/exemplo */
+.affiliate-products--compact{margin:1.35rem 0 1.5rem}
+.affiliate-products--compact h2{font-size:1.28rem;margin-top:0}
+.affiliate-products--compact .affiliate-disclosure{font-size:.86rem;margin-bottom:.75rem}
+.affiliate-products--compact .affiliate-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:.75rem}
+.affiliate-products--compact .affiliate-card{border-top-width:.32rem;border-radius:16px;padding:.85rem .9rem}
+.affiliate-products--compact .affiliate-media{border-radius:11px;padding:.35rem .55rem;margin-bottom:.65rem}
+.affiliate-products--compact .affiliate-media svg{max-width:138px}
+.affiliate-products--compact .affiliate-card h3{font-size:1rem}
+.affiliate-products--compact .affiliate-card p{font-size:.94rem;line-height:1.45;margin-bottom:.8rem}
+.affiliate-products--compact .affiliate-button{padding:.52rem .8rem;font-size:.94rem}
+@media (max-width:640px){
+  .affiliate-products--compact{margin:1.15rem 0 1.35rem}
+  .affiliate-products--compact .affiliate-grid{grid-template-columns:1fr;gap:.65rem}
+  .affiliate-products--compact .affiliate-card{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:.8rem;align-items:start}
+  .affiliate-products--compact .affiliate-media{grid-row:1 / span 3;margin:0;padding:.3rem}
+  .affiliate-products--compact .affiliate-media svg{max-width:84px}
+  .affiliate-products--compact .affiliate-card h3{margin-top:0}
+  .affiliate-products--compact .affiliate-card p{margin-bottom:.65rem}
+  .affiliate-products--compact .affiliate-button{justify-self:start;margin-top:0}
+}
 
 /* ---------- Seletor de idioma ---------- */
 .lang-switch{display:flex;gap:.35rem;align-items:center;margin:.55rem 0 0;font-weight:800}
