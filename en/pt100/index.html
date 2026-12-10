@@ -11,6 +11,10 @@
 <link rel="alternate" hreflang="es" href="https://www.jediel.com/es/pt100/">
 <link rel="alternate" hreflang="x-default" href="https://www.jediel.com/pt100/">
 <link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -130,20 +134,7 @@
     <h2>Example</h2>
     <p>A Pt100 at 100 °C has a resistance of approximately 138.51 Ω. If the multimeter shows 138.51 Ω at the sensor terminals (after subtracting lead resistance), the temperature is about 100 °C.</p>
 
-    <section class="guide" data-seo-content aria-label="Practical guide">
-      <h2>When to use</h2>
-      <p>Use it to test a temperature sensor with a multimeter, check a transmitter, simulate resistance at a PLC input or investigate an offset reading. The conversion helps decide whether the measured value is consistent with the process temperature or whether there is a problem with the sensor, cable or configuration.</p>
-      <h2>How to interpret the result</h2>
-      <ul class="check-list"><li>The calculated resistance is that of the sensing element at the temperature entered, not including cables and connections.</li><li>When converting measured resistance, subtract the lead resistance when using a two-wire connection and the effect is significant.</li><li>Pt100 and Pt1000 follow the same percentage change with temperature; the Pt1000 has ten times the resistance.</li><li>The calculator does not include sensor tolerance, instrument error, self-heating from the measuring current or contact resistance.</li><li>An open, shorted or far out-of-range reading calls for inspection of the sensor and wiring before adjusting the scaling.</li></ul>
-      <h2>Common mistakes</h2>
-      <ul class="check-list errors"><li>Selecting Pt100 in the instrument when the installed sensor is a Pt1000, or vice versa.</li><li>Measuring the sensor while it is still connected to another circuit and interpreting the equivalent resistance as if it were only the element.</li><li>Ignoring lead resistance in a two-wire connection, especially with long cables.</li><li>Mixing up the compensation leads in a three-wire connection or swapping the pairs in a four-wire connection.</li><li>Using an ohmmeter on an energized circuit.</li></ul>
-      <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>What is the resistance of a Pt100 at 0 °C?</summary><p>A Pt100 is 100 Ω at 0 °C. A Pt1000 is 1000 Ω at that same temperature.</p></details><details><summary>What is the difference between Pt100 and Pt1000?</summary><p>The nominal resistance at 0 °C: 100 Ω for the Pt100 and 1000 Ω for the Pt1000. The choice depends on the instrument input and the application.</p></details><details><summary>Why does cable resistance change the reading?</summary><p>In a two-wire connection, the instrument measures the sensor plus the conductors. Three- and four-wire connections reduce or compensate for this effect depending on the instrument.</p></details><details><summary>Can I test a Pt100 with a multimeter?</summary><p>Yes, with the sensor disconnected and the circuit de-energized. Compare the measured resistance with the known sensor temperature and take cables and contacts into account.</p></details></div>
-      <h2>Related calculators</h2>
-      <ul class="related-links"><li><a href="../termopar/">Convert type K and J thermocouples</a></li><li><a href="../escala-4-20ma/">Convert a 4–20 mA signal to process value</a></li><li><a href="../divisor-tensao-led/">Calculate voltage divider and LED</a></li></ul>
-    </section>
-
-    <section class="affiliate-products" aria-labelledby="related-products">
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
       <h2 id="related-products">Related products</h2>
       <p class="affiliate-disclosure">Affiliate links: I may earn a commission on qualifying purchases, at no additional cost to you.</p>
       <div class="affiliate-grid">
@@ -172,6 +163,20 @@
         </article>
       </div>
     </section>
+
+    <section class="guide" data-seo-content aria-label="Practical guide">
+      <h2>When to use</h2>
+      <p>Use it to test a temperature sensor with a multimeter, check a transmitter, simulate resistance at a PLC input or investigate an offset reading. The conversion helps decide whether the measured value is consistent with the process temperature or whether there is a problem with the sensor, cable or configuration.</p>
+      <h2>How to interpret the result</h2>
+      <ul class="check-list"><li>The calculated resistance is that of the sensing element at the temperature entered, not including cables and connections.</li><li>When converting measured resistance, subtract the lead resistance when using a two-wire connection and the effect is significant.</li><li>Pt100 and Pt1000 follow the same percentage change with temperature; the Pt1000 has ten times the resistance.</li><li>The calculator does not include sensor tolerance, instrument error, self-heating from the measuring current or contact resistance.</li><li>An open, shorted or far out-of-range reading calls for inspection of the sensor and wiring before adjusting the scaling.</li></ul>
+      <h2>Common mistakes</h2>
+      <ul class="check-list errors"><li>Selecting Pt100 in the instrument when the installed sensor is a Pt1000, or vice versa.</li><li>Measuring the sensor while it is still connected to another circuit and interpreting the equivalent resistance as if it were only the element.</li><li>Ignoring lead resistance in a two-wire connection, especially with long cables.</li><li>Mixing up the compensation leads in a three-wire connection or swapping the pairs in a four-wire connection.</li><li>Using an ohmmeter on an energized circuit.</li></ul>
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>What is the resistance of a Pt100 at 0 °C?</summary><p>A Pt100 is 100 Ω at 0 °C. A Pt1000 is 1000 Ω at that same temperature.</p></details><details><summary>What is the difference between Pt100 and Pt1000?</summary><p>The nominal resistance at 0 °C: 100 Ω for the Pt100 and 1000 Ω for the Pt1000. The choice depends on the instrument input and the application.</p></details><details><summary>Why does cable resistance change the reading?</summary><p>In a two-wire connection, the instrument measures the sensor plus the conductors. Three- and four-wire connections reduce or compensate for this effect depending on the instrument.</p></details><details><summary>Can I test a Pt100 with a multimeter?</summary><p>Yes, with the sensor disconnected and the circuit de-energized. Compare the measured resistance with the known sensor temperature and take cables and contacts into account.</p></details></div>
+      <h2>Related calculators</h2>
+      <ul class="related-links"><li><a href="../termopar/">Convert type K and J thermocouples</a></li><li><a href="../escala-4-20ma/">Convert a 4–20 mA signal to process value</a></li><li><a href="../divisor-tensao-led/">Calculate voltage divider and LED</a></li></ul>
+    </section>
+
 
     <div class="aviso" role="note">
       <strong>Technical check notice:</strong> this calculator is a supporting tool and uses
