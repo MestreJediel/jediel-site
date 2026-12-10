@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cable size and circuit breaker calculator | jediel.com</title>
+<meta name="description" content="Estimate copper cable cross-section and breaker from current, voltage, distance and 4% maximum drop.">
+<link rel="canonical" href="https://www.jediel.com/en/bitola-cabo-disjuntor/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/bitola-cabo-disjuntor/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/bitola-cabo-disjuntor/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/bitola-cabo-disjuntor/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/bitola-cabo-disjuntor/">
+<link rel="stylesheet" href="../../style.css">
+<meta name="theme-color" content="#dc2626">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Cable size and circuit breaker calculator | jediel.com">
+<meta property="og:description" content="Estimate copper cable cross-section and breaker from current, voltage, distance and 4% maximum drop.">
+<meta property="og:url" content="https://www.jediel.com/en/bitola-cabo-disjuntor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cable size and circuit breaker calculator | jediel.com">
+<meta name="twitter:description" content="Estimate copper cable cross-section and breaker from current, voltage, distance and 4% maximum drop.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Cable size and breaker",
+      "url": "https://www.jediel.com/en/bitola-cabo-disjuntor/",
+      "description": "Estimate copper cable cross-section and breaker from current, voltage, distance and 4% maximum drop.",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What cable for 20 A?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In this estimate, 2.5 mm² under common conditions and short distance; check method and code."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the breaker exceed load current?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The next standard size above is fine if it does not exceed cable ampacity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does distance matter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Voltage drop grows with length and can exceed 4%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this replace electrical design?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is pre-sizing; final installation follows local code and a qualified professional."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-bitola">
+<a class="skip-link" href="#conteudo">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Free technical calculators for electricity, electronics and industrial automation.</p>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../queda-de-tensao/">Voltage drop</a>
+        <a href="../consumo-energia/">Energy use</a>
+        <a href="../corrente-potencia/">Current × power</a>
+        <a href="../escala-4-20ma/">4–20 mA scaling</a>
+        <a href="../pt100/">Pt100/Pt1000</a>
+        <a href="../termopar/">Thermocouple</a>
+        <a href="../divisor-tensao-led/">Divider &amp; LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+        <a href="../lei-de-ohm/">Ohm&#x27;s law</a>
+        <a href="../codigo-resistor/">Resistor code</a>
+        <a href="../corrente-motor/">Motor current</a>
+        <a href="../correcao-fator-potencia/">Power factor</a>
+        <a href="../autonomia-bateria/">Battery runtime</a>
+        <a href="../bitola-cabo-disjuntor/" aria-current="page">Cable &amp; breaker</a>
+        <a href="../dimensionamento-solar/">Solar sizing</a>
+        <a href="../escala-sensores-clp/">Sensors &amp; PLC</a>
+        <a href="../conversor-modbus/">Modbus converter</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="../../bitola-cabo-disjuntor/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="./" hreflang="en" lang="en" aria-current="true">EN</a> | <a href="../../es/bitola-cabo-disjuntor/" hreflang="es" lang="es">ES</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Cable size and breaker</h1>
+    <p class="lead">Pre-size copper cable and breaker considering approximate ampacity and voltage drop up to 4%.</p>
+    <section class="calc" aria-label="Calculator">
+      <div class="fields">
+        <div><label for="bd-corrente">Load current <span class="unit">(A)</span></label><input id="bd-corrente" type="number" inputmode="decimal" step="any" value="20"></div>
+        <div><label for="bd-tensao">Voltage <span class="unit">(V)</span></label><input id="bd-tensao" type="number" inputmode="decimal" step="any" value="220"></div>
+        <div><label for="bd-distancia">Distance (one way) <span class="unit">(m)</span></label><input id="bd-distancia" type="number" inputmode="decimal" step="any" value="15"></div>
+        <div><label for="bd-sistema">System</label><select id="bd-sistema"><option value="mono" selected>Single-phase</option><option value="tri">Three-phase</option></select></div>
+      <p class="result" id="bd-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>How it works</h2>
+    <p class="formula">Size meets: ampacity ≥ current and drop ≤ 4% · breaker between load current and cable ampacity</p>
+    <h2>Example</h2>
+    <p>A 20 A load at 220 V and 15 m: 2.5 mm² cable and 20 A breaker, with about 2.2% drop.</p>
+
+    <section class="guide" data-seo-content aria-label="Practical guide">
+      <h2>When to use</h2>
+      <p>Use as an initial estimate for outlet, lighting, motor or short feeder circuits before final design.</p>
+      <h2>How to interpret the result</h2>
+      <ul class="check-list"><li>Ampacity is approximate for PVC copper in a common method; installation method changes it.</li><li>Long distance may require larger size due to drop, even at low current.</li><li>The breaker protects the cable and must not exceed conductor ampacity.</li><li>Temperature, grouping and insulation require local-code correction factors.</li></ul>
+      <h2>Common mistakes</h2>
+      <ul class="check-list errors"><li>Choosing a breaker larger than the cable can carry.</li><li>Ignoring distance and voltage drop.</li><li>Using a table for another installation method.</li><li>Forgetting motor starting current when choosing trip curve.</li></ul>
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>What cable for 20 A?</summary><p>In this estimate, 2.5 mm² under common conditions and short distance; check method and code.</p></details><details><summary>Can the breaker exceed load current?</summary><p>The next standard size above is fine if it does not exceed cable ampacity.</p></details><details><summary>Why does distance matter?</summary><p>Voltage drop grows with length and can exceed 4%.</p></details><details><summary>Does this replace electrical design?</summary><p>No. It is pre-sizing; final installation follows local code and a qualified professional.</p></details></div>
+      <h2>Related calculators</h2>
+      <ul class="related-links"><li><a href="../queda-de-tensao/">Voltage drop</a></li><li><a href="../corrente-motor/">Three-phase motor current</a></li><li><a href="../awg-mm2/">AWG × mm²</a></li></ul>
+    </section>
+
+    <section class="affiliate-products" aria-labelledby="related-products">
+      <h2 id="related-products">Related products</h2>
+      <p class="affiliate-disclosure">Affiliate links: I may earn a commission on qualifying purchases, at no additional cost to you.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><circle cx="60" cy="45" r="32" fill="#dc2626"/><circle cx="60" cy="45" r="19" fill="#fff"/><circle cx="60" cy="45" r="9" fill="#e8a33d"/><path d="M88 66 q18 4 24-8" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/></svg></div>
+          <h3>Flexible electrical cable</h3>
+          <p>Check cross-section, insulation and voltage rating for the installation.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=flexible+electrical+cable&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">See options on Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="40" y="8" width="40" height="74" rx="6" fill="#dc2626"/><rect x="50" y="18" width="20" height="26" rx="4" fill="#fff"/><path d="M60 24 v14" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/><text x="60" y="68" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#fff">A</text></svg></div>
+          <h3>DIN circuit breaker</h3>
+          <p>Circuit protection by current, trip curve and breaking capacity.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=din+circuit+breaker&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">See options on Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Technical check notice:</strong> this calculator is a supporting tool and uses simplified formulas. Check the input data and the real installation conditions, and follow the applicable local codes and standards before doing any work. If in doubt, consult a qualified professional.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../../sobre.html">About</a>
+      <a href="../../privacidade.html">Privacy</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — calculation tools for technical use. Always check the results before applying them in the field.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
