@@ -11,6 +11,10 @@
 <link rel="alternate" hreflang="es" href="https://www.jediel.com/es/guia-ferramentas/">
 <link rel="alternate" hreflang="x-default" href="https://www.jediel.com/guia-ferramentas/">
 <link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#be185d">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
@@ -82,25 +86,28 @@
     <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
     <p class="tagline">Free technical calculators for electricity, electronics and industrial automation.</p>
     <nav class="site-nav" aria-label="Main navigation">
-        <a href="../index.html">Home</a>
-        <a href="../queda-de-tensao/">Voltage drop</a>
-        <a href="../consumo-energia/">Energy use</a>
-        <a href="../corrente-potencia/">Current × power</a>
-        <a href="../escala-4-20ma/">4–20 mA scaling</a>
-        <a href="../pt100/">Pt100/Pt1000</a>
-        <a href="../termopar/">Thermocouple</a>
-        <a href="../divisor-tensao-led/">Divider &amp; LED</a>
-        <a href="../awg-mm2/">AWG × mm²</a>
-        <a href="../lei-de-ohm/">Ohm&#x27;s law</a>
-        <a href="../codigo-resistor/">Resistor code</a>
-        <a href="../corrente-motor/">Motor current</a>
-        <a href="../correcao-fator-potencia/">Power factor</a>
-        <a href="../autonomia-bateria/">Battery runtime</a>
-        <a href="../bitola-cabo-disjuntor/">Cable &amp; breaker</a>
-        <a href="../dimensionamento-solar/">Solar sizing</a>
-        <a href="../escala-sensores-clp/">Sensors &amp; PLC</a>
-        <a href="../conversor-modbus/">Modbus converter</a>
-    </nav>
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Home</a><span class="nav-hint">Choose by type of work</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Electrical">
+    <span class="nav-group-label">Electrical</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Voltage drop</a><a href="../consumo-energia/">Energy use</a><a href="../corrente-potencia/">Current × power</a><a href="../lei-de-ohm/">Ohm&#x27;s law</a><a href="../corrente-motor/">Motor current</a><a href="../correcao-fator-potencia/">Power factor</a><a href="../autonomia-bateria/">Battery runtime</a><a href="../bitola-cabo-disjuntor/">Cable &amp; breaker</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Electronics &amp; sensors">
+    <span class="nav-group-label">Electronics &amp; sensors</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Thermocouple</a><a href="../divisor-tensao-led/">Divider &amp; LED</a><a href="../codigo-resistor/">Resistor code</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automation &amp; PLC">
+    <span class="nav-group-label">Automation &amp; PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">4–20 mA scaling</a><a href="../escala-sensores-clp/">Sensors &amp; PLC</a><a href="../conversor-modbus/">Modbus converter</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Solar power">
+    <span class="nav-group-label">Solar power</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Solar sizing</a><a href="../paineis-serie-paralelo/">Series/parallel panels</a><a href="../faixa-mppt-inversor/">MPPT range</a><a href="../cabo-solar/">Solar cable</a><a href="../fusivel-string-solar/">String fuse</a><a href="../geracao-solar-economia/">Generation &amp; payback</a><a href="../potencia-inversor-solar/">Inverter &amp; oversizing</a><a href="../bateria-solar/">Solar battery</a><a href="../inclinacao-painel-solar/">Solar tilt</a><a href="../sombreamento-solar/">Solar shading</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guides &amp; manual">
+    <span class="nav-group-label">Guides &amp; manual</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Multimeter guide</a><a href="../guia-alicate-amperimetro/">Clamp meter guide</a><a href="../guia-ferramentas/" aria-current="page">Tool guide</a><a href="../manual-de-campo/">Field Manual</a></div>
+  </div>
+</nav>
     <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="../../guia-ferramentas/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="./" hreflang="en" lang="en" aria-current="true">EN</a> | <a href="../../es/guia-ferramentas/" hreflang="es" lang="es">ES</a></nav>
   </div>
 </header>
