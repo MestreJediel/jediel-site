@@ -416,7 +416,9 @@ if (typeof document !== 'undefined') {
       nota.textContent = TI.freeNote;
       grupo.appendChild(botao);
       grupo.appendChild(nota);
-      marca.appendChild(grupo);
+      const nav = document.querySelector('header.site nav.site-nav');
+      if (nav) nav.parentNode.insertBefore(grupo, nav);
+      else marca.parentNode.appendChild(grupo);
     }
   }
 
