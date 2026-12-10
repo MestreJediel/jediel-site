@@ -11,6 +11,10 @@
 <link rel="alternate" hreflang="es" href="https://www.jediel.com/es/queda-de-tensao/">
 <link rel="alternate" hreflang="x-default" href="https://www.jediel.com/queda-de-tensao/">
 <link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -133,20 +137,7 @@
     <h2>Example</h2>
     <p>At 220 V, 20 A, 30 m distance and 6 mm² copper cable, the drop is approximately 4.12 V (1.87%), within the 4% limit used as a reference for final circuits. The cross-section must also satisfy current-carrying capacity and circuit protection.</p>
 
-    <section class="guide" data-seo-content aria-label="Practical guide">
-      <h2>When to use</h2>
-      <p>Use this calculator when sizing or checking a long circuit, feeding a motor, pump, lighting or a load far from the panel, and when investigating low voltage at the end of the cable. It helps compare standard cross-sections before buying and separate a cable-size problem from other causes, such as a loose connection or voltage that is already low at the source.</p>
-      <h2>How to interpret the result</h2>
-      <ul class="check-list"><li>The drop in volts shows how much is lost along the way; the percentage compares that loss with the circuit voltage.</li><li>The voltage at the load is the source voltage minus the calculated drop. Measure at the source too: if it is already low, a larger cable will not fix the supply.</li><li>The minimum cross-section shown meets only the voltage-drop criterion adopted on this page. The final size must also pass current-carrying capacity, protection, temperature, installation method and the real conditions of the circuit.</li><li>During motor starting, the transient current can produce a larger drop than the one calculated with the rated current.</li></ul>
-      <h2>Common mistakes</h2>
-      <ul class="check-list errors"><li>Entering the round-trip distance: here the distance is one way only, because the formula factor already accounts for the return conductor in single-phase, two-phase or DC circuits.</li><li>Using the circuit breaker current instead of the actual or design load current.</li><li>Confusing phase-to-neutral voltage with phase-to-phase voltage in a three-phase system.</li><li>Choosing the cable by voltage drop alone and forgetting ampacity, protection, heating and voltage drop at connections.</li><li>Applying the result to aluminum cable without checking terminals and material compatibility.</li></ul>
-      <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>Is the distance one way or round trip?</summary><p>Enter only the one-way distance, from the panel or source to the load. In the single-phase, two-phase or DC calculation, the factor 2 already represents the outgoing and return conductors.</p></details><details><summary>Does the 4% limit apply to any circuit?</summary><p>On this page, 4% is the reference used to indicate the minimum cross-section. The applicable limit depends on the circuit type, the design and the local codes and standards in force; check before installing.</p></details><details><summary>Does increasing the cable cross-section reduce voltage drop?</summary><p>Yes. With voltage, current, distance and material unchanged, the drop is inversely proportional to the cross-section: a larger cross-section has lower resistance per meter.</p></details><details><summary>Why does aluminum usually require a larger cross-section than copper?</summary><p>Because its resistivity is higher. For the same drop, an aluminum conductor needs a larger cross-section, as well as compatible terminals and accessories.</p></details></div>
-      <h2>Related calculators</h2>
-      <ul class="related-links"><li><a href="../corrente-potencia/">Calculate current from power</a></li><li><a href="../awg-mm2/">Convert AWG gauge to mm²</a></li><li><a href="../consumo-energia/">Estimate energy use and cost</a></li></ul>
-    </section>
-
-    <section class="affiliate-products" aria-labelledby="related-products">
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="related-products">
       <h2 id="related-products">Related products</h2>
       <p class="affiliate-disclosure">Affiliate links: I may earn a commission on qualifying purchases, at no additional cost to you.</p>
       <div class="affiliate-grid">
@@ -173,6 +164,20 @@
         </article>
       </div>
     </section>
+
+    <section class="guide" data-seo-content aria-label="Practical guide">
+      <h2>When to use</h2>
+      <p>Use this calculator when sizing or checking a long circuit, feeding a motor, pump, lighting or a load far from the panel, and when investigating low voltage at the end of the cable. It helps compare standard cross-sections before buying and separate a cable-size problem from other causes, such as a loose connection or voltage that is already low at the source.</p>
+      <h2>How to interpret the result</h2>
+      <ul class="check-list"><li>The drop in volts shows how much is lost along the way; the percentage compares that loss with the circuit voltage.</li><li>The voltage at the load is the source voltage minus the calculated drop. Measure at the source too: if it is already low, a larger cable will not fix the supply.</li><li>The minimum cross-section shown meets only the voltage-drop criterion adopted on this page. The final size must also pass current-carrying capacity, protection, temperature, installation method and the real conditions of the circuit.</li><li>During motor starting, the transient current can produce a larger drop than the one calculated with the rated current.</li></ul>
+      <h2>Common mistakes</h2>
+      <ul class="check-list errors"><li>Entering the round-trip distance: here the distance is one way only, because the formula factor already accounts for the return conductor in single-phase, two-phase or DC circuits.</li><li>Using the circuit breaker current instead of the actual or design load current.</li><li>Confusing phase-to-neutral voltage with phase-to-phase voltage in a three-phase system.</li><li>Choosing the cable by voltage drop alone and forgetting ampacity, protection, heating and voltage drop at connections.</li><li>Applying the result to aluminum cable without checking terminals and material compatibility.</li></ul>
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>Is the distance one way or round trip?</summary><p>Enter only the one-way distance, from the panel or source to the load. In the single-phase, two-phase or DC calculation, the factor 2 already represents the outgoing and return conductors.</p></details><details><summary>Does the 4% limit apply to any circuit?</summary><p>On this page, 4% is the reference used to indicate the minimum cross-section. The applicable limit depends on the circuit type, the design and the local codes and standards in force; check before installing.</p></details><details><summary>Does increasing the cable cross-section reduce voltage drop?</summary><p>Yes. With voltage, current, distance and material unchanged, the drop is inversely proportional to the cross-section: a larger cross-section has lower resistance per meter.</p></details><details><summary>Why does aluminum usually require a larger cross-section than copper?</summary><p>Because its resistivity is higher. For the same drop, an aluminum conductor needs a larger cross-section, as well as compatible terminals and accessories.</p></details></div>
+      <h2>Related calculators</h2>
+      <ul class="related-links"><li><a href="../corrente-potencia/">Calculate current from power</a></li><li><a href="../awg-mm2/">Convert AWG gauge to mm²</a></li><li><a href="../consumo-energia/">Estimate energy use and cost</a></li></ul>
+    </section>
+
 
     <div class="aviso" role="note">
       <strong>Technical check notice:</strong> this calculator is a supporting tool and uses
