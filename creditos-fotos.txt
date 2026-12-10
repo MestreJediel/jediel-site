@@ -1,0 +1,94 @@
+bateria	https://upload.wikimedia.org/wikipedia/commons/7/75/Lead_Acid_Battery.jpg	https://steemit.com/science/@alexdory/designing-building-and-installing-an-off-the-grid-photovoltaic-system-let-s-talk-about-it	Wikimedia Commons (upload.wikimedia.org) - licenca livre presumida, conferir pagina do arquivo no Commons
+inversor	https://upload.wikimedia.org/wikipedia/commons/6/64/Omvormer_001.jpg?utm_source=en.wikivoyage.org&utm_campaign=index&utm_content=thumbnail_unscaled	https://en.wikivoyage.org/wiki/File:Omvormer_001.jpg	Wikimedia Commons (upload.wikimedia.org) - licenca livre presumida, conferir pagina do arquivo no Commons
+paquimetro	https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/2020_Suwmiarka_cyfrowa.jpg/500px-2020_Suwmiarka_cyfrowa.jpg	https://pl.wikipedia.org/wiki/Wikipedia:Strona_g%C5%82%C3%B3wna	Wikimedia Commons (upload.wikimedia.org) - licenca livre presumida, conferir pagina do arquivo no Commons
+decapador	https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Abisolierzange.jpg/1280px-Abisolierzange.jpg?utm_source=en.wiktionary.org&utm_campaign=index&utm_content=thumbnail	https://EN.Wiktionary.org/wiki/wire_stripper	Wikimedia Commons (upload.wikimedia.org) - licenca livre presumida, conferir pagina do arquivo no Commons
+bateria-litio	https://upload.wikimedia.org/wikipedia/commons/0/08/Lithium_Iron_Phosphate_LiFePO4_Cells_700Ah_in_Parallel_and_Series_and_Busbar_-_1.jpg	https://anodkatod.ru/akkumulyatorniye/sistemiy/	Wikimedia Commons (upload.wikimedia.org) - licenca livre presumida, conferir pagina do arquivo no Commons	celulas LiFePO4 (litio)
+mppt	https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Onduleur_pour_photovolta%C3%AFque.jpg/250px-Onduleur_pour_photovolta%C3%AFque.jpg	https://www.wikidata.org/wiki/Q129316	Wikimedia Commons (upload.wikimedia.org) - licenca livre presumida, conferir pagina do arquivo no Commons	RELACIONADA: sem foto livre adequada de controlador MPPT; inversor fotovoltaico de parede
+cabo	https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Cable_Reel_R01.jpg/1920px-Cable_Reel_R01.jpg	https://www.onesto-ep.com/es/blog/size-of-wire-for-30-amp-breaker/	Wikimedia Commons (upload.wikimedia.org) - licenca livre presumida, conferir pagina do arquivo no Commons
+disjuntor	https://upload.wikimedia.org/wikipedia/commons/e/ea/Cicuit_breaker_1_pole.jpg	https://wikimedioc.com/album/Legrand%20circuit%20breakers	Wikimedia Commons (upload.wikimedia.org) - licenca livre presumida, conferir pagina do arquivo no Commons
+cabo-solar	https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/PV_connectors_01_Pengo.jpg/500px-PV_connectors_01_Pengo.jpg	https://lusopedia.com/pt/PV_system	Wikimedia Commons (upload.wikimedia.org) - licenca livre presumida, conferir pagina do arquivo no Commons	conectores PV/MC4 com cabo
+mc4	https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/MC4_Connector_Front_and_Top_View.jpg/250px-MC4_Connector_Front_and_Top_View.jpg	https://en.wikipedia.org/wiki/DC_connector	Wikimedia Commons (upload.wikimedia.org) - licenca livre presumida, conferir pagina do arquivo no Commons
+resistores	https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/3_Resistors.jpg/960px-3_Resistors.jpg	http://en.m.wiktionary.org/wiki/resistor	Wikimedia Commons (upload.wikimedia.org) - licenca livre presumida, conferir pagina do arquivo no Commons
+multimetro	https://upload.wikimedia.org//wikipedia/commons/thumb/a/a6/Digital_Multimeter_Aka.jpg/500px-Digital_Multimeter_Aka.jpg	https://lusopedia.com/pt/Multimeter	Wikimedia Commons (upload.wikimedia.org) - licenca livre presumida, conferir pagina do arquivo no Commons
+medidor-consumo	https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Fogyasztasmero.jpg/1280px-Fogyasztasmero.jpg	https://www.wikiwand.com/sv/Watt	Wikimedia Commons (upload.wikimedia.org) - licenca livre presumida, conferir pagina do arquivo no Commons
+tomada-inteligente	https://upload.wikimedia.org/wikipedia/commons/4/4b/Wemo_Mini_Smart_Plug_%283755%29.jpg	https://www.dayanother.com/what-belkin-wemo-devices-could-still-switch-after-the-cloud-shut-down/	Wikimedia Commons (upload.wikimedia.org) - licenca livre presumida, conferir pagina do arquivo no Commons
+Creditos lote B - fotos reais de fontes livres (media_url apenas upload.wikimedia.org / images.pexels.com / images.unsplash.com)
+Redimensionadas para max. 480px de largura, JPEG otimizado (PIL, quality 82, progressive; ImageMagick nao disponivel).
+
+rs485	arquivo=img/produtos/rs485.jpg	480x360px	15578 bytes
+  imagem: https://upload.wikimedia.org/wikipedia/commons/e/e6/RS-232_to_USB_Serial_Adapter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  page_url: https://wiki.openseamap.org/index.php?title=Datei%3ARS-232_to_USB_Serial_Adapter.jpg&printable=yes
+  fonte/licenca presumida: Wikimedia Commons - licenca livre presumida (CC BY / CC BY-SA / dominio publico; conferir pagina do arquivo no Commons para atribuicao exata)
+  nota: RELACIONADA: adaptador USB-serial (RS-232); nao encontrada foto livre de conversor RS485 especifico
+gateway	arquivo=img/produtos/gateway.jpg	480x199px	18028 bytes
+  imagem: https://upload.wikimedia.org/wikipedia/commons/d/d0/Industrial_Unidirectional_Gateway.jpg
+  page_url: https://fa.wikipedia.org/wiki/%D8%B4%D8%A8%DA%A9%D9%87_%DB%8C%DA%A9%E2%80%8C%D8%B7%D8%B1%D9%81%D9%87
+  fonte/licenca presumida: Wikimedia Commons - licenca livre presumida (CC BY / CC BY-SA / dominio publico; conferir pagina do arquivo no Commons para atribuicao exata)
+capacitor	arquivo=img/produtos/capacitor.jpg	250x388px	27577 bytes
+  imagem: https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Power-kondensator.jpg/250px-Power-kondensator.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail
+  page_url: https://en.wikipedia.org/wiki/Capacitor_types
+  fonte/licenca presumida: Wikimedia Commons - licenca livre presumida (CC BY / CC BY-SA / dominio publico; conferir pagina do arquivo no Commons para atribuicao exata)
+  nota: capacitor de potencia unitario (miniatura Wikimedia 250px)
+controlador-fp	arquivo=img/produtos/controlador-fp.jpg	480x360px	35098 bytes
+  imagem: https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Condensatorenbatterij.jpg/960px-Condensatorenbatterij.jpg
+  page_url: https://en.alegsaonline.com/art/78523
+  fonte/licenca presumida: Wikimedia Commons - licenca livre presumida (CC BY / CC BY-SA / dominio publico; conferir pagina do arquivo no Commons para atribuicao exata)
+  nota: RELACIONADA: armario/banco de capacitores de compensacao (sem controlador FP livre especifico); foto com numeracao 1-6
+alicate	arquivo=img/produtos/alicate.jpg	480x854px	64771 bytes
+  imagem: https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Pince_amp%C3%A8rem%C3%A9trique.jpg/960px-Pince_amp%C3%A8rem%C3%A9trique.jpg
+  page_url: https://www.wikiwand.com/es/articles/Amperio
+  fonte/licenca presumida: Wikimedia Commons - licenca livre presumida (CC BY / CC BY-SA / dominio publico; conferir pagina do arquivo no Commons para atribuicao exata)
+rele-termico	arquivo=img/produtos/rele-termico.jpg	250x392px	32953 bytes
+  imagem: https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/%E9%9B%BB%E7%A3%81%E9%96%8B%E9%96%89%E5%99%A8.jpg/250px-%E9%9B%BB%E7%A3%81%E9%96%8B%E9%96%89%E5%99%A8.jpg
+  page_url: https://aivatarptyltd.com/?a=41340190827
+  fonte/licenca presumida: Wikimedia Commons - licenca livre presumida (CC BY / CC BY-SA / dominio publico; conferir pagina do arquivo no Commons para atribuicao exata)
+  nota: contator com rele termico acoplado em trilho DIN (miniatura 250px)
+painel-solar	arquivo=img/produtos/painel-solar.jpg	480x251px	21469 bytes
+  imagem: https://images.pexels.com/photos/18306344/pexels-photo-18306344.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200
+  page_url: https://ecohome.help/page/17/
+  fonte/licenca presumida: Pexels - Pexels License presumida (uso comercial gratuito)
+led-resistores	arquivo=img/produtos/led-resistores.jpg	480x320px	29169 bytes
+  imagem: https://images.pexels.com/photos/1502803/pexels-photo-1502803.jpeg?cs=srgb&dl=controls-led-lights-technique-1502803.jpg&fm=jpg
+  page_url: https://www.everypixel.com/q/light-industry/17
+  fonte/licenca presumida: Pexels - Pexels License presumida (uso comercial gratuito)
+fonte-bancada	arquivo=img/produtos/fonte-bancada.jpg	480x251px	21728 bytes
+  imagem: https://images.pexels.com/photos/341524/pexels-photo-341524.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200
+  page_url: https://www.pexels.com/photo/electronic-electronic-equipment-oscilloscope-power-supp-341524/
+  fonte/licenca presumida: Pexels - Pexels License presumida (uso comercial gratuito)
+  nota: osciloscopio + fonte de bancada em bancada de testes
+transmissor	arquivo=img/produtos/transmissor.jpg	480x586px	49544 bytes
+  imagem: https://upload.wikimedia.org/wikipedia/commons/b/b6/Blue_Grass_Chemical_Agent-Destruction_Pilot_Plant_Utility_Building_%2817390566592%29%2C_meter.jpg?utm_source=www.wikidata.org&utm_campaign=index&utm_content=thumbnail_unscaled
+  page_url: https://moocoaa4.lon.sp.moocowmedia.co.uk/read?url=https://wikidata.org/w/index.php?title=Q861175&oldid=2500314941
+  fonte/licenca presumida: Wikimedia Commons - licenca livre presumida (CC BY / CC BY-SA / dominio publico; conferir pagina do arquivo no Commons para atribuicao exata)
+calibrador	arquivo=img/produtos/calibrador.jpg	480x360px	30064 bytes
+  imagem: https://images.pexels.com/photos/38292956/pexels-photo-38292956.jpeg
+  page_url: https://www.blogorama.com/blog/reparacion-puertas-electricas-gua-experta-para-diagnosticar-mantener-y-optimizar-su-portn-automtico-en-bogot
+  fonte/licenca presumida: Pexels - Pexels License presumida (uso comercial gratuito)
+  nota: RELACIONADA: multimetro/ferramentas de diagnostico; nao encontrada foto livre de calibrador de loop
+sensor-pressao	arquivo=img/produtos/sensor-pressao.jpg	480x360px	14051 bytes
+  imagem: https://upload.wikimedia.org/wikipedia/commons/7/75/Digital_Pressure_Sensor.jpg
+  page_url: https://kerux.com/index.asp?iid=47981289&cid=40
+  fonte/licenca presumida: Wikimedia Commons - licenca livre presumida (CC BY / CC BY-SA / dominio publico; conferir pagina do arquivo no Commons para atribuicao exata)
+inversor-solar	arquivo=img/produtos/inversor-solar.jpg	250x441px	22598 bytes
+  imagem: https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Onduleur_pour_photovolta%C3%AFque.jpg/250px-Onduleur_pour_photovolta%C3%AFque.jpg
+  page_url: https://www.wikidata.org/wiki/Q129316
+  fonte/licenca presumida: Wikimedia Commons - licenca livre presumida (CC BY / CC BY-SA / dominio publico; conferir pagina do arquivo no Commons para atribuicao exata)
+  nota: inversor fotovoltaico de parede (miniatura Wikimedia 250px)
+fusivel	arquivo=img/produtos/fusivel.jpg	330x286px	24372 bytes
+  imagem: https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Small_fuses.jpg/330px-Small_fuses.jpg?utm_source=it.wikipedia.org&utm_campaign=parser&utm_content=thumbnail
+  page_url: https://booksanddreams.nl/details/VDE30000-SPINA-TRIPOLARE-C14-VDE-VOLANTE-10A-CON-GUIDACAVO/589635
+  fonte/licenca presumida: Wikimedia Commons - licenca livre presumida (CC BY / CC BY-SA / dominio publico; conferir pagina do arquivo no Commons para atribuicao exata)
+# chave	URL da imagem	page_url	fonte/licenca presumida	nota
+string-box	https://images.pexels.com/photos/15683109/pexels-photo-15683109/free-photo-of-box-with-fuses.jpeg?w=600	https://www.handymansingapore.net/author/zyuong3/page/4/	Pexels (Pexels License - uso comercial gratuito presumido)	NOTA: relacionada (sem foto livre de string box): caixa eletrica com fusiveis/fiacao
+kit-solar	https://images.pexels.com/photos/16427010/pexels-photo-16427010/free-photo-of-solar-panels-on-buildings-roofs.jpeg?auto=compress&cs=tinysrgb&w=600&loading=lazy	https://www.pexels.com/photo/blue-solar-panel-board-356036/	Pexels (Pexels License - uso comercial gratuito presumido)
+ferramentas	https://images.pexels.com/photos/9606740/pexels-photo-9606740.jpeg?auto=compress&cs=tinysrgb&w=600	https://moving-crews.site/articles/moving-amazon-essentials-checklist	Pexels (Pexels License - uso comercial gratuito presumido)
+chave-fenda	https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Electric_insulated_screwdriver_77-1432.JPG/1280px-Electric_insulated_screwdriver_77-1432.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail	https://previpedia.es/index.php/Archivo:Electric_insulated_screwdriver_77-1432.JPG	Wikimedia Commons (licenca livre CC/PD presumida - conferir pagina do arquivo)
+suporte-painel	https://images.pexels.com/photos/9875411/pexels-photo-9875411.jpeg?cs=tinysrgb&dpr=1&w=500	https://www.pexels.com/photo/a-man-inspecting-a-photovoltaic-panel-on-the-roof-9875415/	Pexels (Pexels License - uso comercial gratuito presumido)
+inclinometro	https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Clinometer_commonly_used_by_foresters.JPG/960px-Clinometer_commonly_used_by_foresters.JPG?utm_source=en.wikibooks.org&utm_campaign=index&utm_content=thumbnail	https://en.wikibooks.org/wiki/File:Clinometer_commonly_used_by_foresters.JPG	Wikimedia Commons (licenca livre CC/PD presumida - conferir pagina do arquivo)	NOTA: relacionada: clinometro analogico (sem foto livre de inclinometro digital)
+pontas-prova	https://upload.wikimedia.org/wikipedia/commons/f/f9/Mastech_test_leads.JPG	https://test-zonda.6md.ru/	Wikimedia Commons (licenca livre CC/PD presumida - conferir pagina do arquivo)
+otimizador	https://images.pexels.com/photos/38171130/pexels-photo-38171130/free-photo-of-electrician-installing-solar-inverter-outdoors.jpeg?auto=compress&w=600	https://www.teyreifeu.cloudns.biz/search/installer/	Pexels (Pexels License - uso comercial gratuito presumido)	NOTA: relacionada (sem foto livre de otimizador): instalacao de inversor solar
+microinversor	https://upload.wikimedia.org/wikipedia/commons/d/d3/OK4E-100.jpg	https://www.hubbry.com/Microinverter	Wikimedia Commons (licenca livre CC/PD presumida - conferir pagina do arquivo)
+pt100	https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/3_wire_PT100_Sensor.jpg/1280px-3_wire_PT100_Sensor.jpg	https://www.onesto-ep.com/ru/blog/terminal-blocks-for-thermocouple-and-rtd-wiring/	Wikimedia Commons (licenca livre CC/PD presumida - conferir pagina do arquivo)
+termopar	https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Thermocouple_K_%282%29.jpg/500px-Thermocouple_K_%282%29.jpg	https://www.diy.org/article/thermocouple	Wikimedia Commons (licenca livre CC/PD presumida - conferir pagina do arquivo)
+termometro	https://images.pexels.com/photos/11009959/pexels-photo-11009959.jpeg?cs=srgb&dl=pexels-towfiqu-barbhuiya-11009959.jpg&fm=jpg	https://www.frasesdemoda.com/featured/infrared-imaging-thermometer	Pexels (Pexels License - uso comercial gratuito presumido)	NOTA: relacionada: termometro digital infravermelho (sem foto livre com sonda)
+medidor-energia	https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Yipwm_1b_%287691592010%29.jpg/500px-Yipwm_1b_%287691592010%29.jpg	https://wikivisually.com/wiki/Electricity_meter	Wikimedia Commons (licenca livre CC/PD presumida - conferir pagina do arquivo)

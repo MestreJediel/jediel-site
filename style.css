@@ -399,7 +399,7 @@ footer.site p{margin:0;max-width:46rem}
 .affiliate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
 .affiliate-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-top:.45rem solid var(--page);border-radius:20px;padding:1.1rem 1.15rem;box-shadow:var(--shadow)}
 .affiliate-media{display:flex;align-items:center;justify-content:center;background:var(--page-soft);border-radius:14px;padding:.55rem .8rem;margin-bottom:.85rem}
-.affiliate-media svg{display:block;width:100%;max-width:190px;height:auto}
+.affiliate-media svg,.affiliate-media img{display:block;width:100%;max-width:190px;height:auto}.affiliate-media img{aspect-ratio:4/3;object-fit:cover;border-radius:10px}
 .affiliate-card h3{margin:.1rem 0 .45rem;font-size:1.08rem;line-height:1.3}
 .affiliate-card p{color:var(--muted);margin:0 0 1rem}
 .affiliate-button{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;margin-top:auto;padding:.65rem 1rem;border:2px solid var(--page);border-radius:999px;background:var(--page-soft);color:var(--page-ink);font-weight:800;text-align:center;text-decoration:none}
@@ -411,7 +411,7 @@ footer.site p{margin:0;max-width:46rem}
 .affiliate-products--compact .affiliate-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:.75rem}
 .affiliate-products--compact .affiliate-card{border-top-width:.32rem;border-radius:16px;padding:.85rem .9rem}
 .affiliate-products--compact .affiliate-media{border-radius:11px;padding:.35rem .55rem;margin-bottom:.65rem}
-.affiliate-products--compact .affiliate-media svg{max-width:138px}
+.affiliate-products--compact .affiliate-media svg,.affiliate-products--compact .affiliate-media img{max-width:138px}
 .affiliate-products--compact .affiliate-card h3{font-size:1rem}
 .affiliate-products--compact .affiliate-card p{font-size:.94rem;line-height:1.45;margin-bottom:.8rem}
 .affiliate-products--compact .affiliate-button{padding:.52rem .8rem;font-size:.94rem}
@@ -420,7 +420,7 @@ footer.site p{margin:0;max-width:46rem}
   .affiliate-products--compact .affiliate-grid{grid-template-columns:1fr;gap:.65rem}
   .affiliate-products--compact .affiliate-card{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:.8rem;align-items:start}
   .affiliate-products--compact .affiliate-media{grid-row:1 / span 3;margin:0;padding:.3rem}
-  .affiliate-products--compact .affiliate-media svg{max-width:84px}
+  .affiliate-products--compact .affiliate-media svg,.affiliate-products--compact .affiliate-media img{max-width:84px}
   .affiliate-products--compact .affiliate-card h3{margin-top:0}
   .affiliate-products--compact .affiliate-card p{margin-bottom:.65rem}
   .affiliate-products--compact .affiliate-button{justify-self:start;margin-top:0}
