@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversor Modbus: registros, hex, INT32 y FLOAT32 | jediel.com</title>
+<meta name="description" content="Convierte dos registros Modbus en hexadecimal, UINT32, INT32, INT16 y FLOAT32 con intercambio de palabras.">
+<link rel="canonical" href="https://www.jediel.com/es/conversor-modbus/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/conversor-modbus/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/conversor-modbus/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/conversor-modbus/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/conversor-modbus/">
+<link rel="stylesheet" href="../../style.css">
+<meta name="theme-color" content="#4f46e5">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Conversor Modbus: registros, hex, INT32 y FLOAT32 | jediel.com">
+<meta property="og:description" content="Convierte dos registros Modbus en hexadecimal, UINT32, INT32, INT16 y FLOAT32 con intercambio de palabras.">
+<meta property="og:url" content="https://www.jediel.com/es/conversor-modbus/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Conversor Modbus: registros, hex, INT32 y FLOAT32 | jediel.com">
+<meta name="twitter:description" content="Convierte dos registros Modbus en hexadecimal, UINT32, INT32, INT16 y FLOAT32 con intercambio de palabras.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Conversor Modbus y registros",
+      "url": "https://www.jediel.com/es/conversor-modbus/",
+      "description": "Convierte dos registros Modbus en hexadecimal, UINT32, INT32, INT16 y FLOAT32 con intercambio de palabras.",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requiere JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cómo leo un FLOAT32 Modbus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lee 2 registros consecutivos y arma el IEEE 754 en el orden del manual."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué es intercambio de palabras?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Invertir los dos registros de 16 bits antes de interpretar el float."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿65535 puede ser −1?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, en INT16 con signo; en UINT16 vale 65535."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué el valor viene multiplicado?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Muchos equipos usan entero con factor de escala para evitar float."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-modbus">
+<a class="skip-link" href="#conteudo">Saltar al contenido</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas de electricidad, electrónica y automatización industrial.</p>
+    <nav class="site-nav" aria-label="Navegación principal">
+        <a href="../">Inicio</a>
+        <a href="../queda-de-tensao/">Caída de tensión</a>
+        <a href="../consumo-energia/">Consumo de energía</a>
+        <a href="../corrente-potencia/">Corriente × potencia</a>
+        <a href="../escala-4-20ma/">Escala 4–20 mA</a>
+        <a href="../pt100/">Pt100/Pt1000</a>
+        <a href="../termopar/">Termopar</a>
+        <a href="../divisor-tensao-led/">Divisor y LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+        <a href="../lei-de-ohm/">Ley de Ohm</a>
+        <a href="../codigo-resistor/">Código de resistencia</a>
+        <a href="../corrente-motor/">Corriente de motor</a>
+        <a href="../correcao-fator-potencia/">Factor de potencia</a>
+        <a href="../autonomia-bateria/">Autonomía de batería</a>
+        <a href="../bitola-cabo-disjuntor/">Cable e interruptor</a>
+        <a href="../dimensionamento-solar/">Dimensionamiento solar</a>
+        <a href="../escala-sensores-clp/">Sensores y PLC</a>
+        <a href="../conversor-modbus/" aria-current="page">Conversor Modbus</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="../../conversor-modbus/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="../../en/conversor-modbus/" hreflang="en" lang="en">EN</a> | <a href="./" hreflang="es" lang="es" aria-current="true">ES</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Conversor Modbus y registros</h1>
+    <p class="lead">Ingresa dos registros de 16 bits y mira hexadecimal, enteros y punto flotante en ambos órdenes de palabra.</p>
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+        <div><label for="mb-reg1">Registro 1 (decimal)</label><input id="mb-reg1" type="number" inputmode="decimal" step="any" value="16840"></div>
+        <div><label for="mb-reg2">Registro 2 (decimal)</label><input id="mb-reg2" type="number" inputmode="decimal" step="any" value="0"></div>
+      <p class="result" id="mb-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Cómo funciona</h2>
+    <p class="formula">FLOAT32 IEEE 754 ocupa 2 registros; el orden de palabras cambia el valor interpretado</p>
+    <h2>Ejemplo</h2>
+    <p>Registros 16840 (0x41C8) y 0 forman FLOAT32 = 25,0 en orden directo.</p>
+
+    <section class="guide" data-seo-content aria-label="Guía práctica">
+      <h2>Cuándo usar</h2>
+      <p>Úsalo al leer variador, medidor de energía, PLC o transmisor Modbus con registros crudos.</p>
+      <h2>Cómo interpretar el resultado</h2>
+      <ul class="check-list"><li>Verifica en el manual si el equipo usa orden directo o intercambiado.</li><li>INT16 negativo aparece como número alto en UINT16: 65535 equivale a −1.</li><li>El factor de escala es común: 1234 puede significar 12,34 según el mapa Modbus.</li><li>La dirección puede ser base 0 o base 1 según el fabricante.</li></ul>
+      <h2>Errores comunes</h2>
+      <ul class="check-list errors"><li>Interpretar FLOAT32 con orden de palabra equivocado.</li><li>Olvidar factor de escala y decimales del manual.</li><li>Confundir dirección 40001 con registro 0 sin verificar la convención.</li><li>Leer el registro equivocado por desplazamiento de una dirección.</li></ul>
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq"><details><summary>¿Cómo leo un FLOAT32 Modbus?</summary><p>Lee 2 registros consecutivos y arma el IEEE 754 en el orden del manual.</p></details><details><summary>¿Qué es intercambio de palabras?</summary><p>Invertir los dos registros de 16 bits antes de interpretar el float.</p></details><details><summary>¿65535 puede ser −1?</summary><p>Sí, en INT16 con signo; en UINT16 vale 65535.</p></details><details><summary>¿Por qué el valor viene multiplicado?</summary><p>Muchos equipos usan entero con factor de escala para evitar float.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../escala-sensores-clp/">Escala de sensores y PLC</a></li><li><a href="../escala-4-20ma/">Escala 4–20 mA</a></li><li><a href="../guia-ferramentas/">Guía de compra de herramientas</a></li></ul>
+    </section>
+
+    <section class="affiliate-products" aria-labelledby="productos-relacionados">
+      <h2 id="productos-relacionados">Productos relacionados</h2>
+      <p class="affiliate-disclosure">Enlaces de afiliado: puedo recibir una comisión por compras que cumplan los requisitos, sin coste adicional para ti.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="22" width="92" height="48" rx="7" fill="#4f46e5"/><path d="M26 34 h10 M26 47 h10 M26 60 h10 M84 34 h10 M84 47 h10 M84 60 h10" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="46" r="10" fill="#ffd166"/></svg></div>
+          <h3>Conversor USB RS485</h3>
+          <p>Para comunicar con PLC, variador y medidor Modbus RTU desde la computadora.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=usb+rs485+converter&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opciones en Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="16" width="72" height="58" rx="8" fill="#4f46e5"/><rect x="33" y="25" width="54" height="22" rx="3" fill="#fff"/><text x="60" y="41" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#4f46e5">FP 0,95</text><circle cx="42" cy="60" r="5" fill="#ffd166"/><circle cx="60" cy="60" r="5" fill="#3fd0b6"/><circle cx="78" cy="60" r="5" fill="#fff"/></svg></div>
+          <h3>Gateway Modbus</h3>
+          <p>Para integrar red serial RS485 a Ethernet y sistemas de supervisión.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=modbus+gateway&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opciones en Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de verificación técnica:</strong> esta calculadora es una herramienta de apoyo y usa fórmulas simplificadas. Verifica los datos de entrada, las condiciones reales de la instalación y las normas locales aplicables antes de realizar cualquier trabajo. Ante la duda, consulta a un profesional cualificado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../../sobre.html">Acerca de</a>
+      <a href="../../privacidade.html">Privacidad</a>
+      <a href="../../contato.html">Contacto</a>
+    </nav>
+    <p>jediel.com — herramientas de cálculo para uso técnico. Verifica siempre los resultados antes de aplicarlos en campo.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
