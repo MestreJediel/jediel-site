@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sombreamento solar: perda de geração estimada | jediel.com</title>
+<meta name="description" content="Estime perda mensal de geração por sombra parcial usando área afetada, bloqueio de irradiância e descasamento.">
+<link rel="canonical" href="https://www.jediel.com/sombreamento-solar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/sombreamento-solar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/sombreamento-solar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/sombreamento-solar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/sombreamento-solar/">
+<link rel="stylesheet" href="../style.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#64748b">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Sombreamento solar: perda de geração estimada | jediel.com">
+<meta property="og:description" content="Estime perda mensal de geração por sombra parcial usando área afetada, bloqueio de irradiância e descasamento.">
+<meta property="og:url" content="https://www.jediel.com/sombreamento-solar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Sombreamento solar: perda de geração estimada | jediel.com">
+<meta name="twitter:description" content="Estime perda mensal de geração por sombra parcial usando área afetada, bloqueio de irradiância e descasamento.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Sombreamento e perda solar",
+      "url": "https://www.jediel.com/sombreamento-solar/",
+      "description": "Estime perda mensal de geração por sombra parcial usando área afetada, bloqueio de irradiância e descasamento.",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requer JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Sombra pequena derruba tudo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pode derrubar uma string sem bypass/otimização, mas diodos e MPPT ajudam."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual fator usar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Perto de 1 com eletrônica por módulo; 1,3 a 2 como estimativa em string."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Otimizador resolve qualquer sombra?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Reduz descasamento, mas não cria sol onde há bloqueio forte."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como medir melhor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Registre horários, fotos do telhado e geração por string/inversor."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-sombreamento-solar">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas para eletricidade, eletrônica e automação industrial.</p>
+    <nav class="site-nav" aria-label="Navegação principal">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Início</a><span class="nav-hint">Escolha por tipo de trabalho</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Elétrica">
+    <span class="nav-group-label">Elétrica</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Queda de tensão</a><a href="../consumo-energia/">Consumo de energia</a><a href="../corrente-potencia/">Corrente × potência</a><a href="../lei-de-ohm/">Lei de Ohm</a><a href="../corrente-motor/">Corrente de motor</a><a href="../correcao-fator-potencia/">Fator de potência</a><a href="../autonomia-bateria/">Autonomia de bateria</a><a href="../bitola-cabo-disjuntor/">Cabo e disjuntor</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Eletrônica e sensores">
+    <span class="nav-group-label">Eletrônica e sensores</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termopar</a><a href="../divisor-tensao-led/">Divisor e LED</a><a href="../codigo-resistor/">Código de resistor</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automação e CLP">
+    <span class="nav-group-label">Automação e CLP</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Escala 4–20 mA</a><a href="../escala-sensores-clp/">Sensores e CLP</a><a href="../conversor-modbus/">Conversor Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Geração solar">
+    <span class="nav-group-label">Geração solar</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionamento solar</a><a href="../paineis-serie-paralelo/">Painéis série/paralelo</a><a href="../faixa-mppt-inversor/">Faixa MPPT</a><a href="../cabo-solar/">Cabo solar</a><a href="../fusivel-string-solar/">Fusível de string</a><a href="../geracao-solar-economia/">Geração e payback</a><a href="../potencia-inversor-solar/">Inversor e oversizing</a><a href="../bateria-solar/">Bateria solar</a><a href="../inclinacao-painel-solar/">Inclinação solar</a><a href="../sombreamento-solar/" aria-current="page">Sombreamento solar</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guias e manual">
+    <span class="nav-group-label">Guias e manual</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guia de multímetro</a><a href="../guia-alicate-amperimetro/">Guia de alicate amperímetro</a><a href="../guia-ferramentas/">Guia de ferramentas</a><a href="../manual-de-campo/">Manual de Campo</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="./" hreflang="pt-BR" aria-current="true">PT</a><a href="../en/sombreamento-solar/" hreflang="en">EN</a><a href="../es/sombreamento-solar/" hreflang="es">ES</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Sombreamento e perda solar</h1>
+    <p class="lead">Veja quanto uma sombra parcial pode tirar da geração mensal antes de decidir mudar layout ou usar otimizadores.</p>
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+                <div><label for="ss-geracao">Geração sem sombra <span class="unit">(kWh/mês)</span></label><input id="ss-geracao" type="number" inputmode="decimal" step="any" value="600"></div>
+        <div><label for="ss-area">Painéis/área afetada <span class="unit">(%)</span></label><input id="ss-area" type="number" inputmode="decimal" step="any" value="20"></div>
+        <div><label for="ss-bloqueio">Irradiância bloqueada na sombra <span class="unit">(%)</span></label><input id="ss-bloqueio" type="number" inputmode="decimal" step="any" value="80"></div>
+        <div><label for="ss-fator">Fator de descasamento <span class="unit">(×)</span></label><input id="ss-fator" type="number" inputmode="decimal" step="any" value="1.5"></div>
+      <p class="result" id="ss-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Como funciona</h2>
+    <p class="formula">Perda % ≈ área afetada × bloqueio × fator de descasamento ÷ 100</p>
+    <h2>Exemplo</h2>
+    <p>600 kWh/mês sem sombra, 20% afetado, 80% de bloqueio e fator 1,5: perda estimada de 24%, ou 144 kWh/mês, restando 456 kWh/mês.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="produtos-relacionados">
+      <h2 id="produtos-relacionados">Produtos relacionados</h2>
+      <p class="affiliate-disclosure">Links de afiliado: posso receber comissão por compras qualificadas, sem custo adicional para você.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#64748b"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Otimizador solar</h3>
+          <p>Pode reduzir perda por sombra parcial, conforme sistema.</p>
+          <a class="affiliate-button" href="https://www.amazon.com.br/s?k=otimizador+solar+painel&amp;tag=jedielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opções na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="14" width="72" height="62" rx="8" fill="#64748b"/><rect x="34" y="24" width="52" height="22" rx="3" fill="#fff"/><path d="M40 62 q10-14 20 0 t20 0" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/><circle cx="86" cy="35" r="4" fill="#3fd0b6"/></svg></div>
+          <h3>Microinversor solar</h3>
+          <p>Trabalha por módulo e ajuda em telhados com sombras.</p>
+          <a class="affiliate-button" href="https://www.amazon.com.br/s?k=microinversor+solar&amp;tag=jedielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opções na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#64748b"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Otimizador solar no Mercado Livre</h3>
+          <p>Pode reduzir perda por sombra parcial, conforme sistema.</p>
+          <a class="affiliate-button" href="https://lista.mercadolivre.com.br/otimizador-solar?matt_word=jed2025&amp;matt_tool=41982161" rel="sponsored nofollow noopener" target="_blank">Ver opções no Mercado Livre <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guia prático">
+      <h2>Quando usar</h2>
+      <p>Use para comparar poda, mudança de posição, microinversor e otimizador em telhado com sombra.</p>
+      <h2>Como interpretar o resultado</h2>
+      <ul class="check-list"><li>Sombra em string pode afetar mais que a área coberta por descasamento.</li><li>Fator perto de 1 combina com microinversor/otimizador; maior, com string comum.</li><li>Horário da sombra importa: meio-dia pesa mais que começo/fim do dia.</li><li>Resultado é estimativa; simulação 3D e medição local refinam.</li></ul>
+      <h2>Erros comuns</h2>
+      <ul class="check-list errors"><li>Contar só área da sombra e ignorar string.</li><li>Usar sombra de um horário como se fosse o mês inteiro.</li><li>Prometer ganho de otimizador sem comparar custo.</li><li>Instalar sob sombra evitável por pequena mudança de layout.</li></ul>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq"><details><summary>Sombra pequena derruba tudo?</summary><p>Pode derrubar uma string sem bypass/otimização, mas diodos e MPPT ajudam.</p></details><details><summary>Qual fator usar?</summary><p>Perto de 1 com eletrônica por módulo; 1,3 a 2 como estimativa em string.</p></details><details><summary>Otimizador resolve qualquer sombra?</summary><p>Reduz descasamento, mas não cria sol onde há bloqueio forte.</p></details><details><summary>Como medir melhor?</summary><p>Registre horários, fotos do telhado e geração por string/inversor.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../geracao-solar-economia/">Geração solar, economia e payback</a></li><li><a href="../inclinacao-painel-solar/">Inclinação e orientação solar</a></li><li><a href="../dimensionamento-solar/">Dimensionamento solar básico</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa fórmulas simplificadas. Confira os dados de entrada, as condições reais da instalação e as normas aplicáveis antes de executar qualquer serviço. Em caso de dúvida, consulte um profissional habilitado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../sobre.html">Sobre</a>
+      <a href="../privacidade.html">Privacidade</a>
+      <a href="../contato.html">Contato</a>
+    </nav>
+    <p>jediel.com — ferramentas de cálculo para uso técnico. Confira sempre os resultados antes de aplicar em campo.</p>
+  </div>
+</footer>
+<script src="../app.js" defer></script>
+</body>
+</html>
