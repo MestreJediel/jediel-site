@@ -11,6 +11,10 @@
 <link rel="alternate" hreflang="es" href="https://www.jediel.com/es/corrente-potencia/">
 <link rel="alternate" hreflang="x-default" href="https://www.jediel.com/corrente-potencia/">
 <link rel="stylesheet" href="../style.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -132,21 +136,7 @@
     <h2>Exemplo</h2>
     <p>Um motor trifásico de 5500 W em 380 V, com fator de potência 0,85 e rendimento de 100%, drena aproximadamente 9,83 A. Se o rendimento for menor que 100%, a corrente sobe na mesma proporção.</p>
 
-    <section class="guide" data-seo-content aria-label="Guia prático">
-      <h2>Quando usar</h2>
-      <p>Use ao estimar a corrente de motor, aquecedor, fonte, compressor ou carga industrial para conferir cabos, proteção e medição com alicate amperímetro. É especialmente útil quando a placa informa potência, mas não traz a corrente de forma clara.</p>
-      <h2>Como interpretar o resultado</h2>
-      <ul class="check-list"><li>A corrente calculada é a corrente de linha estimada para a potência ativa informada.</li><li>Fator de potência menor exige mais corrente para entregar a mesma potência ativa.</li><li>Se a potência informada for a potência mecânica no eixo do motor, o rendimento precisa entrar no cálculo. Se já for a potência elétrica absorvida, use rendimento de 100% para não corrigir duas vezes.</li><li>A potência aparente, em VA ou kVA, ajuda a avaliar transformadores e geradores; a reativa, em var ou kvar, está ligada ao fator de potência.</li><li>Corrente de partida, harmônicos, desequilíbrio entre fases e variação de carga não estão incluídos nesta estimativa.</li></ul>
-      <h2>Erros comuns</h2>
-      <ul class="check-list errors"><li>Usar tensão fase-neutro em um cálculo trifásico que pede tensão entre fases.</li><li>Ignorar o fator de potência de motores e cargas indutivas.</li><li>Aplicar rendimento sobre uma potência que já é elétrica de entrada.</li><li>Dimensionar proteção apenas pela corrente calculada, sem considerar partida, regime de serviço e dados do fabricante.</li><li>Confundir potência ativa em W ou kW com potência aparente em VA ou kVA.</li></ul>
-      <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>Como calcular a corrente de um motor trifásico?</summary><p>Divida a potência ativa por √3 × tensão entre fases × fator de potência × rendimento. Se a potência for a do eixo, o rendimento converte essa exigência em potência elétrica absorvida.</p></details><details><summary>O que acontece se o fator de potência diminuir?</summary><p>Para a mesma potência ativa e tensão, a corrente aumenta. Por isso, cargas com baixo fator de potência exigem mais dos cabos e da alimentação.</p></details><details><summary>Quando devo usar rendimento de 100%?</summary><p>Quando a potência informada já representa a potência elétrica consumida. Use rendimento menor que 100% quando partir da potência mecânica útil, como a potência no eixo de um motor.</p></details><details><summary>A corrente da placa do motor pode ser diferente do cálculo?</summary><p>Sim. A placa considera características reais do motor e suas condições nominais. Para instalação e proteção, os dados do fabricante devem prevalecer sobre uma estimativa genérica.</p></details></div>
-      <h2>Calculadoras relacionadas</h2>
-      <ul class="related-links"><li><a href="../queda-de-tensao/">Calcular queda de tensão e seção do cabo</a></li><li><a href="../consumo-energia/">Estimar consumo em kWh e custo mensal</a></li><li><a href="../awg-mm2/">Converter bitola AWG para mm²</a></li></ul>
-    </section>
-
-
-    <section class="affiliate-products" aria-labelledby="produtos-relacionados">
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="produtos-relacionados">
       <h2 id="produtos-relacionados">Produtos relacionados</h2>
       <p class="affiliate-disclosure">Links de afiliado: posso receber comissão por compras qualificadas, sem custo adicional para você.</p>
       <div class="affiliate-grid">
@@ -186,6 +176,20 @@
         </article>
       </div>
     </section>
+
+    <section class="guide" data-seo-content aria-label="Guia prático">
+      <h2>Quando usar</h2>
+      <p>Use ao estimar a corrente de motor, aquecedor, fonte, compressor ou carga industrial para conferir cabos, proteção e medição com alicate amperímetro. É especialmente útil quando a placa informa potência, mas não traz a corrente de forma clara.</p>
+      <h2>Como interpretar o resultado</h2>
+      <ul class="check-list"><li>A corrente calculada é a corrente de linha estimada para a potência ativa informada.</li><li>Fator de potência menor exige mais corrente para entregar a mesma potência ativa.</li><li>Se a potência informada for a potência mecânica no eixo do motor, o rendimento precisa entrar no cálculo. Se já for a potência elétrica absorvida, use rendimento de 100% para não corrigir duas vezes.</li><li>A potência aparente, em VA ou kVA, ajuda a avaliar transformadores e geradores; a reativa, em var ou kvar, está ligada ao fator de potência.</li><li>Corrente de partida, harmônicos, desequilíbrio entre fases e variação de carga não estão incluídos nesta estimativa.</li></ul>
+      <h2>Erros comuns</h2>
+      <ul class="check-list errors"><li>Usar tensão fase-neutro em um cálculo trifásico que pede tensão entre fases.</li><li>Ignorar o fator de potência de motores e cargas indutivas.</li><li>Aplicar rendimento sobre uma potência que já é elétrica de entrada.</li><li>Dimensionar proteção apenas pela corrente calculada, sem considerar partida, regime de serviço e dados do fabricante.</li><li>Confundir potência ativa em W ou kW com potência aparente em VA ou kVA.</li></ul>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq"><details><summary>Como calcular a corrente de um motor trifásico?</summary><p>Divida a potência ativa por √3 × tensão entre fases × fator de potência × rendimento. Se a potência for a do eixo, o rendimento converte essa exigência em potência elétrica absorvida.</p></details><details><summary>O que acontece se o fator de potência diminuir?</summary><p>Para a mesma potência ativa e tensão, a corrente aumenta. Por isso, cargas com baixo fator de potência exigem mais dos cabos e da alimentação.</p></details><details><summary>Quando devo usar rendimento de 100%?</summary><p>Quando a potência informada já representa a potência elétrica consumida. Use rendimento menor que 100% quando partir da potência mecânica útil, como a potência no eixo de um motor.</p></details><details><summary>A corrente da placa do motor pode ser diferente do cálculo?</summary><p>Sim. A placa considera características reais do motor e suas condições nominais. Para instalação e proteção, os dados do fabricante devem prevalecer sobre uma estimativa genérica.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../queda-de-tensao/">Calcular queda de tensão e seção do cabo</a></li><li><a href="../consumo-energia/">Estimar consumo em kWh e custo mensal</a></li><li><a href="../awg-mm2/">Converter bitola AWG para mm²</a></li></ul>
+    </section>
+
 
     <div class="aviso" role="note">
       <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa
