@@ -635,6 +635,13 @@ footer.site p{margin:0;max-width:46rem}
 body.home header.site .wrap{padding-bottom:.45rem}
 body.home .topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:nowrap;padding-top:.45rem}
 body.home .topbar .brand{flex:0 0 auto;padding:0;gap:.5rem}
+body.home .brand-name{display:flex;flex-direction:column;align-items:center;line-height:1.02}
+body.home .brand-sub{
+  margin-top:.14rem;color:var(--sun);text-align:center;transform:translateX(.08em);
+  font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;
+  font-size:.52em;font-weight:700;letter-spacing:.16em;line-height:1.1;white-space:nowrap;
+  text-shadow:0 1px 6px rgba(0,0,0,.25);
+}
 body.home .topbar .lang-switch{flex:0 1 auto;margin:0 0 0 auto;flex-wrap:nowrap;gap:.18rem;font-size:.72rem}
 body.home .topbar .lang-switch a{display:inline-flex;align-items:center;gap:.22rem;padding:.2rem .42rem;line-height:1.25}
 body.home .top-actions{display:flex;align-items:center;gap:.9rem;margin-top:.35rem}
@@ -656,6 +663,7 @@ body.home .manual-promo{margin-top:1.2rem}
 @media (max-width:560px){
   body.home .topbar{gap:.25rem;padding-top:.4rem}
   body.home .topbar .brand{gap:.38rem;font-size:1rem}
+  body.home .brand-sub{font-size:.6em;letter-spacing:.13em;margin-top:.1rem}
   body.home .topbar .brand .mark{width:1.75rem;height:1.75rem;border-radius:8px}
   body.home .topbar .lang-switch{gap:.1rem}
   body.home .topbar .lang-switch a{padding:.2rem .2rem}
