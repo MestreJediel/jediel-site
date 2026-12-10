@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faixa MPPT do inversor: painéis por string | jediel.com</title>
+<meta name="description" content="Calcule mínimo e máximo de painéis por string corrigindo Voc no frio e Vmp no calor para a faixa MPPT.">
+<link rel="canonical" href="https://www.jediel.com/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/faixa-mppt-inversor/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/faixa-mppt-inversor/">
+<link rel="stylesheet" href="../style.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0ea5e9">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Faixa MPPT do inversor: painéis por string | jediel.com">
+<meta property="og:description" content="Calcule mínimo e máximo de painéis por string corrigindo Voc no frio e Vmp no calor para a faixa MPPT.">
+<meta property="og:url" content="https://www.jediel.com/faixa-mppt-inversor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Faixa MPPT do inversor: painéis por string | jediel.com">
+<meta name="twitter:description" content="Calcule mínimo e máximo de painéis por string corrigindo Voc no frio e Vmp no calor para a faixa MPPT.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Faixa MPPT e painéis por string",
+      "url": "https://www.jediel.com/faixa-mppt-inversor/",
+      "description": "Calcule mínimo e máximo de painéis por string corrigindo Voc no frio e Vmp no calor para a faixa MPPT.",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requer JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Por que corrigir pelo frio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Porque o Voc sobe quando a temperatura cai e pode danificar a entrada."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Por que corrigir pelo calor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Porque o Vmp cai e a string pode sair da faixa MPPT."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual coeficiente usar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O coeficiente de tensão Voc/Vmp da folha de dados, em %/°C."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A faixa garante o projeto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não: confira corrente, potência, entradas e manual do inversor."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-faixa-mppt-inversor">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas para eletricidade, eletrônica e automação industrial.</p>
+    <nav class="site-nav" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="../queda-de-tensao/">Queda de tensão</a>
+        <a href="../consumo-energia/">Consumo de energia</a>
+        <a href="../corrente-potencia/">Corrente × potência</a>
+        <a href="../escala-4-20ma/">Escala 4–20 mA</a>
+        <a href="../pt100/">Pt100/Pt1000</a>
+        <a href="../termopar/">Termopar</a>
+        <a href="../divisor-tensao-led/">Divisor e LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+        <a href="../lei-de-ohm/">Lei de Ohm</a>
+        <a href="../codigo-resistor/">Código de resistor</a>
+        <a href="../corrente-motor/">Corrente de motor</a>
+        <a href="../correcao-fator-potencia/">Fator de potência</a>
+        <a href="../autonomia-bateria/">Autonomia de bateria</a>
+        <a href="../bitola-cabo-disjuntor/">Cabo e disjuntor</a>
+        <a href="../dimensionamento-solar/">Dimensionamento solar</a>
+        <a href="../paineis-serie-paralelo/">Painéis série/paralelo</a>
+        <a href="../faixa-mppt-inversor/" aria-current="page">Faixa MPPT</a>
+        <a href="../cabo-solar/">Cabo solar</a>
+        <a href="../fusivel-string-solar/">Fusível de string</a>
+        <a href="../geracao-solar-economia/">Geração e payback</a>
+        <a href="../potencia-inversor-solar/">Inversor e oversizing</a>
+        <a href="../bateria-solar/">Bateria solar</a>
+        <a href="../inclinacao-painel-solar/">Inclinação solar</a>
+        <a href="../sombreamento-solar/">Sombreamento solar</a>
+        <a href="../escala-sensores-clp/">Sensores e CLP</a>
+        <a href="../conversor-modbus/">Conversor Modbus</a>
+        <a href="../manual-de-campo/">Manual de Campo</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="./" hreflang="pt-BR" aria-current="true">PT</a><a href="../en/faixa-mppt-inversor/" hreflang="en">EN</a><a href="../es/faixa-mppt-inversor/" hreflang="es">ES</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Faixa MPPT e painéis por string</h1>
+    <p class="lead">Descubra quantos painéis em série cabem entre o MPPT mínimo, o MPPT máximo e a tensão máxima do inversor.</p>
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+                <div><label for="mp-voc">Voc do painel <span class="unit">(V)</span></label><input id="mp-voc" type="number" inputmode="decimal" step="any" value="49.9"></div>
+        <div><label for="mp-vmp">Vmp do painel <span class="unit">(V)</span></label><input id="mp-vmp" type="number" inputmode="decimal" step="any" value="41.7"></div>
+        <div><label for="mp-coef">Coeficiente de tensão <span class="unit">(%/°C)</span></label><input id="mp-coef" type="number" inputmode="decimal" step="any" value="-0.27"></div>
+        <div><label for="mp-tmin">Temperatura mínima <span class="unit">(°C)</span></label><input id="mp-tmin" type="number" inputmode="decimal" step="any" value="-10"></div>
+        <div><label for="mp-tmax">Temperatura máxima da célula <span class="unit">(°C)</span></label><input id="mp-tmax" type="number" inputmode="decimal" step="any" value="70"></div>
+        <div><label for="mp-vmax">Tensão máxima do inversor <span class="unit">(V)</span></label><input id="mp-vmax" type="number" inputmode="decimal" step="any" value="1000"></div>
+        <div><label for="mp-mppt-min">MPPT mínimo <span class="unit">(V)</span></label><input id="mp-mppt-min" type="number" inputmode="decimal" step="any" value="200"></div>
+        <div><label for="mp-mppt-max">MPPT máximo <span class="unit">(V)</span></label><input id="mp-mppt-max" type="number" inputmode="decimal" step="any" value="800"></div>
+      <p class="result" id="mp-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Como funciona</h2>
+    <p class="formula">Voc frio = Voc × [1 + coef. × (Tmín − 25)] · Vmp quente = Vmp × [1 + coef. × (Tmáx − 25)]</p>
+    <h2>Exemplo</h2>
+    <p>Voc 49,9 V, Vmp 41,7 V, coeficiente −0,27%/°C, −10 °C a 70 °C e inversor 200–800 V MPPT/1000 V máx.: faixa aproximada de 6 a 17 painéis.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="produtos-relacionados">
+      <h2 id="produtos-relacionados">Produtos relacionados</h2>
+      <p class="affiliate-disclosure">Links de afiliado: posso receber comissão por compras qualificadas, sem custo adicional para você.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="14" width="72" height="62" rx="8" fill="#0ea5e9"/><rect x="34" y="24" width="52" height="22" rx="3" fill="#fff"/><path d="M40 62 q10-14 20 0 t20 0" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/><circle cx="86" cy="35" r="4" fill="#3fd0b6"/></svg></div>
+          <h3>Inversor solar</h3>
+          <p>Confira tensão máxima, faixa MPPT e corrente por entrada.</p>
+          <a class="affiliate-button" href="https://www.amazon.com.br/s?k=inversor+solar+on+grid&amp;tag=jedielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opções na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#0ea5e9"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Painel solar</h3>
+          <p>Use Voc, Vmp e coeficiente da folha de dados.</p>
+          <a class="affiliate-button" href="https://www.amazon.com.br/s?k=painel+solar&amp;tag=jedielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opções na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="14" width="72" height="62" rx="8" fill="#0ea5e9"/><rect x="34" y="24" width="52" height="22" rx="3" fill="#fff"/><path d="M40 62 q10-14 20 0 t20 0" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/><circle cx="86" cy="35" r="4" fill="#3fd0b6"/></svg></div>
+          <h3>Inversor solar no Mercado Livre</h3>
+          <p>Confira tensão máxima, faixa MPPT e corrente por entrada.</p>
+          <a class="affiliate-button" href="https://lista.mercadolivre.com.br/inversor-solar?matt_word=jed2025&amp;matt_tool=41982161" rel="sponsored nofollow noopener" target="_blank">Ver opções no Mercado Livre <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guia prático">
+      <h2>Quando usar</h2>
+      <p>Use antes de fechar a string para não ficar abaixo do MPPT no calor nem acima do limite no frio.</p>
+      <h2>Como interpretar o resultado</h2>
+      <ul class="check-list"><li>O máximo é limitado pelo menor valor entre tensão máxima/Voc frio e MPPT máximo/Vmp frio.</li><li>O mínimo vem do MPPT mínimo dividido pelo Vmp quente.</li><li>Coeficiente negativo significa tensão maior no frio e menor no calor.</li><li>Deixe margem para tolerância do painel e dados reais do fabricante.</li></ul>
+      <h2>Erros comuns</h2>
+      <ul class="check-list errors"><li>Usar só Voc a 25 °C.</li><li>Ignorar Vmp baixo em telhado quente.</li><li>Confundir tensão máxima absoluta com faixa MPPT.</li><li>Usar coeficiente de potência no lugar do coeficiente de tensão.</li></ul>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq"><details><summary>Por que corrigir pelo frio?</summary><p>Porque o Voc sobe quando a temperatura cai e pode danificar a entrada.</p></details><details><summary>Por que corrigir pelo calor?</summary><p>Porque o Vmp cai e a string pode sair da faixa MPPT.</p></details><details><summary>Qual coeficiente usar?</summary><p>O coeficiente de tensão Voc/Vmp da folha de dados, em %/°C.</p></details><details><summary>A faixa garante o projeto?</summary><p>Não: confira corrente, potência, entradas e manual do inversor.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Painéis em série e paralelo</a></li><li><a href="../potencia-inversor-solar/">Inversor solar e oversizing</a></li><li><a href="../cabo-solar/">Cabo solar: queda e bitola</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa fórmulas simplificadas. Confira os dados de entrada, as condições reais da instalação e as normas aplicáveis antes de executar qualquer serviço. Em caso de dúvida, consulte um profissional habilitado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../sobre.html">Sobre</a>
+      <a href="../privacidade.html">Privacidade</a>
+      <a href="../contato.html">Contato</a>
+    </nav>
+    <p>jediel.com — ferramentas de cálculo para uso técnico. Confira sempre os resultados antes de aplicar em campo.</p>
+  </div>
+</footer>
+<script src="../app.js" defer></script>
+</body>
+</html>
