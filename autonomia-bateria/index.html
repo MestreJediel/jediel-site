@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de autonomia de bateria em horas (Ah e W) | jediel.com</title>
+<meta name="description" content="Calcule quantas horas a bateria sustenta a carga, com profundidade de descarga e eficiência do inversor.">
+<link rel="canonical" href="https://www.jediel.com/autonomia-bateria/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/autonomia-bateria/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/autonomia-bateria/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/autonomia-bateria/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/autonomia-bateria/">
+<link rel="stylesheet" href="../style.css">
+<meta name="theme-color" content="#059669">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calculadora de autonomia de bateria em horas (Ah e W) | jediel.com">
+<meta property="og:description" content="Calcule quantas horas a bateria sustenta a carga, com profundidade de descarga e eficiência do inversor.">
+<meta property="og:url" content="https://www.jediel.com/autonomia-bateria/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculadora de autonomia de bateria em horas (Ah e W) | jediel.com">
+<meta name="twitter:description" content="Calcule quantas horas a bateria sustenta a carga, com profundidade de descarga e eficiência do inversor.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Autonomia de bateria",
+      "url": "https://www.jediel.com/autonomia-bateria/",
+      "description": "Calcule quantas horas a bateria sustenta a carga, com profundidade de descarga e eficiência do inversor.",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requer JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quanto dura uma bateria de 100 Ah com carga de 100 W?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Em 12 V, com 50% de descarga e inversor de 85%, cerca de 5,1 horas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que é profundidade de descarga?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "É a fração da capacidade que você retira antes de recarregar; menor DoD, maior vida útil."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como junto baterias em série e paralelo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Série soma tensão e mantém Ah; paralelo soma Ah e mantém tensão."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Preciso considerar o inversor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim: eficiência menor que 100% e consumo próprio reduzem a autonomia."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-bateria">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas para eletricidade, eletrônica e automação industrial.</p>
+    <nav class="site-nav" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="../queda-de-tensao/">Queda de tensão</a>
+        <a href="../consumo-energia/">Consumo de energia</a>
+        <a href="../corrente-potencia/">Corrente × potência</a>
+        <a href="../escala-4-20ma/">Escala 4–20 mA</a>
+        <a href="../pt100/">Pt100/Pt1000</a>
+        <a href="../termopar/">Termopar</a>
+        <a href="../divisor-tensao-led/">Divisor e LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+        <a href="../lei-de-ohm/">Lei de Ohm</a>
+        <a href="../codigo-resistor/">Código de resistor</a>
+        <a href="../corrente-motor/">Corrente de motor</a>
+        <a href="../correcao-fator-potencia/">Fator de potência</a>
+        <a href="../autonomia-bateria/" aria-current="page">Autonomia de bateria</a>
+        <a href="../bitola-cabo-disjuntor/">Cabo e disjuntor</a>
+        <a href="../dimensionamento-solar/">Dimensionamento solar</a>
+        <a href="../escala-sensores-clp/">Sensores e CLP</a>
+        <a href="../conversor-modbus/">Conversor Modbus</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="./" hreflang="pt-BR" aria-current="true">PT</a><a href="../en/autonomia-bateria/" hreflang="en">EN</a><a href="../es/autonomia-bateria/" hreflang="es">ES</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Autonomia de bateria</h1>
+    <p class="lead">Estime o tempo de backup a partir da capacidade em Ah, tensão, carga e profundidade de descarga.</p>
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+        <div><label for="bat-capacidade">Capacidade da bateria <span class="unit">(Ah)</span></label><input id="bat-capacidade" type="number" inputmode="decimal" step="any" value="100"></div>
+        <div><label for="bat-tensao">Tensão da bateria <span class="unit">(V)</span></label><input id="bat-tensao" type="number" inputmode="decimal" step="any" value="12"></div>
+        <div><label for="bat-carga">Potência da carga <span class="unit">(W)</span></label><input id="bat-carga" type="number" inputmode="decimal" step="any" value="100"></div>
+        <div><label for="bat-profundidade">Profundidade de descarga <span class="unit">(%)</span></label><input id="bat-profundidade" type="number" inputmode="decimal" step="any" value="50"></div>
+        <div><label for="bat-eficiencia">Eficiência do inversor <span class="unit">(%)</span></label><input id="bat-eficiencia" type="number" inputmode="decimal" step="any" value="85"></div>
+      <p class="result" id="bat-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Como funciona</h2>
+    <p class="formula">Energia útil = Ah × V × DoD × η · horas = Wh úteis / carga (W)</p>
+    <h2>Exemplo</h2>
+    <p>Bateria de 100 Ah e 12 V, descarga de 50% e inversor de 85%: 510 Wh úteis, ou 5,1 h para carga de 100 W.</p>
+
+    <section class="guide" data-seo-content aria-label="Guia prático">
+      <h2>Quando usar</h2>
+      <p>Use para dimensionar nobreak, banco solar, iluminação de emergência e backup de automação e telecom.</p>
+      <h2>Como interpretar o resultado</h2>
+      <ul class="check-list"><li>Nem toda a capacidade nominal pode ser usada sem reduzir a vida útil da bateria.</li><li>Bateria de chumbo costuma trabalhar com 50% de descarga; lítio admite mais, conforme fabricante.</li><li>A corrente na bateria sobe quando a tensão cai; cabos e fusível devem acompanhar.</li><li>Temperatura baixa e bateria envelhecida reduzem a autonomia real.</li></ul>
+      <h2>Erros comuns</h2>
+      <ul class="check-list errors"><li>Dividir Ah pela carga em watts sem converter para Wh.</li><li>Usar 100% da capacidade de bateria de chumbo rotineiramente.</li><li>Esquecer a eficiência do inversor e o consumo dele em vazio.</li><li>Dimensionar pela carga média e ignorar pico de partida.</li></ul>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq"><details><summary>Quanto dura uma bateria de 100 Ah com carga de 100 W?</summary><p>Em 12 V, com 50% de descarga e inversor de 85%, cerca de 5,1 horas.</p></details><details><summary>O que é profundidade de descarga?</summary><p>É a fração da capacidade que você retira antes de recarregar; menor DoD, maior vida útil.</p></details><details><summary>Como junto baterias em série e paralelo?</summary><p>Série soma tensão e mantém Ah; paralelo soma Ah e mantém tensão.</p></details><details><summary>Preciso considerar o inversor?</summary><p>Sim: eficiência menor que 100% e consumo próprio reduzem a autonomia.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../dimensionamento-solar/">Dimensionamento solar básico</a></li><li><a href="../consumo-energia/">Consumo de energia</a></li><li><a href="../lei-de-ohm/">Calculadora da Lei de Ohm e potência</a></li></ul>
+    </section>
+
+    <section class="affiliate-products" aria-labelledby="produtos-relacionados">
+      <h2 id="produtos-relacionados">Produtos relacionados</h2>
+      <p class="affiliate-disclosure">Links de afiliado: posso receber comissão por compras qualificadas, sem custo adicional para você.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="16" y="26" width="82" height="46" rx="8" fill="#059669"/><rect x="98" y="40" width="8" height="18" rx="3" fill="#33475c"/><rect x="24" y="34" width="46" height="30" rx="4" fill="#ffd166"/><text x="84" y="56" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#fff">Ah</text></svg></div>
+          <h3>Bateria estacionária</h3>
+          <p>Para nobreak, energia solar e backup, conforme Ah e tensão do banco.</p>
+          <a class="affiliate-button" href="https://www.amazon.com.br/s?k=bateria+estacionaria&amp;tag=jedielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opções na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="16" y="22" width="88" height="50" rx="8" fill="#059669"/><path d="M24 47 q9-18 18 0 t18 0 t18 0 t18 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="94" cy="32" r="4" fill="#ffd166"/></svg></div>
+          <h3>Inversor senoidal</h3>
+          <p>Converte a tensão da bateria em AC para cargas sensíveis e motores.</p>
+          <a class="affiliate-button" href="https://www.amazon.com.br/s?k=inversor+senoidal&amp;tag=jedielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opções na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="16" y="26" width="82" height="46" rx="8" fill="#059669"/><rect x="98" y="40" width="8" height="18" rx="3" fill="#33475c"/><rect x="24" y="34" width="46" height="30" rx="4" fill="#ffd166"/><text x="84" y="56" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#fff">Ah</text></svg></div>
+          <h3>Bateria estacionária no Mercado Livre</h3>
+          <p>Para nobreak, energia solar e backup, conforme Ah e tensão do banco.</p>
+          <a class="affiliate-button" href="https://lista.mercadolivre.com.br/bateria-estacionaria?matt_word=jed2025&amp;matt_tool=41982161" rel="sponsored nofollow noopener" target="_blank">Ver opções no Mercado Livre <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa fórmulas simplificadas. Confira os dados de entrada, as condições reais da instalação e as normas aplicáveis antes de executar qualquer serviço. Em caso de dúvida, consulte um profissional habilitado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../sobre.html">Sobre</a>
+      <a href="../privacidade.html">Privacidade</a>
+      <a href="../contato.html">Contato</a>
+    </nav>
+    <p>jediel.com — ferramentas de cálculo para uso técnico. Confira sempre os resultados antes de aplicar em campo.</p>
+  </div>
+</footer>
+<script src="../app.js" defer></script>
+</body>
+</html>
