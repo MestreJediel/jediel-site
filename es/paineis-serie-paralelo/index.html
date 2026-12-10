@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paneles solares en serie y paralelo: tensión y corriente | jediel.com</title>
+<meta name="description" content="Calcula tensión, corriente y potencia de strings solares en serie y paralelo desde Vmp, Voc, Imp e Isc.">
+<link rel="canonical" href="https://www.jediel.com/es/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/paineis-serie-paralelo/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/paineis-serie-paralelo/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f59e0b">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Paneles solares en serie y paralelo: tensión y corriente | jediel.com">
+<meta property="og:description" content="Calcula tensión, corriente y potencia de strings solares en serie y paralelo desde Vmp, Voc, Imp e Isc.">
+<meta property="og:url" content="https://www.jediel.com/es/paineis-serie-paralelo/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Paneles solares en serie y paralelo: tensión y corriente | jediel.com">
+<meta name="twitter:description" content="Calcula tensión, corriente y potencia de strings solares en serie y paralelo desde Vmp, Voc, Imp e Isc.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Paneles en serie y paralelo",
+      "url": "https://www.jediel.com/es/paineis-serie-paralelo/",
+      "description": "Calcula tensión, corriente y potencia de strings solares en serie y paralelo desde Vmp, Voc, Imp e Isc.",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requiere JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿La serie sube tensión o corriente?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La serie sube la tensión; la corriente queda cerca de la de un panel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El paralelo sube tensión o corriente?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El paralelo sube la corriente; la tensión queda la del string."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo mezclar paneles diferentes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evítelo: el panel más débil limita el string y puede crear puntos calientes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Voc cambia con la temperatura?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí: con frío el Voc sube y puede pasar el límite del inversor."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-paineis-serie-paralelo">
+<a class="skip-link" href="#conteudo">Saltar al contenido</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas de electricidad, electrónica y automatización industrial.</p>
+    <nav class="site-nav" aria-label="Navegación principal">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Inicio</a><span class="nav-hint">Elige por tipo de trabajo</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Eléctrica">
+    <span class="nav-group-label">Eléctrica</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Caída de tensión</a><a href="../consumo-energia/">Consumo de energía</a><a href="../corrente-potencia/">Corriente × potencia</a><a href="../lei-de-ohm/">Ley de Ohm</a><a href="../corrente-motor/">Corriente de motor</a><a href="../correcao-fator-potencia/">Factor de potencia</a><a href="../autonomia-bateria/">Autonomía de batería</a><a href="../bitola-cabo-disjuntor/">Cable e interruptor</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Electrónica y sensores">
+    <span class="nav-group-label">Electrónica y sensores</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termopar</a><a href="../divisor-tensao-led/">Divisor y LED</a><a href="../codigo-resistor/">Código de resistencia</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatización y PLC">
+    <span class="nav-group-label">Automatización y PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Escala 4–20 mA</a><a href="../escala-sensores-clp/">Sensores y PLC</a><a href="../conversor-modbus/">Conversor Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Generación solar">
+    <span class="nav-group-label">Generación solar</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionamiento solar</a><a href="../paineis-serie-paralelo/" aria-current="page">Paneles serie/paralelo</a><a href="../faixa-mppt-inversor/">Rango MPPT</a><a href="../cabo-solar/">Cable solar</a><a href="../fusivel-string-solar/">Fusible de string</a><a href="../geracao-solar-economia/">Generación y payback</a><a href="../potencia-inversor-solar/">Inversor y oversizing</a><a href="../bateria-solar/">Batería solar</a><a href="../inclinacao-painel-solar/">Inclinación solar</a><a href="../sombreamento-solar/">Sombreado solar</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guías y manual">
+    <span class="nav-group-label">Guías y manual</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guía de multímetro</a><a href="../guia-alicate-amperimetro/">Guía de pinza amperimétrica</a><a href="../guia-ferramentas/">Guía de herramientas</a><a href="../manual-de-campo/">Manual de Campo</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="../../paineis-serie-paralelo/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="../../en/paineis-serie-paralelo/" hreflang="en" lang="en">EN</a> | <a href="./" hreflang="es" lang="es" aria-current="true">ES</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Paneles en serie y paralelo</h1>
+    <p class="lead">La serie sube la tensión y los strings en paralelo suben la corriente, sin confundir Vmp con Voc.</p>
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+                <div><label for="ps-potencia">Potencia del panel <span class="unit">(W)</span></label><input id="ps-potencia" type="number" inputmode="decimal" step="any" value="550"></div>
+        <div><label for="ps-vmp">Vmp del panel <span class="unit">(V)</span></label><input id="ps-vmp" type="number" inputmode="decimal" step="any" value="41.7"></div>
+        <div><label for="ps-voc">Voc del panel <span class="unit">(V)</span></label><input id="ps-voc" type="number" inputmode="decimal" step="any" value="49.9"></div>
+        <div><label for="ps-imp">Imp del panel <span class="unit">(A)</span></label><input id="ps-imp" type="number" inputmode="decimal" step="any" value="13.2"></div>
+        <div><label for="ps-isc">Isc del panel <span class="unit">(A)</span></label><input id="ps-isc" type="number" inputmode="decimal" step="any" value="14"></div>
+        <div><label for="ps-serie">Paneles en serie por string</label><input id="ps-serie" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="ps-paralelo">Strings en paralelo</label><input id="ps-paralelo" type="number" inputmode="decimal" step="any" value="2"></div>
+      <p class="result" id="ps-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Cómo funciona</h2>
+    <p class="formula">Vmp string = Vmp × serie · Voc string = Voc × serie · Imp total = Imp × paralelo · Isc total = Isc × paralelo</p>
+    <h2>Ejemplo</h2>
+    <p>10 paneles de 550 W en serie y 2 strings: 20 paneles, 11 kWp, Vmp 417 V, Voc 499 V, Imp 26,4 A e Isc 28 A.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="productos-relacionados">
+      <h2 id="productos-relacionados">Productos relacionados</h2>
+      <p class="affiliate-disclosure">Enlaces de afiliado: puedo recibir una comisión por compras que cumplan los requisitos, sin coste adicional para ti.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#f59e0b"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Panel solar 550 W</h3>
+          <p>Verifica Vmp, Voc, Imp e Isc en la etiqueta.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=solar+panel+550w&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opciones en Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M14 66 C34 46 52 34 106 24" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/><path d="M20 78 h84" stroke="#33475c" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="22" r="12" fill="#ffd166"/></svg></div>
+          <h3>Conector MC4</h3>
+          <p>Usa pares compatibles y crimpado correcto.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=mc4+solar+connector&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opciones en Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guía práctica">
+      <h2>Cuándo usar</h2>
+      <p>Úsala al montar el arreglo fotovoltaico y comprobar si cabe en la entrada del inversor o controlador MPPT.</p>
+      <h2>Cómo interpretar el resultado</h2>
+      <ul class="check-list"><li>La serie suma tensión y mantiene la corriente de un panel.</li><li>El paralelo suma corriente y mantiene la tensión del string.</li><li>Voc es la tensión máxima en abierto; Vmp es la tensión de trabajo en máxima potencia.</li><li>Comprueba también la corrección de Voc para la menor temperatura local.</li></ul>
+      <h2>Errores comunes</h2>
+      <ul class="check-list errors"><li>Sumar corriente de paneles en serie.</li><li>Usar Vmp como límite máximo del inversor en vez de Voc.</li><li>Mezclar paneles muy diferentes en el mismo string.</li><li>Olvidar que los strings en paralelo suman Isc para cables y protecciones.</li></ul>
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq"><details><summary>¿La serie sube tensión o corriente?</summary><p>La serie sube la tensión; la corriente queda cerca de la de un panel.</p></details><details><summary>¿El paralelo sube tensión o corriente?</summary><p>El paralelo sube la corriente; la tensión queda la del string.</p></details><details><summary>¿Puedo mezclar paneles diferentes?</summary><p>Evítelo: el panel más débil limita el string y puede crear puntos calientes.</p></details><details><summary>¿Voc cambia con la temperatura?</summary><p>Sí: con frío el Voc sube y puede pasar el límite del inversor.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../faixa-mppt-inversor/">Rango MPPT y paneles por string</a></li><li><a href="../fusivel-string-solar/">Fusible de string solar</a></li><li><a href="../dimensionamento-solar/">Dimensionamiento solar básico</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de verificación técnica:</strong> esta calculadora es una herramienta de apoyo y usa fórmulas simplificadas. Verifica los datos de entrada, las condiciones reales de la instalación y las normas locales aplicables antes de realizar cualquier trabajo. Ante la duda, consulta a un profesional cualificado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../../sobre.html">Acerca de</a>
+      <a href="../../privacidade.html">Privacidad</a>
+      <a href="../../contato.html">Contacto</a>
+    </nav>
+    <p>jediel.com — herramientas de cálculo para uso técnico. Verifica siempre los resultados antes de aplicarlos en campo.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
