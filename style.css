@@ -682,3 +682,50 @@ body.home .manual-promo{margin-top:1.2rem}
   body.home .topbar .lang-flag{font-size:.62rem}
   body.home .topbar .lang-switch a{padding:.16rem .11rem}
 }
+
+/* ---------- Topo compacto (subpáginas) ---------- */
+body:not(.home) header.site .wrap{padding-bottom:.4rem}
+body:not(.home) .brand{padding:.45rem 0 .25rem;gap:.5rem;font-size:1.15rem}
+body:not(.home) .brand .mark{width:1.9rem;height:1.9rem;border-radius:9px}
+body:not(.home) .install-app-button--header{padding:.32rem .75rem .32rem .42rem;font-size:.86rem;gap:.45rem}
+body:not(.home) .install-app-button--header img{width:20px;height:20px;border-radius:5px}
+body:not(.home) .lang-switch{flex-wrap:nowrap;gap:.16rem;margin:.12rem 0 .32rem;font-size:.72rem}
+body:not(.home) .lang-switch a{display:inline-flex;align-items:center;gap:.22rem;padding:.18rem .42rem;line-height:1.25}
+body:not(.home) nav.site-nav{gap:.25rem;padding:.05rem 0 0;font-size:.82rem}
+body:not(.home) nav.site-nav a{padding:.24rem .56rem;line-height:1.15}
+body:not(.home) .nav-home-row{min-height:0;gap:.6rem}
+body:not(.home) nav.site-nav a.nav-home{padding:.3rem .9rem;font-size:.94rem}
+body:not(.home) .nav-hint{font-size:.76rem}
+body:not(.home) .nav-group{grid-template-columns:7.6rem minmax(0,1fr);gap:.42rem;padding:.18rem .32rem;border-radius:12px}
+body:not(.home) .nav-group-label{font-size:.66rem;gap:.34rem}
+body:not(.home) .nav-group-label::before{width:.52rem;height:.52rem}
+body:not(.home) .nav-group-links{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;gap:.28rem;padding:.05rem .04rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+body:not(.home) .nav-group-links::-webkit-scrollbar{display:none}
+body:not(.home) .nav-group-links a{flex:0 0 auto}
+body:not(.home) main{padding-top:1rem}
+@media (max-width:560px){
+  body:not(.home) .brand{padding-top:.42rem;font-size:1.05rem;gap:.42rem}
+  body:not(.home) .brand .mark{width:1.75rem;height:1.75rem;border-radius:8px}
+  body:not(.home) .install-app-button--header{font-size:.82rem;padding:.3rem .68rem .3rem .4rem}
+  body:not(.home) .lang-switch{gap:.12rem;margin:.1rem 0 .3rem}
+  body:not(.home) .lang-switch a{padding:.18rem .24rem}
+  body:not(.home) .lang-code{display:none}
+  body:not(.home) .lang-flag{font-size:.72rem;line-height:1}
+  body:not(.home) nav.site-nav{font-size:.8rem;gap:.24rem}
+  body:not(.home) nav.site-nav a{padding:.22rem .52rem}
+  body:not(.home) nav.site-nav a.nav-home{padding:.28rem .85rem;font-size:.92rem}
+  body:not(.home) .nav-hint{font-size:.73rem}
+  body:not(.home) .nav-group{grid-template-columns:4.9rem minmax(0,1fr);gap:.34rem;padding:.16rem .28rem;border-radius:11px}
+  body:not(.home) .nav-group-label{font-size:.58rem;gap:.28rem;letter-spacing:.02em}
+  body:not(.home) .nav-group-label::before{width:.46rem;height:.46rem}
+  body:not(.home) .nav-group-links{gap:.24rem;padding:.04rem .03rem}
+  body:not(.home) main{padding-top:.85rem}
+}
+@media (max-width:380px){
+  body:not(.home) .brand{font-size:.98rem;gap:.36rem}
+  body:not(.home) .brand .mark{width:1.65rem;height:1.65rem}
+  body:not(.home) .install-app-button--header{font-size:.78rem;padding:.28rem .58rem .28rem .36rem}
+  body:not(.home) .lang-switch a{padding:.17rem .19rem}
+  body:not(.home) .lang-flag{font-size:.68rem}
+  body:not(.home) .nav-group{grid-template-columns:4.55rem minmax(0,1fr)}
+}
