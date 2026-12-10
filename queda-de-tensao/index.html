@@ -11,6 +11,10 @@
 <link rel="alternate" hreflang="es" href="https://www.jediel.com/es/queda-de-tensao/">
 <link rel="alternate" hreflang="x-default" href="https://www.jediel.com/queda-de-tensao/">
 <link rel="stylesheet" href="../style.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -133,21 +137,7 @@
     <h2>Exemplo</h2>
     <p>Em 220 V, 20 A, 30 m de distância e cabo de cobre de 6 mm², a queda é de aproximadamente 4,12 V (1,87%), dentro do limite de 4% usado como referência para circuitos terminais. A seção também precisa atender à capacidade de corrente e à proteção do circuito.</p>
 
-    <section class="guide" data-seo-content aria-label="Guia prático">
-      <h2>Quando usar</h2>
-      <p>Use esta calculadora ao dimensionar ou conferir um circuito longo, alimentar motor, bomba, iluminação ou carga afastada do quadro e investigar tensão baixa na ponta do cabo. Ela ajuda a comparar seções comerciais antes da compra e a separar problema de bitola de outras causas, como conexão frouxa ou tensão já baixa na origem.</p>
-      <h2>Como interpretar o resultado</h2>
-      <ul class="check-list"><li>A queda em volts mostra quanto se perde no caminho; a porcentagem compara essa perda com a tensão do circuito.</li><li>A tensão na carga é a tensão de origem menos a queda calculada. Meça também na origem: se ela já estiver baixa, aumentar o cabo não corrige a alimentação.</li><li>A seção mínima indicada atende somente ao critério de queda adotado na página. A bitola final também precisa passar pela capacidade de condução de corrente, proteção, temperatura, método de instalação e condições reais do circuito.</li><li>Em partida de motor, a corrente transitória pode produzir queda maior que a calculada com a corrente nominal.</li></ul>
-      <h2>Erros comuns</h2>
-      <ul class="check-list errors"><li>Informar a distância de ida e volta: aqui a distância é só de ida, pois o fator da fórmula já considera o retorno no circuito monofásico, bifásico ou CC.</li><li>Usar a corrente do disjuntor em vez da corrente real ou de projeto da carga.</li><li>Confundir tensão fase-neutro com tensão entre fases no sistema trifásico.</li><li>Escolher o cabo só pela queda de tensão e esquecer ampacidade, proteção, aquecimento e queda em conexões.</li><li>Aplicar o resultado a cabo de alumínio sem conferir terminais e compatibilidade dos materiais.</li></ul>
-      <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>A distância é de ida ou de ida e volta?</summary><p>Informe somente a distância de ida, do quadro ou da fonte até a carga. No cálculo monofásico, bifásico ou CC, o fator 2 já representa os condutores de ida e retorno.</p></details><details><summary>O limite de 4% vale para qualquer circuito?</summary><p>Nesta página, 4% é a referência usada para indicar a seção mínima. O limite aplicável depende do tipo de circuito, do projeto e das normas vigentes; confira antes de executar.</p></details><details><summary>Aumentar a seção do cabo reduz a queda de tensão?</summary><p>Sim. Mantidas tensão, corrente, distância e material, a queda é inversamente proporcional à seção: uma seção maior apresenta menor resistência por metro.</p></details><details><summary>Por que o alumínio costuma pedir seção maior que o cobre?</summary><p>Porque sua resistividade é maior. Para a mesma queda, o condutor de alumínio precisa de seção maior, além de terminais e acessórios compatíveis.</p></details></div>
-      <h2>Calculadoras relacionadas</h2>
-      <ul class="related-links"><li><a href="../corrente-potencia/">Calcular a corrente a partir da potência</a></li><li><a href="../awg-mm2/">Converter bitola AWG para mm²</a></li><li><a href="../consumo-energia/">Estimar consumo e custo de energia</a></li></ul>
-    </section>
-
-
-    <section class="affiliate-products" aria-labelledby="produtos-relacionados">
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="produtos-relacionados">
       <h2 id="produtos-relacionados">Produtos relacionados</h2>
       <p class="affiliate-disclosure">Links de afiliado: posso receber comissão por compras qualificadas, sem custo adicional para você.</p>
       <div class="affiliate-grid">
@@ -184,6 +174,20 @@
         </article>
       </div>
     </section>
+
+    <section class="guide" data-seo-content aria-label="Guia prático">
+      <h2>Quando usar</h2>
+      <p>Use esta calculadora ao dimensionar ou conferir um circuito longo, alimentar motor, bomba, iluminação ou carga afastada do quadro e investigar tensão baixa na ponta do cabo. Ela ajuda a comparar seções comerciais antes da compra e a separar problema de bitola de outras causas, como conexão frouxa ou tensão já baixa na origem.</p>
+      <h2>Como interpretar o resultado</h2>
+      <ul class="check-list"><li>A queda em volts mostra quanto se perde no caminho; a porcentagem compara essa perda com a tensão do circuito.</li><li>A tensão na carga é a tensão de origem menos a queda calculada. Meça também na origem: se ela já estiver baixa, aumentar o cabo não corrige a alimentação.</li><li>A seção mínima indicada atende somente ao critério de queda adotado na página. A bitola final também precisa passar pela capacidade de condução de corrente, proteção, temperatura, método de instalação e condições reais do circuito.</li><li>Em partida de motor, a corrente transitória pode produzir queda maior que a calculada com a corrente nominal.</li></ul>
+      <h2>Erros comuns</h2>
+      <ul class="check-list errors"><li>Informar a distância de ida e volta: aqui a distância é só de ida, pois o fator da fórmula já considera o retorno no circuito monofásico, bifásico ou CC.</li><li>Usar a corrente do disjuntor em vez da corrente real ou de projeto da carga.</li><li>Confundir tensão fase-neutro com tensão entre fases no sistema trifásico.</li><li>Escolher o cabo só pela queda de tensão e esquecer ampacidade, proteção, aquecimento e queda em conexões.</li><li>Aplicar o resultado a cabo de alumínio sem conferir terminais e compatibilidade dos materiais.</li></ul>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq"><details><summary>A distância é de ida ou de ida e volta?</summary><p>Informe somente a distância de ida, do quadro ou da fonte até a carga. No cálculo monofásico, bifásico ou CC, o fator 2 já representa os condutores de ida e retorno.</p></details><details><summary>O limite de 4% vale para qualquer circuito?</summary><p>Nesta página, 4% é a referência usada para indicar a seção mínima. O limite aplicável depende do tipo de circuito, do projeto e das normas vigentes; confira antes de executar.</p></details><details><summary>Aumentar a seção do cabo reduz a queda de tensão?</summary><p>Sim. Mantidas tensão, corrente, distância e material, a queda é inversamente proporcional à seção: uma seção maior apresenta menor resistência por metro.</p></details><details><summary>Por que o alumínio costuma pedir seção maior que o cobre?</summary><p>Porque sua resistividade é maior. Para a mesma queda, o condutor de alumínio precisa de seção maior, além de terminais e acessórios compatíveis.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../corrente-potencia/">Calcular a corrente a partir da potência</a></li><li><a href="../awg-mm2/">Converter bitola AWG para mm²</a></li><li><a href="../consumo-energia/">Estimar consumo e custo de energia</a></li></ul>
+    </section>
+
 
     <div class="aviso" role="note">
       <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa
