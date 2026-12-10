@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inclinación de panel solar por latitud | jediel.com</title>
+<meta name="description" content="Estima inclinación anual, verano e invierno y orientación ideal del panel solar por latitud del lugar.">
+<link rel="canonical" href="https://www.jediel.com/es/inclinacao-painel-solar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/inclinacao-painel-solar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/inclinacao-painel-solar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/inclinacao-painel-solar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/inclinacao-painel-solar/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0891b2">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Inclinación de panel solar por latitud | jediel.com">
+<meta property="og:description" content="Estima inclinación anual, verano e invierno y orientación ideal del panel solar por latitud del lugar.">
+<meta property="og:url" content="https://www.jediel.com/es/inclinacao-painel-solar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Inclinación de panel solar por latitud | jediel.com">
+<meta name="twitter:description" content="Estima inclinación anual, verano e invierno y orientación ideal del panel solar por latitud del lugar.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Inclinación y orientación solar",
+      "url": "https://www.jediel.com/es/inclinacao-painel-solar/",
+      "description": "Estima inclinación anual, verano e invierno y orientación ideal del panel solar por latitud del lugar.",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requiere JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Inclinación igual a latitud es exacta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No: es punto de partida anual; la simulación local refina."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Este/oeste sirve?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sirve, con generación desplazada a mañana/tarde y alguna pérdida anual."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Ajuste estacional vale la pena?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En estructura accesible puede ayudar, sobre todo fuera de trópicos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué latitud usar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La del lugar de instalación, sur negativa y norte positiva."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-inclinacao-painel-solar">
+<a class="skip-link" href="#conteudo">Saltar al contenido</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas de electricidad, electrónica y automatización industrial.</p>
+    <nav class="site-nav" aria-label="Navegación principal">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Inicio</a><span class="nav-hint">Elige por tipo de trabajo</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Eléctrica">
+    <span class="nav-group-label">Eléctrica</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Caída de tensión</a><a href="../consumo-energia/">Consumo de energía</a><a href="../corrente-potencia/">Corriente × potencia</a><a href="../lei-de-ohm/">Ley de Ohm</a><a href="../corrente-motor/">Corriente de motor</a><a href="../correcao-fator-potencia/">Factor de potencia</a><a href="../autonomia-bateria/">Autonomía de batería</a><a href="../bitola-cabo-disjuntor/">Cable e interruptor</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Electrónica y sensores">
+    <span class="nav-group-label">Electrónica y sensores</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termopar</a><a href="../divisor-tensao-led/">Divisor y LED</a><a href="../codigo-resistor/">Código de resistencia</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatización y PLC">
+    <span class="nav-group-label">Automatización y PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Escala 4–20 mA</a><a href="../escala-sensores-clp/">Sensores y PLC</a><a href="../conversor-modbus/">Conversor Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Generación solar">
+    <span class="nav-group-label">Generación solar</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionamiento solar</a><a href="../paineis-serie-paralelo/">Paneles serie/paralelo</a><a href="../faixa-mppt-inversor/">Rango MPPT</a><a href="../cabo-solar/">Cable solar</a><a href="../fusivel-string-solar/">Fusible de string</a><a href="../geracao-solar-economia/">Generación y payback</a><a href="../potencia-inversor-solar/">Inversor y oversizing</a><a href="../bateria-solar/">Batería solar</a><a href="../inclinacao-painel-solar/" aria-current="page">Inclinación solar</a><a href="../sombreamento-solar/">Sombreado solar</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guías y manual">
+    <span class="nav-group-label">Guías y manual</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guía de multímetro</a><a href="../guia-alicate-amperimetro/">Guía de pinza amperimétrica</a><a href="../guia-ferramentas/">Guía de herramientas</a><a href="../manual-de-campo/">Manual de Campo</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="../../inclinacao-painel-solar/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="../../en/inclinacao-painel-solar/" hreflang="en" lang="en">EN</a> | <a href="./" hreflang="es" lang="es" aria-current="true">ES</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Inclinación y orientación solar</h1>
+    <p class="lead">Usa la latitud para hallar un punto de partida de inclinación y hacia dónde debe apuntar el panel.</p>
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+                <div><label for="ip-latitude">Latitud (sur negativa) <span class="unit">(°)</span></label><input id="ip-latitude" type="number" inputmode="decimal" step="any" value="-23.5"></div>
+        <div><label for="ip-desvio">Desvío del azimut ideal <span class="unit">(°)</span></label><input id="ip-desvio" type="number" inputmode="decimal" step="any" value="0"></div>
+      <p class="result" id="ip-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Cómo funciona</h2>
+    <p class="formula">Inclinación anual ≈ |latitud| · verano ≈ |latitud| − 15° · invierno ≈ |latitud| + 15°</p>
+    <h2>Ejemplo</h2>
+    <p>Latitud −23,5°: inclinación anual cerca de 23,5°, apuntando al norte; verano 8,5° e invierno 38,5° como referencia estacional.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="productos-relacionados">
+      <h2 id="productos-relacionados">Productos relacionados</h2>
+      <p class="affiliate-disclosure">Enlaces de afiliado: puedo recibir una comisión por compras que cumplan los requisitos, sin coste adicional para ti.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#0891b2"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Soporte de panel solar</h3>
+          <p>Verifica inclinación ajustable y fijación al techo.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=solar+panel+mount&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opciones en Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="28" y="12" width="64" height="66" rx="9" fill="#0891b2"/><rect x="38" y="22" width="44" height="20" rx="3" fill="#fff"/><circle cx="46" cy="58" r="6" fill="#ffd166"/><circle cx="62" cy="58" r="6" fill="#3fd0b6"/><circle cx="78" cy="58" r="6" fill="#fff"/></svg></div>
+          <h3>Inclinómetro digital</h3>
+          <p>Mide la inclinación real de la estructura.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=digital+inclinometer&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opciones en Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guía práctica">
+      <h2>Cuándo usar</h2>
+      <p>Úsala en estudio inicial, techo nuevo y ajuste estacional de estructura móvil.</p>
+      <h2>Cómo interpretar el resultado</h2>
+      <ul class="check-list"><li>Hemisferio sur: orientación ideal general es norte. Hemisferio norte: sur.</li><li>Cerca del Ecuador, inclinación mínima ayuda escurrimiento y limpieza.</li><li>El desvío de azimut reduce generación; la pérdida aquí es aproximación simple.</li><li>Sombra, viento, estructura y horario de consumo pueden cambiar la elección.</li></ul>
+      <h2>Errores comunes</h2>
+      <ul class="check-list errors"><li>Copiar inclinación de otra ciudad.</li><li>Apuntar al sur en Brasil sin motivo de consumo/techo.</li><li>Dejar panel casi plano donde se acumula suciedad.</li><li>Ignorar sombra de tanque, antena y edificios.</li></ul>
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq"><details><summary>¿Inclinación igual a latitud es exacta?</summary><p>No: es punto de partida anual; la simulación local refina.</p></details><details><summary>¿Este/oeste sirve?</summary><p>Sirve, con generación desplazada a mañana/tarde y alguna pérdida anual.</p></details><details><summary>¿Ajuste estacional vale la pena?</summary><p>En estructura accesible puede ayudar, sobre todo fuera de trópicos.</p></details><details><summary>¿Qué latitud usar?</summary><p>La del lugar de instalación, sur negativa y norte positiva.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../dimensionamento-solar/">Dimensionamiento solar básico</a></li><li><a href="../geracao-solar-economia/">Generación solar, ahorro y payback</a></li><li><a href="../sombreamento-solar/">Sombreado y pérdida solar</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de verificación técnica:</strong> esta calculadora es una herramienta de apoyo y usa fórmulas simplificadas. Verifica los datos de entrada, las condiciones reales de la instalación y las normas locales aplicables antes de realizar cualquier trabajo. Ante la duda, consulta a un profesional cualificado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../../sobre.html">Acerca de</a>
+      <a href="../../privacidade.html">Privacidad</a>
+      <a href="../../contato.html">Contacto</a>
+    </nav>
+    <p>jediel.com — herramientas de cálculo para uso técnico. Verifica siempre los resultados antes de aplicarlos en campo.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
