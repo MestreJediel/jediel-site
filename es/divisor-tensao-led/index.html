@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de divisor de tensión y resistencia para LED | jediel.com</title>
+<meta name="description" content="Calcula Vout de un divisor resistivo y la resistencia en serie para LED, incluido el valor comercial E12 y la atención a la carga y la potencia.">
+<link rel="canonical" href="https://www.jediel.com/es/divisor-tensao-led/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/divisor-tensao-led/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/divisor-tensao-led/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/divisor-tensao-led/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/divisor-tensao-led/">
+<link rel="stylesheet" href="../../style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calculadora de divisor de tensión y resistencia para LED | jediel.com">
+<meta property="og:description" content="Calcula Vout de un divisor resistivo y la resistencia en serie para LED, incluido el valor comercial E12 y la atención a la carga y la potencia.">
+<meta property="og:url" content="https://www.jediel.com/es/divisor-tensao-led/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculadora de divisor de tensión y resistencia para LED | jediel.com">
+<meta name="twitter:description" content="Calcula Vout de un divisor resistivo y la resistencia en serie para LED, incluido el valor comercial E12 y la atención a la carga y la potencia.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de divisor de tensión y resistencia para LED",
+      "url": "https://www.jediel.com/es/divisor-tensao-led/",
+      "description": "Calcula Vout de un divisor resistivo y la resistencia en serie para LED, incluido el valor comercial E12 y la atención a la carga y la potencia.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requiere JavaScript",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Un divisor de tensión puede alimentar un circuito?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es adecuado principalmente para señal y referencia con carga ligera y conocida. Para alimentar una carga con corriente relevante o variable, usa un regulador o una fuente apropiada."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué cambia la tensión del divisor al conectar la carga?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Porque la carga queda en paralelo con R2 y altera la resistencia equivalente, cambiando la proporción del divisor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo elegir la resistencia comercial para el LED?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Calcula R = (Vin − Vf) ÷ I y elige un valor normalizado cercano. El siguiente valor por encima reduce la corriente; después comprueba el brillo y la potencia disipada."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo conectar varios LED en serie?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, sumando las tensiones directas de los LED en el cálculo, siempre que la alimentación tenga tensión suficiente y todos trabajen con la misma corriente."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-divisor">
+<a class="skip-link" href="#conteudo">Saltar al contenido</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true">⚡</span><a href="../">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas de electricidad, electrónica y automatización industrial.</p>
+    <nav class="lang-switch" aria-label="Idioma"><a href="../../divisor-tensao-led/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="../../en/divisor-tensao-led/" hreflang="en" lang="en">EN</a> | <a href="./" hreflang="es" lang="es" aria-current="true">ES</a></nav>
+    <nav class="site-nav" aria-label="Navegación principal">
+        <a href="../">Inicio</a>
+        <a href="../queda-de-tensao/">Caída de tensión</a>
+        <a href="../consumo-energia/">Consumo de energía</a>
+        <a href="../corrente-potencia/">Corriente × potencia</a>
+        <a href="../escala-4-20ma/">Escala 4–20 mA</a>
+        <a href="../pt100/">Pt100/Pt1000</a>
+        <a href="../termopar/">Termopar</a>
+        <a href="../divisor-tensao-led/" aria-current="page">Divisor y LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Divisor de tensión y resistencia para LED</h1>
+    <p class="lead">Dos cálculos rápidos de banco: la salida de un divisor de tensión resistivo y la resistencia en serie para alimentar un LED.</p>
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+        <div><label for="dv-vin">Divisor: tensión de entrada <span class="unit">(V)</span></label><input id="dv-vin" type="number" inputmode="decimal" step="any" value="24"></div>
+        <div><label for="dv-r1">Divisor: R1 (lado de la entrada) <span class="unit">(Ω)</span></label><input id="dv-r1" type="number" inputmode="decimal" step="any" value="10000"></div>
+        <div><label for="dv-r2">Divisor: R2 (lado de tierra) <span class="unit">(Ω)</span></label><input id="dv-r2" type="number" inputmode="decimal" step="any" value="3300"></div>
+      <p class="result" id="dv-resultado" aria-live="polite"></p>
+      <div class="fields" style="margin-top:1rem">
+        <div><label for="led-vin">LED: tensión de alimentación <span class="unit">(V)</span></label><input id="led-vin" type="number" inputmode="decimal" step="any" value="12"></div>
+        <div><label for="led-vf">LED: tensión directa (Vf) <span class="unit">(V)</span></label><input id="led-vf" type="number" inputmode="decimal" step="any" value="3.2"></div>
+        <div><label for="led-corrente">LED: corriente deseada <span class="unit">(mA)</span></label><input id="led-corrente" type="number" inputmode="decimal" step="any" value="20"></div>
+      </div>
+      <p class="result" id="led-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Cómo funciona</h2>
+    <p class="formula">Divisor: Vout = Vin × R2 ÷ (R1 + R2) &nbsp;·&nbsp; LED: R = (Vin − Vf) ÷ I</p>
+    <h2>Ejemplo</h2>
+    <p>Con 24 V, R1 = 10 kΩ y R2 = 3,3 kΩ, la salida del divisor es de aproximadamente 5,95 V. Para un LED de 3,2 V y 20 mA alimentado con 12 V, la resistencia calculada es 440 Ω; el siguiente valor comercial E12 es 470 Ω.</p>
+
+    <section class="guide" data-seo-content aria-label="Guía práctica">
+      <h2>Cuándo usar</h2>
+      <p>Úsala en el banco para adaptar una señal a una entrada analógica, reducir una tensión de referencia o dimensionar la resistencia en serie de un LED indicador. Los dos cálculos son rápidos, pero el resultado solo es válido cuando se consideran la carga conectada a la salida y la potencia disipada.</p>
+      <h2>Cómo interpretar el resultado</h2>
+      <ul class="check-list"><li>En el divisor sin carga, la salida depende de la proporción entre R2 y la suma R1 + R2.</li><li>Si la entrada conectada a la salida consume corriente, queda en paralelo con R2 y reduce la tensión calculada. Las entradas de alta impedancia afectan menos al divisor.</li><li>En el LED, la resistencia soporta la diferencia entre la alimentación y la tensión directa Vf; esa diferencia dividida entre la corriente deseada da la resistencia.</li><li>Elegir el siguiente valor E12 por encima del calculado reduce un poco la corriente del LED. Un valor por debajo aumenta la corriente.</li><li>Comprueba la potencia disipada en la resistencia y elige un componente con capacidad adecuada y margen para la aplicación.</li></ul>
+      <h2>Errores comunes</h2>
+      <ul class="check-list errors"><li>Usar un divisor resistivo como fuente de alimentación para una carga que consume corriente variable.</li><li>Ignorar la impedancia de entrada del PLC, microcontrolador o instrumento conectado al divisor.</li><li>Usar un Vf genérico sin consultar la hoja de datos del LED a la corriente deseada.</li><li>Conectar LED en paralelo con una única resistencia y esperar una división igual de corriente.</li><li>Olvidar verificar la potencia y el calentamiento de la resistencia.</li></ul>
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq"><details><summary>¿Un divisor de tensión puede alimentar un circuito?</summary><p>Es adecuado principalmente para señal y referencia con carga ligera y conocida. Para alimentar una carga con corriente relevante o variable, usa un regulador o una fuente apropiada.</p></details><details><summary>¿Por qué cambia la tensión del divisor al conectar la carga?</summary><p>Porque la carga queda en paralelo con R2 y altera la resistencia equivalente, cambiando la proporción del divisor.</p></details><details><summary>¿Cómo elegir la resistencia comercial para el LED?</summary><p>Calcula R = (Vin − Vf) ÷ I y elige un valor normalizado cercano. El siguiente valor por encima reduce la corriente; después comprueba el brillo y la potencia disipada.</p></details><details><summary>¿Puedo conectar varios LED en serie?</summary><p>Sí, sumando las tensiones directas de los LED en el cálculo, siempre que la alimentación tenga tensión suficiente y todos trabajen con la misma corriente.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../escala-4-20ma/">Convertir 4–20 mA y tensión en 250 Ω</a></li><li><a href="../corrente-potencia/">Calcular la corriente a partir de la potencia</a></li><li><a href="../pt100/">Convertir resistencia Pt100 en temperatura</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de comprobación técnica:</strong> esta calculadora es una herramienta de apoyo y usa
+      fórmulas simplificadas. Comprueba los datos de entrada, las condiciones reales de la instalación y sigue las normas locales aplicables
+      antes de realizar cualquier trabajo. En caso de duda, consulta a un profesional cualificado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Enlaces institucionales">
+      <a href="../../sobre.html">Acerca de</a>
+      <a href="../../privacidade.html">Privacidad</a>
+      <a href="../../contato.html">Contacto</a>
+    </nav>
+    <p>jediel.com — herramientas de cálculo para uso técnico. Comprueba siempre los resultados antes de aplicarlos en campo.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
