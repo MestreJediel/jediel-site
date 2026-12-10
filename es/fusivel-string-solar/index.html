@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fusible de string solar: corriente y protección | jediel.com</title>
+<meta name="description" content="Estima fusible gPV por string, corriente de proyecto y retorno de otros strings en paralelo.">
+<link rel="canonical" href="https://www.jediel.com/es/fusivel-string-solar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/fusivel-string-solar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/fusivel-string-solar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/fusivel-string-solar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/fusivel-string-solar/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#7c3aed">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Fusible de string solar: corriente y protección | jediel.com">
+<meta property="og:description" content="Estima fusible gPV por string, corriente de proyecto y retorno de otros strings en paralelo.">
+<meta property="og:url" content="https://www.jediel.com/es/fusivel-string-solar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Fusible de string solar: corriente y protección | jediel.com">
+<meta name="twitter:description" content="Estima fusible gPV por string, corriente de proyecto y retorno de otros strings en paralelo.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Fusible de string solar",
+      "url": "https://www.jediel.com/es/fusivel-string-solar/",
+      "description": "Estima fusible gPV por string, corriente de proyecto y retorno de otros strings en paralelo.",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requiere JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuándo hace falta fusible por string?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cuando el retorno de otros strings puede pasar el límite del panel/cable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué 1,56 × Isc?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es práctica usual: 1,25 × 1,25 para irradiancia y régimen continuo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo usar interruptor CC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Solo modelo fotovoltaico, con tensión y curva adecuadas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Y con dos strings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Muchas veces el retorno no exige fusible, pero verifica panel, cable y norma."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-fusivel-string-solar">
+<a class="skip-link" href="#conteudo">Saltar al contenido</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas de electricidad, electrónica y automatización industrial.</p>
+    <nav class="site-nav" aria-label="Navegación principal">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Inicio</a><span class="nav-hint">Elige por tipo de trabajo</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Eléctrica">
+    <span class="nav-group-label">Eléctrica</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Caída de tensión</a><a href="../consumo-energia/">Consumo de energía</a><a href="../corrente-potencia/">Corriente × potencia</a><a href="../lei-de-ohm/">Ley de Ohm</a><a href="../corrente-motor/">Corriente de motor</a><a href="../correcao-fator-potencia/">Factor de potencia</a><a href="../autonomia-bateria/">Autonomía de batería</a><a href="../bitola-cabo-disjuntor/">Cable e interruptor</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Electrónica y sensores">
+    <span class="nav-group-label">Electrónica y sensores</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termopar</a><a href="../divisor-tensao-led/">Divisor y LED</a><a href="../codigo-resistor/">Código de resistencia</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatización y PLC">
+    <span class="nav-group-label">Automatización y PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Escala 4–20 mA</a><a href="../escala-sensores-clp/">Sensores y PLC</a><a href="../conversor-modbus/">Conversor Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Generación solar">
+    <span class="nav-group-label">Generación solar</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionamiento solar</a><a href="../paineis-serie-paralelo/">Paneles serie/paralelo</a><a href="../faixa-mppt-inversor/">Rango MPPT</a><a href="../cabo-solar/">Cable solar</a><a href="../fusivel-string-solar/" aria-current="page">Fusible de string</a><a href="../geracao-solar-economia/">Generación y payback</a><a href="../potencia-inversor-solar/">Inversor y oversizing</a><a href="../bateria-solar/">Batería solar</a><a href="../inclinacao-painel-solar/">Inclinación solar</a><a href="../sombreamento-solar/">Sombreado solar</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guías y manual">
+    <span class="nav-group-label">Guías y manual</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guía de multímetro</a><a href="../guia-alicate-amperimetro/">Guía de pinza amperimétrica</a><a href="../guia-ferramentas/">Guía de herramientas</a><a href="../manual-de-campo/">Manual de Campo</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="../../fusivel-string-solar/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="../../en/fusivel-string-solar/" hreflang="en" lang="en">EN</a> | <a href="./" hreflang="es" lang="es" aria-current="true">ES</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Fusible de string solar</h1>
+    <p class="lead">Comprueba cuándo strings en paralelo pueden empujar corriente de vuelta a un string con falla.</p>
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+                <div><label for="fs-isc">Isc del panel/string <span class="unit">(A)</span></label><input id="fs-isc" type="number" inputmode="decimal" step="any" value="14"></div>
+        <div><label for="fs-paralelo">Strings en paralelo</label><input id="fs-paralelo" type="number" inputmode="decimal" step="any" value="3"></div>
+        <div><label for="fs-maximo">Fusible máximo del panel <span class="unit">(A)</span></label><input id="fs-maximo" type="number" inputmode="decimal" step="any" value="25"></div>
+        <div><label for="fs-fator">Factor de proyecto <span class="unit">(×)</span></label><input id="fs-fator" type="number" inputmode="decimal" step="any" value="1.56"></div>
+      <p class="result" id="fs-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Cómo funciona</h2>
+    <p class="formula">Corriente de proyecto = 1,56 × Isc · retorno = (strings − 1) × 1,25 × Isc</p>
+    <h2>Ejemplo</h2>
+    <p>Isc 14 A, 3 strings y fusible máximo del panel de 25 A: proyecto 21,8 A, fusible sugerido 25 A y retorno estimado de 35 A.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="productos-relacionados">
+      <h2 id="productos-relacionados">Productos relacionados</h2>
+      <p class="affiliate-disclosure">Enlaces de afiliado: puedo recibir una comisión por compras que cumplan los requisitos, sin coste adicional para ti.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="30" y="28" width="60" height="34" rx="7" fill="#7c3aed"/><path d="M12 45 h18 M90 45 h18 M42 45 q6-12 12 0 t12 0 t12 0" fill="none" stroke="#33475c" stroke-width="5" stroke-linecap="round"/><path d="M60 18 l-6 12 h12 z" fill="#ffd166"/></svg></div>
+          <h3>Fusible gPV solar</h3>
+          <p>Usa fusible fotovoltaico para la tensión CC del arreglo.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=solar+gpv+fuse&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opciones en Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="30" y="28" width="60" height="34" rx="7" fill="#7c3aed"/><path d="M12 45 h18 M90 45 h18 M42 45 q6-12 12 0 t12 0 t12 0" fill="none" stroke="#33475c" stroke-width="5" stroke-linecap="round"/><path d="M60 18 l-6 12 h12 z" fill="#ffd166"/></svg></div>
+          <h3>Caja de strings solar</h3>
+          <p>Verifica protecciones, DPS y tensión máxima.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=solar+combiner+box&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opciones en Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guía práctica">
+      <h2>Cuándo usar</h2>
+      <p>Úsala en arreglos con strings en paralelo, caja de strings y entradas combinadas del inversor.</p>
+      <h2>Cómo interpretar el resultado</h2>
+      <ul class="check-list"><li>El fusible sugerido es el siguiente valor usual sobre la corriente de proyecto, sin pasar el máximo del panel.</li><li>Retorno sobre el fusible máximo indica necesidad de protección por string.</li><li>El factor 1,56 reúne 1,25 de irradiancia y 1,25 de uso continuo en prácticas usuales.</li><li>La tensión del fusible y portafusible debe superar la tensión máxima del arreglo.</li></ul>
+      <h2>Errores comunes</h2>
+      <ul class="check-list errors"><li>Usar fusible CA común en circuito CC fotovoltaico.</li><li>Pasar el fusible máximo indicado en el panel.</li><li>Ignorar retorno con tres o más strings.</li><li>Proteger solo el cable y olvidar el límite del módulo.</li></ul>
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq"><details><summary>¿Cuándo hace falta fusible por string?</summary><p>Cuando el retorno de otros strings puede pasar el límite del panel/cable.</p></details><details><summary>¿Por qué 1,56 × Isc?</summary><p>Es práctica usual: 1,25 × 1,25 para irradiancia y régimen continuo.</p></details><details><summary>¿Puedo usar interruptor CC?</summary><p>Solo modelo fotovoltaico, con tensión y curva adecuadas.</p></details><details><summary>¿Y con dos strings?</summary><p>Muchas veces el retorno no exige fusible, pero verifica panel, cable y norma.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Paneles en serie y paralelo</a></li><li><a href="../cabo-solar/">Cable solar: caída y sección</a></li><li><a href="../faixa-mppt-inversor/">Rango MPPT y paneles por string</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de verificación técnica:</strong> esta calculadora es una herramienta de apoyo y usa fórmulas simplificadas. Verifica los datos de entrada, las condiciones reales de la instalación y las normas locales aplicables antes de realizar cualquier trabajo. Ante la duda, consulta a un profesional cualificado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../../sobre.html">Acerca de</a>
+      <a href="../../privacidade.html">Privacidad</a>
+      <a href="../../contato.html">Contacto</a>
+    </nav>
+    <p>jediel.com — herramientas de cálculo para uso técnico. Verifica siempre los resultados antes de aplicarlos en campo.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
