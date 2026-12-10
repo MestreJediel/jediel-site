@@ -11,6 +11,10 @@
 <link rel="alternate" hreflang="es" href="https://www.jediel.com/es/corrente-motor/">
 <link rel="alternate" hreflang="x-default" href="https://www.jediel.com/corrente-motor/">
 <link rel="stylesheet" href="../style.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#2563eb">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
@@ -131,20 +135,7 @@
     <h2>Exemplo</h2>
     <p>Motor de 10 cv em 380 V, FP 0,85 e rendimento 90%: corrente aproximada de 14,6 A.</p>
 
-    <section class="guide" data-seo-content aria-label="Guia prático">
-      <h2>Quando usar</h2>
-      <p>Use para conferir placa do motor, pré-dimensionar cabo, contator, relé térmico e disjuntor, e comparar com a corrente medida.</p>
-      <h2>Como interpretar o resultado</h2>
-      <ul class="check-list"><li>A potência informada é a de eixo (placa), por isso o rendimento entra no cálculo.</li><li>Corrente real varia com carga mecânica; motor vazio consome bem menos e com FP baixo.</li><li>Para proteção, ajuste o relé térmico pela corrente nominal da placa, não só pela estimativa.</li><li>Partida direta pode pedir 6 a 8 vezes a corrente nominal por alguns segundos.</li></ul>
-      <h2>Erros comuns</h2>
-      <ul class="check-list errors"><li>Usar potência elétrica de entrada como se fosse de eixo, contando rendimento duas vezes.</li><li>Ignorar fator de potência e subdimensionar cabo e proteção.</li><li>Confundir cv com kW: 1 cv = 0,7355 kW.</li><li>Ajustar relé térmico pela corrente de partida.</li></ul>
-      <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>Qual a corrente de um motor de 10 cv em 380 V?</summary><p>Cerca de 14,6 A com FP 0,85 e rendimento 90%. Confira sempre a placa.</p></details><details><summary>Preciso do rendimento no cálculo?</summary><p>Sim, se a potência é a de eixo indicada na placa em cv ou kW.</p></details><details><summary>E motor monofásico?</summary><p>Use a calculadora de corrente × potência, sem o fator √3.</p></details><details><summary>A corrente calculada substitui a placa?</summary><p>Não. É estimativa para conferência; proteção e cabo seguem placa e normas.</p></details></div>
-      <h2>Calculadoras relacionadas</h2>
-      <ul class="related-links"><li><a href="../corrente-potencia/">Corrente × potência</a></li><li><a href="../correcao-fator-potencia/">Correção do fator de potência</a></li><li><a href="../bitola-cabo-disjuntor/">Bitola do cabo e disjuntor</a></li></ul>
-    </section>
-
-    <section class="affiliate-products" aria-labelledby="produtos-relacionados">
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="produtos-relacionados">
       <h2 id="produtos-relacionados">Produtos relacionados</h2>
       <p class="affiliate-disclosure">Links de afiliado: posso receber comissão por compras qualificadas, sem custo adicional para você.</p>
       <div class="affiliate-grid">
@@ -168,6 +159,20 @@
         </article>
       </div>
     </section>
+
+    <section class="guide" data-seo-content aria-label="Guia prático">
+      <h2>Quando usar</h2>
+      <p>Use para conferir placa do motor, pré-dimensionar cabo, contator, relé térmico e disjuntor, e comparar com a corrente medida.</p>
+      <h2>Como interpretar o resultado</h2>
+      <ul class="check-list"><li>A potência informada é a de eixo (placa), por isso o rendimento entra no cálculo.</li><li>Corrente real varia com carga mecânica; motor vazio consome bem menos e com FP baixo.</li><li>Para proteção, ajuste o relé térmico pela corrente nominal da placa, não só pela estimativa.</li><li>Partida direta pode pedir 6 a 8 vezes a corrente nominal por alguns segundos.</li></ul>
+      <h2>Erros comuns</h2>
+      <ul class="check-list errors"><li>Usar potência elétrica de entrada como se fosse de eixo, contando rendimento duas vezes.</li><li>Ignorar fator de potência e subdimensionar cabo e proteção.</li><li>Confundir cv com kW: 1 cv = 0,7355 kW.</li><li>Ajustar relé térmico pela corrente de partida.</li></ul>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq"><details><summary>Qual a corrente de um motor de 10 cv em 380 V?</summary><p>Cerca de 14,6 A com FP 0,85 e rendimento 90%. Confira sempre a placa.</p></details><details><summary>Preciso do rendimento no cálculo?</summary><p>Sim, se a potência é a de eixo indicada na placa em cv ou kW.</p></details><details><summary>E motor monofásico?</summary><p>Use a calculadora de corrente × potência, sem o fator √3.</p></details><details><summary>A corrente calculada substitui a placa?</summary><p>Não. É estimativa para conferência; proteção e cabo seguem placa e normas.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../corrente-potencia/">Corrente × potência</a></li><li><a href="../correcao-fator-potencia/">Correção do fator de potência</a></li><li><a href="../bitola-cabo-disjuntor/">Bitola do cabo e disjuntor</a></li></ul>
+    </section>
+
 
     <div class="aviso" role="note">
       <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa fórmulas simplificadas. Confira os dados de entrada, as condições reais da instalação e as normas aplicáveis antes de executar qualquer serviço. Em caso de dúvida, consulte um profissional habilitado.
