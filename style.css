@@ -683,48 +683,66 @@ body.home .manual-promo{margin-top:1.2rem}
   body.home .topbar .lang-switch a{padding:.16rem .11rem}
 }
 
-/* ---------- Topo das subpáginas (amplo, como a home) ---------- */
-body:not(.home) header.site .wrap{padding-bottom:.8rem}
-body:not(.home) .brand{flex-wrap:wrap;padding:.85rem 0 .35rem;gap:.65rem;font-size:1.6rem}
-body:not(.home) .brand .mark{width:3rem;height:3rem;border-radius:14px}
-body:not(.home) .install-app-button--header{padding:.55rem 1.15rem .55rem .65rem;font-size:1.08rem;gap:.55rem}
+/* ---------- Topo das subpáginas (estilo da home, mais largo) ---------- */
+body:not(.home) header.site .wrap{
+  display:grid;align-items:center;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-areas:"brand lang lang" "install install nav";
+  column-gap:1rem;row-gap:.6rem;
+  padding-top:.8rem;padding-bottom:.85rem;
+}
+body:not(.home) .brand{grid-area:brand;flex-wrap:nowrap;padding:0;gap:.6rem;font-size:1.5rem}
+body:not(.home) .brand-name{display:flex;flex-direction:column;align-items:center;line-height:1.02}
+body:not(.home) .brand-sub{
+  margin-top:.14rem;color:var(--sun);text-align:center;transform:translateX(.08em);
+  font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;
+  font-size:.52em;font-weight:700;letter-spacing:.16em;line-height:1.1;white-space:nowrap;
+  text-shadow:0 1px 6px rgba(0,0,0,.25);
+}
+body:not(.home) .brand .mark{width:2.7rem;height:2.7rem;border-radius:13px}
+body:not(.home) .lang-switch{
+  grid-area:lang;justify-self:end;flex-wrap:nowrap;gap:.3rem;margin:0;font-size:.88rem;
+}
+body:not(.home) .lang-switch a{display:inline-flex;align-items:center;gap:.3rem;padding:.32rem .6rem;line-height:1.25}
+body:not(.home) .lang-flag{font-size:1rem;line-height:1}
+body:not(.home) .install-app-header-group{
+  grid-area:install;display:flex;align-items:center;gap:.8rem;flex-wrap:nowrap;min-width:0;
+}
+body:not(.home) .install-app-button--header{margin-left:0;padding:.55rem 1.25rem .55rem .65rem;font-size:1.08rem;gap:.55rem;white-space:nowrap}
 body:not(.home) .install-app-button--header img{width:30px;height:30px;border-radius:8px}
-body:not(.home) .lang-switch{flex-wrap:wrap;gap:.35rem;margin:.45rem 0 .55rem;font-size:.95rem}
-body:not(.home) .lang-switch a{display:inline-flex;align-items:center;gap:.35rem;padding:.38rem .68rem;line-height:1.25}
-body:not(.home) .lang-code{display:inline}
-body:not(.home) .lang-flag{font-size:1.05rem;line-height:1}
-body:not(.home) nav.site-nav{gap:.35rem;padding:.1rem 0 0;font-size:1rem}
-body:not(.home) .nav-home-row{min-height:0;gap:.7rem}
-body:not(.home) nav.site-nav a.nav-home{padding:.55rem 1.45rem;font-size:1.15rem}
+body:not(.home) .install-app-note--header{font-size:.98rem;line-height:1.2;white-space:nowrap}
+body:not(.home) nav.site-nav{grid-area:nav;justify-self:end;padding:0;font-size:.95rem}
+body:not(.home) .nav-home-row{min-height:0}
+body:not(.home) nav.site-nav a.nav-home{
+  padding:.42rem 1rem;font-size:.95rem;font-weight:800;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff;
+  box-shadow:none;
+}
+body:not(.home) nav.site-nav a.nav-home:hover{background:rgba(255,255,255,.3);color:#fff}
 body:not(.home) main{padding-top:1.1rem}
 @media (max-width:560px){
-  body:not(.home) header.site .wrap{padding-bottom:.75rem}
-  body:not(.home) .brand{padding-top:.8rem;font-size:1.45rem;gap:.55rem}
-  body:not(.home) .brand .mark{width:2.6rem;height:2.6rem;border-radius:12px}
-  body:not(.home) .install-app-button--header{font-size:1.02rem;padding:.5rem 1.05rem .5rem .6rem;gap:.5rem}
-  body:not(.home) .install-app-button--header img{width:28px;height:28px;border-radius:7px}
-  body:not(.home) .lang-switch{gap:.32rem;margin:.5rem 0 .6rem;font-size:.92rem}
-  body:not(.home) .lang-switch a{padding:.36rem .62rem;gap:.32rem}
-  body:not(.home) .lang-code{display:inline}
-  body:not(.home) .lang-flag{font-size:1rem}
-  body:not(.home) nav.site-nav{font-size:1rem}
-  body:not(.home) nav.site-nav a.nav-home{padding:.52rem 1.35rem;font-size:1.12rem}
+  body:not(.home) header.site .wrap{padding:.8rem .6rem .9rem;column-gap:.65rem;row-gap:.7rem;}
+  body:not(.home) .brand{font-size:.98rem;gap:.35rem;white-space:nowrap}
+  body:not(.home) .brand-sub{font-size:.6em;letter-spacing:.13em;margin-top:.1rem}
+  body:not(.home) .brand .mark{width:1.85rem;height:1.85rem;border-radius:10px}
+  body:not(.home) .lang-switch{gap:.12rem;min-width:0}
+  body:not(.home) .lang-switch a{padding:.24rem .18rem}
+  body:not(.home) .lang-code{display:none}
+  body:not(.home) .lang-flag{font-size:.74rem}
+  body:not(.home) .install-app-header-group{gap:.6rem;min-width:0}
+  body:not(.home) .install-app-button--header{font-size:.95rem;padding:.5rem .82rem .5rem .52rem;gap:.45rem}
+  body:not(.home) .install-app-button--header img{width:27px;height:27px;border-radius:7px}
+  body:not(.home) .install-app-note--header{flex:1 1 auto;min-width:0;font-size:.8rem;white-space:normal;line-height:1.2}
+  body:not(.home) nav.site-nav a.nav-home{padding:.38rem .78rem;font-size:.89rem}
   body:not(.home) main{padding-top:1rem}
 }
 @media (max-width:380px){
-  body:not(.home) .brand{font-size:1.35rem;gap:.5rem}
-  body:not(.home) .brand .mark{width:2.45rem;height:2.45rem}
-  body:not(.home) .install-app-button--header{font-size:.98rem;padding:.48rem .95rem .48rem .55rem}
-  body:not(.home) .lang-switch{font-size:.88rem;gap:.28rem}
-  body:not(.home) .lang-switch a{padding:.34rem .55rem}
-  body:not(.home) nav.site-nav a.nav-home{font-size:1.08rem;padding:.5rem 1.25rem}
-}
-
-/* Frase "Grátis · funciona offline" ao lado do botão nas subpáginas */
-.install-app-header-group{display:flex;align-items:center;gap:.65rem;margin-left:auto;flex-wrap:wrap;justify-content:flex-end;min-width:0}
-.install-app-header-group .install-app-button--header{margin-left:0}
-.install-app-note--header{font-size:.95rem;line-height:1.2}
-@media (max-width:560px){
-  .install-app-header-group{flex:1 1 100%;margin-left:0;justify-content:flex-start;flex-wrap:nowrap;gap:.6rem}
-  .install-app-note--header{flex:1 1 auto;min-width:0;font-size:.9rem}
+  body:not(.home) .brand{font-size:.92rem;gap:.32rem}
+  body:not(.home) .brand .mark{width:1.75rem;height:1.75rem}
+  body:not(.home) .lang-switch{gap:.1rem}
+  body:not(.home) .lang-switch a{padding:.23rem .16rem}
+  body:not(.home) .lang-flag{font-size:.72rem}
+  body:not(.home) .install-app-button--header{font-size:.96rem;padding:.48rem .95rem .48rem .52rem}
+  body:not(.home) .install-app-note--header{font-size:.84rem}
+  body:not(.home) nav.site-nav a.nav-home{padding:.36rem .75rem;font-size:.87rem}
 }
