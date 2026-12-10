@@ -195,10 +195,103 @@ function conversorModbus({reg1, reg2}) {
     binario1:r1.toString(2).padStart(16,'0'), binario2:r2.toString(2).padStart(16,'0')};
 }
 
+function paineisSerieParalelo({potenciaW, vmp, voc, imp, isc, serie, paralelo}) {
+  const totalPaineis = serie * paralelo;
+  return {totalPaineis, potenciaKwp: totalPaineis * potenciaW / 1000,
+    vmpString: vmp * serie, vocString: voc * serie,
+    impTotal: imp * paralelo, iscTotal: isc * paralelo};
+}
+
+function faixaMpptInversor({voc, vmp, coeficiente, tempMin, tempMax, tensaoMaxima, mpptMin, mpptMax}) {
+  const coef = coeficiente / 100;
+  const vocFrio = voc * (1 + coef * (tempMin - 25));
+  const vmpFrio = vmp * (1 + coef * (tempMin - 25));
+  const vmpQuente = vmp * (1 + coef * (tempMax - 25));
+  const maximoTensao = Math.floor(tensaoMaxima / vocFrio);
+  const maximoMppt = Math.floor(mpptMax / vmpFrio);
+  return {vocFrio, vmpFrio, vmpQuente,
+    minimo: Math.ceil(mpptMin / vmpQuente),
+    maximo: Math.min(maximoTensao, maximoMppt), maximoTensao, maximoMppt};
+}
+
+function caboSolar({corrente, tensao, distancia, secao, limite=1.5, material='cobre', sistema='cc'}) {
+  const rho = material === 'aluminio' ? 0.0339 : 0.0206;
+  const fator = sistema === 'tri' ? Math.sqrt(3) : 2;
+  const quedaV = fator * rho * distancia * corrente / secao;
+  const quedaPct = quedaV / tensao * 100;
+  const secaoMinima = fator * rho * distancia * corrente / ((limite / 100) * tensao);
+  const secaoComercial = COMERCIAL_SECOES.find(x => x >= secaoMinima) || null;
+  const perdaW = sistema === 'tri' ? Math.sqrt(3) * quedaV * corrente : quedaV * corrente;
+  return {quedaV, quedaPct, tensaoCarga: tensao - quedaV, secaoMinima, secaoComercial,
+    perdaW, dentroLimite: quedaPct <= limite};
+}
+
+const FUSIVEIS_GPV = [10,12,15,16,20,25,30,32,40,50,63];
+function fusivelStringSolar({isc, paralelo, fusivelMaximo, fator=1.56}) {
+  const correnteProjeto = isc * fator;
+  const candidato = FUSIVEIS_GPV.find(f => f >= correnteProjeto) || null;
+  const fusivel = candidato && candidato <= fusivelMaximo ? candidato : null;
+  const retorno = Math.max(0, paralelo - 1) * 1.25 * isc;
+  return {correnteProjeto, fusivel, retorno, precisaFusivel: retorno > fusivelMaximo,
+    compativel: fusivel !== null};
+}
+
+function geracaoSolarEconomia({potenciaKwp, horasSol, eficiencia=80, dias=30, consumoMensal, tarifa, investimento}) {
+  const kwhDia = potenciaKwp * horasSol * (eficiencia / 100);
+  const kwhMes = kwhDia * dias;
+  const compensadoMes = Math.min(kwhMes, consumoMensal);
+  const economiaMes = compensadoMes * tarifa;
+  const economiaAno = economiaMes * 12;
+  return {kwhDia, kwhMes, kwhAno: kwhMes * 12, compensadoMes, economiaMes, economiaAno,
+    paybackAnos: economiaAno > 0 ? investimento / economiaAno : Infinity};
+}
+
+function potenciaInversorSolar({potenciaPaineisKwp, potenciaInversorKw, relacaoMaxima=1.5}) {
+  const relacao = potenciaPaineisKwp / potenciaInversorKw;
+  return {relacao, oversizingPct: (relacao - 1) * 100,
+    inversorMinimoUsual: potenciaPaineisKwp / 1.30,
+    inversorMaximoUsual: potenciaPaineisKwp / 1.10,
+    maximoPaineisKwp: potenciaInversorKw * relacaoMaxima,
+    dentroLimite: relacao <= relacaoMaxima};
+}
+
+function bateriaSolar({cargaKwhDia, autonomiaDias, tensao, profundidade=80, eficiencia=90,
+    potenciaPaineisKwp, horasSol, eficienciaSolar=80, eficienciaCarga=95}) {
+  const energiaNecessariaKwh = cargaKwhDia * autonomiaDias;
+  const capacidadeAh = energiaNecessariaKwh * 1000 /
+    (tensao * (profundidade / 100) * (eficiencia / 100));
+  const energiaNominalKwh = capacidadeAh * tensao / 1000;
+  const geracaoDiaKwh = potenciaPaineisKwp * horasSol * (eficienciaSolar / 100);
+  const excedenteDiaKwh = geracaoDiaKwh - cargaKwhDia;
+  const diasRecarga = excedenteDiaKwh > 0
+    ? energiaNecessariaKwh / (excedenteDiaKwh * (eficienciaCarga / 100)) : Infinity;
+  return {capacidadeAh, energiaNominalKwh, energiaNecessariaKwh, geracaoDiaKwh,
+    excedenteDiaKwh, diasRecarga};
+}
+
+function inclinacaoPainelSolar({latitude, desvioAzimute=0}) {
+  const abs = Math.abs(latitude);
+  const anual = Math.min(60, Math.max(10, abs));
+  const verao = Math.max(5, Math.min(60, abs - 15));
+  const inverno = Math.min(60, abs + 15);
+  const hemisferio = latitude < 0 ? 'sul' : latitude > 0 ? 'norte' : 'equador';
+  const orientacao = latitude < 0 ? 'norte' : latitude > 0 ? 'sul' : 'norte-sul';
+  const perdaAzimutePct = (1 - Math.cos(Math.min(90, Math.abs(desvioAzimute)) * Math.PI / 180)) * 100;
+  return {anual, verao, inverno, hemisferio, orientacao, perdaAzimutePct};
+}
+
+function sombreamentoSolar({geracaoSemSombra, areaAfetada, bloqueio, fatorDescasamento=1.5}) {
+  const perdaPct = Math.min(95, areaAfetada * bloqueio * fatorDescasamento / 100);
+  const perdaKwh = geracaoSemSombra * perdaPct / 100;
+  return {perdaPct, perdaKwh, geracaoRestante: geracaoSemSombra - perdaKwh};
+}
+
 const api = {quedaTensao, consumoEnergia, correntePotencia, escala420, resistenciaPt, temperaturaPt,
   termoparMv, termoparTemperatura, divisorTensao, resistorLed, awgParaMm2, mm2ParaAwg,
   leiOhm, codigoResistor, correnteMotor, correcaoFatorPotencia, autonomiaBateria, bitolaDisjuntor,
-  dimensionamentoSolar, escalaSensoresClp, conversorModbus};
+  dimensionamentoSolar, escalaSensoresClp, conversorModbus, paineisSerieParalelo,
+  faixaMpptInversor, caboSolar, fusivelStringSolar, geracaoSolarEconomia,
+  potenciaInversorSolar, bateriaSolar, inclinacaoPainelSolar, sombreamentoSolar};
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 
 /* ---------- Ligação com as páginas (somente no navegador) ---------- */
@@ -210,6 +303,12 @@ if (typeof document !== 'undefined') {
     pt: {drop:'Queda', loadVoltage:'Tensão na carga', minSection:'Seção mínima p/ 4%', commercial:'comercial', within:'Dentro do limite de 4%.', above:'Acima do limite de 4%.', consumption:'Consumo', day:'dia', month:'mês', cost:'Custo', currency:'R$', current:'Corrente', apparent:'Potência aparente', reactive:'Potência reativa', span:'Span', ofSpan:'do span', in250:'em 250 Ω', value:'Valor', coldJunction:'junta fria', measured:'medidos', divider:'Divisor', dividerCurrent:'corrente no divisor', ledResistor:'resistor', resistorPower:'potência no resistor', useDouble:'use pelo menos o dobro da potência calculada', diameter:'diâmetro', voltage:'Tensão', resistance:'Resistência', power:'Potência', tolerance:'tolerância', range:'faixa', motorCurrent:'Corrente do motor', shaftPower:'potência no eixo', capacitor:'Capacitor', before:'antes', after:'depois', autonomy:'Autonomia', usableEnergy:'energia útil', batteryCurrent:'corrente na bateria', cable:'Cabo', breaker:'Disjuntor', ampacity:'capacidade aprox.', dropLimit:'queda', panels:'painéis', installed:'instalados', battery:'Bateria', engineering:'Valor de engenharia', count:'contagem'},
     en: {drop:'Voltage drop', loadVoltage:'Load voltage', minSection:'Minimum size for 4%', commercial:'standard size', within:'Within the 4% limit.', above:'Above the 4% limit.', consumption:'Consumption', day:'day', month:'month', cost:'Cost', currency:'$', current:'Current', apparent:'Apparent power', reactive:'Reactive power', span:'Span', ofSpan:'of span', in250:'across 250 Ω', value:'Value', coldJunction:'cold junction', measured:'measured', divider:'Divider', dividerCurrent:'divider current', ledResistor:'resistor', resistorPower:'resistor power', useDouble:'use at least twice the calculated power rating', diameter:'diameter', voltage:'Voltage', resistance:'Resistance', power:'Power', tolerance:'tolerance', range:'range', motorCurrent:'Motor current', shaftPower:'shaft power', capacitor:'Capacitor', before:'before', after:'after', autonomy:'Runtime', usableEnergy:'usable energy', batteryCurrent:'battery current', cable:'Cable', breaker:'Breaker', ampacity:'approx. ampacity', dropLimit:'drop', panels:'panels', installed:'installed', battery:'Battery', engineering:'Engineering value', count:'count'},
     es: {drop:'Caída', loadVoltage:'Tensión en la carga', minSection:'Sección mínima para 4%', commercial:'comercial', within:'Dentro del límite de 4%.', above:'Por encima del límite de 4%.', consumption:'Consumo', day:'día', month:'mes', cost:'Costo', currency:'$', current:'Corriente', apparent:'Potencia aparente', reactive:'Potencia reactiva', span:'Span', ofSpan:'del span', in250:'en 250 Ω', value:'Valor', coldJunction:'unión fría', measured:'medidos', divider:'Divisor', dividerCurrent:'corriente en el divisor', ledResistor:'resistor', resistorPower:'potencia en el resistor', useDouble:'use al menos el doble de la potencia calculada', diameter:'diámetro', voltage:'Tensión', resistance:'Resistencia', power:'Potencia', tolerance:'tolerancia', range:'rango', motorCurrent:'Corriente del motor', shaftPower:'potencia en el eje', capacitor:'Capacitor', before:'antes', after:'después', autonomy:'Autonomía', usableEnergy:'energía útil', batteryCurrent:'corriente en la batería', cable:'Cable', breaker:'Interruptor', ampacity:'capacidad aprox.', dropLimit:'caída', panels:'paneles', installed:'instalados', battery:'Batería', engineering:'Valor de ingeniería', count:'cuenta'}
+  }[L];
+
+  const TS = {
+    pt: {totalPanels:'Total', string:'string', range:'Faixa por string', panelsUnit:'painéis', coldVoc:'Voc frio', hotVmp:'Vmp quente', loss:'perda', minSize:'seção mínima', standard:'comercial', withinLimit:'dentro do limite', aboveLimit:'acima do limite', designCurrent:'Corrente de projeto', fuse:'fusível sugerido', backfeed:'retorno das outras strings', fuseNeeded:'proteção por string indicada', fuseCheck:'confira retorno, cabo e norma', noFuse:'sem fusível compatível', generation:'Geração', savings:'economia', payback:'payback', years:'anos', ratio:'Relação CC/CA', oversizing:'oversizing', usualInverter:'inversor usual', maxPanels:'máx. painéis pelo limite', withinMaker:'dentro do limite informado', aboveMaker:'acima do limite informado', bank:'Banco', nominal:'nominal', recharge:'recarga estimada', days:'dias', surplus:'excedente', noSurplus:'sem excedente para recarregar', tilt:'Inclinação anual', summer:'verão', winter:'inverno', facing:'orientação ideal', north:'norte', south:'sul', equator:'norte ou sul', azimuthLoss:'perda aprox. por azimute', shadeLoss:'Perda estimada', remaining:'geração restante'},
+    en: {totalPanels:'Total', string:'string', range:'Range per string', panelsUnit:'panels', coldVoc:'Cold Voc', hotVmp:'Hot Vmp', loss:'loss', minSize:'minimum size', standard:'standard', withinLimit:'within limit', aboveLimit:'above limit', designCurrent:'Design current', fuse:'suggested fuse', backfeed:'backfeed from other strings', fuseNeeded:'string protection indicated', fuseCheck:'check backfeed, cable and code', noFuse:'no compatible fuse', generation:'Generation', savings:'savings', payback:'payback', years:'years', ratio:'DC/AC ratio', oversizing:'oversizing', usualInverter:'usual inverter', maxPanels:'max panels by limit', withinMaker:'within entered limit', aboveMaker:'above entered limit', bank:'Bank', nominal:'nominal', recharge:'estimated recharge', days:'days', surplus:'surplus', noSurplus:'no surplus to recharge', tilt:'Annual tilt', summer:'summer', winter:'winter', facing:'ideal facing', north:'north', south:'south', equator:'north or south', azimuthLoss:'approx. azimuth loss', shadeLoss:'Estimated loss', remaining:'remaining generation'},
+    es: {totalPanels:'Total', string:'string', range:'Rango por string', panelsUnit:'paneles', coldVoc:'Voc frío', hotVmp:'Vmp caliente', loss:'pérdida', minSize:'sección mínima', standard:'comercial', withinLimit:'dentro del límite', aboveLimit:'sobre el límite', designCurrent:'Corriente de proyecto', fuse:'fusible sugerido', backfeed:'retorno de otros strings', fuseNeeded:'protección por string indicada', fuseCheck:'verifica retorno, cable y norma', noFuse:'sin fusible compatible', generation:'Generación', savings:'ahorro', payback:'payback', years:'años', ratio:'Relación CC/CA', oversizing:'oversizing', usualInverter:'inversor usual', maxPanels:'máx. paneles por límite', withinMaker:'dentro del límite informado', aboveMaker:'sobre el límite informado', bank:'Banco', nominal:'nominal', recharge:'recarga estimada', days:'días', surplus:'excedente', noSurplus:'sin excedente para recargar', tilt:'Inclinación anual', summer:'verano', winter:'invierno', facing:'orientación ideal', north:'norte', south:'sur', equator:'norte o sur', azimuthLoss:'pérdida aprox. por azimut', shadeLoss:'Pérdida estimada', remaining:'generación restante'}
   }[L];
   const fmt = (n, casas=2) => Number.isFinite(n)
     ? n.toLocaleString(locale, {minimumFractionDigits: casas, maximumFractionDigits: casas}) : '—';
@@ -316,6 +415,45 @@ if (typeof document !== 'undefined') {
   ligar(['mb-reg1','mb-reg2'], () => {
     const r=conversorModbus({reg1:val('mb-reg1'), reg2:val('mb-reg2')});
     set('mb-resultado', `${r.hex1} ${r.hex2} · UINT32: ${r.uint32} · INT32: ${r.int32} · FLOAT32: ${fmt(r.float32,4)} · FLOAT32 swap: ${fmt(r.float32Swap,4)} · INT16: ${r.int16_1} / ${r.int16_2}`);
+  });
+
+
+  ligar(['ps-potencia','ps-vmp','ps-voc','ps-imp','ps-isc','ps-serie','ps-paralelo'], () => {
+    const r=paineisSerieParalelo({potenciaW:val('ps-potencia'), vmp:val('ps-vmp'), voc:val('ps-voc'), imp:val('ps-imp'), isc:val('ps-isc'), serie:val('ps-serie'), paralelo:val('ps-paralelo')});
+    set('ps-resultado', `${TS.totalPanels}: ${fmt(r.totalPaineis,0)} ${TS.panelsUnit} · ${fmt(r.potenciaKwp,2)} kWp · Vmp ${TS.string}: ${fmt(r.vmpString,1)} V · Voc ${TS.string}: ${fmt(r.vocString,1)} V · Imp: ${fmt(r.impTotal,1)} A · Isc: ${fmt(r.iscTotal,1)} A`);
+  });
+  ligar(['mp-voc','mp-vmp','mp-coef','mp-tmin','mp-tmax','mp-vmax','mp-mppt-min','mp-mppt-max'], () => {
+    const r=faixaMpptInversor({voc:val('mp-voc'), vmp:val('mp-vmp'), coeficiente:val('mp-coef'), tempMin:val('mp-tmin'), tempMax:val('mp-tmax'), tensaoMaxima:val('mp-vmax'), mpptMin:val('mp-mppt-min'), mpptMax:val('mp-mppt-max')});
+    set('mp-resultado', `${TS.range}: ${r.minimo}–${r.maximo} ${TS.panelsUnit} · ${TS.coldVoc}: ${fmt(r.vocFrio,1)} V · ${TS.hotVmp}: ${fmt(r.vmpQuente,1)} V`);
+  });
+  ligar(['cs-corrente','cs-tensao','cs-distancia','cs-secao','cs-limite','cs-material','cs-sistema'], () => {
+    const r=caboSolar({corrente:val('cs-corrente'), tensao:val('cs-tensao'), distancia:val('cs-distancia'), secao:val('cs-secao'), limite:val('cs-limite'), material:sel('cs-material'), sistema:sel('cs-sistema')});
+    set('cs-resultado', `${T.drop}: ${fmt(r.quedaV)} V (${fmt(r.quedaPct)}%) · ${TS.loss}: ${fmt(r.perdaW,0)} W · ${TS.minSize}: ${fmt(r.secaoMinima)} mm²` + (r.secaoComercial ? ` (${TS.standard}: ${fmt(r.secaoComercial, r.secaoComercial%1?2:0)} mm²)` : '') + ` · ${r.dentroLimite ? TS.withinLimit : TS.aboveLimit}`);
+  });
+  ligar(['fs-isc','fs-paralelo','fs-maximo','fs-fator'], () => {
+    const r=fusivelStringSolar({isc:val('fs-isc'), paralelo:val('fs-paralelo'), fusivelMaximo:val('fs-maximo'), fator:val('fs-fator')});
+    set('fs-resultado', `${TS.designCurrent}: ${fmt(r.correnteProjeto,1)} A · ${TS.fuse}: ${r.fusivel ? fmt(r.fusivel,0)+' A' : TS.noFuse} · ${TS.backfeed}: ${fmt(r.retorno,1)} A · ${r.precisaFusivel ? TS.fuseNeeded : TS.fuseCheck}`);
+  });
+  ligar(['ge-kwp','ge-sol','ge-eficiencia','ge-dias','ge-consumo','ge-tarifa','ge-investimento'], () => {
+    const r=geracaoSolarEconomia({potenciaKwp:val('ge-kwp'), horasSol:val('ge-sol'), eficiencia:val('ge-eficiencia'), dias:val('ge-dias'), consumoMensal:val('ge-consumo'), tarifa:val('ge-tarifa'), investimento:val('ge-investimento')});
+    set('ge-resultado', `${TS.generation}: ${fmt(r.kwhDia,1)} kWh/${T.day} · ${fmt(r.kwhMes,0)} kWh/${T.month} · ${TS.savings}: ${T.currency} ${fmt(r.economiaMes)}/${T.month} · ${TS.payback}: ${fmt(r.paybackAnos,1)} ${TS.years}`);
+  });
+  ligar(['pi-paineis','pi-inversor','pi-maximo'], () => {
+    const r=potenciaInversorSolar({potenciaPaineisKwp:val('pi-paineis'), potenciaInversorKw:val('pi-inversor'), relacaoMaxima:val('pi-maximo')});
+    set('pi-resultado', `${TS.ratio}: ${fmt(r.relacao,2)} · ${TS.oversizing}: ${fmt(r.oversizingPct,0)}% · ${TS.usualInverter}: ${fmt(r.inversorMinimoUsual,2)}–${fmt(r.inversorMaximoUsual,2)} kW · ${TS.maxPanels}: ${fmt(r.maximoPaineisKwp,2)} kWp · ${r.dentroLimite ? TS.withinMaker : TS.aboveMaker}`);
+  });
+  ligar(['bs-carga','bs-autonomia','bs-tensao','bs-dod','bs-eficiencia','bs-paineis','bs-sol','bs-sistema','bs-carga-ef'], () => {
+    const r=bateriaSolar({cargaKwhDia:val('bs-carga'), autonomiaDias:val('bs-autonomia'), tensao:val('bs-tensao'), profundidade:val('bs-dod'), eficiencia:val('bs-eficiencia'), potenciaPaineisKwp:val('bs-paineis'), horasSol:val('bs-sol'), eficienciaSolar:val('bs-sistema'), eficienciaCarga:val('bs-carga-ef')});
+    set('bs-resultado', `${TS.bank}: ${fmt(r.capacidadeAh,0)} Ah (${fmt(r.energiaNominalKwh,1)} kWh ${TS.nominal}) · ${TS.generation}: ${fmt(r.geracaoDiaKwh,1)} kWh/${T.day} · ${TS.surplus}: ${fmt(r.excedenteDiaKwh,1)} kWh/${T.day} · ${TS.recharge}: ${Number.isFinite(r.diasRecarga) ? fmt(r.diasRecarga,1)+' '+TS.days : TS.noSurplus}`);
+  });
+  ligar(['ip-latitude','ip-desvio'], () => {
+    const r=inclinacaoPainelSolar({latitude:val('ip-latitude'), desvioAzimute:val('ip-desvio')});
+    const orientacao = r.orientacao==='norte' ? TS.north : r.orientacao==='sul' ? TS.south : TS.equator;
+    set('ip-resultado', `${TS.tilt}: ${fmt(r.anual,1)}° · ${TS.summer}: ${fmt(r.verao,1)}° · ${TS.winter}: ${fmt(r.inverno,1)}° · ${TS.facing}: ${orientacao} · ${TS.azimuthLoss}: ${fmt(r.perdaAzimutePct,1)}%`);
+  });
+  ligar(['ss-geracao','ss-area','ss-bloqueio','ss-fator'], () => {
+    const r=sombreamentoSolar({geracaoSemSombra:val('ss-geracao'), areaAfetada:val('ss-area'), bloqueio:val('ss-bloqueio'), fatorDescasamento:val('ss-fator')});
+    set('ss-resultado', `${TS.shadeLoss}: ${fmt(r.perdaPct,1)}% (${fmt(r.perdaKwh,0)} kWh/${T.month}) · ${TS.remaining}: ${fmt(r.geracaoRestante,0)} kWh/${T.month}`);
   });
 
   /* Compartilhar resultado no WhatsApp (somente páginas de calculadora) */

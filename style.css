@@ -481,3 +481,36 @@ footer.site p{margin:0;max-width:46rem}
 .manual-price-old{display:block;font-size:1rem;font-weight:700;opacity:.85;text-decoration:line-through}
 .manual-button-secondary{background:transparent;color:inherit;border:2px solid currentColor;box-shadow:none;margin-top:.6rem}
 .manual-button-secondary:hover{background:rgba(127,127,127,.15)}
+
+/* Calculadoras solares profissionais */
+.category-solar{--cat:#ea580c;--cat-soft:#ffedd5}
+.card-paineis-serie-paralelo{--card:#f59e0b;--card-ink:#f59e0b;--card-soft:#fff7ed}
+.theme-paineis-serie-paralelo{--page:#f59e0b;--page-ink:#f59e0b;--page-soft:#fff7ed}
+.card-faixa-mppt-inversor{--card:#0ea5e9;--card-ink:#0ea5e9;--card-soft:#fff7ed}
+.theme-faixa-mppt-inversor{--page:#0ea5e9;--page-ink:#0ea5e9;--page-soft:#fff7ed}
+.card-cabo-solar{--card:#dc2626;--card-ink:#dc2626;--card-soft:#fff7ed}
+.theme-cabo-solar{--page:#dc2626;--page-ink:#dc2626;--page-soft:#fff7ed}
+.card-fusivel-string-solar{--card:#7c3aed;--card-ink:#7c3aed;--card-soft:#fff7ed}
+.theme-fusivel-string-solar{--page:#7c3aed;--page-ink:#7c3aed;--page-soft:#fff7ed}
+.card-geracao-solar-economia{--card:#16a34a;--card-ink:#16a34a;--card-soft:#fff7ed}
+.theme-geracao-solar-economia{--page:#16a34a;--page-ink:#16a34a;--page-soft:#fff7ed}
+.card-potencia-inversor-solar{--card:#2563eb;--card-ink:#2563eb;--card-soft:#fff7ed}
+.theme-potencia-inversor-solar{--page:#2563eb;--page-ink:#2563eb;--page-soft:#fff7ed}
+.card-bateria-solar{--card:#059669;--card-ink:#059669;--card-soft:#fff7ed}
+.theme-bateria-solar{--page:#059669;--page-ink:#059669;--page-soft:#fff7ed}
+.card-inclinacao-painel-solar{--card:#0891b2;--card-ink:#0891b2;--card-soft:#fff7ed}
+.theme-inclinacao-painel-solar{--page:#0891b2;--page-ink:#0891b2;--page-soft:#fff7ed}
+.card-sombreamento-solar{--card:#64748b;--card-ink:#64748b;--card-soft:#fff7ed}
+.theme-sombreamento-solar{--page:#64748b;--page-ink:#64748b;--page-soft:#fff7ed}
+@media (prefers-color-scheme:dark){
+.category-solar{--cat-soft:#472a14}
+.card-paineis-serie-paralelo,.theme-paineis-serie-paralelo{--card-ink:#fdba74;--card-soft:#472a14;--page-ink:#fdba74;--page-soft:#472a14}
+.card-faixa-mppt-inversor,.theme-faixa-mppt-inversor{--card-ink:#fdba74;--card-soft:#472a14;--page-ink:#fdba74;--page-soft:#472a14}
+.card-cabo-solar,.theme-cabo-solar{--card-ink:#fdba74;--card-soft:#472a14;--page-ink:#fdba74;--page-soft:#472a14}
+.card-fusivel-string-solar,.theme-fusivel-string-solar{--card-ink:#fdba74;--card-soft:#472a14;--page-ink:#fdba74;--page-soft:#472a14}
+.card-geracao-solar-economia,.theme-geracao-solar-economia{--card-ink:#fdba74;--card-soft:#472a14;--page-ink:#fdba74;--page-soft:#472a14}
+.card-potencia-inversor-solar,.theme-potencia-inversor-solar{--card-ink:#fdba74;--card-soft:#472a14;--page-ink:#fdba74;--page-soft:#472a14}
+.card-bateria-solar,.theme-bateria-solar{--card-ink:#fdba74;--card-soft:#472a14;--page-ink:#fdba74;--page-soft:#472a14}
+.card-inclinacao-painel-solar,.theme-inclinacao-painel-solar{--card-ink:#fdba74;--card-soft:#472a14;--page-ink:#fdba74;--page-soft:#472a14}
+.card-sombreamento-solar,.theme-sombreamento-solar{--card-ink:#fdba74;--card-soft:#472a14;--page-ink:#fdba74;--page-soft:#472a14}
+}
