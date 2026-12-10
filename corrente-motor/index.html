@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de corrente de motor trifásico em cv e kW | jediel.com</title>
+<meta name="description" content="Calcule a corrente nominal de motor trifásico pela potência, tensão, fator de potência e rendimento.">
+<link rel="canonical" href="https://www.jediel.com/corrente-motor/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/corrente-motor/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/corrente-motor/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/corrente-motor/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/corrente-motor/">
+<link rel="stylesheet" href="../style.css">
+<meta name="theme-color" content="#2563eb">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calculadora de corrente de motor trifásico em cv e kW | jediel.com">
+<meta property="og:description" content="Calcule a corrente nominal de motor trifásico pela potência, tensão, fator de potência e rendimento.">
+<meta property="og:url" content="https://www.jediel.com/corrente-motor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculadora de corrente de motor trifásico em cv e kW | jediel.com">
+<meta name="twitter:description" content="Calcule a corrente nominal de motor trifásico pela potência, tensão, fator de potência e rendimento.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Corrente de motor trifásico",
+      "url": "https://www.jediel.com/corrente-motor/",
+      "description": "Calcule a corrente nominal de motor trifásico pela potência, tensão, fator de potência e rendimento.",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requer JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qual a corrente de um motor de 10 cv em 380 V?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cerca de 14,6 A com FP 0,85 e rendimento 90%. Confira sempre a placa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Preciso do rendimento no cálculo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim, se a potência é a de eixo indicada na placa em cv ou kW."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "E motor monofásico?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a calculadora de corrente × potência, sem o fator √3."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A corrente calculada substitui a placa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. É estimativa para conferência; proteção e cabo seguem placa e normas."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-motor">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas para eletricidade, eletrônica e automação industrial.</p>
+    <nav class="site-nav" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="../queda-de-tensao/">Queda de tensão</a>
+        <a href="../consumo-energia/">Consumo de energia</a>
+        <a href="../corrente-potencia/">Corrente × potência</a>
+        <a href="../escala-4-20ma/">Escala 4–20 mA</a>
+        <a href="../pt100/">Pt100/Pt1000</a>
+        <a href="../termopar/">Termopar</a>
+        <a href="../divisor-tensao-led/">Divisor e LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+        <a href="../lei-de-ohm/">Lei de Ohm</a>
+        <a href="../codigo-resistor/">Código de resistor</a>
+        <a href="../corrente-motor/" aria-current="page">Corrente de motor</a>
+        <a href="../correcao-fator-potencia/">Fator de potência</a>
+        <a href="../autonomia-bateria/">Autonomia de bateria</a>
+        <a href="../bitola-cabo-disjuntor/">Cabo e disjuntor</a>
+        <a href="../dimensionamento-solar/">Dimensionamento solar</a>
+        <a href="../escala-sensores-clp/">Sensores e CLP</a>
+        <a href="../conversor-modbus/">Conversor Modbus</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="./" hreflang="pt-BR" aria-current="true">PT</a><a href="../en/corrente-motor/" hreflang="en">EN</a><a href="../es/corrente-motor/" hreflang="es">ES</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Corrente de motor trifásico</h1>
+    <p class="lead">Estime a corrente de linha do motor a partir da potência no eixo, tensão, fator de potência e rendimento.</p>
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+        <div><label for="mot-potencia">Potência do motor</label><input id="mot-potencia" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="mot-unidade">Unidade</label><select id="mot-unidade"><option value="cv" selected>cv</option><option value="kw">kW</option><option value="hp">hp</option></select></div>
+        <div><label for="mot-tensao">Tensão trifásica <span class="unit">(V)</span></label><input id="mot-tensao" type="number" inputmode="decimal" step="any" value="380"></div>
+        <div><label for="mot-fp">Fator de potência</label><input id="mot-fp" type="number" inputmode="decimal" step="any" value="0.85"></div>
+        <div><label for="mot-rendimento">Rendimento <span class="unit">(%)</span></label><input id="mot-rendimento" type="number" inputmode="decimal" step="any" value="90"></div>
+      <p class="result" id="mot-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Como funciona</h2>
+    <p class="formula">I = P / (√3 × V × FP × η), com P em watts no eixo</p>
+    <h2>Exemplo</h2>
+    <p>Motor de 10 cv em 380 V, FP 0,85 e rendimento 90%: corrente aproximada de 14,6 A.</p>
+
+    <section class="guide" data-seo-content aria-label="Guia prático">
+      <h2>Quando usar</h2>
+      <p>Use para conferir placa do motor, pré-dimensionar cabo, contator, relé térmico e disjuntor, e comparar com a corrente medida.</p>
+      <h2>Como interpretar o resultado</h2>
+      <ul class="check-list"><li>A potência informada é a de eixo (placa), por isso o rendimento entra no cálculo.</li><li>Corrente real varia com carga mecânica; motor vazio consome bem menos e com FP baixo.</li><li>Para proteção, ajuste o relé térmico pela corrente nominal da placa, não só pela estimativa.</li><li>Partida direta pode pedir 6 a 8 vezes a corrente nominal por alguns segundos.</li></ul>
+      <h2>Erros comuns</h2>
+      <ul class="check-list errors"><li>Usar potência elétrica de entrada como se fosse de eixo, contando rendimento duas vezes.</li><li>Ignorar fator de potência e subdimensionar cabo e proteção.</li><li>Confundir cv com kW: 1 cv = 0,7355 kW.</li><li>Ajustar relé térmico pela corrente de partida.</li></ul>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq"><details><summary>Qual a corrente de um motor de 10 cv em 380 V?</summary><p>Cerca de 14,6 A com FP 0,85 e rendimento 90%. Confira sempre a placa.</p></details><details><summary>Preciso do rendimento no cálculo?</summary><p>Sim, se a potência é a de eixo indicada na placa em cv ou kW.</p></details><details><summary>E motor monofásico?</summary><p>Use a calculadora de corrente × potência, sem o fator √3.</p></details><details><summary>A corrente calculada substitui a placa?</summary><p>Não. É estimativa para conferência; proteção e cabo seguem placa e normas.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../corrente-potencia/">Corrente × potência</a></li><li><a href="../correcao-fator-potencia/">Correção do fator de potência</a></li><li><a href="../bitola-cabo-disjuntor/">Bitola do cabo e disjuntor</a></li></ul>
+    </section>
+
+    <section class="affiliate-products" aria-labelledby="produtos-relacionados">
+      <h2 id="produtos-relacionados">Produtos relacionados</h2>
+      <p class="affiliate-disclosure">Links de afiliado: posso receber comissão por compras qualificadas, sem custo adicional para você.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M60 8 a26 26 0 1 1 -18 44" fill="none" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/><rect x="44" y="48" width="34" height="38" rx="8" fill="#2563eb"/><rect x="51" y="56" width="20" height="13" rx="2" fill="#fff"/></svg></div>
+          <h3>Alicate amperímetro True RMS</h3>
+          <p>Para medir a corrente real do motor em operação e comparar com a placa.</p>
+          <a class="affiliate-button" href="https://www.amazon.com.br/s?k=alicate+amperimetro+true+rms&amp;tag=jedielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opções na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="34" y="14" width="52" height="62" rx="7" fill="#2563eb"/><circle cx="60" cy="38" r="13" fill="#fff"/><path d="M60 38 L68 30" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/><path d="M44 64 h32" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Relé térmico para motor</h3>
+          <p>Proteção contra sobrecarga ajustada pela corrente nominal do motor.</p>
+          <a class="affiliate-button" href="https://www.amazon.com.br/s?k=rele+termico+motor+trifasico&amp;tag=jedielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opções na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M60 8 a26 26 0 1 1 -18 44" fill="none" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/><rect x="44" y="48" width="34" height="38" rx="8" fill="#2563eb"/><rect x="51" y="56" width="20" height="13" rx="2" fill="#fff"/></svg></div>
+          <h3>Alicate amperímetro True RMS no Mercado Livre</h3>
+          <p>Para medir a corrente real do motor em operação e comparar com a placa.</p>
+          <a class="affiliate-button" href="https://lista.mercadolivre.com.br/alicate-amperimetro-true-rms?matt_word=jed2025&amp;matt_tool=41982161" rel="sponsored nofollow noopener" target="_blank">Ver opções no Mercado Livre <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa fórmulas simplificadas. Confira os dados de entrada, as condições reais da instalação e as normas aplicáveis antes de executar qualquer serviço. Em caso de dúvida, consulte um profissional habilitado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../sobre.html">Sobre</a>
+      <a href="../privacidade.html">Privacidade</a>
+      <a href="../contato.html">Contato</a>
+    </nav>
+    <p>jediel.com — ferramentas de cálculo para uso técnico. Confira sempre os resultados antes de aplicar em campo.</p>
+  </div>
+</footer>
+<script src="../app.js" defer></script>
+</body>
+</html>
