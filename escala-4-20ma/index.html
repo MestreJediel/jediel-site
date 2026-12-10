@@ -3,12 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculadora de escala 4–20 mA | jediel.com</title>
-<meta name="description" content="Converta o sinal 4–20 mA em valor de processo e o valor de processo em mA, com percentual do span e tensão em resistor de 250 Ω.">
+<title>Conversor 4–20 mA para valor de processo e % do span | jediel.com</title>
+<meta name="description" content="Converta 4–20 mA em valor de processo, percentual do span e tensão em 250 Ω, ou faça o caminho inverso a partir do LRV e do URV.">
 <link rel="canonical" href="https://www.jediel.com/escala-4-20ma/">
 <link rel="stylesheet" href="../style.css">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Conversor 4–20 mA para valor de processo e % do span | jediel.com">
+<meta property="og:description" content="Converta 4–20 mA em valor de processo, percentual do span e tensão em 250 Ω, ou faça o caminho inverso a partir do LRV e do URV.">
+<meta property="og:url" content="https://www.jediel.com/escala-4-20ma/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Conversor 4–20 mA para valor de processo e % do span | jediel.com">
+<meta name="twitter:description" content="Converta 4–20 mA em valor de processo, percentual do span e tensão em 250 Ω, ou faça o caminho inverso a partir do LRV e do URV.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de escala 4–20 mA",
+      "url": "https://www.jediel.com/escala-4-20ma/",
+      "description": "Converta 4–20 mA em valor de processo, percentual do span e tensão em 250 Ω, ou faça o caminho inverso a partir do LRV e do URV.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requer JavaScript",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quanto vale 12 mA em uma escala 4–20 mA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vale 50% do span, ou seja, o ponto médio entre LRV e URV. Em uma faixa de 0 a 10 bar, 12 mA correspondem a 5 bar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Por que o sinal começa em 4 mA e não em 0 mA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O zero vivo permite distinguir o valor mínimo do processo de uma falha como cabo rompido ou falta de alimentação, situação em que a corrente tende a 0 mA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Para que serve o resistor de 250 Ω?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ele converte 4–20 mA em 1–5 V para entradas que leem tensão. A calculadora mostra a tensão correspondente à corrente informada."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso usar a calculadora com faixa invertida?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A relação linear continua sendo definida por LRV e URV, mas confira se transmissor, CLP e supervisório aceitam e interpretam a faixa invertida da mesma forma."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body class="theme-escala">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -48,6 +118,19 @@
     <p class="formula">PV = LRV + (I − 4) ÷ 16 × (URV − LRV) &nbsp;·&nbsp; I = 4 + (PV − LRV) ÷ (URV − LRV) × 16</p>
     <h2>Exemplo</h2>
     <p>Num transmissor de pressão de 0 a 10 bar, 13,6 mA correspondem a 6 bar (60% do span). Em um resistor de 250 Ω, esse sinal gera 3,40 V na entrada do CLP.</p>
+
+    <section class="guide" data-seo-content aria-label="Guia prático">
+      <h2>Quando usar</h2>
+      <p>Use na calibração e no diagnóstico de transmissores de pressão, nível, vazão e temperatura, ao conferir entrada analógica de CLP, indicador ou registrador. A calculadora mostra rapidamente qual corrente deve aparecer para um valor de processo e qual leitura corresponde à corrente medida no loop.</p>
+      <h2>Como interpretar o resultado</h2>
+      <ul class="check-list"><li>4 mA representa o início da faixa configurada (LRV) e 20 mA representa o fim da faixa (URV).</li><li>12 mA é o meio do span, qualquer que seja a unidade de processo.</li><li>O percentual do span facilita comparar transmissor, CLP e sistema supervisório mesmo quando eles exibem unidades diferentes.</li><li>Com resistor de 250 Ω, 4 mA geram 1 V e 20 mA geram 5 V, formando o sinal de 1–5 V usado em algumas entradas.</li><li>Corrente fora da faixa de 4–20 mA pode indicar saturação, falha, configuração de alarme ou problema no loop; não interprete automaticamente como leitura normal de processo.</li></ul>
+      <h2>Erros comuns</h2>
+      <ul class="check-list errors"><li>Configurar LRV e URV diferentes no transmissor e no CLP.</li><li>Tratar 0 mA como valor mínimo do processo: em um loop 4–20 mA, 0 mA normalmente indica circuito aberto, falta de alimentação ou falha.</li><li>Medir corrente com o multímetro em paralelo, em vez de inseri-lo em série ou usar método adequado ao loop.</li><li>Esquecer a queda de tensão de barreiras, isoladores, indicadores e da própria entrada analógica.</li><li>Trocar a faixa do transmissor sem atualizar a escala no controlador e no supervisório.</li></ul>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq"><details><summary>Quanto vale 12 mA em uma escala 4–20 mA?</summary><p>Vale 50% do span, ou seja, o ponto médio entre LRV e URV. Em uma faixa de 0 a 10 bar, 12 mA correspondem a 5 bar.</p></details><details><summary>Por que o sinal começa em 4 mA e não em 0 mA?</summary><p>O zero vivo permite distinguir o valor mínimo do processo de uma falha como cabo rompido ou falta de alimentação, situação em que a corrente tende a 0 mA.</p></details><details><summary>Para que serve o resistor de 250 Ω?</summary><p>Ele converte 4–20 mA em 1–5 V para entradas que leem tensão. A calculadora mostra a tensão correspondente à corrente informada.</p></details><details><summary>Posso usar a calculadora com faixa invertida?</summary><p>A relação linear continua sendo definida por LRV e URV, mas confira se transmissor, CLP e supervisório aceitam e interpretam a faixa invertida da mesma forma.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../pt100/">Converter resistência Pt100/Pt1000 em temperatura</a></li><li><a href="../termopar/">Converter milivolts de termopar em temperatura</a></li><li><a href="../divisor-tensao-led/">Calcular divisor de tensão e resistor para LED</a></li></ul>
+    </section>
 
     <div class="aviso" role="note">
       <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa
