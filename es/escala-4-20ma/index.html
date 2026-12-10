@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversor de 4–20 mA a valor de proceso y % del span | jediel.com</title>
+<meta name="description" content="Convierte 4–20 mA en valor de proceso, porcentaje del span y tensión en 250 Ω, o haz el camino inverso a partir del LRV y el URV.">
+<link rel="canonical" href="https://www.jediel.com/es/escala-4-20ma/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/escala-4-20ma/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/escala-4-20ma/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/escala-4-20ma/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/escala-4-20ma/">
+<link rel="stylesheet" href="../../style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Conversor de 4–20 mA a valor de proceso y % del span | jediel.com">
+<meta property="og:description" content="Convierte 4–20 mA en valor de proceso, porcentaje del span y tensión en 250 Ω, o haz el camino inverso a partir del LRV y el URV.">
+<meta property="og:url" content="https://www.jediel.com/es/escala-4-20ma/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Conversor de 4–20 mA a valor de proceso y % del span | jediel.com">
+<meta name="twitter:description" content="Convierte 4–20 mA en valor de proceso, porcentaje del span y tensión en 250 Ω, o haz el camino inverso a partir del LRV y el URV.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de escala 4–20 mA",
+      "url": "https://www.jediel.com/es/escala-4-20ma/",
+      "description": "Convierte 4–20 mA en valor de proceso, porcentaje del span y tensión en 250 Ω, o haz el camino inverso a partir del LRV y el URV.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requiere JavaScript",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuánto vale 12 mA en una escala de 4–20 mA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vale el 50% del span, es decir, el punto medio entre LRV y URV. En un rango de 0 a 10 bar, 12 mA corresponden a 5 bar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué la señal empieza en 4 mA y no en 0 mA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El cero vivo permite distinguir el valor mínimo del proceso de un fallo como un cable roto o falta de alimentación, situación en la que la corriente tiende a 0 mA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Para qué sirve la resistencia de 250 Ω?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Convierte 4–20 mA en 1–5 V para entradas que leen tensión. La calculadora muestra la tensión correspondiente a la corriente introducida."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo usar la calculadora con rango invertido?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La relación lineal sigue definida por LRV y URV, pero comprueba si el transmisor, el PLC y el sistema de supervisión aceptan e interpretan el rango invertido de la misma forma."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-escala">
+<a class="skip-link" href="#conteudo">Saltar al contenido</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true">⚡</span><a href="../">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas de electricidad, electrónica y automatización industrial.</p>
+    <nav class="lang-switch" aria-label="Idioma"><a href="../../escala-4-20ma/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="../../en/escala-4-20ma/" hreflang="en" lang="en">EN</a> | <a href="./" hreflang="es" lang="es" aria-current="true">ES</a></nav>
+    <nav class="site-nav" aria-label="Navegación principal">
+        <a href="../">Inicio</a>
+        <a href="../queda-de-tensao/">Caída de tensión</a>
+        <a href="../consumo-energia/">Consumo de energía</a>
+        <a href="../corrente-potencia/">Corriente × potencia</a>
+        <a href="../escala-4-20ma/" aria-current="page">Escala 4–20 mA</a>
+        <a href="../pt100/">Pt100/Pt1000</a>
+        <a href="../termopar/">Termopar</a>
+        <a href="../divisor-tensao-led/">Divisor y LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Calculadora de escala 4–20 mA</h1>
+    <p class="lead">Introduce el inicio (LRV) y el fin (URV) del rango del instrumento para convertir entre corriente de lazo y valor de proceso.</p>
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+        <div><label for="e-lrv">Inicio del rango (LRV)</label><input id="e-lrv" type="number" inputmode="decimal" step="any" value="0"></div>
+        <div><label for="e-urv">Fin del rango (URV)</label><input id="e-urv" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="e-ma">Corriente del lazo <span class="unit">(mA)</span></label><input id="e-ma" type="number" inputmode="decimal" step="any" value="13.6"></div>
+        <div><label for="e-pv">Valor de proceso</label><input id="e-pv" type="number" inputmode="decimal" step="any" value="6"></div>
+      <p class="result" id="e-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Cómo funciona</h2>
+    <p class="formula">PV = LRV + (I − 4) ÷ 16 × (URV − LRV) &nbsp;·&nbsp; I = 4 + (PV − LRV) ÷ (URV − LRV) × 16</p>
+    <h2>Ejemplo</h2>
+    <p>En un transmisor de presión de 0 a 10 bar, 13,6 mA corresponden a 6 bar (60% del span). En una resistencia de 250 Ω, esa señal genera 3,40 V en la entrada del PLC.</p>
+
+    <section class="guide" data-seo-content aria-label="Guía práctica">
+      <h2>Cuándo usar</h2>
+      <p>Úsala en la calibración y el diagnóstico de transmisores de presión, nivel, caudal y temperatura, al comprobar la entrada analógica de un PLC, indicador o registrador. La calculadora muestra rápidamente qué corriente debe aparecer para un valor de proceso y qué lectura corresponde a la corriente medida en el lazo.</p>
+      <h2>Cómo interpretar el resultado</h2>
+      <ul class="check-list"><li>4 mA representa el inicio del rango configurado (LRV) y 20 mA representa el fin del rango (URV).</li><li>12 mA es la mitad del span, cualquiera que sea la unidad de proceso.</li><li>El porcentaje del span facilita comparar transmisor, PLC y sistema de supervisión incluso cuando muestran unidades diferentes.</li><li>Con una resistencia de 250 Ω, 4 mA generan 1 V y 20 mA generan 5 V, formando la señal de 1–5 V usada en algunas entradas.</li><li>Una corriente fuera del rango de 4–20 mA puede indicar saturación, fallo, configuración de alarma o problema en el lazo; no la interpretes automáticamente como una lectura normal de proceso.</li></ul>
+      <h2>Errores comunes</h2>
+      <ul class="check-list errors"><li>Configurar LRV y URV diferentes en el transmisor y en el PLC.</li><li>Tratar 0 mA como valor mínimo del proceso: en un lazo de 4–20 mA, 0 mA normalmente indica circuito abierto, falta de alimentación o fallo.</li><li>Medir la corriente con el multímetro en paralelo, en vez de insertarlo en serie o usar un método adecuado para el lazo.</li><li>Olvidar la caída de tensión de barreras, aisladores, indicadores y de la propia entrada analógica.</li><li>Cambiar el rango del transmisor sin actualizar la escala en el controlador y en el sistema de supervisión.</li></ul>
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq"><details><summary>¿Cuánto vale 12 mA en una escala de 4–20 mA?</summary><p>Vale el 50% del span, es decir, el punto medio entre LRV y URV. En un rango de 0 a 10 bar, 12 mA corresponden a 5 bar.</p></details><details><summary>¿Por qué la señal empieza en 4 mA y no en 0 mA?</summary><p>El cero vivo permite distinguir el valor mínimo del proceso de un fallo como un cable roto o falta de alimentación, situación en la que la corriente tiende a 0 mA.</p></details><details><summary>¿Para qué sirve la resistencia de 250 Ω?</summary><p>Convierte 4–20 mA en 1–5 V para entradas que leen tensión. La calculadora muestra la tensión correspondiente a la corriente introducida.</p></details><details><summary>¿Puedo usar la calculadora con rango invertido?</summary><p>La relación lineal sigue definida por LRV y URV, pero comprueba si el transmisor, el PLC y el sistema de supervisión aceptan e interpretan el rango invertido de la misma forma.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../pt100/">Convertir resistencia Pt100/Pt1000 en temperatura</a></li><li><a href="../termopar/">Convertir milivoltios de termopar en temperatura</a></li><li><a href="../divisor-tensao-led/">Calcular divisor de tensión y resistencia para LED</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de comprobación técnica:</strong> esta calculadora es una herramienta de apoyo y usa
+      fórmulas simplificadas. Comprueba los datos de entrada, las condiciones reales de la instalación y sigue las normas locales aplicables
+      antes de realizar cualquier trabajo. En caso de duda, consulta a un profesional cualificado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Enlaces institucionales">
+      <a href="../../sobre.html">Acerca de</a>
+      <a href="../../privacidade.html">Privacidad</a>
+      <a href="../../contato.html">Contacto</a>
+    </nav>
+    <p>jediel.com — herramientas de cálculo para uso técnico. Comprueba siempre los resultados antes de aplicarlos en campo.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
