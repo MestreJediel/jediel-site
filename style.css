@@ -356,3 +356,9 @@ footer.site p{margin:0;max-width:46rem}
 .affiliate-card p{color:var(--muted);margin:0 0 1rem}
 .affiliate-button{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;margin-top:auto;padding:.65rem 1rem;border:2px solid var(--page);border-radius:999px;background:var(--page-soft);color:var(--page-ink);font-weight:800;text-align:center;text-decoration:none}
 .affiliate-button:hover{border-color:var(--page-ink);text-decoration:underline}
+
+/* ---------- Seletor de idioma ---------- */
+.lang-switch{display:flex;gap:.35rem;align-items:center;margin:.55rem 0 0;font-weight:800}
+.lang-switch a{color:#fff;text-decoration:none;padding:.28rem .7rem;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35)}
+.lang-switch a:hover{background:rgba(255,255,255,.3);color:#fff}
+.lang-switch a[aria-current="true"]{background:#ffd166;color:#17324f;border-color:#ffd166}
