@@ -121,8 +121,84 @@ function mm2ParaAwg(area) {
   return {diametro, awg};
 }
 
+function leiOhm({modo, a, b}) {
+  let tensao, corrente, resistencia, potencia;
+  if (modo === 'vr') { tensao=a; resistencia=b; corrente=tensao/resistencia; potencia=tensao*corrente; }
+  else if (modo === 'vi') { tensao=a; corrente=b; resistencia=tensao/corrente; potencia=tensao*corrente; }
+  else if (modo === 'ir') { corrente=a; resistencia=b; tensao=corrente*resistencia; potencia=tensao*corrente; }
+  else if (modo === 'vp') { tensao=a; potencia=b; corrente=potencia/tensao; resistencia=tensao/corrente; }
+  else if (modo === 'ip') { corrente=a; potencia=b; tensao=potencia/corrente; resistencia=tensao/corrente; }
+  else { resistencia=a; potencia=b; corrente=Math.sqrt(potencia/resistencia); tensao=corrente*resistencia; }
+  return {tensao, corrente, resistencia, potencia};
+}
+
+function codigoResistor({digitos, multiplicador, tolerancia}) {
+  const base = digitos.reduce((s,d)=>s*10+d,0);
+  const resistencia = base * multiplicador;
+  return {resistencia, min: resistencia*(1-tolerancia/100), max: resistencia*(1+tolerancia/100)};
+}
+
+function correnteMotor({potencia, unidade='cv', tensao, fatorPotencia=0.85, rendimento=0.9}) {
+  const potenciaW = unidade === 'cv' ? potencia*735.5 : unidade === 'hp' ? potencia*745.7 : potencia*1000;
+  const corrente = potenciaW / (Math.sqrt(3)*tensao*fatorPotencia*rendimento);
+  const aparenteKva = potenciaW/rendimento/fatorPotencia/1000;
+  return {potenciaW, corrente, aparenteKva};
+}
+
+function correcaoFatorPotencia({potenciaKw, fpAtual, fpDesejado, tensao}) {
+  const tan = fp => Math.tan(Math.acos(Math.min(1,Math.max(0.01,fp))));
+  const capacitorKvar = Math.max(0, potenciaKw*(tan(fpAtual)-tan(fpDesejado)));
+  const corrente = fp => potenciaKw*1000/(Math.sqrt(3)*tensao*fp);
+  return {capacitorKvar, correnteAntes: corrente(fpAtual), correnteDepois: corrente(fpDesejado)};
+}
+
+function autonomiaBateria({capacidadeAh, tensao, cargaW, profundidade=50, eficiencia=85}) {
+  const energiaUtilWh = capacidadeAh*tensao*(profundidade/100)*(eficiencia/100);
+  return {energiaUtilWh, horas: energiaUtilWh/cargaW, correnteCarga: cargaW/(tensao*(eficiencia/100))};
+}
+
+const AMPACIDADE_COBRE = [[1.5,15.5],[2.5,21],[4,28],[6,36],[10,50],[16,68],[25,89],[35,110],[50,134],[70,171],[95,207],[120,239]];
+const DISJUNTORES = [6,10,16,20,25,32,40,50,63,80,100,125,160,200,250];
+function bitolaDisjuntor({corrente, tensao, distancia, sistema='mono'}) {
+  const rho=0.0206, fator=sistema==='tri'?Math.sqrt(3):2;
+  const secaoQueda = fator*rho*distancia*corrente/(0.04*tensao);
+  const escolha = AMPACIDADE_COBRE.find(([s,amp])=>amp>=corrente && s>=secaoQueda) || null;
+  const disjuntor = escolha ? (DISJUNTORES.find(d=>d>=corrente && d<=escolha[1]) || null) : null;
+  const quedaPct = escolha ? fator*rho*distancia*corrente/escolha[0]/tensao*100 : null;
+  return {secaoQueda, secao: escolha?escolha[0]:null, ampacidade: escolha?escolha[1]:null, disjuntor, quedaPct};
+}
+
+function dimensionamentoSolar({consumoKwhDia, horasSol, potenciaPainelW=550, eficiencia=80, autonomiaDias=1, tensaoBateria=24, profundidade=50}) {
+  const potenciaKwp = consumoKwhDia/(horasSol*(eficiencia/100));
+  const paineis = Math.ceil(potenciaKwp*1000/potenciaPainelW);
+  const bateriaAh = consumoKwhDia*1000*autonomiaDias/(tensaoBateria*(profundidade/100));
+  return {potenciaKwp, paineis, potenciaInstaladaKwp: paineis*potenciaPainelW/1000, bateriaAh};
+}
+
+function escalaSensoresClp({sinalMin, sinalMax, valor, engMin, engMax, contagemMax=27648}) {
+  const fracao = (valor-sinalMin)/(sinalMax-sinalMin);
+  return {fracao, percentual: fracao*100, engenharia: engMin+fracao*(engMax-engMin),
+    contagem: Math.round(fracao*contagemMax)};
+}
+
+function conversorModbus({reg1, reg2}) {
+  const r1=((Math.round(reg1)%65536)+65536)%65536, r2=((Math.round(reg2)%65536)+65536)%65536;
+  const buf=new ArrayBuffer(4), dv=new DataView(buf);
+  dv.setUint16(0,r1); dv.setUint16(2,r2);
+  const uint32=dv.getUint32(0), int32=dv.getInt32(0), float32=dv.getFloat32(0);
+  dv.setUint16(0,r2); dv.setUint16(2,r1);
+  const float32Swap=dv.getFloat32(0);
+  const hex=n=>'0x'+n.toString(16).toUpperCase().padStart(4,'0');
+  const s16=n=>n>=32768?n-65536:n;
+  return {reg1:r1, reg2:r2, hex1:hex(r1), hex2:hex(r2), int16_1:s16(r1), int16_2:s16(r2),
+    uint32, int32, float32, float32Swap,
+    binario1:r1.toString(2).padStart(16,'0'), binario2:r2.toString(2).padStart(16,'0')};
+}
+
 const api = {quedaTensao, consumoEnergia, correntePotencia, escala420, resistenciaPt, temperaturaPt,
-  termoparMv, termoparTemperatura, divisorTensao, resistorLed, awgParaMm2, mm2ParaAwg};
+  termoparMv, termoparTemperatura, divisorTensao, resistorLed, awgParaMm2, mm2ParaAwg,
+  leiOhm, codigoResistor, correnteMotor, correcaoFatorPotencia, autonomiaBateria, bitolaDisjuntor,
+  dimensionamentoSolar, escalaSensoresClp, conversorModbus};
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 
 /* ---------- Ligação com as páginas (somente no navegador) ---------- */
@@ -131,9 +207,9 @@ if (typeof document !== 'undefined') {
   const L = lang.startsWith('en') ? 'en' : lang.startsWith('es') ? 'es' : 'pt';
   const locale = {pt: 'pt-BR', en: 'en-US', es: 'es-ES'}[L];
   const T = {
-    pt: {drop:'Queda', loadVoltage:'Tensão na carga', minSection:'Seção mínima p/ 4%', commercial:'comercial', within:'Dentro do limite de 4%.', above:'Acima do limite de 4%.', consumption:'Consumo', day:'dia', month:'mês', cost:'Custo', currency:'R$', current:'Corrente', apparent:'Potência aparente', reactive:'Potência reativa', span:'Span', ofSpan:'do span', in250:'em 250 Ω', value:'Valor', coldJunction:'junta fria', measured:'medidos', divider:'Divisor', dividerCurrent:'corrente no divisor', ledResistor:'resistor', resistorPower:'potência no resistor', useDouble:'use pelo menos o dobro da potência calculada', diameter:'diâmetro'},
-    en: {drop:'Voltage drop', loadVoltage:'Load voltage', minSection:'Minimum size for 4%', commercial:'standard size', within:'Within the 4% limit.', above:'Above the 4% limit.', consumption:'Consumption', day:'day', month:'month', cost:'Cost', currency:'$', current:'Current', apparent:'Apparent power', reactive:'Reactive power', span:'Span', ofSpan:'of span', in250:'across 250 Ω', value:'Value', coldJunction:'cold junction', measured:'measured', divider:'Divider', dividerCurrent:'divider current', ledResistor:'resistor', resistorPower:'resistor power', useDouble:'use at least twice the calculated power rating', diameter:'diameter'},
-    es: {drop:'Caída', loadVoltage:'Tensión en la carga', minSection:'Sección mínima para 4%', commercial:'comercial', within:'Dentro del límite de 4%.', above:'Por encima del límite de 4%.', consumption:'Consumo', day:'día', month:'mes', cost:'Costo', currency:'$', current:'Corriente', apparent:'Potencia aparente', reactive:'Potencia reactiva', span:'Span', ofSpan:'del span', in250:'en 250 Ω', value:'Valor', coldJunction:'unión fría', measured:'medidos', divider:'Divisor', dividerCurrent:'corriente en el divisor', ledResistor:'resistor', resistorPower:'potencia en el resistor', useDouble:'use al menos el doble de la potencia calculada', diameter:'diámetro'}
+    pt: {drop:'Queda', loadVoltage:'Tensão na carga', minSection:'Seção mínima p/ 4%', commercial:'comercial', within:'Dentro do limite de 4%.', above:'Acima do limite de 4%.', consumption:'Consumo', day:'dia', month:'mês', cost:'Custo', currency:'R$', current:'Corrente', apparent:'Potência aparente', reactive:'Potência reativa', span:'Span', ofSpan:'do span', in250:'em 250 Ω', value:'Valor', coldJunction:'junta fria', measured:'medidos', divider:'Divisor', dividerCurrent:'corrente no divisor', ledResistor:'resistor', resistorPower:'potência no resistor', useDouble:'use pelo menos o dobro da potência calculada', diameter:'diâmetro', voltage:'Tensão', resistance:'Resistência', power:'Potência', tolerance:'tolerância', range:'faixa', motorCurrent:'Corrente do motor', shaftPower:'potência no eixo', capacitor:'Capacitor', before:'antes', after:'depois', autonomy:'Autonomia', usableEnergy:'energia útil', batteryCurrent:'corrente na bateria', cable:'Cabo', breaker:'Disjuntor', ampacity:'capacidade aprox.', dropLimit:'queda', panels:'painéis', installed:'instalados', battery:'Bateria', engineering:'Valor de engenharia', count:'contagem'},
+    en: {drop:'Voltage drop', loadVoltage:'Load voltage', minSection:'Minimum size for 4%', commercial:'standard size', within:'Within the 4% limit.', above:'Above the 4% limit.', consumption:'Consumption', day:'day', month:'month', cost:'Cost', currency:'$', current:'Current', apparent:'Apparent power', reactive:'Reactive power', span:'Span', ofSpan:'of span', in250:'across 250 Ω', value:'Value', coldJunction:'cold junction', measured:'measured', divider:'Divider', dividerCurrent:'divider current', ledResistor:'resistor', resistorPower:'resistor power', useDouble:'use at least twice the calculated power rating', diameter:'diameter', voltage:'Voltage', resistance:'Resistance', power:'Power', tolerance:'tolerance', range:'range', motorCurrent:'Motor current', shaftPower:'shaft power', capacitor:'Capacitor', before:'before', after:'after', autonomy:'Runtime', usableEnergy:'usable energy', batteryCurrent:'battery current', cable:'Cable', breaker:'Breaker', ampacity:'approx. ampacity', dropLimit:'drop', panels:'panels', installed:'installed', battery:'Battery', engineering:'Engineering value', count:'count'},
+    es: {drop:'Caída', loadVoltage:'Tensión en la carga', minSection:'Sección mínima para 4%', commercial:'comercial', within:'Dentro del límite de 4%.', above:'Por encima del límite de 4%.', consumption:'Consumo', day:'día', month:'mes', cost:'Costo', currency:'$', current:'Corriente', apparent:'Potencia aparente', reactive:'Potencia reactiva', span:'Span', ofSpan:'del span', in250:'en 250 Ω', value:'Valor', coldJunction:'unión fría', measured:'medidos', divider:'Divisor', dividerCurrent:'corriente en el divisor', ledResistor:'resistor', resistorPower:'potencia en el resistor', useDouble:'use al menos el doble de la potencia calculada', diameter:'diámetro', voltage:'Tensión', resistance:'Resistencia', power:'Potencia', tolerance:'tolerancia', range:'rango', motorCurrent:'Corriente del motor', shaftPower:'potencia en el eje', capacitor:'Capacitor', before:'antes', after:'después', autonomy:'Autonomía', usableEnergy:'energía útil', batteryCurrent:'corriente en la batería', cable:'Cable', breaker:'Interruptor', ampacity:'capacidad aprox.', dropLimit:'caída', panels:'paneles', installed:'instalados', battery:'Batería', engineering:'Valor de ingeniería', count:'cuenta'}
   }[L];
   const fmt = (n, casas=2) => Number.isFinite(n)
     ? n.toLocaleString(locale, {minimumFractionDigits: casas, maximumFractionDigits: casas}) : '—';
@@ -200,5 +276,45 @@ if (typeof document !== 'undefined') {
     const m = mm2ParaAwg(val('mm2-valor'));
     set('awg-resultado', `${fmt(val('awg-valor'), 0)} AWG = ${fmt(a.area, 3)} mm² (${T.diameter} ${fmt(a.diametro, 3)} mm) · ` +
       `${fmt(val('mm2-valor'), 2)} mm² ≈ ${fmt(m.awg, 1)} AWG (${T.diameter} ${fmt(m.diametro, 3)} mm)`);
+  });
+
+  const fmtOhm = n => !Number.isFinite(n) ? '—' : n>=1e6 ? fmt(n/1e6,3)+' MΩ' : n>=1000 ? fmt(n/1000,3)+' kΩ' : fmt(n, n<10?2:1)+' Ω';
+  ligar(['ohm-modo','ohm-a','ohm-b'], () => {
+    const r=leiOhm({modo:sel('ohm-modo'), a:val('ohm-a'), b:val('ohm-b')});
+    set('ohm-resultado', `${T.voltage}: ${fmt(r.tensao)} V · ${T.current}: ${fmt(r.corrente,3)} A · ${T.resistance}: ${fmtOhm(r.resistencia)} · ${T.power}: ${fmt(r.potencia)} W`);
+  });
+  ligar(['res-d1','res-d2','res-d3','res-mult','res-tol'], () => {
+    const digitos=[parseInt(sel('res-d1')),parseInt(sel('res-d2'))];
+    if (sel('res-d3')!=='') digitos.push(parseInt(sel('res-d3')));
+    const r=codigoResistor({digitos, multiplicador:parseFloat(sel('res-mult')), tolerancia:parseFloat(sel('res-tol'))});
+    set('res-resultado', `${fmtOhm(r.resistencia)} ±${fmt(parseFloat(sel('res-tol')), sel('res-tol').includes('.')?2:0)}% · ${T.range}: ${fmtOhm(r.min)} – ${fmtOhm(r.max)}`);
+  });
+  ligar(['mot-potencia','mot-unidade','mot-tensao','mot-fp','mot-rendimento'], () => {
+    const r=correnteMotor({potencia:val('mot-potencia'), unidade:sel('mot-unidade'), tensao:val('mot-tensao'), fatorPotencia:val('mot-fp'), rendimento:val('mot-rendimento')/100});
+    set('mot-resultado', `${T.motorCurrent}: ${fmt(r.corrente)} A · ${T.shaftPower}: ${fmt(r.potenciaW/1000,2)} kW · ${T.apparent}: ${fmt(r.aparenteKva,2)} kVA`);
+  });
+  ligar(['fp-potencia','fp-atual','fp-desejado','fp-tensao'], () => {
+    const r=correcaoFatorPotencia({potenciaKw:val('fp-potencia'), fpAtual:val('fp-atual'), fpDesejado:val('fp-desejado'), tensao:val('fp-tensao')});
+    set('fp-resultado', `${T.capacitor}: ${fmt(r.capacitorKvar,1)} kvar · ${T.current} ${T.before}: ${fmt(r.correnteAntes,1)} A · ${T.after}: ${fmt(r.correnteDepois,1)} A`);
+  });
+  ligar(['bat-capacidade','bat-tensao','bat-carga','bat-profundidade','bat-eficiencia'], () => {
+    const r=autonomiaBateria({capacidadeAh:val('bat-capacidade'), tensao:val('bat-tensao'), cargaW:val('bat-carga'), profundidade:val('bat-profundidade'), eficiencia:val('bat-eficiencia')});
+    set('bat-resultado', `${T.autonomy}: ${fmt(r.horas,1)} h · ${T.usableEnergy}: ${fmt(r.energiaUtilWh,0)} Wh · ${T.batteryCurrent}: ${fmt(r.correnteCarga,1)} A`);
+  });
+  ligar(['bd-corrente','bd-tensao','bd-distancia','bd-sistema'], () => {
+    const r=bitolaDisjuntor({corrente:val('bd-corrente'), tensao:val('bd-tensao'), distancia:val('bd-distancia'), sistema:sel('bd-sistema')});
+    set('bd-resultado', r.secao ? `${T.cable}: ${fmt(r.secao, r.secao%1?1:0)} mm² (${T.ampacity} ${fmt(r.ampacidade,0)} A) · ${T.breaker}: ${r.disjuntor} A · ${T.dropLimit}: ${fmt(r.quedaPct)}%` : '—');
+  });
+  ligar(['sol-consumo','sol-horas','sol-painel','sol-eficiencia','sol-autonomia','sol-tensao','sol-profundidade'], () => {
+    const r=dimensionamentoSolar({consumoKwhDia:val('sol-consumo'), horasSol:val('sol-horas'), potenciaPainelW:val('sol-painel'), eficiencia:val('sol-eficiencia'), autonomiaDias:val('sol-autonomia'), tensaoBateria:val('sol-tensao'), profundidade:val('sol-profundidade')});
+    set('sol-resultado', `${fmt(r.potenciaKwp,2)} kWp · ${r.paineis} ${T.panels} (${fmt(r.potenciaInstaladaKwp,2)} kWp ${T.installed}) · ${T.battery}: ${fmt(r.bateriaAh,0)} Ah`);
+  });
+  ligar(['clp-sinal-min','clp-sinal-max','clp-valor','clp-eng-min','clp-eng-max','clp-contagem'], () => {
+    const r=escalaSensoresClp({sinalMin:val('clp-sinal-min'), sinalMax:val('clp-sinal-max'), valor:val('clp-valor'), engMin:val('clp-eng-min'), engMax:val('clp-eng-max'), contagemMax:parseFloat(sel('clp-contagem'))});
+    set('clp-resultado', `${T.engineering}: ${fmt(r.engenharia)} · ${fmt(r.percentual,1)}% · ${T.count}: ${r.contagem}`);
+  });
+  ligar(['mb-reg1','mb-reg2'], () => {
+    const r=conversorModbus({reg1:val('mb-reg1'), reg2:val('mb-reg2')});
+    set('mb-resultado', `${r.hex1} ${r.hex2} · UINT32: ${r.uint32} · INT32: ${r.int32} · FLOAT32: ${fmt(r.float32,4)} · FLOAT32 swap: ${fmt(r.float32Swap,4)} · INT16: ${r.int16_1} / ${r.int16_2}`);
   });
 }

@@ -364,3 +364,37 @@ footer.site p{margin:0;max-width:46rem}
 .lang-switch a{color:#fff;text-decoration:none;padding:.28rem .7rem;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35)}
 .lang-switch a:hover{background:rgba(255,255,255,.3);color:#fff}
 .lang-switch a[aria-current="true"]{background:#ffd166;color:#17324f;border-color:#ffd166}
+
+/* Novas calculadoras e guias */
+.card-ohm{--card:#d97706;--card-ink:#92400e;--card-soft:#fef3c7}
+.theme-ohm{--page:#d97706;--page-ink:#92400e;--page-soft:#fef3c7}
+.card-resistor{--card:#b45309;--card-ink:#92400e;--card-soft:#ffedd5}
+.theme-resistor{--page:#b45309;--page-ink:#92400e;--page-soft:#ffedd5}
+.card-motor{--card:#2563eb;--card-ink:#1d4ed8;--card-soft:#dbeafe}
+.theme-motor{--page:#2563eb;--page-ink:#1d4ed8;--page-soft:#dbeafe}
+.card-fator{--card:#9333ea;--card-ink:#7e22ce;--card-soft:#f3e8ff}
+.theme-fator{--page:#9333ea;--page-ink:#7e22ce;--page-soft:#f3e8ff}
+.card-bateria{--card:#059669;--card-ink:#047857;--card-soft:#d1fae5}
+.theme-bateria{--page:#059669;--page-ink:#047857;--page-soft:#d1fae5}
+.card-bitola{--card:#dc2626;--card-ink:#b91c1c;--card-soft:#fee2e2}
+.theme-bitola{--page:#dc2626;--page-ink:#b91c1c;--page-soft:#fee2e2}
+.card-solar{--card:#ea580c;--card-ink:#c2410c;--card-soft:#ffedd5}
+.theme-solar{--page:#ea580c;--page-ink:#c2410c;--page-soft:#ffedd5}
+.card-clp{--card:#0d9488;--card-ink:#0f766e;--card-soft:#ccfbf1}
+.theme-clp{--page:#0d9488;--page-ink:#0f766e;--page-soft:#ccfbf1}
+.card-modbus{--card:#4f46e5;--card-ink:#4338ca;--card-soft:#e0e7ff}
+.theme-modbus{--page:#4f46e5;--page-ink:#4338ca;--page-soft:#e0e7ff}
+.card-guia{--card:#be185d;--card-ink:#9d174d;--card-soft:#fce7f3}
+.theme-guia{--page:#be185d;--page-ink:#9d174d;--page-soft:#fce7f3}
+@media (prefers-color-scheme:dark){
+  .card-ohm,.theme-ohm{--card-ink:#fcd34d;--card-soft:#453310;--page-ink:#fcd34d;--page-soft:#453310}
+  .card-resistor,.theme-resistor{--card-ink:#fdba74;--card-soft:#472a14;--page-ink:#fdba74;--page-soft:#472a14}
+  .card-motor,.theme-motor{--card-ink:#93c5fd;--card-soft:#173a5e;--page-ink:#93c5fd;--page-soft:#173a5e}
+  .card-fator,.theme-fator{--card-ink:#d8b4fe;--card-soft:#322154;--page-ink:#d8b4fe;--page-soft:#322154}
+  .card-bateria,.theme-bateria{--card-ink:#6ee7b7;--card-soft:#123a2e;--page-ink:#6ee7b7;--page-soft:#123a2e}
+  .card-bitola,.theme-bitola{--card-ink:#fca5a5;--card-soft:#471414;--page-ink:#fca5a5;--page-soft:#471414}
+  .card-solar,.theme-solar{--card-ink:#fdba74;--card-soft:#472a14;--page-ink:#fdba74;--page-soft:#472a14}
+  .card-clp,.theme-clp{--card-ink:#5eead4;--card-soft:#123a37;--page-ink:#5eead4;--page-soft:#123a37}
+  .card-modbus,.theme-modbus{--card-ink:#a5b4fc;--card-soft:#232147;--page-ink:#a5b4fc;--page-soft:#232147}
+  .card-guia,.theme-guia{--card-ink:#f9a8d4;--card-soft:#47142b;--page-ink:#f9a8d4;--page-soft:#47142b}
+}
