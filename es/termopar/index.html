@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de termopar tipo K y J: mV x temperatura | jediel.com</title>
+<meta name="description" content="Convierte temperatura en milivoltios y milivoltios en temperatura para termopares K y J, considerando la compensación de junta fría.">
+<link rel="canonical" href="https://www.jediel.com/es/termopar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/termopar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/termopar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/termopar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/termopar/">
+<link rel="stylesheet" href="../../style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calculadora de termopar tipo K y J: mV x temperatura | jediel.com">
+<meta property="og:description" content="Convierte temperatura en milivoltios y milivoltios en temperatura para termopares K y J, considerando la compensación de junta fría.">
+<meta property="og:url" content="https://www.jediel.com/es/termopar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculadora de termopar tipo K y J: mV x temperatura | jediel.com">
+<meta name="twitter:description" content="Convierte temperatura en milivoltios y milivoltios en temperatura para termopares K y J, considerando la compensación de junta fría.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de termopar tipo K y J",
+      "url": "https://www.jediel.com/es/termopar/",
+      "description": "Convierte temperatura en milivoltios y milivoltios en temperatura para termopares K y J, considerando la compensación de junta fría.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requiere JavaScript",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Por qué el termopar no mide la tensión de la tabla a 0 °C?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Porque la tensión generada depende de la diferencia entre la junta caliente y la junta fría. Si los terminales están a 25 °C, el instrumento recibe la tensión correspondiente a esa diferencia y compensa el resto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué significa medir 0 mV en el termopar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Significa que la junta de medición y la junta fría están a la misma temperatura. Si los terminales están a 25 °C, el proceso también estará cerca de 25 °C."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo cambiar un termopar tipo K por uno tipo J?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No sin reconfigurar el instrumento y comprobar rango, cable de extensión y aplicación. Cada tipo tiene su propia relación entre temperatura y milivoltios."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué indica una lectura que baja cuando el horno se calienta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Una causa común es la polaridad invertida. Comprueba también el tipo configurado en el controlador y la identificación de los conductores."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-termopar">
+<a class="skip-link" href="#conteudo">Saltar al contenido</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true">⚡</span><a href="../">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas de electricidad, electrónica y automatización industrial.</p>
+    <nav class="lang-switch" aria-label="Idioma"><a href="../../termopar/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="../../en/termopar/" hreflang="en" lang="en">EN</a> | <a href="./" hreflang="es" lang="es" aria-current="true">ES</a></nav>
+    <nav class="site-nav" aria-label="Navegación principal">
+        <a href="../">Inicio</a>
+        <a href="../queda-de-tensao/">Caída de tensión</a>
+        <a href="../consumo-energia/">Consumo de energía</a>
+        <a href="../corrente-potencia/">Corriente × potencia</a>
+        <a href="../escala-4-20ma/">Escala 4–20 mA</a>
+        <a href="../pt100/">Pt100/Pt1000</a>
+        <a href="../termopar/" aria-current="page">Termopar</a>
+        <a href="../divisor-tensao-led/">Divisor y LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Calculadora de termopar tipo K y J</h1>
+    <p class="lead">Convierte entre temperatura y tensión del termopar, teniendo en cuenta la temperatura de la junta fría (terminales del instrumento).</p>
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+        <div><label for="tc-tipo">Tipo de termopar</label><select id="tc-tipo"><option value="K">Tipo K</option><option value="J">Tipo J</option></select></div>
+        <div><label for="tc-temp">Temperatura del proceso <span class="unit">(°C)</span></label><input id="tc-temp" type="number" inputmode="decimal" step="any" value="300"></div>
+        <div><label for="tc-junta">Temperatura de la junta fría <span class="unit">(°C)</span></label><input id="tc-junta" type="number" inputmode="decimal" step="any" value="25"></div>
+        <div><label for="tc-mv">Tensión medida <span class="unit">(mV)</span></label><input id="tc-mv" type="number" inputmode="decimal" step="any" value="11.209"></div>
+      <p class="result" id="tc-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Cómo funciona</h2>
+    <p class="formula">V medida = V(T proceso) − V(T junta fría), con V(T) según los polinomios de la escala ITS-90 (NIST).</p>
+    <h2>Ejemplo</h2>
+    <p>Un termopar tipo K a 300 °C genera 12,209 mV respecto a 0 °C. Con la junta fría a 25 °C, el instrumento mide aproximadamente 11,209 mV y compensa la diferencia internamente.</p>
+
+    <section class="guide" data-seo-content aria-label="Guía práctica">
+      <h2>Cuándo usar</h2>
+      <p>Úsala para comprobar un termopar con multímetro en milivoltios, simular señal en un controlador, verificar la compensación de junta fría e investigar una lectura de temperatura desplazada. Muestra la tensión que el instrumento realmente recibe en los terminales, no solo el valor tabulado respecto a 0 °C.</p>
+      <h2>Cómo interpretar el resultado</h2>
+      <ul class="check-list"><li>La tensión medida depende de la diferencia entre la junta de medición y la junta fría en los terminales del instrumento.</li><li>Si la tensión medida es 0 mV, la temperatura del proceso es igual a la temperatura de la junta fría, y no necesariamente 0 °C.</li><li>El instrumento suma internamente la compensación de la junta fría para mostrar la temperatura del proceso.</li><li>La polaridad invertida tiende a hacer que la lectura se mueva en sentido contrario cuando el proceso se calienta.</li><li>El ruido, la puesta a tierra, los empalmes con materiales inadecuados y el cable de extensión de otro tipo pueden introducir error porque la señal es de pocos milivoltios.</li></ul>
+      <h2>Errores comunes</h2>
+      <ul class="check-list errors"><li>Comparar la tensión medida directamente con la tabla referida a 0 °C sin considerar la junta fría.</li><li>Usar cable de extensión o conector de tipo diferente al del termopar.</li><li>Invertir la polaridad de los conductores.</li><li>Configurar el controlador para tipo J con un sensor tipo K instalado, o al contrario.</li><li>Medir milivoltios con puntas y conexiones a temperaturas muy diferentes sin advertir el efecto de las uniones adicionales.</li></ul>
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq"><details><summary>¿Por qué el termopar no mide la tensión de la tabla a 0 °C?</summary><p>Porque la tensión generada depende de la diferencia entre la junta caliente y la junta fría. Si los terminales están a 25 °C, el instrumento recibe la tensión correspondiente a esa diferencia y compensa el resto.</p></details><details><summary>¿Qué significa medir 0 mV en el termopar?</summary><p>Significa que la junta de medición y la junta fría están a la misma temperatura. Si los terminales están a 25 °C, el proceso también estará cerca de 25 °C.</p></details><details><summary>¿Puedo cambiar un termopar tipo K por uno tipo J?</summary><p>No sin reconfigurar el instrumento y comprobar rango, cable de extensión y aplicación. Cada tipo tiene su propia relación entre temperatura y milivoltios.</p></details><details><summary>¿Qué indica una lectura que baja cuando el horno se calienta?</summary><p>Una causa común es la polaridad invertida. Comprueba también el tipo configurado en el controlador y la identificación de los conductores.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../pt100/">Convertir Pt100/Pt1000 en temperatura</a></li><li><a href="../escala-4-20ma/">Escalar transmisor de 4–20 mA</a></li><li><a href="../divisor-tensao-led/">Calcular divisor de tensión y resistencia para LED</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de comprobación técnica:</strong> esta calculadora es una herramienta de apoyo y usa
+      fórmulas simplificadas. Comprueba los datos de entrada, las condiciones reales de la instalación y sigue las normas locales aplicables
+      antes de realizar cualquier trabajo. En caso de duda, consulta a un profesional cualificado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Enlaces institucionales">
+      <a href="../../sobre.html">Acerca de</a>
+      <a href="../../privacidade.html">Privacidad</a>
+      <a href="../../contato.html">Contacto</a>
+    </nav>
+    <p>jediel.com — herramientas de cálculo para uso técnico. Comprueba siempre los resultados antes de aplicarlos en campo.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
