@@ -11,6 +11,10 @@
 <link rel="alternate" hreflang="es" href="https://www.jediel.com/es/pt100/">
 <link rel="alternate" hreflang="x-default" href="https://www.jediel.com/pt100/">
 <link rel="stylesheet" href="../style.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -130,21 +134,7 @@
     <h2>Exemplo</h2>
     <p>Um Pt100 a 100 °C apresenta aproximadamente 138,51 Ω. Se o multímetro indicar 138,51 Ω nos terminais do sensor (descontada a resistência dos cabos), a temperatura é de cerca de 100 °C.</p>
 
-    <section class="guide" data-seo-content aria-label="Guia prático">
-      <h2>Quando usar</h2>
-      <p>Use para testar sensor de temperatura com multímetro, conferir transmissor, simular resistência em entrada de CLP ou investigar leitura deslocada. A conversão ajuda a decidir se o valor medido é compatível com a temperatura do processo ou se há problema no sensor, no cabo ou na configuração.</p>
-      <h2>Como interpretar o resultado</h2>
-      <ul class="check-list"><li>A resistência calculada é a do elemento sensor na temperatura informada, sem incluir cabos e conexões.</li><li>Ao converter a resistência medida, desconte a resistência dos fios quando a ligação for a dois fios e esse efeito for relevante.</li><li>Pt100 e Pt1000 seguem a mesma variação percentual com a temperatura; o Pt1000 tem resistência dez vezes maior.</li><li>A calculadora não inclui tolerância do sensor, erro do instrumento, autoaquecimento pela corrente de medição nem resistência de contato.</li><li>Leitura aberta, em curto ou muito fora da faixa esperada pede inspeção do sensor e da fiação antes de ajustar a escala.</li></ul>
-      <h2>Erros comuns</h2>
-      <ul class="check-list errors"><li>Selecionar Pt100 no instrumento quando o sensor instalado é Pt1000, ou o contrário.</li><li>Medir o sensor ainda ligado a outro circuito e interpretar a resistência equivalente como se fosse só do elemento.</li><li>Ignorar a resistência dos cabos em ligação a dois fios, principalmente em cabos longos.</li><li>Confundir os fios de compensação em ligação a três fios ou trocar os pares em ligação a quatro fios.</li><li>Usar ohmímetro em circuito energizado.</li></ul>
-      <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>Qual é a resistência de um Pt100 a 0 °C?</summary><p>Um Pt100 tem 100 Ω a 0 °C. Um Pt1000 tem 1000 Ω nessa mesma temperatura.</p></details><details><summary>Qual é a diferença entre Pt100 e Pt1000?</summary><p>A resistência nominal a 0 °C: 100 Ω no Pt100 e 1000 Ω no Pt1000. A escolha depende da entrada do instrumento e da aplicação.</p></details><details><summary>Por que a resistência dos cabos altera a leitura?</summary><p>Em ligação a dois fios, o instrumento mede o sensor somado aos condutores. Ligações a três e quatro fios reduzem ou compensam esse efeito conforme o instrumento.</p></details><details><summary>Posso testar um Pt100 com multímetro?</summary><p>Sim, com o sensor desconectado e o circuito desenergizado. Compare a resistência medida com a temperatura conhecida do sensor e considere cabos e contatos.</p></details></div>
-      <h2>Calculadoras relacionadas</h2>
-      <ul class="related-links"><li><a href="../termopar/">Converter termopar tipo K e J</a></li><li><a href="../escala-4-20ma/">Converter sinal 4–20 mA em valor de processo</a></li><li><a href="../divisor-tensao-led/">Calcular divisor de tensão e LED</a></li></ul>
-    </section>
-
-
-    <section class="affiliate-products" aria-labelledby="produtos-relacionados">
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="produtos-relacionados">
       <h2 id="produtos-relacionados">Produtos relacionados</h2>
       <p class="affiliate-disclosure">Links de afiliado: posso receber comissão por compras qualificadas, sem custo adicional para você.</p>
       <div class="affiliate-grid">
@@ -184,6 +174,20 @@
         </article>
       </div>
     </section>
+
+    <section class="guide" data-seo-content aria-label="Guia prático">
+      <h2>Quando usar</h2>
+      <p>Use para testar sensor de temperatura com multímetro, conferir transmissor, simular resistência em entrada de CLP ou investigar leitura deslocada. A conversão ajuda a decidir se o valor medido é compatível com a temperatura do processo ou se há problema no sensor, no cabo ou na configuração.</p>
+      <h2>Como interpretar o resultado</h2>
+      <ul class="check-list"><li>A resistência calculada é a do elemento sensor na temperatura informada, sem incluir cabos e conexões.</li><li>Ao converter a resistência medida, desconte a resistência dos fios quando a ligação for a dois fios e esse efeito for relevante.</li><li>Pt100 e Pt1000 seguem a mesma variação percentual com a temperatura; o Pt1000 tem resistência dez vezes maior.</li><li>A calculadora não inclui tolerância do sensor, erro do instrumento, autoaquecimento pela corrente de medição nem resistência de contato.</li><li>Leitura aberta, em curto ou muito fora da faixa esperada pede inspeção do sensor e da fiação antes de ajustar a escala.</li></ul>
+      <h2>Erros comuns</h2>
+      <ul class="check-list errors"><li>Selecionar Pt100 no instrumento quando o sensor instalado é Pt1000, ou o contrário.</li><li>Medir o sensor ainda ligado a outro circuito e interpretar a resistência equivalente como se fosse só do elemento.</li><li>Ignorar a resistência dos cabos em ligação a dois fios, principalmente em cabos longos.</li><li>Confundir os fios de compensação em ligação a três fios ou trocar os pares em ligação a quatro fios.</li><li>Usar ohmímetro em circuito energizado.</li></ul>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq"><details><summary>Qual é a resistência de um Pt100 a 0 °C?</summary><p>Um Pt100 tem 100 Ω a 0 °C. Um Pt1000 tem 1000 Ω nessa mesma temperatura.</p></details><details><summary>Qual é a diferença entre Pt100 e Pt1000?</summary><p>A resistência nominal a 0 °C: 100 Ω no Pt100 e 1000 Ω no Pt1000. A escolha depende da entrada do instrumento e da aplicação.</p></details><details><summary>Por que a resistência dos cabos altera a leitura?</summary><p>Em ligação a dois fios, o instrumento mede o sensor somado aos condutores. Ligações a três e quatro fios reduzem ou compensam esse efeito conforme o instrumento.</p></details><details><summary>Posso testar um Pt100 com multímetro?</summary><p>Sim, com o sensor desconectado e o circuito desenergizado. Compare a resistência medida com a temperatura conhecida do sensor e considere cabos e contatos.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../termopar/">Converter termopar tipo K e J</a></li><li><a href="../escala-4-20ma/">Converter sinal 4–20 mA em valor de processo</a></li><li><a href="../divisor-tensao-led/">Calcular divisor de tensão e LED</a></li></ul>
+    </section>
+
 
     <div class="aviso" role="note">
       <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa
