@@ -11,6 +11,10 @@
 <link rel="alternate" hreflang="es" href="https://www.jediel.com/es/lei-de-ohm/">
 <link rel="alternate" hreflang="x-default" href="https://www.jediel.com/lei-de-ohm/">
 <link rel="stylesheet" href="../style.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#d97706">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
@@ -129,20 +133,7 @@
     <h2>Exemplo</h2>
     <p>Com 12 V sobre um resistor de 6 Ω, a corrente é 2 A e a potência dissipada é 24 W.</p>
 
-    <section class="guide" data-seo-content aria-label="Guia prático">
-      <h2>Quando usar</h2>
-      <p>Use para dimensionar resistor, conferir carga DC, estimar corrente de fonte ou verificar se um componente suporta a potência dissipada.</p>
-      <h2>Como interpretar o resultado</h2>
-      <ul class="check-list"><li>O resultado vale para carga resistiva ou valores equivalentes em corrente contínua.</li><li>Potência calculada é a dissipada ou consumida no elemento; escolha componente com margem.</li><li>Resistência de lâmpada, motor e semicondutor muda com temperatura e ponto de operação.</li><li>Em corrente alternada com reatância, use impedância e fator de potência, não só resistência.</li></ul>
-      <h2>Erros comuns</h2>
-      <ul class="check-list errors"><li>Usar tensão da fonte sem considerar queda em cabos e contatos.</li><li>Escolher resistor pela resistência e esquecer a potência máxima.</li><li>Misturar valores de pico e eficaz em AC.</li><li>Medir resistência em circuito energizado.</li></ul>
-      <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>Qual é a fórmula da Lei de Ohm?</summary><p>V = R × I. Dela saem I = V/R e R = V/I.</p></details><details><summary>Como calculo a potência?</summary><p>P = V × I. Também vale P = R × I² e P = V²/R.</p></details><details><summary>Serve para corrente alternada?</summary><p>Serve para carga resistiva usando valores eficazes. Com indutor ou capacitor, é preciso considerar impedância e fator de potência.</p></details><details><summary>Que margem uso no resistor?</summary><p>Na prática, escolha potência nominal pelo menos o dobro da dissipada, conforme temperatura e ventilação.</p></details></div>
-      <h2>Calculadoras relacionadas</h2>
-      <ul class="related-links"><li><a href="../divisor-tensao-led/">Divisor e LED</a></li><li><a href="../codigo-resistor/">Código de cores de resistor</a></li><li><a href="../corrente-potencia/">Corrente × potência</a></li></ul>
-    </section>
-
-    <section class="affiliate-products" aria-labelledby="produtos-relacionados">
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="produtos-relacionados">
       <h2 id="produtos-relacionados">Produtos relacionados</h2>
       <p class="affiliate-disclosure">Links de afiliado: posso receber comissão por compras qualificadas, sem custo adicional para você.</p>
       <div class="affiliate-grid">
@@ -166,6 +157,20 @@
         </article>
       </div>
     </section>
+
+    <section class="guide" data-seo-content aria-label="Guia prático">
+      <h2>Quando usar</h2>
+      <p>Use para dimensionar resistor, conferir carga DC, estimar corrente de fonte ou verificar se um componente suporta a potência dissipada.</p>
+      <h2>Como interpretar o resultado</h2>
+      <ul class="check-list"><li>O resultado vale para carga resistiva ou valores equivalentes em corrente contínua.</li><li>Potência calculada é a dissipada ou consumida no elemento; escolha componente com margem.</li><li>Resistência de lâmpada, motor e semicondutor muda com temperatura e ponto de operação.</li><li>Em corrente alternada com reatância, use impedância e fator de potência, não só resistência.</li></ul>
+      <h2>Erros comuns</h2>
+      <ul class="check-list errors"><li>Usar tensão da fonte sem considerar queda em cabos e contatos.</li><li>Escolher resistor pela resistência e esquecer a potência máxima.</li><li>Misturar valores de pico e eficaz em AC.</li><li>Medir resistência em circuito energizado.</li></ul>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq"><details><summary>Qual é a fórmula da Lei de Ohm?</summary><p>V = R × I. Dela saem I = V/R e R = V/I.</p></details><details><summary>Como calculo a potência?</summary><p>P = V × I. Também vale P = R × I² e P = V²/R.</p></details><details><summary>Serve para corrente alternada?</summary><p>Serve para carga resistiva usando valores eficazes. Com indutor ou capacitor, é preciso considerar impedância e fator de potência.</p></details><details><summary>Que margem uso no resistor?</summary><p>Na prática, escolha potência nominal pelo menos o dobro da dissipada, conforme temperatura e ventilação.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../divisor-tensao-led/">Divisor e LED</a></li><li><a href="../codigo-resistor/">Código de cores de resistor</a></li><li><a href="../corrente-potencia/">Corrente × potência</a></li></ul>
+    </section>
+
 
     <div class="aviso" role="note">
       <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa fórmulas simplificadas. Confira os dados de entrada, as condições reais da instalação e as normas aplicáveis antes de executar qualquer serviço. Em caso de dúvida, consulte um profissional habilitado.
