@@ -11,6 +11,10 @@
 <link rel="alternate" hreflang="es" href="https://www.jediel.com/es/consumo-energia/">
 <link rel="alternate" hreflang="x-default" href="https://www.jediel.com/consumo-energia/">
 <link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -90,27 +94,30 @@
   <div class="wrap">
     <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
     <p class="tagline">Calculadoras técnicas gratuitas de electricidad, electrónica y automatización industrial.</p>
-    <nav class="lang-switch" aria-label="Idioma"><a href="../../consumo-energia/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="../../en/consumo-energia/" hreflang="en" lang="en">EN</a> | <a href="./" hreflang="es" lang="es" aria-current="true">ES</a></nav>
     <nav class="site-nav" aria-label="Navegación principal">
-        <a href="../">Inicio</a>
-        <a href="../queda-de-tensao/">Caída de tensión</a>
-        <a href="../consumo-energia/" aria-current="page">Consumo de energía</a>
-        <a href="../corrente-potencia/">Corriente × potencia</a>
-        <a href="../escala-4-20ma/">Escala 4–20 mA</a>
-        <a href="../pt100/">Pt100/Pt1000</a>
-        <a href="../termopar/">Termopar</a>
-        <a href="../divisor-tensao-led/">Divisor y LED</a>
-        <a href="../awg-mm2/">AWG × mm²</a>
-        <a href="../lei-de-ohm/">Ley de Ohm</a>
-        <a href="../codigo-resistor/">Código de resistencia</a>
-        <a href="../corrente-motor/">Corriente de motor</a>
-        <a href="../correcao-fator-potencia/">Factor de potencia</a>
-        <a href="../autonomia-bateria/">Autonomía de batería</a>
-        <a href="../bitola-cabo-disjuntor/">Cable e interruptor</a>
-        <a href="../dimensionamento-solar/">Dimensionamiento solar</a>
-        <a href="../escala-sensores-clp/">Sensores y PLC</a>
-        <a href="../conversor-modbus/">Conversor Modbus</a>
-    </nav>
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Inicio</a><span class="nav-hint">Elige por tipo de trabajo</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Eléctrica">
+    <span class="nav-group-label">Eléctrica</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Caída de tensión</a><a href="../consumo-energia/" aria-current="page">Consumo de energía</a><a href="../corrente-potencia/">Corriente × potencia</a><a href="../lei-de-ohm/">Ley de Ohm</a><a href="../corrente-motor/">Corriente de motor</a><a href="../correcao-fator-potencia/">Factor de potencia</a><a href="../autonomia-bateria/">Autonomía de batería</a><a href="../bitola-cabo-disjuntor/">Cable e interruptor</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Electrónica y sensores">
+    <span class="nav-group-label">Electrónica y sensores</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termopar</a><a href="../divisor-tensao-led/">Divisor y LED</a><a href="../codigo-resistor/">Código de resistencia</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatización y PLC">
+    <span class="nav-group-label">Automatización y PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Escala 4–20 mA</a><a href="../escala-sensores-clp/">Sensores y PLC</a><a href="../conversor-modbus/">Conversor Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Generación solar">
+    <span class="nav-group-label">Generación solar</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionamiento solar</a><a href="../paineis-serie-paralelo/">Paneles serie/paralelo</a><a href="../faixa-mppt-inversor/">Rango MPPT</a><a href="../cabo-solar/">Cable solar</a><a href="../fusivel-string-solar/">Fusible de string</a><a href="../geracao-solar-economia/">Generación y payback</a><a href="../potencia-inversor-solar/">Inversor y oversizing</a><a href="../bateria-solar/">Batería solar</a><a href="../inclinacao-painel-solar/">Inclinación solar</a><a href="../sombreamento-solar/">Sombreado solar</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guías y manual">
+    <span class="nav-group-label">Guías y manual</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guía de multímetro</a><a href="../guia-alicate-amperimetro/">Guía de pinza amperimétrica</a><a href="../guia-ferramentas/">Guía de herramientas</a><a href="../manual-de-campo/">Manual de Campo</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Idioma"><a href="../../consumo-energia/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="../../en/consumo-energia/" hreflang="en" lang="en">EN</a> | <a href="./" hreflang="es" lang="es" aria-current="true">ES</a></nav>
   </div>
 </header>
 <main id="conteudo">
@@ -131,20 +138,7 @@
     <h2>Ejemplo</h2>
     <p>Un equipo de 1500 W encendido 8 h por día, 22 días por mes, consume 264 kWh/mes. Con un precio de 0,95 por kWh, el costo estimado es de 250,80 por mes en la moneda de tu tarifa, sin considerar impuestos ni recargos tarifarios.</p>
 
-    <section class="guide" data-seo-content aria-label="Guía práctica">
-      <h2>Cuándo usar</h2>
-      <p>Úsala para estimar el gasto de una ducha eléctrica, aire acondicionado, motor, bomba, iluminación, calefactor o cualquier equipo antes de cambiar el aparato o modificar el tiempo de uso. También sirve para comprobar si un consumo mensual elevado puede venir de una carga específica.</p>
-      <h2>Cómo interpretar el resultado</h2>
-      <ul class="check-list"><li>El consumo diario muestra el efecto del tiempo de funcionamiento; el mensual multiplica ese uso por los días introducidos.</li><li>El costo es una estimación según el precio introducido. La factura real puede incluir impuestos, recargos, tasa de alumbrado, demanda y otros conceptos según el contrato.</li><li>Si el equipo se enciende y apaga por termostato o control, la potencia de la placa no representa el consumo medio durante todo el período. En ese caso, introduce una potencia media o reduce las horas equivalentes.</li><li>La potencia en vatios no es consumo: el consumo en kWh depende de cuánto tiempo se mantiene esa potencia.</li></ul>
-      <h2>Errores comunes</h2>
-      <ul class="check-list errors"><li>Usar la potencia máxima de la placa como si el equipo estuviera siempre a plena carga.</li><li>Olvidar el consumo en espera de fuentes, controles y equipos que permanecen energizados.</li><li>Comparar el resultado directamente con la factura sin considerar impuestos, recargos y demás cargos.</li><li>Introducir el precio en céntimos cuando el campo pide el precio completo por kWh.</li><li>Contar 30 días para una carga usada solo en días laborables.</li></ul>
-      <h2>Preguntas frecuentes</h2>
-      <div class="faq"><details><summary>¿Cómo calcular el consumo de un aparato en kWh?</summary><p>Divide la potencia en vatios entre 1000 para obtener kW y multiplica por las horas de uso. Por ejemplo, 1500 W durante 8 horas corresponden a 12 kWh.</p></details><details><summary>¿Qué precio debo introducir?</summary><p>Usa el precio por kWh de tu factura o contrato. Para una estimación más cercana al total, algunos usuarios dividen el importe variable de la factura entre los kWh consumidos, pero eso mezcla impuestos y otros conceptos.</p></details><details><summary>¿Por qué el resultado puede diferir de la factura eléctrica?</summary><p>Porque la factura puede incluir impuestos, recargos tarifarios, alumbrado público, demanda y otras cargas. Además, muchos equipos varían su potencia durante el funcionamiento.</p></details><details><summary>¿El aire acondicionado y el refrigerador consumen siempre la potencia de la placa?</summary><p>No necesariamente. El compresor y los controles pueden modular o apagarse, por lo que la potencia media a lo largo del día puede ser menor que la máxima indicada.</p></details></div>
-      <h2>Calculadoras relacionadas</h2>
-      <ul class="related-links"><li><a href="../corrente-potencia/">Calcular la corriente a partir de la potencia</a></li><li><a href="../queda-de-tensao/">Comprobar caída de tensión y sección del cable</a></li><li><a href="../awg-mm2/">Convertir AWG a mm²</a></li></ul>
-    </section>
-
-    <section class="affiliate-products" aria-labelledby="productos-relacionados">
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="productos-relacionados">
       <h2 id="productos-relacionados">Productos relacionados</h2>
       <p class="affiliate-disclosure">Enlaces de afiliado: puedo recibir una comisión por compras que cumplan los requisitos, sin coste adicional para ti.</p>
       <div class="affiliate-grid">
@@ -173,6 +167,20 @@
         </article>
       </div>
     </section>
+
+    <section class="guide" data-seo-content aria-label="Guía práctica">
+      <h2>Cuándo usar</h2>
+      <p>Úsala para estimar el gasto de una ducha eléctrica, aire acondicionado, motor, bomba, iluminación, calefactor o cualquier equipo antes de cambiar el aparato o modificar el tiempo de uso. También sirve para comprobar si un consumo mensual elevado puede venir de una carga específica.</p>
+      <h2>Cómo interpretar el resultado</h2>
+      <ul class="check-list"><li>El consumo diario muestra el efecto del tiempo de funcionamiento; el mensual multiplica ese uso por los días introducidos.</li><li>El costo es una estimación según el precio introducido. La factura real puede incluir impuestos, recargos, tasa de alumbrado, demanda y otros conceptos según el contrato.</li><li>Si el equipo se enciende y apaga por termostato o control, la potencia de la placa no representa el consumo medio durante todo el período. En ese caso, introduce una potencia media o reduce las horas equivalentes.</li><li>La potencia en vatios no es consumo: el consumo en kWh depende de cuánto tiempo se mantiene esa potencia.</li></ul>
+      <h2>Errores comunes</h2>
+      <ul class="check-list errors"><li>Usar la potencia máxima de la placa como si el equipo estuviera siempre a plena carga.</li><li>Olvidar el consumo en espera de fuentes, controles y equipos que permanecen energizados.</li><li>Comparar el resultado directamente con la factura sin considerar impuestos, recargos y demás cargos.</li><li>Introducir el precio en céntimos cuando el campo pide el precio completo por kWh.</li><li>Contar 30 días para una carga usada solo en días laborables.</li></ul>
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq"><details><summary>¿Cómo calcular el consumo de un aparato en kWh?</summary><p>Divide la potencia en vatios entre 1000 para obtener kW y multiplica por las horas de uso. Por ejemplo, 1500 W durante 8 horas corresponden a 12 kWh.</p></details><details><summary>¿Qué precio debo introducir?</summary><p>Usa el precio por kWh de tu factura o contrato. Para una estimación más cercana al total, algunos usuarios dividen el importe variable de la factura entre los kWh consumidos, pero eso mezcla impuestos y otros conceptos.</p></details><details><summary>¿Por qué el resultado puede diferir de la factura eléctrica?</summary><p>Porque la factura puede incluir impuestos, recargos tarifarios, alumbrado público, demanda y otras cargas. Además, muchos equipos varían su potencia durante el funcionamiento.</p></details><details><summary>¿El aire acondicionado y el refrigerador consumen siempre la potencia de la placa?</summary><p>No necesariamente. El compresor y los controles pueden modular o apagarse, por lo que la potencia media a lo largo del día puede ser menor que la máxima indicada.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../corrente-potencia/">Calcular la corriente a partir de la potencia</a></li><li><a href="../queda-de-tensao/">Comprobar caída de tensión y sección del cable</a></li><li><a href="../awg-mm2/">Convertir AWG a mm²</a></li></ul>
+    </section>
+
 
     <div class="aviso" role="note">
       <strong>Aviso de comprobación técnica:</strong> esta calculadora es una herramienta de apoyo y usa
