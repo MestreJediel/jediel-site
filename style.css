@@ -632,44 +632,42 @@ footer.site p{margin:0;max-width:46rem}
 }
 
 /* ---------- Início compacto (home) ---------- */
-body.home header.site .wrap{padding-bottom:.65rem}
-body.home .topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:nowrap;padding-top:.6rem}
+body.home header.site .wrap{padding-bottom:.45rem}
+body.home .topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:nowrap;padding-top:.45rem}
 body.home .topbar .brand{flex:0 0 auto;padding:0;gap:.5rem}
 body.home .topbar .lang-switch{flex:0 1 auto;margin:0 0 0 auto;flex-wrap:nowrap;gap:.18rem;font-size:.72rem}
 body.home .topbar .lang-switch a{display:inline-flex;align-items:center;gap:.22rem;padding:.2rem .42rem;line-height:1.25}
-body.home .top-actions{display:flex;align-items:center;gap:.9rem;margin-top:.5rem}
+body.home .top-actions{display:flex;align-items:center;gap:.9rem;margin-top:.35rem}
 body.home .install-app-row--top{flex:0 0 auto;margin:0}
-body.home .install-app-row--top .install-app-button{padding:.48rem 1rem .48rem .6rem;font-size:.98rem}
+body.home .install-app-row--top .install-app-button{padding:.4rem .9rem .4rem .55rem;font-size:.95rem}
 body.home .install-app-row--top .install-app-button img{width:24px;height:24px;border-radius:6px}
 body.home .install-app-row--top .install-app-note{font-size:.86rem}
-body.home .top-actions .tagline{margin:0;font-size:.9rem}
-body.home main{padding-top:.85rem}
-body.home .hero{padding:1.05rem 1.15rem;margin:0 0 .85rem;border-radius:24px}
-body.home .hero .eyebrow{margin-bottom:.45rem;padding:.22rem .65rem;font-size:.76rem}
-body.home .hero h1{font-size:clamp(1.55rem,5.5vw,2.4rem);margin-bottom:.4rem}
-body.home .hero .lead{font-size:.98rem;margin:0}
-body.home .hero .chips{margin-top:.75rem;gap:.4rem}
-body.home .hero .chips li{padding:.32rem .68rem;font-size:.84rem}
-body.home .section-title{margin:.75rem 0 .15rem;font-size:clamp(1.2rem,3.5vw,1.5rem)}
-body.home .section-sub{font-size:.92rem}
-body.home .grid{margin:.75rem 0 1.1rem}
+body.home main{padding-top:.55rem}
+body.home .hero{padding:.75rem .95rem;margin:0 0 .55rem;border-radius:20px}
+body.home .hero .eyebrow{margin-bottom:.3rem;padding:.16rem .55rem;font-size:.7rem}
+body.home .hero h1{font-size:clamp(1.35rem,4.8vw,2rem);line-height:1.12;margin-bottom:.25rem}
+body.home .hero .lead{font-size:.92rem;line-height:1.4;margin:0}
+body.home .hero .chips{margin-top:.5rem;gap:.3rem}
+body.home .hero .chips li{padding:.22rem .55rem;font-size:.78rem}
+body.home .section-title{margin:.45rem 0 .05rem;font-size:clamp(1.1rem,3vw,1.35rem)}
+body.home .section-sub{font-size:.86rem;line-height:1.35;margin:0}
+body.home .grid{margin:.5rem 0 1.1rem}
 body.home .manual-promo{margin-top:1.2rem}
 @media (max-width:560px){
-  body.home .topbar{gap:.25rem;padding-top:.5rem}
+  body.home .topbar{gap:.25rem;padding-top:.4rem}
   body.home .topbar .brand{gap:.38rem;font-size:1rem}
   body.home .topbar .brand .mark{width:1.75rem;height:1.75rem;border-radius:8px}
   body.home .topbar .lang-switch{gap:.1rem}
   body.home .topbar .lang-switch a{padding:.2rem .2rem}
   body.home .topbar .lang-code{display:none}
   body.home .topbar .lang-flag{font-size:.72rem;line-height:1}
-  body.home .top-actions{margin-top:.45rem}
-  body.home .top-actions .tagline{display:none}
+  body.home .top-actions{margin-top:.35rem}
   body.home .install-app-row--top{flex:1 1 auto;min-width:0;flex-wrap:nowrap;gap:.55rem}
-  body.home .install-app-row--top .install-app-button{flex:0 1 auto;padding:.44rem .9rem .44rem .55rem;font-size:.94rem}
+  body.home .install-app-row--top .install-app-button{flex:0 1 auto;padding:.38rem .85rem .38rem .5rem;font-size:.92rem}
   body.home .install-app-row--top .install-app-note{min-width:0;line-height:1.2}
-  body.home main{padding-top:.7rem}
-  body.home .hero{padding:.95rem 1rem;border-radius:20px}
-  body.home .hero .lead{font-size:.94rem}
+  body.home main{padding-top:.45rem}
+  body.home .hero{padding:.7rem .85rem;border-radius:18px}
+  body.home .hero .lead{font-size:.9rem}
 }
 @media (max-width:380px){
   body.home .topbar .brand{font-size:.95rem;gap:.32rem}
