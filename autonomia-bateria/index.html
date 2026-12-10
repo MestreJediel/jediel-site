@@ -11,6 +11,10 @@
 <link rel="alternate" hreflang="es" href="https://www.jediel.com/es/autonomia-bateria/">
 <link rel="alternate" hreflang="x-default" href="https://www.jediel.com/autonomia-bateria/">
 <link rel="stylesheet" href="../style.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#059669">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
@@ -131,20 +135,7 @@
     <h2>Exemplo</h2>
     <p>Bateria de 100 Ah e 12 V, descarga de 50% e inversor de 85%: 510 Wh úteis, ou 5,1 h para carga de 100 W.</p>
 
-    <section class="guide" data-seo-content aria-label="Guia prático">
-      <h2>Quando usar</h2>
-      <p>Use para dimensionar nobreak, banco solar, iluminação de emergência e backup de automação e telecom.</p>
-      <h2>Como interpretar o resultado</h2>
-      <ul class="check-list"><li>Nem toda a capacidade nominal pode ser usada sem reduzir a vida útil da bateria.</li><li>Bateria de chumbo costuma trabalhar com 50% de descarga; lítio admite mais, conforme fabricante.</li><li>A corrente na bateria sobe quando a tensão cai; cabos e fusível devem acompanhar.</li><li>Temperatura baixa e bateria envelhecida reduzem a autonomia real.</li></ul>
-      <h2>Erros comuns</h2>
-      <ul class="check-list errors"><li>Dividir Ah pela carga em watts sem converter para Wh.</li><li>Usar 100% da capacidade de bateria de chumbo rotineiramente.</li><li>Esquecer a eficiência do inversor e o consumo dele em vazio.</li><li>Dimensionar pela carga média e ignorar pico de partida.</li></ul>
-      <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>Quanto dura uma bateria de 100 Ah com carga de 100 W?</summary><p>Em 12 V, com 50% de descarga e inversor de 85%, cerca de 5,1 horas.</p></details><details><summary>O que é profundidade de descarga?</summary><p>É a fração da capacidade que você retira antes de recarregar; menor DoD, maior vida útil.</p></details><details><summary>Como junto baterias em série e paralelo?</summary><p>Série soma tensão e mantém Ah; paralelo soma Ah e mantém tensão.</p></details><details><summary>Preciso considerar o inversor?</summary><p>Sim: eficiência menor que 100% e consumo próprio reduzem a autonomia.</p></details></div>
-      <h2>Calculadoras relacionadas</h2>
-      <ul class="related-links"><li><a href="../dimensionamento-solar/">Dimensionamento solar básico</a></li><li><a href="../consumo-energia/">Consumo de energia</a></li><li><a href="../lei-de-ohm/">Calculadora da Lei de Ohm e potência</a></li></ul>
-    </section>
-
-    <section class="affiliate-products" aria-labelledby="produtos-relacionados">
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="produtos-relacionados">
       <h2 id="produtos-relacionados">Produtos relacionados</h2>
       <p class="affiliate-disclosure">Links de afiliado: posso receber comissão por compras qualificadas, sem custo adicional para você.</p>
       <div class="affiliate-grid">
@@ -168,6 +159,20 @@
         </article>
       </div>
     </section>
+
+    <section class="guide" data-seo-content aria-label="Guia prático">
+      <h2>Quando usar</h2>
+      <p>Use para dimensionar nobreak, banco solar, iluminação de emergência e backup de automação e telecom.</p>
+      <h2>Como interpretar o resultado</h2>
+      <ul class="check-list"><li>Nem toda a capacidade nominal pode ser usada sem reduzir a vida útil da bateria.</li><li>Bateria de chumbo costuma trabalhar com 50% de descarga; lítio admite mais, conforme fabricante.</li><li>A corrente na bateria sobe quando a tensão cai; cabos e fusível devem acompanhar.</li><li>Temperatura baixa e bateria envelhecida reduzem a autonomia real.</li></ul>
+      <h2>Erros comuns</h2>
+      <ul class="check-list errors"><li>Dividir Ah pela carga em watts sem converter para Wh.</li><li>Usar 100% da capacidade de bateria de chumbo rotineiramente.</li><li>Esquecer a eficiência do inversor e o consumo dele em vazio.</li><li>Dimensionar pela carga média e ignorar pico de partida.</li></ul>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq"><details><summary>Quanto dura uma bateria de 100 Ah com carga de 100 W?</summary><p>Em 12 V, com 50% de descarga e inversor de 85%, cerca de 5,1 horas.</p></details><details><summary>O que é profundidade de descarga?</summary><p>É a fração da capacidade que você retira antes de recarregar; menor DoD, maior vida útil.</p></details><details><summary>Como junto baterias em série e paralelo?</summary><p>Série soma tensão e mantém Ah; paralelo soma Ah e mantém tensão.</p></details><details><summary>Preciso considerar o inversor?</summary><p>Sim: eficiência menor que 100% e consumo próprio reduzem a autonomia.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../dimensionamento-solar/">Dimensionamento solar básico</a></li><li><a href="../consumo-energia/">Consumo de energia</a></li><li><a href="../lei-de-ohm/">Calculadora da Lei de Ohm e potência</a></li></ul>
+    </section>
+
 
     <div class="aviso" role="note">
       <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa fórmulas simplificadas. Confira os dados de entrada, as condições reais da instalação e as normas aplicáveis antes de executar qualquer serviço. Em caso de dúvida, consulte um profissional habilitado.
