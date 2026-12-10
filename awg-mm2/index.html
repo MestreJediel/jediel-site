@@ -11,6 +11,10 @@
 <link rel="alternate" hreflang="es" href="https://www.jediel.com/es/awg-mm2/">
 <link rel="alternate" hreflang="x-default" href="https://www.jediel.com/awg-mm2/">
 <link rel="stylesheet" href="../style.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -143,21 +147,7 @@
         <tr><td>24 AWG</td><td>0,51</td><td>0,20</td></tr>
       </tbody>
     </table>
-    <section class="guide" data-seo-content aria-label="Guia prático">
-      <h2>Quando usar</h2>
-      <p>Use ao interpretar cabo, conector, terminal ou equipamento importado identificado em AWG e comparar com as seções métricas usadas no Brasil. A conversão também ajuda a reconhecer quando uma seção em mm² não corresponde exatamente a uma bitola AWG comercial.</p>
-      <h2>Como interpretar o resultado</h2>
-      <ul class="check-list"><li>Na escala AWG, número maior significa condutor mais fino e seção menor.</li><li>O diâmetro calculado é o do condutor sólido equivalente. Cabo flexível com vários fios tem diâmetro externo maior para a mesma seção de cobre.</li><li>Seção equivalente não significa mesma capacidade de corrente: isolamento, temperatura, agrupamento, método de instalação e terminais também influenciam.</li><li>Ao converter mm² para AWG, o resultado pode cair entre duas bitolas. Nesse caso, não arredonde para uma bitola mais fina sem conferir a aplicação.</li></ul>
-      <h2>Erros comuns</h2>
-      <ul class="check-list errors"><li>Medir o diâmetro externo de cabo flexível e tratar esse valor como diâmetro de condutor sólido.</li><li>Incluir a espessura do isolamento na medição do condutor.</li><li>Supor que 2,5 mm² seja exatamente uma bitola AWG padronizada.</li><li>Substituir cabo apenas pela seção equivalente, sem conferir isolamento, temperatura, flexibilidade e terminal.</li><li>Confundir AWG com milímetros ou com a numeração de fios de outros sistemas.</li></ul>
-      <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>Quanto é 12 AWG em mm²?</summary><p>12 AWG corresponde a aproximadamente 3,31 mm², com diâmetro de condutor sólido próximo de 2,05 mm.</p></details><details><summary>2,5 mm² equivale a quantos AWG?</summary><p>Fica entre 13 e 14 AWG, sem equivalência exata com uma bitola AWG inteira. A escolha deve considerar a aplicação e a capacidade exigida.</p></details><details><summary>Por que o cabo flexível parece mais grosso?</summary><p>Porque vários fios torcidos ocupam um diâmetro externo maior que um condutor sólido de mesma seção metálica, além do isolamento.</p></details><details><summary>Posso trocar um cabo AWG por outro de mesma seção em mm²?</summary><p>A seção é só um dos critérios. Confira material, isolamento, temperatura, flexibilidade, terminais, proteção e capacidade de corrente nas condições de instalação.</p></details></div>
-      <h2>Calculadoras relacionadas</h2>
-      <ul class="related-links"><li><a href="../queda-de-tensao/">Calcular queda de tensão e bitola do cabo</a></li><li><a href="../corrente-potencia/">Estimar a corrente da carga</a></li><li><a href="../consumo-energia/">Calcular consumo e custo de energia</a></li></ul>
-    </section>
-
-
-    <section class="affiliate-products" aria-labelledby="produtos-relacionados">
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="produtos-relacionados">
       <h2 id="produtos-relacionados">Produtos relacionados</h2>
       <p class="affiliate-disclosure">Links de afiliado: posso receber comissão por compras qualificadas, sem custo adicional para você.</p>
       <div class="affiliate-grid">
@@ -199,6 +189,20 @@
         </article>
       </div>
     </section>
+
+    <section class="guide" data-seo-content aria-label="Guia prático">
+      <h2>Quando usar</h2>
+      <p>Use ao interpretar cabo, conector, terminal ou equipamento importado identificado em AWG e comparar com as seções métricas usadas no Brasil. A conversão também ajuda a reconhecer quando uma seção em mm² não corresponde exatamente a uma bitola AWG comercial.</p>
+      <h2>Como interpretar o resultado</h2>
+      <ul class="check-list"><li>Na escala AWG, número maior significa condutor mais fino e seção menor.</li><li>O diâmetro calculado é o do condutor sólido equivalente. Cabo flexível com vários fios tem diâmetro externo maior para a mesma seção de cobre.</li><li>Seção equivalente não significa mesma capacidade de corrente: isolamento, temperatura, agrupamento, método de instalação e terminais também influenciam.</li><li>Ao converter mm² para AWG, o resultado pode cair entre duas bitolas. Nesse caso, não arredonde para uma bitola mais fina sem conferir a aplicação.</li></ul>
+      <h2>Erros comuns</h2>
+      <ul class="check-list errors"><li>Medir o diâmetro externo de cabo flexível e tratar esse valor como diâmetro de condutor sólido.</li><li>Incluir a espessura do isolamento na medição do condutor.</li><li>Supor que 2,5 mm² seja exatamente uma bitola AWG padronizada.</li><li>Substituir cabo apenas pela seção equivalente, sem conferir isolamento, temperatura, flexibilidade e terminal.</li><li>Confundir AWG com milímetros ou com a numeração de fios de outros sistemas.</li></ul>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq"><details><summary>Quanto é 12 AWG em mm²?</summary><p>12 AWG corresponde a aproximadamente 3,31 mm², com diâmetro de condutor sólido próximo de 2,05 mm.</p></details><details><summary>2,5 mm² equivale a quantos AWG?</summary><p>Fica entre 13 e 14 AWG, sem equivalência exata com uma bitola AWG inteira. A escolha deve considerar a aplicação e a capacidade exigida.</p></details><details><summary>Por que o cabo flexível parece mais grosso?</summary><p>Porque vários fios torcidos ocupam um diâmetro externo maior que um condutor sólido de mesma seção metálica, além do isolamento.</p></details><details><summary>Posso trocar um cabo AWG por outro de mesma seção em mm²?</summary><p>A seção é só um dos critérios. Confira material, isolamento, temperatura, flexibilidade, terminais, proteção e capacidade de corrente nas condições de instalação.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../queda-de-tensao/">Calcular queda de tensão e bitola do cabo</a></li><li><a href="../corrente-potencia/">Estimar a corrente da carga</a></li><li><a href="../consumo-energia/">Calcular consumo e custo de energia</a></li></ul>
+    </section>
+
 
     <div class="aviso" role="note">
       <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa
