@@ -345,3 +345,14 @@ footer.site p{margin:0;max-width:46rem}
 @media (prefers-color-scheme:dark){
   .category{--cat-soft:#17324f}
 }
+
+/* ---------- Produtos afiliados ---------- */
+.affiliate-products{max-width:52rem;margin:1.8rem 0 1.2rem}
+.affiliate-products h2{color:var(--page-ink);margin-bottom:.35rem}
+.affiliate-disclosure{color:var(--muted);font-size:.92rem;margin:.2rem 0 1rem}
+.affiliate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.affiliate-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-top:.45rem solid var(--page);border-radius:20px;padding:1.1rem 1.15rem;box-shadow:var(--shadow)}
+.affiliate-card h3{margin:.1rem 0 .45rem;font-size:1.08rem;line-height:1.3}
+.affiliate-card p{color:var(--muted);margin:0 0 1rem}
+.affiliate-button{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;margin-top:auto;padding:.65rem 1rem;border:2px solid var(--page);border-radius:999px;background:var(--page-soft);color:var(--page-ink);font-weight:800;text-align:center;text-decoration:none}
+.affiliate-button:hover{border-color:var(--page-ink);text-decoration:underline}
