@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de caída de tensión: sección del cable en mm² | jediel.com</title>
+<meta name="description" content="Calcula la caída de tensión en voltios y %, la tensión en la carga y la sección mínima del cable en mm² para circuitos monofásicos, bifásicos, CC y trifásicos.">
+<link rel="canonical" href="https://www.jediel.com/es/queda-de-tensao/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/queda-de-tensao/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/queda-de-tensao/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/queda-de-tensao/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/queda-de-tensao/">
+<link rel="stylesheet" href="../../style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calculadora de caída de tensión: sección del cable en mm² | jediel.com">
+<meta property="og:description" content="Calcula la caída de tensión en voltios y %, la tensión en la carga y la sección mínima del cable en mm² para circuitos monofásicos, bifásicos, CC y trifásicos.">
+<meta property="og:url" content="https://www.jediel.com/es/queda-de-tensao/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculadora de caída de tensión: sección del cable en mm² | jediel.com">
+<meta name="twitter:description" content="Calcula la caída de tensión en voltios y %, la tensión en la carga y la sección mínima del cable en mm² para circuitos monofásicos, bifásicos, CC y trifásicos.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de caída de tensión y sección del cable",
+      "url": "https://www.jediel.com/es/queda-de-tensao/",
+      "description": "Calcula la caída de tensión en voltios y %, la tensión en la carga y la sección mínima del cable en mm² para circuitos monofásicos, bifásicos, CC y trifásicos.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requiere JavaScript",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿La distancia es de ida o de ida y vuelta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Introduce solo la distancia de ida, desde el cuadro o la fuente hasta la carga. En el cálculo monofásico, bifásico o CC, el factor 2 ya representa los conductores de ida y retorno."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El límite del 4% vale para cualquier circuito?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En esta página, el 4% es la referencia usada para indicar la sección mínima. El límite aplicable depende del tipo de circuito, del proyecto y de las normas locales aplicables; compruébalo antes de ejecutar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Aumentar la sección del cable reduce la caída de tensión?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Manteniendo tensión, corriente, distancia y material, la caída es inversamente proporcional a la sección: una sección mayor presenta menor resistencia por metro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué el aluminio suele requerir una sección mayor que el cobre?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Porque su resistividad es mayor. Para la misma caída, el conductor de aluminio necesita una sección mayor, además de terminales y accesorios compatibles."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-queda">
+<a class="skip-link" href="#conteudo">Saltar al contenido</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true">⚡</span><a href="../">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas de electricidad, electrónica y automatización industrial.</p>
+    <nav class="lang-switch" aria-label="Idioma"><a href="../../queda-de-tensao/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="../../en/queda-de-tensao/" hreflang="en" lang="en">EN</a> | <a href="./" hreflang="es" lang="es" aria-current="true">ES</a></nav>
+    <nav class="site-nav" aria-label="Navegación principal">
+        <a href="../">Inicio</a>
+        <a href="../queda-de-tensao/" aria-current="page">Caída de tensión</a>
+        <a href="../consumo-energia/">Consumo de energía</a>
+        <a href="../corrente-potencia/">Corriente × potencia</a>
+        <a href="../escala-4-20ma/">Escala 4–20 mA</a>
+        <a href="../pt100/">Pt100/Pt1000</a>
+        <a href="../termopar/">Termopar</a>
+        <a href="../divisor-tensao-led/">Divisor y LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Calculadora de caída de tensión y sección del cable</h1>
+    <p class="lead">Introduce tensión, corriente, distancia (solo ida) y sección del cable para ver la caída de tensión y la sección mínima recomendada con el criterio del 4%.</p>
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+        <div><label for="qt-tensao">Tensión del circuito <span class="unit">(V)</span></label><input id="qt-tensao" type="number" inputmode="decimal" step="any" value="220"></div>
+        <div><label for="qt-corrente">Corriente de la carga <span class="unit">(A)</span></label><input id="qt-corrente" type="number" inputmode="decimal" step="any" value="20"></div>
+        <div><label for="qt-distancia">Distancia, solo ida <span class="unit">(m)</span></label><input id="qt-distancia" type="number" inputmode="decimal" step="any" value="30"></div>
+        <div><label for="qt-secao">Sección del cable <span class="unit">(mm²)</span></label><input id="qt-secao" type="number" inputmode="decimal" step="any" value="6"></div>
+        <div><label for="qt-material">Material del conductor</label><select id="qt-material"><option value="cobre">Cobre</option><option value="aluminio">Aluminio</option></select></div>
+        <div><label for="qt-sistema">Sistema</label><select id="qt-sistema"><option value="mono">Monofásico / bifásico / CC</option><option value="tri">Trifásico</option></select></div>
+      <p class="result" id="qt-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Cómo funciona</h2>
+    <p class="formula">ΔV = k × ρ × L × I ÷ S &nbsp;·&nbsp; k = 2 (mono/bi/CC) ou √3 (trifásico) &nbsp;·&nbsp; ρ cobre ≈ 0,0206 Ω·mm²/m y aluminio ≈ 0,0339 Ω·mm²/m a ~70 °C</p>
+    <h2>Ejemplo</h2>
+    <p>Con 220 V, 20 A, 30 m de distancia y cable de cobre de 6 mm², la caída es de aproximadamente 4,12 V (1,87%), dentro del límite del 4% usado como referencia para circuitos terminales. La sección también debe cumplir la capacidad de corriente y la protección del circuito.</p>
+
+    <section class="guide" data-seo-content aria-label="Guía práctica">
+      <h2>Cuándo usar</h2>
+      <p>Usa esta calculadora al dimensionar o comprobar un circuito largo, alimentar un motor, una bomba, iluminación o una carga alejada del cuadro e investigar una tensión baja en el extremo del cable. Ayuda a comparar secciones comerciales antes de la compra y a separar un problema de sección de otras causas, como una conexión floja o una tensión ya baja en el origen.</p>
+      <h2>Cómo interpretar el resultado</h2>
+      <ul class="check-list"><li>La caída en voltios muestra cuánto se pierde en el recorrido; el porcentaje compara esa pérdida con la tensión del circuito.</li><li>La tensión en la carga es la tensión de origen menos la caída calculada. Mide también en el origen: si ya es baja, aumentar el cable no corrige la alimentación.</li><li>La sección mínima indicada cumple solo el criterio de caída adoptado en la página. La sección final también debe superar la capacidad de conducción de corriente, la protección, la temperatura, el método de instalación y las condiciones reales del circuito.</li><li>En el arranque de un motor, la corriente transitoria puede producir una caída mayor que la calculada con la corriente nominal.</li></ul>
+      <h2>Errores comunes</h2>
+      <ul class="check-list errors"><li>Introducir la distancia de ida y vuelta: aquí la distancia es solo de ida, porque el factor de la fórmula ya considera el retorno en el circuito monofásico, bifásico o CC.</li><li>Usar la corriente del interruptor automático en vez de la corriente real o de proyecto de la carga.</li><li>Confundir la tensión fase-neutro con la tensión entre fases en el sistema trifásico.</li><li>Elegir el cable solo por la caída de tensión y olvidar la capacidad de corriente, la protección, el calentamiento y la caída en conexiones.</li><li>Aplicar el resultado a un cable de aluminio sin comprobar los terminales y la compatibilidad de los materiales.</li></ul>
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq"><details><summary>¿La distancia es de ida o de ida y vuelta?</summary><p>Introduce solo la distancia de ida, desde el cuadro o la fuente hasta la carga. En el cálculo monofásico, bifásico o CC, el factor 2 ya representa los conductores de ida y retorno.</p></details><details><summary>¿El límite del 4% vale para cualquier circuito?</summary><p>En esta página, el 4% es la referencia usada para indicar la sección mínima. El límite aplicable depende del tipo de circuito, del proyecto y de las normas locales aplicables; compruébalo antes de ejecutar.</p></details><details><summary>¿Aumentar la sección del cable reduce la caída de tensión?</summary><p>Sí. Manteniendo tensión, corriente, distancia y material, la caída es inversamente proporcional a la sección: una sección mayor presenta menor resistencia por metro.</p></details><details><summary>¿Por qué el aluminio suele requerir una sección mayor que el cobre?</summary><p>Porque su resistividad es mayor. Para la misma caída, el conductor de aluminio necesita una sección mayor, además de terminales y accesorios compatibles.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../corrente-potencia/">Calcular la corriente a partir de la potencia</a></li><li><a href="../awg-mm2/">Convertir calibre AWG a mm²</a></li><li><a href="../consumo-energia/">Estimar consumo y costo de energía</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de comprobación técnica:</strong> esta calculadora es una herramienta de apoyo y usa
+      fórmulas simplificadas. Comprueba los datos de entrada, las condiciones reales de la instalación y sigue las normas locales aplicables
+      antes de realizar cualquier trabajo. En caso de duda, consulta a un profesional cualificado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Enlaces institucionales">
+      <a href="../../sobre.html">Acerca de</a>
+      <a href="../../privacidade.html">Privacidad</a>
+      <a href="../../contato.html">Contacto</a>
+    </nav>
+    <p>jediel.com — herramientas de cálculo para uso técnico. Comprueba siempre los resultados antes de aplicarlos en campo.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
