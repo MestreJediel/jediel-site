@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWG to mm² converter: gauge chart and diameter | jediel.com</title>
+<meta name="description" content="Convert AWG to diameter and cross-section in mm², or mm² to approximate AWG, with a quick chart of the most common gauges.">
+<link rel="canonical" href="https://www.jediel.com/en/awg-mm2/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/awg-mm2/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/awg-mm2/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/awg-mm2/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/awg-mm2/">
+<link rel="stylesheet" href="../../style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="AWG to mm² converter: gauge chart and diameter | jediel.com">
+<meta property="og:description" content="Convert AWG to diameter and cross-section in mm², or mm² to approximate AWG, with a quick chart of the most common gauges.">
+<meta property="og:url" content="https://www.jediel.com/en/awg-mm2/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AWG to mm² converter: gauge chart and diameter | jediel.com">
+<meta name="twitter:description" content="Convert AWG to diameter and cross-section in mm², or mm² to approximate AWG, with a quick chart of the most common gauges.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "AWG to mm² converter",
+      "url": "https://www.jediel.com/en/awg-mm2/",
+      "description": "Convert AWG to diameter and cross-section in mm², or mm² to approximate AWG, with a quick chart of the most common gauges.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much is 12 AWG in mm²?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "12 AWG corresponds to approximately 3.31 mm², with a solid conductor diameter close to 2.05 mm."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many AWG is 2.5 mm² equivalent to?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It falls between 13 and 14 AWG, with no exact equivalent in a whole AWG gauge. The choice should consider the application and the required capacity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does stranded cable look thicker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because several twisted wires occupy a larger outside diameter than a solid conductor with the same metal cross-section, in addition to the insulation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I replace an AWG cable with another of the same cross-section in mm²?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cross-section is only one of the criteria. Check material, insulation, temperature, flexibility, terminals, protection and current-carrying capacity under the installation conditions."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-awg">
+<a class="skip-link" href="#conteudo">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true">⚡</span><a href="../index.html">jediel.com</a></div>
+    <nav class="lang-switch" aria-label="Language"><a href="../../awg-mm2/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="./" hreflang="en" lang="en" aria-current="true">EN</a> | <a href="../../es/awg-mm2/" hreflang="es" lang="es">ES</a></nav>
+    <p class="tagline">Free technical calculators for electricity, electronics and industrial automation.</p>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../queda-de-tensao/">Voltage drop</a>
+        <a href="../consumo-energia/">Energy use</a>
+        <a href="../corrente-potencia/">Current × power</a>
+        <a href="../escala-4-20ma/">4–20 mA scaling</a>
+        <a href="../pt100/">Pt100/Pt1000</a>
+        <a href="../termopar/">Thermocouple</a>
+        <a href="../divisor-tensao-led/">Divider &amp; LED</a>
+        <a href="../awg-mm2/" aria-current="page">AWG × mm²</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>AWG × mm² conversion</h1>
+    <p class="lead">Convert American AWG gauge to diameter and metric cross-section, and the other way around.</p>
+    <section class="calc" aria-label="Calculator">
+      <div class="fields">
+        <div><label for="awg-valor">Gauge <span class="unit">(AWG)</span></label><input id="awg-valor" type="number" inputmode="decimal" step="1" value="12"></div>
+        <div><label for="mm2-valor">Cross-section <span class="unit">(mm²)</span></label><input id="mm2-valor" type="number" inputmode="decimal" step="any" value="2.5"></div>
+      <p class="result" id="awg-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>How it works</h2>
+    <p class="formula">Diameter (mm) = 0.127 × 92<sup>(36 − AWG) ÷ 39</sup> &nbsp;·&nbsp; Cross-section (mm²) = π × d² ÷ 4</p>
+    <h2>Example</h2>
+    <p>A 12 AWG conductor has a diameter of approximately 2.05 mm and a cross-section of 3.31 mm². A 2.5 mm² cable falls between 13 and 14 AWG.</p>
+    <h2>Quick chart</h2>
+    <table>
+      <thead><tr><th>Gauge</th><th>Diameter (mm)</th><th>Cross-section (mm²)</th></tr></thead>
+      <tbody>
+        <tr><td>8 AWG</td><td>3.26</td><td>8.37</td></tr>
+        <tr><td>10 AWG</td><td>2.59</td><td>5.26</td></tr>
+        <tr><td>12 AWG</td><td>2.05</td><td>3.31</td></tr>
+        <tr><td>14 AWG</td><td>1.63</td><td>2.08</td></tr>
+        <tr><td>16 AWG</td><td>1.29</td><td>1.31</td></tr>
+        <tr><td>18 AWG</td><td>1.02</td><td>0.82</td></tr>
+        <tr><td>20 AWG</td><td>0.81</td><td>0.52</td></tr>
+        <tr><td>22 AWG</td><td>0.64</td><td>0.33</td></tr>
+        <tr><td>24 AWG</td><td>0.51</td><td>0.20</td></tr>
+      </tbody>
+    </table>
+
+    <section class="guide" data-seo-content aria-label="Practical guide">
+      <h2>When to use</h2>
+      <p>Use it when interpreting cable, connector, terminal or imported equipment identified in AWG and comparing it with metric cross-sections in mm². The conversion also helps recognize when a cross-section in mm² does not correspond exactly to a standard AWG gauge.</p>
+      <h2>How to interpret the result</h2>
+      <ul class="check-list"><li>On the AWG scale, a higher number means a thinner conductor and a smaller cross-section.</li><li>The calculated diameter is that of the equivalent solid conductor. Stranded cable with several wires has a larger outside diameter for the same copper cross-section.</li><li>Equivalent cross-section does not mean the same current-carrying capacity: insulation, temperature, grouping, installation method and terminals also have an influence.</li><li>When converting mm² to AWG, the result can fall between two gauges. In that case, do not round to a thinner gauge without checking the application.</li></ul>
+      <h2>Common mistakes</h2>
+      <ul class="check-list errors"><li>Measuring the outside diameter of stranded cable and treating that value as the solid conductor diameter.</li><li>Including the insulation thickness in the conductor measurement.</li><li>Assuming that 2.5 mm² is exactly a standard AWG gauge.</li><li>Replacing cable based only on equivalent cross-section, without checking insulation, temperature, flexibility and terminal.</li><li>Confusing AWG with millimeters or with wire numbering from other systems.</li></ul>
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>How much is 12 AWG in mm²?</summary><p>12 AWG corresponds to approximately 3.31 mm², with a solid conductor diameter close to 2.05 mm.</p></details><details><summary>How many AWG is 2.5 mm² equivalent to?</summary><p>It falls between 13 and 14 AWG, with no exact equivalent in a whole AWG gauge. The choice should consider the application and the required capacity.</p></details><details><summary>Why does stranded cable look thicker?</summary><p>Because several twisted wires occupy a larger outside diameter than a solid conductor with the same metal cross-section, in addition to the insulation.</p></details><details><summary>Can I replace an AWG cable with another of the same cross-section in mm²?</summary><p>Cross-section is only one of the criteria. Check material, insulation, temperature, flexibility, terminals, protection and current-carrying capacity under the installation conditions.</p></details></div>
+      <h2>Related calculators</h2>
+      <ul class="related-links"><li><a href="../queda-de-tensao/">Calculate voltage drop and cable size</a></li><li><a href="../corrente-potencia/">Estimate load current</a></li><li><a href="../consumo-energia/">Calculate energy use and cost</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Technical check notice:</strong> this calculator is a supporting tool and uses
+      simplified formulas. Check the input data and the real installation conditions, and follow the
+      applicable local codes and standards before doing any work. If in doubt, consult a qualified professional.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Institutional links">
+      <a href="../../sobre.html">About</a>
+      <a href="../../privacidade.html">Privacy</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — calculation tools for technical use. Always check the results before applying them in the field.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
