@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resistor color code calculator, 4 and 5 bands | jediel.com</title>
+<meta name="description" content="Find resistor value and tolerance from the color bands, for 4-band and 5-band resistors.">
+<link rel="canonical" href="https://www.jediel.com/en/codigo-resistor/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/codigo-resistor/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/codigo-resistor/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/codigo-resistor/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/codigo-resistor/">
+<link rel="stylesheet" href="../../style.css">
+<meta name="theme-color" content="#b45309">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Resistor color code calculator, 4 and 5 bands | jediel.com">
+<meta property="og:description" content="Find resistor value and tolerance from the color bands, for 4-band and 5-band resistors.">
+<meta property="og:url" content="https://www.jediel.com/en/codigo-resistor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Resistor color code calculator, 4 and 5 bands | jediel.com">
+<meta name="twitter:description" content="Find resistor value and tolerance from the color bands, for 4-band and 5-band resistors.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Resistor color code",
+      "url": "https://www.jediel.com/en/codigo-resistor/",
+      "description": "Find resistor value and tolerance from the color bands, for 4-band and 5-band resistors.",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I read a 4-band resistor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two digits, multiplier and tolerance. Yellow-violet-red-gold is 4.7 kΩ ±5%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about 5 bands?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three digits, multiplier and tolerance, common on 1% precision resistors."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a gold band mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As tolerance, ±5%. As multiplier, ×0.1."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I measure it with a multimeter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, preferably out of circuit or with one leg lifted."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-resistor">
+<a class="skip-link" href="#conteudo">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Free technical calculators for electricity, electronics and industrial automation.</p>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../queda-de-tensao/">Voltage drop</a>
+        <a href="../consumo-energia/">Energy use</a>
+        <a href="../corrente-potencia/">Current × power</a>
+        <a href="../escala-4-20ma/">4–20 mA scaling</a>
+        <a href="../pt100/">Pt100/Pt1000</a>
+        <a href="../termopar/">Thermocouple</a>
+        <a href="../divisor-tensao-led/">Divider &amp; LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+        <a href="../lei-de-ohm/">Ohm&#x27;s law</a>
+        <a href="../codigo-resistor/" aria-current="page">Resistor code</a>
+        <a href="../corrente-motor/">Motor current</a>
+        <a href="../correcao-fator-potencia/">Power factor</a>
+        <a href="../autonomia-bateria/">Battery runtime</a>
+        <a href="../bitola-cabo-disjuntor/">Cable &amp; breaker</a>
+        <a href="../dimensionamento-solar/">Solar sizing</a>
+        <a href="../escala-sensores-clp/">Sensors &amp; PLC</a>
+        <a href="../conversor-modbus/">Modbus converter</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="../../codigo-resistor/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="./" hreflang="en" lang="en" aria-current="true">EN</a> | <a href="../../es/codigo-resistor/" hreflang="es" lang="es">ES</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Resistor color code</h1>
+    <p class="lead">Select the band colors and see nominal resistance and tolerance range.</p>
+    <section class="calc" aria-label="Calculator">
+      <div class="fields">
+        <div><label for="res-d1">1st band</label><select id="res-d1"><option value="0">Black</option><option value="1">Brown</option><option value="2">Red</option><option value="3">Orange</option><option value="4" selected>Yellow</option><option value="5">Green</option><option value="6">Blue</option><option value="7">Violet</option><option value="8">Gray</option><option value="9">White</option></select></div>
+        <div><label for="res-d2">2nd band</label><select id="res-d2"><option value="0">Black</option><option value="1">Brown</option><option value="2">Red</option><option value="3">Orange</option><option value="4">Yellow</option><option value="5">Green</option><option value="6">Blue</option><option value="7" selected>Violet</option><option value="8">Gray</option><option value="9">White</option></select></div>
+        <div><label for="res-d3">3rd band (5-band only)</label><select id="res-d3"><option value="" selected>— 4-band resistor</option><option value="0">Black</option><option value="1">Brown</option><option value="2">Red</option><option value="3">Orange</option><option value="4">Yellow</option><option value="5">Green</option><option value="6">Blue</option><option value="7">Violet</option><option value="8">Gray</option><option value="9">White</option></select></div>
+        <div><label for="res-mult">Multiplier</label><select id="res-mult"><option value="0.01">Silver ×0.01</option><option value="0.1">Gold ×0.1</option><option value="1">Black ×1</option><option value="10">Brown ×10</option><option value="100" selected>Red ×100</option><option value="1000">Orange ×1 k</option><option value="10000">Yellow ×10 k</option><option value="100000">Green ×100 k</option><option value="1000000">Blue ×1 M</option></select></div>
+        <div><label for="res-tol">Tolerance</label><select id="res-tol"><option value="1">Brown ±1%</option><option value="2">Red ±2%</option><option value="5" selected>Gold ±5%</option><option value="10">Silver ±10%</option><option value="20">No band ±20%</option></select></div>
+      <p class="result" id="res-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>How it works</h2>
+    <p class="formula">Value = digits × multiplier · actual range = value ± tolerance</p>
+    <h2>Example</h2>
+    <p>Yellow, violet and red with gold tolerance: 47 × 100 = 4.7 kΩ ±5% (4,465 to 4,935 Ω).</p>
+
+    <section class="guide" data-seo-content aria-label="Practical guide">
+      <h2>When to use</h2>
+      <p>Use it to identify unmarked resistors, sort components and check values before board replacement.</p>
+      <h2>How to interpret the result</h2>
+      <ul class="check-list"><li>4-band: 2 digits, multiplier and tolerance. 5-band: 3 digits.</li><li>The tolerance band is usually spaced apart and gold or silver.</li><li>Measured value may differ due to tolerance, temperature and test-lead resistance.</li><li>Color code does not state maximum power; that depends on size and type.</li></ul>
+      <h2>Common mistakes</h2>
+      <ul class="check-list errors"><li>Reading from the wrong end, starting at tolerance.</li><li>Confusing red with orange or brown with red in poor light.</li><li>Measuring in-circuit and reading parallel paths.</li><li>Replacing by value only, ignoring power and type.</li></ul>
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>How do I read a 4-band resistor?</summary><p>Two digits, multiplier and tolerance. Yellow-violet-red-gold is 4.7 kΩ ±5%.</p></details><details><summary>What about 5 bands?</summary><p>Three digits, multiplier and tolerance, common on 1% precision resistors.</p></details><details><summary>What does a gold band mean?</summary><p>As tolerance, ±5%. As multiplier, ×0.1.</p></details><details><summary>Can I measure it with a multimeter?</summary><p>Yes, preferably out of circuit or with one leg lifted.</p></details></div>
+      <h2>Related calculators</h2>
+      <ul class="related-links"><li><a href="../lei-de-ohm/">Ohm&#x27;s law and power calculator</a></li><li><a href="../divisor-tensao-led/">Divider &amp; LED</a></li><li><a href="../guia-multimetro/">Multimeter buying guide</a></li></ul>
+    </section>
+
+    <section class="affiliate-products" aria-labelledby="related-products">
+      <h2 id="related-products">Related products</h2>
+      <p class="affiliate-disclosure">Affiliate links: I may earn a commission on qualifying purchases, at no additional cost to you.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M8 30 H34 M86 30 H112 M8 62 H34 M86 62 H112" stroke="#9fb3c8" stroke-width="4"/><rect x="34" y="20" width="52" height="20" rx="9" fill="#e8c39e"/><rect x="46" y="20" width="7" height="20" fill="#e63946"/><rect x="59" y="20" width="7" height="20" fill="#7c3aed"/><rect x="72" y="20" width="7" height="20" fill="#b45309"/><rect x="34" y="52" width="52" height="20" rx="9" fill="#e8c39e"/><rect x="46" y="52" width="7" height="20" fill="#f2a007"/><rect x="59" y="52" width="7" height="20" fill="#33475c"/><rect x="72" y="52" width="7" height="20" fill="#1da35f"/></svg></div>
+          <h3>Resistor kit</h3>
+          <p>Assorted values for bench work, testing and board repair.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=resistor+assortment+kit&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">See options on Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="38" y="8" width="44" height="74" rx="9" fill="#b45309"/><rect x="46" y="16" width="28" height="18" rx="3" fill="#fff"/><circle cx="60" cy="56" r="13" fill="#fff"/><path d="M60 56 L68 47" stroke="#b45309" stroke-width="4" stroke-linecap="round"/></svg></div>
+          <h3>Digital multimeter</h3>
+          <p>To confirm actual resistance out of circuit before assembly.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=digital+multimeter&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">See options on Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Technical check notice:</strong> this calculator is a supporting tool and uses simplified formulas. Check the input data and the real installation conditions, and follow the applicable local codes and standards before doing any work. If in doubt, consult a qualified professional.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../../sobre.html">About</a>
+      <a href="../../privacidade.html">Privacy</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — calculation tools for technical use. Always check the results before applying them in the field.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
