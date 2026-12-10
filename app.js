@@ -299,6 +299,96 @@ if (typeof document !== 'undefined') {
   const lang = (document.documentElement.lang || 'pt-BR').toLowerCase();
   const L = lang.startsWith('en') ? 'en' : lang.startsWith('es') ? 'es' : 'pt';
   const locale = {pt: 'pt-BR', en: 'en-US', es: 'es-ES'}[L];
+
+  /* ---------- Instalar o app (PWA) ---------- */
+  const TI = {
+    pt: {label: 'Baixar app', title: 'Instalar o app jediel.com',
+      android: 'Android (Chrome): toque em ⋮ e escolha “Instalar app” ou “Adicionar à tela inicial”.',
+      ios: 'iPhone (Safari): toque em Compartilhar e escolha “Adicionar à Tela de Início”.',
+      note: 'Depois ele abre como aplicativo e funciona offline.', close: 'Entendi'},
+    en: {label: 'Download app', title: 'Install the jediel.com app',
+      android: 'Android (Chrome): tap ⋮ and choose “Install app” or “Add to Home screen”.',
+      ios: 'iPhone (Safari): tap Share and choose “Add to Home Screen”.',
+      note: 'It then opens like an app and works offline.', close: 'Got it'},
+    es: {label: 'Descargar app', title: 'Instalar la app jediel.com',
+      android: 'Android (Chrome): toca ⋮ y elige “Instalar app” o “Añadir a pantalla de inicio”.',
+      ios: 'iPhone (Safari): toca Compartir y elige “Añadir a pantalla de inicio”.',
+      note: 'Después se abre como una app y funciona sin conexión.', close: 'Entendido'}
+  }[L];
+  let promptInstalar = null;
+  window.addEventListener('beforeinstallprompt', evento => {
+    evento.preventDefault();
+    promptInstalar = evento;
+  });
+  window.addEventListener('appinstalled', () => { promptInstalar = null; });
+
+  function mostrarInstrucoesInstalar() {
+    let dialogo = document.querySelector('.install-dialog');
+    if (!dialogo) {
+      dialogo = document.createElement('dialog');
+      dialogo.className = 'install-dialog';
+      dialogo.setAttribute('aria-label', TI.title);
+      const titulo = document.createElement('h2');
+      titulo.textContent = TI.title;
+      dialogo.appendChild(titulo);
+      [TI.android, TI.ios, TI.note].forEach(texto => {
+        const p = document.createElement('p');
+        p.textContent = texto;
+        dialogo.appendChild(p);
+      });
+      const fechar = document.createElement('button');
+      fechar.type = 'button';
+      fechar.className = 'install-dialog-close';
+      fechar.textContent = TI.close;
+      fechar.addEventListener('click', () => dialogo.close());
+      dialogo.appendChild(fechar);
+      document.body.appendChild(dialogo);
+    }
+    if (typeof dialogo.showModal === 'function') {
+      if (!dialogo.open) dialogo.showModal();
+    } else {
+      dialogo.setAttribute('open', '');
+    }
+  }
+
+  async function instalarApp() {
+    if (promptInstalar) {
+      const evento = promptInstalar;
+      promptInstalar = null;
+      evento.prompt();
+      try { await evento.userChoice; } catch (_) { /* usuário fechou o prompt */ }
+    } else {
+      mostrarInstrucoesInstalar();
+    }
+  }
+
+  document.querySelectorAll('[data-install-app]').forEach(botao =>
+    botao.addEventListener('click', instalarApp));
+
+  /* Botão compacto no cabeçalho das páginas internas (a home já tem o botão grande) */
+  if (!document.body.classList.contains('home')) {
+    const marca = document.querySelector('header.site .brand');
+    if (marca && !marca.querySelector('[data-install-app]')) {
+      const botao = document.createElement('button');
+      botao.type = 'button';
+      botao.className = 'install-app-button install-app-button--header';
+      botao.setAttribute('data-install-app', '');
+      const scriptUrl = document.currentScript?.src;
+      if (scriptUrl) {
+        const icone = document.createElement('img');
+        icone.src = new URL('icon-192.png', new URL('.', scriptUrl)).href;
+        icone.alt = '';
+        icone.width = 24;
+        icone.height = 24;
+        icone.setAttribute('aria-hidden', 'true');
+        botao.appendChild(icone);
+      }
+      botao.appendChild(document.createTextNode(TI.label));
+      botao.addEventListener('click', instalarApp);
+      marca.appendChild(botao);
+    }
+  }
+
   const T = {
     pt: {drop:'Queda', loadVoltage:'Tensão na carga', minSection:'Seção mínima p/ 4%', commercial:'comercial', within:'Dentro do limite de 4%.', above:'Acima do limite de 4%.', consumption:'Consumo', day:'dia', month:'mês', cost:'Custo', currency:'R$', current:'Corrente', apparent:'Potência aparente', reactive:'Potência reativa', span:'Span', ofSpan:'do span', in250:'em 250 Ω', value:'Valor', coldJunction:'junta fria', measured:'medidos', divider:'Divisor', dividerCurrent:'corrente no divisor', ledResistor:'resistor', resistorPower:'potência no resistor', useDouble:'use pelo menos o dobro da potência calculada', diameter:'diâmetro', voltage:'Tensão', resistance:'Resistência', power:'Potência', tolerance:'tolerância', range:'faixa', motorCurrent:'Corrente do motor', shaftPower:'potência no eixo', capacitor:'Capacitor', before:'antes', after:'depois', autonomy:'Autonomia', usableEnergy:'energia útil', batteryCurrent:'corrente na bateria', cable:'Cabo', breaker:'Disjuntor', ampacity:'capacidade aprox.', dropLimit:'queda', panels:'painéis', installed:'instalados', battery:'Bateria', engineering:'Valor de engenharia', count:'contagem'},
     en: {drop:'Voltage drop', loadVoltage:'Load voltage', minSection:'Minimum size for 4%', commercial:'standard size', within:'Within the 4% limit.', above:'Above the 4% limit.', consumption:'Consumption', day:'day', month:'month', cost:'Cost', currency:'$', current:'Current', apparent:'Apparent power', reactive:'Reactive power', span:'Span', ofSpan:'of span', in250:'across 250 Ω', value:'Value', coldJunction:'cold junction', measured:'measured', divider:'Divider', dividerCurrent:'divider current', ledResistor:'resistor', resistorPower:'resistor power', useDouble:'use at least twice the calculated power rating', diameter:'diameter', voltage:'Voltage', resistance:'Resistance', power:'Power', tolerance:'tolerance', range:'range', motorCurrent:'Motor current', shaftPower:'shaft power', capacitor:'Capacitor', before:'before', after:'after', autonomy:'Runtime', usableEnergy:'usable energy', batteryCurrent:'battery current', cable:'Cable', breaker:'Breaker', ampacity:'approx. ampacity', dropLimit:'drop', panels:'panels', installed:'installed', battery:'Battery', engineering:'Engineering value', count:'count'},
