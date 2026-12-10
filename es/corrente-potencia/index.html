@@ -11,6 +11,10 @@
 <link rel="alternate" hreflang="es" href="https://www.jediel.com/es/corrente-potencia/">
 <link rel="alternate" hreflang="x-default" href="https://www.jediel.com/corrente-potencia/">
 <link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -90,27 +94,30 @@
   <div class="wrap">
     <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
     <p class="tagline">Calculadoras técnicas gratuitas de electricidad, electrónica y automatización industrial.</p>
-    <nav class="lang-switch" aria-label="Idioma"><a href="../../corrente-potencia/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="../../en/corrente-potencia/" hreflang="en" lang="en">EN</a> | <a href="./" hreflang="es" lang="es" aria-current="true">ES</a></nav>
     <nav class="site-nav" aria-label="Navegación principal">
-        <a href="../">Inicio</a>
-        <a href="../queda-de-tensao/">Caída de tensión</a>
-        <a href="../consumo-energia/">Consumo de energía</a>
-        <a href="../corrente-potencia/" aria-current="page">Corriente × potencia</a>
-        <a href="../escala-4-20ma/">Escala 4–20 mA</a>
-        <a href="../pt100/">Pt100/Pt1000</a>
-        <a href="../termopar/">Termopar</a>
-        <a href="../divisor-tensao-led/">Divisor y LED</a>
-        <a href="../awg-mm2/">AWG × mm²</a>
-        <a href="../lei-de-ohm/">Ley de Ohm</a>
-        <a href="../codigo-resistor/">Código de resistencia</a>
-        <a href="../corrente-motor/">Corriente de motor</a>
-        <a href="../correcao-fator-potencia/">Factor de potencia</a>
-        <a href="../autonomia-bateria/">Autonomía de batería</a>
-        <a href="../bitola-cabo-disjuntor/">Cable e interruptor</a>
-        <a href="../dimensionamento-solar/">Dimensionamiento solar</a>
-        <a href="../escala-sensores-clp/">Sensores y PLC</a>
-        <a href="../conversor-modbus/">Conversor Modbus</a>
-    </nav>
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Inicio</a><span class="nav-hint">Elige por tipo de trabajo</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Eléctrica">
+    <span class="nav-group-label">Eléctrica</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Caída de tensión</a><a href="../consumo-energia/">Consumo de energía</a><a href="../corrente-potencia/" aria-current="page">Corriente × potencia</a><a href="../lei-de-ohm/">Ley de Ohm</a><a href="../corrente-motor/">Corriente de motor</a><a href="../correcao-fator-potencia/">Factor de potencia</a><a href="../autonomia-bateria/">Autonomía de batería</a><a href="../bitola-cabo-disjuntor/">Cable e interruptor</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Electrónica y sensores">
+    <span class="nav-group-label">Electrónica y sensores</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termopar</a><a href="../divisor-tensao-led/">Divisor y LED</a><a href="../codigo-resistor/">Código de resistencia</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatización y PLC">
+    <span class="nav-group-label">Automatización y PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Escala 4–20 mA</a><a href="../escala-sensores-clp/">Sensores y PLC</a><a href="../conversor-modbus/">Conversor Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Generación solar">
+    <span class="nav-group-label">Generación solar</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionamiento solar</a><a href="../paineis-serie-paralelo/">Paneles serie/paralelo</a><a href="../faixa-mppt-inversor/">Rango MPPT</a><a href="../cabo-solar/">Cable solar</a><a href="../fusivel-string-solar/">Fusible de string</a><a href="../geracao-solar-economia/">Generación y payback</a><a href="../potencia-inversor-solar/">Inversor y oversizing</a><a href="../bateria-solar/">Batería solar</a><a href="../inclinacao-painel-solar/">Inclinación solar</a><a href="../sombreamento-solar/">Sombreado solar</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guías y manual">
+    <span class="nav-group-label">Guías y manual</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guía de multímetro</a><a href="../guia-alicate-amperimetro/">Guía de pinza amperimétrica</a><a href="../guia-ferramentas/">Guía de herramientas</a><a href="../manual-de-campo/">Manual de Campo</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Idioma"><a href="../../corrente-potencia/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="../../en/corrente-potencia/" hreflang="en" lang="en">EN</a> | <a href="./" hreflang="es" lang="es" aria-current="true">ES</a></nav>
   </div>
 </header>
 <main id="conteudo">
@@ -132,20 +139,7 @@
     <h2>Ejemplo</h2>
     <p>Un motor trifásico de 5500 W a 380 V, con factor de potencia 0,85 y rendimiento del 100%, consume aproximadamente 9,83 A. Si el rendimiento es menor que el 100%, la corriente aumenta en la misma proporción.</p>
 
-    <section class="guide" data-seo-content aria-label="Guía práctica">
-      <h2>Cuándo usar</h2>
-      <p>Úsala al estimar la corriente de un motor, calefactor, fuente, compresor o carga industrial para comprobar cables, protección y medición con pinza amperimétrica. Es especialmente útil cuando la placa indica la potencia, pero no muestra la corriente de forma clara.</p>
-      <h2>Cómo interpretar el resultado</h2>
-      <ul class="check-list"><li>La corriente calculada es la corriente de línea estimada para la potencia activa introducida.</li><li>Un factor de potencia menor exige más corriente para entregar la misma potencia activa.</li><li>Si la potencia introducida es la potencia mecánica en el eje del motor, el rendimiento debe entrar en el cálculo. Si ya es la potencia eléctrica absorbida, usa un rendimiento del 100% para no corregir dos veces.</li><li>La potencia aparente, en VA o kVA, ayuda a evaluar transformadores y generadores; la reactiva, en var o kvar, está ligada al factor de potencia.</li><li>La corriente de arranque, los armónicos, el desequilibrio entre fases y la variación de carga no están incluidos en esta estimación.</li></ul>
-      <h2>Errores comunes</h2>
-      <ul class="check-list errors"><li>Usar la tensión fase-neutro en un cálculo trifásico que pide la tensión entre fases.</li><li>Ignorar el factor de potencia de motores y cargas inductivas.</li><li>Aplicar el rendimiento sobre una potencia que ya es eléctrica de entrada.</li><li>Dimensionar la protección solo por la corriente calculada, sin considerar el arranque, el régimen de servicio y los datos del fabricante.</li><li>Confundir la potencia activa en W o kW con la potencia aparente en VA o kVA.</li></ul>
-      <h2>Preguntas frecuentes</h2>
-      <div class="faq"><details><summary>¿Cómo calcular la corriente de un motor trifásico?</summary><p>Divide la potencia activa entre √3 × tensión entre fases × factor de potencia × rendimiento. Si la potencia es la del eje, el rendimiento convierte esa exigencia en potencia eléctrica absorbida.</p></details><details><summary>¿Qué ocurre si disminuye el factor de potencia?</summary><p>Para la misma potencia activa y tensión, la corriente aumenta. Por eso, las cargas con bajo factor de potencia exigen más de los cables y de la alimentación.</p></details><details><summary>¿Cuándo debo usar un rendimiento del 100%?</summary><p>Cuando la potencia introducida ya representa la potencia eléctrica consumida. Usa un rendimiento menor que el 100% cuando partas de la potencia mecánica útil, como la potencia en el eje de un motor.</p></details><details><summary>¿La corriente de la placa del motor puede ser diferente del cálculo?</summary><p>Sí. La placa considera las características reales del motor y sus condiciones nominales. Para la instalación y la protección, los datos del fabricante deben prevalecer sobre una estimación genérica.</p></details></div>
-      <h2>Calculadoras relacionadas</h2>
-      <ul class="related-links"><li><a href="../queda-de-tensao/">Calcular caída de tensión y sección del cable</a></li><li><a href="../consumo-energia/">Estimar consumo en kWh y costo mensual</a></li><li><a href="../awg-mm2/">Convertir calibre AWG a mm²</a></li></ul>
-    </section>
-
-    <section class="affiliate-products" aria-labelledby="productos-relacionados">
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="productos-relacionados">
       <h2 id="productos-relacionados">Productos relacionados</h2>
       <p class="affiliate-disclosure">Enlaces de afiliado: puedo recibir una comisión por compras que cumplan los requisitos, sin coste adicional para ti.</p>
       <div class="affiliate-grid">
@@ -174,6 +168,20 @@
         </article>
       </div>
     </section>
+
+    <section class="guide" data-seo-content aria-label="Guía práctica">
+      <h2>Cuándo usar</h2>
+      <p>Úsala al estimar la corriente de un motor, calefactor, fuente, compresor o carga industrial para comprobar cables, protección y medición con pinza amperimétrica. Es especialmente útil cuando la placa indica la potencia, pero no muestra la corriente de forma clara.</p>
+      <h2>Cómo interpretar el resultado</h2>
+      <ul class="check-list"><li>La corriente calculada es la corriente de línea estimada para la potencia activa introducida.</li><li>Un factor de potencia menor exige más corriente para entregar la misma potencia activa.</li><li>Si la potencia introducida es la potencia mecánica en el eje del motor, el rendimiento debe entrar en el cálculo. Si ya es la potencia eléctrica absorbida, usa un rendimiento del 100% para no corregir dos veces.</li><li>La potencia aparente, en VA o kVA, ayuda a evaluar transformadores y generadores; la reactiva, en var o kvar, está ligada al factor de potencia.</li><li>La corriente de arranque, los armónicos, el desequilibrio entre fases y la variación de carga no están incluidos en esta estimación.</li></ul>
+      <h2>Errores comunes</h2>
+      <ul class="check-list errors"><li>Usar la tensión fase-neutro en un cálculo trifásico que pide la tensión entre fases.</li><li>Ignorar el factor de potencia de motores y cargas inductivas.</li><li>Aplicar el rendimiento sobre una potencia que ya es eléctrica de entrada.</li><li>Dimensionar la protección solo por la corriente calculada, sin considerar el arranque, el régimen de servicio y los datos del fabricante.</li><li>Confundir la potencia activa en W o kW con la potencia aparente en VA o kVA.</li></ul>
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq"><details><summary>¿Cómo calcular la corriente de un motor trifásico?</summary><p>Divide la potencia activa entre √3 × tensión entre fases × factor de potencia × rendimiento. Si la potencia es la del eje, el rendimiento convierte esa exigencia en potencia eléctrica absorbida.</p></details><details><summary>¿Qué ocurre si disminuye el factor de potencia?</summary><p>Para la misma potencia activa y tensión, la corriente aumenta. Por eso, las cargas con bajo factor de potencia exigen más de los cables y de la alimentación.</p></details><details><summary>¿Cuándo debo usar un rendimiento del 100%?</summary><p>Cuando la potencia introducida ya representa la potencia eléctrica consumida. Usa un rendimiento menor que el 100% cuando partas de la potencia mecánica útil, como la potencia en el eje de un motor.</p></details><details><summary>¿La corriente de la placa del motor puede ser diferente del cálculo?</summary><p>Sí. La placa considera las características reales del motor y sus condiciones nominales. Para la instalación y la protección, los datos del fabricante deben prevalecer sobre una estimación genérica.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../queda-de-tensao/">Calcular caída de tensión y sección del cable</a></li><li><a href="../consumo-energia/">Estimar consumo en kWh y costo mensual</a></li><li><a href="../awg-mm2/">Convertir calibre AWG a mm²</a></li></ul>
+    </section>
+
 
     <div class="aviso" role="note">
       <strong>Aviso de comprobación técnica:</strong> esta calculadora es una herramienta de apoyo y usa
