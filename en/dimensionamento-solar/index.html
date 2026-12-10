@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar sizing calculator: panels and battery | jediel.com</title>
+<meta name="description" content="Estimate kWp, number of panels and battery capacity from daily consumption and peak sun hours.">
+<link rel="canonical" href="https://www.jediel.com/en/dimensionamento-solar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/dimensionamento-solar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/dimensionamento-solar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/dimensionamento-solar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/dimensionamento-solar/">
+<link rel="stylesheet" href="../../style.css">
+<meta name="theme-color" content="#ea580c">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Solar sizing calculator: panels and battery | jediel.com">
+<meta property="og:description" content="Estimate kWp, number of panels and battery capacity from daily consumption and peak sun hours.">
+<meta property="og:url" content="https://www.jediel.com/en/dimensionamento-solar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solar sizing calculator: panels and battery | jediel.com">
+<meta name="twitter:description" content="Estimate kWp, number of panels and battery capacity from daily consumption and peak sun hours.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Basic solar sizing",
+      "url": "https://www.jediel.com/en/dimensionamento-solar/",
+      "description": "Estimate kWp, number of panels and battery capacity from daily consumption and peak sun hours.",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many panels for 10 kWh per day?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 5 peak sun hours and 80% efficiency, about 2.5 kWp: five 550 W panels."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are peak sun hours?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Daily equivalent of 1000 W/m² irradiance; varies by place and season."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a battery?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Off-grid and backup yes; common grid-tied feeds the grid without battery."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this enough for approval?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Final design needs site study, equipment and utility rules."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar">
+<a class="skip-link" href="#conteudo">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Free technical calculators for electricity, electronics and industrial automation.</p>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../queda-de-tensao/">Voltage drop</a>
+        <a href="../consumo-energia/">Energy use</a>
+        <a href="../corrente-potencia/">Current × power</a>
+        <a href="../escala-4-20ma/">4–20 mA scaling</a>
+        <a href="../pt100/">Pt100/Pt1000</a>
+        <a href="../termopar/">Thermocouple</a>
+        <a href="../divisor-tensao-led/">Divider &amp; LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+        <a href="../lei-de-ohm/">Ohm&#x27;s law</a>
+        <a href="../codigo-resistor/">Resistor code</a>
+        <a href="../corrente-motor/">Motor current</a>
+        <a href="../correcao-fator-potencia/">Power factor</a>
+        <a href="../autonomia-bateria/">Battery runtime</a>
+        <a href="../bitola-cabo-disjuntor/">Cable &amp; breaker</a>
+        <a href="../dimensionamento-solar/" aria-current="page">Solar sizing</a>
+        <a href="../escala-sensores-clp/">Sensors &amp; PLC</a>
+        <a href="../conversor-modbus/">Modbus converter</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="../../dimensionamento-solar/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="./" hreflang="en" lang="en" aria-current="true">EN</a> | <a href="../../es/dimensionamento-solar/" hreflang="es" lang="es">ES</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Basic solar sizing</h1>
+    <p class="lead">Estimate panel power and battery bank from daily consumption and peak sun hours.</p>
+    <section class="calc" aria-label="Calculator">
+      <div class="fields">
+        <div><label for="sol-consumo">Daily consumption <span class="unit">(kWh/dia)</span></label><input id="sol-consumo" type="number" inputmode="decimal" step="any" value="10"></div>
+        <div><label for="sol-horas">Peak sun hours <span class="unit">(h)</span></label><input id="sol-horas" type="number" inputmode="decimal" step="any" value="5"></div>
+        <div><label for="sol-painel">Power per panel <span class="unit">(W)</span></label><input id="sol-painel" type="number" inputmode="decimal" step="any" value="550"></div>
+        <div><label for="sol-eficiencia">System efficiency <span class="unit">(%)</span></label><input id="sol-eficiencia" type="number" inputmode="decimal" step="any" value="80"></div>
+        <div><label for="sol-autonomia">Battery autonomy <span class="unit">(dias)</span></label><input id="sol-autonomia" type="number" inputmode="decimal" step="any" value="1"></div>
+        <div><label for="sol-tensao">Bank voltage <span class="unit">(V)</span></label><input id="sol-tensao" type="number" inputmode="decimal" step="any" value="24"></div>
+        <div><label for="sol-profundidade">Depth of discharge <span class="unit">(%)</span></label><input id="sol-profundidade" type="number" inputmode="decimal" step="any" value="50"></div>
+      <p class="result" id="sol-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>How it works</h2>
+    <p class="formula">kWp = kWh/day ÷ (peak sun hours × efficiency) · battery Ah = Wh × days ÷ (V × DoD)</p>
+    <h2>Example</h2>
+    <p>10 kWh/day, 5 peak sun hours and 80% efficiency: 2.5 kWp, or five 550 W panels.</p>
+
+    <section class="guide" data-seo-content aria-label="Practical guide">
+      <h2>When to use</h2>
+      <p>Use for a first estimate of off-grid, backup or feasibility study before detailed design.</p>
+      <h2>How to interpret the result</h2>
+      <ul class="check-list"><li>Peak sun hours vary by city, season, tilt and shading.</li><li>Efficiency includes inverter, cable, temperature and soiling losses.</li><li>Battery size covers stated autonomy without solar recharge in the period.</li><li>Grid-tied systems without battery follow different compensation and approval rules.</li></ul>
+      <h2>Common mistakes</h2>
+      <ul class="check-list errors"><li>Sizing by instant power instead of kWh/day consumption.</li><li>Using daylight hours instead of peak sun hours.</li><li>Forgetting losses and shading.</li><li>Undersizing battery by using 100% of nominal capacity.</li></ul>
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>How many panels for 10 kWh per day?</summary><p>At 5 peak sun hours and 80% efficiency, about 2.5 kWp: five 550 W panels.</p></details><details><summary>What are peak sun hours?</summary><p>Daily equivalent of 1000 W/m² irradiance; varies by place and season.</p></details><details><summary>Do I need a battery?</summary><p>Off-grid and backup yes; common grid-tied feeds the grid without battery.</p></details><details><summary>Is this enough for approval?</summary><p>No. Final design needs site study, equipment and utility rules.</p></details></div>
+      <h2>Related calculators</h2>
+      <ul class="related-links"><li><a href="../autonomia-bateria/">Battery runtime</a></li><li><a href="../consumo-energia/">Energy use</a></li><li><a href="../bitola-cabo-disjuntor/">Cable size and breaker</a></li></ul>
+    </section>
+
+    <section class="affiliate-products" aria-labelledby="related-products">
+      <h2 id="related-products">Related products</h2>
+      <p class="affiliate-disclosure">Affiliate links: I may earn a commission on qualifying purchases, at no additional cost to you.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="14" y="18" width="92" height="52" rx="5" fill="#ea580c"/><path d="M37 18 v52 M60 18 v52 M83 18 v52 M14 44 h92" stroke="#fff" stroke-width="3"/><path d="M38 82 h44 M60 70 v12" stroke="#33475c" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <h3>Solar panel</h3>
+          <p>Check power, voltage and compatibility with controller or inverter.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=solar+panel+550w&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">See options on Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="16" width="72" height="58" rx="8" fill="#ea580c"/><rect x="33" y="25" width="54" height="22" rx="3" fill="#fff"/><text x="60" y="41" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#ea580c">FP 0,95</text><circle cx="42" cy="60" r="5" fill="#ffd166"/><circle cx="60" cy="60" r="5" fill="#3fd0b6"/><circle cx="78" cy="60" r="5" fill="#fff"/></svg></div>
+          <h3>MPPT charge controller</h3>
+          <p>To charge the battery bank making better use of the panels.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=mppt+charge+controller&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">See options on Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Technical check notice:</strong> this calculator is a supporting tool and uses simplified formulas. Check the input data and the real installation conditions, and follow the applicable local codes and standards before doing any work. If in doubt, consult a qualified professional.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../../sobre.html">About</a>
+      <a href="../../privacidade.html">Privacy</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — calculation tools for technical use. Always check the results before applying them in the field.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
