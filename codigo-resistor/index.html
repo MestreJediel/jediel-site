@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de código de cores de resistor 4 e 5 faixas | jediel.com</title>
+<meta name="description" content="Descubra o valor e a tolerância do resistor pelas faixas coloridas, em 4 ou 5 faixas.">
+<link rel="canonical" href="https://www.jediel.com/codigo-resistor/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/codigo-resistor/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/codigo-resistor/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/codigo-resistor/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/codigo-resistor/">
+<link rel="stylesheet" href="../style.css">
+<meta name="theme-color" content="#b45309">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calculadora de código de cores de resistor 4 e 5 faixas | jediel.com">
+<meta property="og:description" content="Descubra o valor e a tolerância do resistor pelas faixas coloridas, em 4 ou 5 faixas.">
+<meta property="og:url" content="https://www.jediel.com/codigo-resistor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculadora de código de cores de resistor 4 e 5 faixas | jediel.com">
+<meta name="twitter:description" content="Descubra o valor e a tolerância do resistor pelas faixas coloridas, em 4 ou 5 faixas.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Código de cores de resistor",
+      "url": "https://www.jediel.com/codigo-resistor/",
+      "description": "Descubra o valor e a tolerância do resistor pelas faixas coloridas, em 4 ou 5 faixas.",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requer JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Como leio um resistor de 4 faixas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dois dígitos, multiplicador e tolerância. Exemplo: amarelo-violeta-vermelho-dourado é 4,7 kΩ ±5%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "E o de 5 faixas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Três dígitos, multiplicador e tolerância, comum em resistores de precisão de 1%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que significa a faixa dourada?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Como tolerância, ±5%. Como multiplicador, ×0,1."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso medir com multímetro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim, preferencialmente fora do circuito ou com um terminal levantado."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-resistor">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas para eletricidade, eletrônica e automação industrial.</p>
+    <nav class="site-nav" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="../queda-de-tensao/">Queda de tensão</a>
+        <a href="../consumo-energia/">Consumo de energia</a>
+        <a href="../corrente-potencia/">Corrente × potência</a>
+        <a href="../escala-4-20ma/">Escala 4–20 mA</a>
+        <a href="../pt100/">Pt100/Pt1000</a>
+        <a href="../termopar/">Termopar</a>
+        <a href="../divisor-tensao-led/">Divisor e LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+        <a href="../lei-de-ohm/">Lei de Ohm</a>
+        <a href="../codigo-resistor/" aria-current="page">Código de resistor</a>
+        <a href="../corrente-motor/">Corrente de motor</a>
+        <a href="../correcao-fator-potencia/">Fator de potência</a>
+        <a href="../autonomia-bateria/">Autonomia de bateria</a>
+        <a href="../bitola-cabo-disjuntor/">Cabo e disjuntor</a>
+        <a href="../dimensionamento-solar/">Dimensionamento solar</a>
+        <a href="../escala-sensores-clp/">Sensores e CLP</a>
+        <a href="../conversor-modbus/">Conversor Modbus</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="./" hreflang="pt-BR" aria-current="true">PT</a><a href="../en/codigo-resistor/" hreflang="en">EN</a><a href="../es/codigo-resistor/" hreflang="es">ES</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Código de cores de resistor</h1>
+    <p class="lead">Selecione as cores das faixas e veja a resistência nominal e a faixa de tolerância.</p>
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+        <div><label for="res-d1">1ª faixa</label><select id="res-d1"><option value="0">Preto</option><option value="1">Marrom</option><option value="2">Vermelho</option><option value="3">Laranja</option><option value="4" selected>Amarelo</option><option value="5">Verde</option><option value="6">Azul</option><option value="7">Violeta</option><option value="8">Cinza</option><option value="9">Branco</option></select></div>
+        <div><label for="res-d2">2ª faixa</label><select id="res-d2"><option value="0">Preto</option><option value="1">Marrom</option><option value="2">Vermelho</option><option value="3">Laranja</option><option value="4">Amarelo</option><option value="5">Verde</option><option value="6">Azul</option><option value="7" selected>Violeta</option><option value="8">Cinza</option><option value="9">Branco</option></select></div>
+        <div><label for="res-d3">3ª faixa (só 5 faixas)</label><select id="res-d3"><option value="" selected>— resistor de 4 faixas</option><option value="0">Preto</option><option value="1">Marrom</option><option value="2">Vermelho</option><option value="3">Laranja</option><option value="4">Amarelo</option><option value="5">Verde</option><option value="6">Azul</option><option value="7">Violeta</option><option value="8">Cinza</option><option value="9">Branco</option></select></div>
+        <div><label for="res-mult">Multiplicador</label><select id="res-mult"><option value="0.01">Prata ×0,01</option><option value="0.1">Dourado ×0,1</option><option value="1">Preto ×1</option><option value="10">Marrom ×10</option><option value="100" selected>Vermelho ×100</option><option value="1000">Laranja ×1 k</option><option value="10000">Amarelo ×10 k</option><option value="100000">Verde ×100 k</option><option value="1000000">Azul ×1 M</option></select></div>
+        <div><label for="res-tol">Tolerância</label><select id="res-tol"><option value="1">Marrom ±1%</option><option value="2">Vermelho ±2%</option><option value="5" selected>Dourado ±5%</option><option value="10">Prata ±10%</option><option value="20">Sem faixa ±20%</option></select></div>
+      <p class="result" id="res-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Como funciona</h2>
+    <p class="formula">Valor = dígitos × multiplicador · faixa real = valor ± tolerância</p>
+    <h2>Exemplo</h2>
+    <p>Amarelo, violeta e vermelho com tolerância dourada: 47 × 100 = 4,7 kΩ ±5% (4.465 a 4.935 Ω).</p>
+
+    <section class="guide" data-seo-content aria-label="Guia prático">
+      <h2>Quando usar</h2>
+      <p>Use para identificar resistor sem marcação numérica, separar componentes e conferir valor antes de substituir em placa.</p>
+      <h2>Como interpretar o resultado</h2>
+      <ul class="check-list"><li>Em 4 faixas são 2 dígitos, multiplicador e tolerância; em 5 faixas são 3 dígitos.</li><li>A faixa de tolerância costuma ficar separada das demais e ser dourada ou prateada.</li><li>O valor medido pode diferir por tolerância, temperatura e resistência das pontas de prova.</li><li>Código de cores não informa potência máxima; ela depende do tamanho e do tipo do resistor.</li></ul>
+      <h2>Erros comuns</h2>
+      <ul class="check-list errors"><li>Ler as faixas do lado errado, começando pela tolerância.</li><li>Confundir vermelho com laranja ou marrom com vermelho sob luz fraca.</li><li>Medir resistor ligado à placa e interpretar o circuito em paralelo.</li><li>Trocar resistor só pelo valor, sem conferir potência e tipo.</li></ul>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq"><details><summary>Como leio um resistor de 4 faixas?</summary><p>Dois dígitos, multiplicador e tolerância. Exemplo: amarelo-violeta-vermelho-dourado é 4,7 kΩ ±5%.</p></details><details><summary>E o de 5 faixas?</summary><p>Três dígitos, multiplicador e tolerância, comum em resistores de precisão de 1%.</p></details><details><summary>O que significa a faixa dourada?</summary><p>Como tolerância, ±5%. Como multiplicador, ×0,1.</p></details><details><summary>Posso medir com multímetro?</summary><p>Sim, preferencialmente fora do circuito ou com um terminal levantado.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../lei-de-ohm/">Calculadora da Lei de Ohm e potência</a></li><li><a href="../divisor-tensao-led/">Divisor e LED</a></li><li><a href="../guia-multimetro/">Guia de compra de multímetro</a></li></ul>
+    </section>
+
+    <section class="affiliate-products" aria-labelledby="produtos-relacionados">
+      <h2 id="produtos-relacionados">Produtos relacionados</h2>
+      <p class="affiliate-disclosure">Links de afiliado: posso receber comissão por compras qualificadas, sem custo adicional para você.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M8 30 H34 M86 30 H112 M8 62 H34 M86 62 H112" stroke="#9fb3c8" stroke-width="4"/><rect x="34" y="20" width="52" height="20" rx="9" fill="#e8c39e"/><rect x="46" y="20" width="7" height="20" fill="#e63946"/><rect x="59" y="20" width="7" height="20" fill="#7c3aed"/><rect x="72" y="20" width="7" height="20" fill="#b45309"/><rect x="34" y="52" width="52" height="20" rx="9" fill="#e8c39e"/><rect x="46" y="52" width="7" height="20" fill="#f2a007"/><rect x="59" y="52" width="7" height="20" fill="#33475c"/><rect x="72" y="52" width="7" height="20" fill="#1da35f"/></svg></div>
+          <h3>Kit de resistores</h3>
+          <p>Valores variados para bancada, testes e reposição em placas.</p>
+          <a class="affiliate-button" href="https://www.amazon.com.br/s?k=kit+resistores&amp;tag=jedielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opções na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="38" y="8" width="44" height="74" rx="9" fill="#b45309"/><rect x="46" y="16" width="28" height="18" rx="3" fill="#fff"/><circle cx="60" cy="56" r="13" fill="#fff"/><path d="M60 56 L68 47" stroke="#b45309" stroke-width="4" stroke-linecap="round"/></svg></div>
+          <h3>Multímetro digital</h3>
+          <p>Para confirmar a resistência real fora do circuito antes de montar.</p>
+          <a class="affiliate-button" href="https://www.amazon.com.br/s?k=multimetro+digital&amp;tag=jedielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opções na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M8 30 H34 M86 30 H112 M8 62 H34 M86 62 H112" stroke="#9fb3c8" stroke-width="4"/><rect x="34" y="20" width="52" height="20" rx="9" fill="#e8c39e"/><rect x="46" y="20" width="7" height="20" fill="#e63946"/><rect x="59" y="20" width="7" height="20" fill="#7c3aed"/><rect x="72" y="20" width="7" height="20" fill="#b45309"/><rect x="34" y="52" width="52" height="20" rx="9" fill="#e8c39e"/><rect x="46" y="52" width="7" height="20" fill="#f2a007"/><rect x="59" y="52" width="7" height="20" fill="#33475c"/><rect x="72" y="52" width="7" height="20" fill="#1da35f"/></svg></div>
+          <h3>Kit de resistores no Mercado Livre</h3>
+          <p>Valores variados para bancada, testes e reposição em placas.</p>
+          <a class="affiliate-button" href="https://lista.mercadolivre.com.br/kit-resistores?matt_word=jed2025&amp;matt_tool=41982161" rel="sponsored nofollow noopener" target="_blank">Ver opções no Mercado Livre <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa fórmulas simplificadas. Confira os dados de entrada, as condições reais da instalação e as normas aplicáveis antes de executar qualquer serviço. Em caso de dúvida, consulte um profissional habilitado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../sobre.html">Sobre</a>
+      <a href="../privacidade.html">Privacidade</a>
+      <a href="../contato.html">Contato</a>
+    </nav>
+    <p>jediel.com — ferramentas de cálculo para uso técnico. Confira sempre os resultados antes de aplicar em campo.</p>
+  </div>
+</footer>
+<script src="../app.js" defer></script>
+</body>
+</html>
