@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batería solar: capacidad, autonomía y recarga | jediel.com</title>
+<meta name="description" content="Calcula Ah del banco solar, energía útil, generación diaria y tiempo estimado de recarga tras autonomía.">
+<link rel="canonical" href="https://www.jediel.com/es/bateria-solar/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/bateria-solar/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/bateria-solar/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/bateria-solar/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/bateria-solar/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#059669">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Batería solar: capacidad, autonomía y recarga | jediel.com">
+<meta property="og:description" content="Calcula Ah del banco solar, energía útil, generación diaria y tiempo estimado de recarga tras autonomía.">
+<meta property="og:url" content="https://www.jediel.com/es/bateria-solar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Batería solar: capacidad, autonomía y recarga | jediel.com">
+<meta name="twitter:description" content="Calcula Ah del banco solar, energía útil, generación diaria y tiempo estimado de recarga tras autonomía.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Batería solar y recarga",
+      "url": "https://www.jediel.com/es/bateria-solar/",
+      "description": "Calcula Ah del banco solar, energía útil, generación diaria y tiempo estimado de recarga tras autonomía.",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requiere JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué DoD usar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende de química y fabricante; litio suele permitir más que plomo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Banco mayor siempre mejor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No si los paneles no recargan y el coste sube sin uso."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Autonomía es sin sol?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En esta cuenta, sí: días atendiendo carga sin recarga útil."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Sirve para respaldo parcial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, informa solo la carga esencial diaria."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-solar-pro theme-bateria-solar">
+<a class="skip-link" href="#conteudo">Saltar al contenido</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas de electricidad, electrónica y automatización industrial.</p>
+    <nav class="site-nav" aria-label="Navegación principal">
+  <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Inicio</a><span class="nav-hint">Elige por tipo de trabajo</span></div>
+  <div class="nav-group nav-group--electrical" role="group" aria-label="Eléctrica">
+    <span class="nav-group-label">Eléctrica</span>
+    <div class="nav-group-links"><a href="../queda-de-tensao/">Caída de tensión</a><a href="../consumo-energia/">Consumo de energía</a><a href="../corrente-potencia/">Corriente × potencia</a><a href="../lei-de-ohm/">Ley de Ohm</a><a href="../corrente-motor/">Corriente de motor</a><a href="../correcao-fator-potencia/">Factor de potencia</a><a href="../autonomia-bateria/">Autonomía de batería</a><a href="../bitola-cabo-disjuntor/">Cable e interruptor</a><a href="../awg-mm2/">AWG × mm²</a></div>
+  </div>
+  <div class="nav-group nav-group--electronics" role="group" aria-label="Electrónica y sensores">
+    <span class="nav-group-label">Electrónica y sensores</span>
+    <div class="nav-group-links"><a href="../pt100/">Pt100/Pt1000</a><a href="../termopar/">Termopar</a><a href="../divisor-tensao-led/">Divisor y LED</a><a href="../codigo-resistor/">Código de resistencia</a></div>
+  </div>
+  <div class="nav-group nav-group--automation" role="group" aria-label="Automatización y PLC">
+    <span class="nav-group-label">Automatización y PLC</span>
+    <div class="nav-group-links"><a href="../escala-4-20ma/">Escala 4–20 mA</a><a href="../escala-sensores-clp/">Sensores y PLC</a><a href="../conversor-modbus/">Conversor Modbus</a></div>
+  </div>
+  <div class="nav-group nav-group--solar" role="group" aria-label="Generación solar">
+    <span class="nav-group-label">Generación solar</span>
+    <div class="nav-group-links"><a href="../dimensionamento-solar/">Dimensionamiento solar</a><a href="../paineis-serie-paralelo/">Paneles serie/paralelo</a><a href="../faixa-mppt-inversor/">Rango MPPT</a><a href="../cabo-solar/">Cable solar</a><a href="../fusivel-string-solar/">Fusible de string</a><a href="../geracao-solar-economia/">Generación y payback</a><a href="../potencia-inversor-solar/">Inversor y oversizing</a><a href="../bateria-solar/" aria-current="page">Batería solar</a><a href="../inclinacao-painel-solar/">Inclinación solar</a><a href="../sombreamento-solar/">Sombreado solar</a></div>
+  </div>
+  <div class="nav-group nav-group--guides" role="group" aria-label="Guías y manual">
+    <span class="nav-group-label">Guías y manual</span>
+    <div class="nav-group-links"><a href="../guia-multimetro/">Guía de multímetro</a><a href="../guia-alicate-amperimetro/">Guía de pinza amperimétrica</a><a href="../guia-ferramentas/">Guía de herramientas</a><a href="../manual-de-campo/">Manual de Campo</a></div>
+  </div>
+</nav>
+    <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="../../bateria-solar/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="../../en/bateria-solar/" hreflang="en" lang="en">EN</a> | <a href="./" hreflang="es" lang="es" aria-current="true">ES</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Batería solar y recarga</h1>
+    <p class="lead">Dimensiona el banco para la carga diaria y mira si los paneles reponen energía en tiempo razonable.</p>
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+                <div><label for="bs-carga">Carga diaria <span class="unit">(kWh/dia)</span></label><input id="bs-carga" type="number" inputmode="decimal" step="any" value="5"></div>
+        <div><label for="bs-autonomia">Autonomía <span class="unit">(dias)</span></label><input id="bs-autonomia" type="number" inputmode="decimal" step="any" value="2"></div>
+        <div><label for="bs-tensao">Tensión del banco <span class="unit">(V)</span></label><input id="bs-tensao" type="number" inputmode="decimal" step="any" value="48"></div>
+        <div><label for="bs-dod">Profundidad de descarga <span class="unit">(%)</span></label><input id="bs-dod" type="number" inputmode="decimal" step="any" value="80"></div>
+        <div><label for="bs-eficiencia">Eficiencia de descarga/inversor <span class="unit">(%)</span></label><input id="bs-eficiencia" type="number" inputmode="decimal" step="any" value="90"></div>
+        <div><label for="bs-paineis">Potencia de paneles <span class="unit">(kWp)</span></label><input id="bs-paineis" type="number" inputmode="decimal" step="any" value="3"></div>
+        <div><label for="bs-sol">Horas de sol pico <span class="unit">(h/dia)</span></label><input id="bs-sol" type="number" inputmode="decimal" step="any" value="5"></div>
+        <div><label for="bs-sistema">Eficiencia solar <span class="unit">(%)</span></label><input id="bs-sistema" type="number" inputmode="decimal" step="any" value="80"></div>
+        <div><label for="bs-carga-ef">Eficiencia de carga <span class="unit">(%)</span></label><input id="bs-carga-ef" type="number" inputmode="decimal" step="any" value="95"></div>
+      <p class="result" id="bs-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Cómo funciona</h2>
+    <p class="formula">Ah = kWh/día × 1000 × días ÷ (V × DoD × eficiencia) · recarga = energía usada ÷ excedente solar diario</p>
+    <h2>Ejemplo</h2>
+    <p>Carga de 5 kWh/día, 2 días, 48 V, DoD 80% y eficiencia 90%: banco aproximado de 289 Ah. Con 3 kWp y 5 h de sol, recarga estimada en 1,5 días.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="productos-relacionados">
+      <h2 id="productos-relacionados">Productos relacionados</h2>
+      <p class="affiliate-disclosure">Enlaces de afiliado: puedo recibir una comisión por compras que cumplan los requisitos, sin coste adicional para ti.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="18" y="28" width="78" height="38" rx="7" fill="#059669"/><rect x="96" y="40" width="8" height="14" rx="2" fill="#33475c"/><rect x="26" y="36" width="46" height="22" rx="3" fill="#ffd166"/><path d="M58 32 L46 50 h10 L50 64 L70 44 H59 z" fill="#fff"/></svg></div>
+          <h3>Batería de litio solar</h3>
+          <p>Verifica tensión, BMS, DoD y comunicación con inversor.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=48v+solar+lithium+battery&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opciones en Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+<article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="14" width="72" height="62" rx="8" fill="#059669"/><rect x="34" y="24" width="52" height="22" rx="3" fill="#fff"/><path d="M40 62 q10-14 20 0 t20 0" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/><circle cx="86" cy="35" r="4" fill="#3fd0b6"/></svg></div>
+          <h3>Controlador MPPT</h3>
+          <p>La corriente de carga debe casar con banco y paneles.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=mppt+charge+controller&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opciones en Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guía práctica">
+      <h2>Cuándo usar</h2>
+      <p>Úsala en off-grid, respaldo e híbrido para equilibrar autonomía y tamaño del arreglo.</p>
+      <h2>Cómo interpretar el resultado</h2>
+      <ul class="check-list"><li>Ah sin tensión no dice energía: compara siempre kWh del banco.</li><li>DoD mayor reduce banco, pero puede reducir vida útil según química.</li><li>La recarga usa solo el excedente tras atender la carga diaria.</li><li>Corriente de carga/descarga y BMS pueden limitar el banco calculado.</li></ul>
+      <h2>Errores comunes</h2>
+      <ul class="check-list errors"><li>Dimensionar batería solo por Ah.</li><li>Usar DoD de litio en batería de plomo.</li><li>Olvidar eficiencia del inversor.</li><li>Aumentar autonomía sin paneles para recargar.</li></ul>
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq"><details><summary>¿Qué DoD usar?</summary><p>Depende de química y fabricante; litio suele permitir más que plomo.</p></details><details><summary>¿Banco mayor siempre mejor?</summary><p>No si los paneles no recargan y el coste sube sin uso.</p></details><details><summary>¿Autonomía es sin sol?</summary><p>En esta cuenta, sí: días atendiendo carga sin recarga útil.</p></details><details><summary>¿Sirve para respaldo parcial?</summary><p>Sí, informa solo la carga esencial diaria.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../dimensionamento-solar/">Dimensionamiento solar básico</a></li><li><a href="../autonomia-bateria/">Autonomía de batería</a></li><li><a href="../geracao-solar-economia/">Generación solar, ahorro y payback</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de verificación técnica:</strong> esta calculadora es una herramienta de apoyo y usa fórmulas simplificadas. Verifica los datos de entrada, las condiciones reales de la instalación y las normas locales aplicables antes de realizar cualquier trabajo. Ante la duda, consulta a un profesional cualificado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../../sobre.html">Acerca de</a>
+      <a href="../../privacidade.html">Privacidad</a>
+      <a href="../../contato.html">Contacto</a>
+    </nav>
+    <p>jediel.com — herramientas de cálculo para uso técnico. Verifica siempre los resultados antes de aplicarlos en campo.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
