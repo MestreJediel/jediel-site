@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de consumo de energía en kWh y costo mensual | jediel.com</title>
+<meta name="description" content="Descubre cuántos kWh consume un equipo por día y por mes y estima el costo usando la potencia, las horas de uso y el precio por kWh.">
+<link rel="canonical" href="https://www.jediel.com/es/consumo-energia/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/consumo-energia/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/consumo-energia/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/consumo-energia/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/consumo-energia/">
+<link rel="stylesheet" href="../../style.css">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calculadora de consumo de energía en kWh y costo mensual | jediel.com">
+<meta property="og:description" content="Descubre cuántos kWh consume un equipo por día y por mes y estima el costo usando la potencia, las horas de uso y el precio por kWh.">
+<meta property="og:url" content="https://www.jediel.com/es/consumo-energia/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculadora de consumo de energía en kWh y costo mensual | jediel.com">
+<meta name="twitter:description" content="Descubre cuántos kWh consume un equipo por día y por mes y estima el costo usando la potencia, las horas de uso y el precio por kWh.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de consumo y costo de energía",
+      "url": "https://www.jediel.com/es/consumo-energia/",
+      "description": "Descubre cuántos kWh consume un equipo por día y por mes y estima el costo usando la potencia, las horas de uso y el precio por kWh.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requiere JavaScript",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cómo calcular el consumo de un aparato en kWh?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide la potencia en vatios entre 1000 para obtener kW y multiplica por las horas de uso. Por ejemplo, 1500 W durante 8 horas corresponden a 12 kWh."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué precio debo introducir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usa el precio por kWh de tu factura o contrato. Para una estimación más cercana al total, algunos usuarios dividen el importe variable de la factura entre los kWh consumidos, pero eso mezcla impuestos y otros conceptos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué el resultado puede diferir de la factura eléctrica?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Porque la factura puede incluir impuestos, recargos tarifarios, alumbrado público, demanda y otras cargas. Además, muchos equipos varían su potencia durante el funcionamiento."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El aire acondicionado y el refrigerador consumen siempre la potencia de la placa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No necesariamente. El compresor y los controles pueden modular o apagarse, por lo que la potencia media a lo largo del día puede ser menor que la máxima indicada."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-consumo">
+<a class="skip-link" href="#conteudo">Saltar al contenido</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true">⚡</span><a href="../">jediel.com</a></div>
+    <p class="tagline">Calculadoras técnicas gratuitas de electricidad, electrónica y automatización industrial.</p>
+    <nav class="lang-switch" aria-label="Idioma"><a href="../../consumo-energia/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="../../en/consumo-energia/" hreflang="en" lang="en">EN</a> | <a href="./" hreflang="es" lang="es" aria-current="true">ES</a></nav>
+    <nav class="site-nav" aria-label="Navegación principal">
+        <a href="../">Inicio</a>
+        <a href="../queda-de-tensao/">Caída de tensión</a>
+        <a href="../consumo-energia/" aria-current="page">Consumo de energía</a>
+        <a href="../corrente-potencia/">Corriente × potencia</a>
+        <a href="../escala-4-20ma/">Escala 4–20 mA</a>
+        <a href="../pt100/">Pt100/Pt1000</a>
+        <a href="../termopar/">Termopar</a>
+        <a href="../divisor-tensao-led/">Divisor y LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Calculadora de consumo y costo de energía</h1>
+    <p class="lead">Introduce la potencia del equipo, el tiempo de uso y el precio por kWh para estimar el consumo y el costo mensual.</p>
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+        <div><label for="ce-potencia">Potencia <span class="unit">(W)</span></label><input id="ce-potencia" type="number" inputmode="decimal" step="any" value="1500"></div>
+        <div><label for="ce-horas">Horas de uso por día <span class="unit">(h/día)</span></label><input id="ce-horas" type="number" inputmode="decimal" step="any" value="8"></div>
+        <div><label for="ce-dias">Días de uso por mes <span class="unit">(días)</span></label><input id="ce-dias" type="number" inputmode="decimal" step="any" value="22"></div>
+        <div><label for="ce-tarifa">Precio de la energía <span class="unit">(por kWh)</span></label><input id="ce-tarifa" type="number" inputmode="decimal" step="any" value="0.95"></div>
+      <p class="result" id="ce-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>Cómo funciona</h2>
+    <p class="formula">Consumo (kWh) = potencia (W) ÷ 1000 × horas de uso &nbsp;·&nbsp; Costo = consumo (kWh) × precio (por kWh)</p>
+    <h2>Ejemplo</h2>
+    <p>Un equipo de 1500 W encendido 8 h por día, 22 días por mes, consume 264 kWh/mes. Con un precio de 0,95 por kWh, el costo estimado es de 250,80 por mes en la moneda de tu tarifa, sin considerar impuestos ni recargos tarifarios.</p>
+
+    <section class="guide" data-seo-content aria-label="Guía práctica">
+      <h2>Cuándo usar</h2>
+      <p>Úsala para estimar el gasto de una ducha eléctrica, aire acondicionado, motor, bomba, iluminación, calefactor o cualquier equipo antes de cambiar el aparato o modificar el tiempo de uso. También sirve para comprobar si un consumo mensual elevado puede venir de una carga específica.</p>
+      <h2>Cómo interpretar el resultado</h2>
+      <ul class="check-list"><li>El consumo diario muestra el efecto del tiempo de funcionamiento; el mensual multiplica ese uso por los días introducidos.</li><li>El costo es una estimación según el precio introducido. La factura real puede incluir impuestos, recargos, tasa de alumbrado, demanda y otros conceptos según el contrato.</li><li>Si el equipo se enciende y apaga por termostato o control, la potencia de la placa no representa el consumo medio durante todo el período. En ese caso, introduce una potencia media o reduce las horas equivalentes.</li><li>La potencia en vatios no es consumo: el consumo en kWh depende de cuánto tiempo se mantiene esa potencia.</li></ul>
+      <h2>Errores comunes</h2>
+      <ul class="check-list errors"><li>Usar la potencia máxima de la placa como si el equipo estuviera siempre a plena carga.</li><li>Olvidar el consumo en espera de fuentes, controles y equipos que permanecen energizados.</li><li>Comparar el resultado directamente con la factura sin considerar impuestos, recargos y demás cargos.</li><li>Introducir el precio en céntimos cuando el campo pide el precio completo por kWh.</li><li>Contar 30 días para una carga usada solo en días laborables.</li></ul>
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq"><details><summary>¿Cómo calcular el consumo de un aparato en kWh?</summary><p>Divide la potencia en vatios entre 1000 para obtener kW y multiplica por las horas de uso. Por ejemplo, 1500 W durante 8 horas corresponden a 12 kWh.</p></details><details><summary>¿Qué precio debo introducir?</summary><p>Usa el precio por kWh de tu factura o contrato. Para una estimación más cercana al total, algunos usuarios dividen el importe variable de la factura entre los kWh consumidos, pero eso mezcla impuestos y otros conceptos.</p></details><details><summary>¿Por qué el resultado puede diferir de la factura eléctrica?</summary><p>Porque la factura puede incluir impuestos, recargos tarifarios, alumbrado público, demanda y otras cargas. Además, muchos equipos varían su potencia durante el funcionamiento.</p></details><details><summary>¿El aire acondicionado y el refrigerador consumen siempre la potencia de la placa?</summary><p>No necesariamente. El compresor y los controles pueden modular o apagarse, por lo que la potencia media a lo largo del día puede ser menor que la máxima indicada.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../corrente-potencia/">Calcular la corriente a partir de la potencia</a></li><li><a href="../queda-de-tensao/">Comprobar caída de tensión y sección del cable</a></li><li><a href="../awg-mm2/">Convertir AWG a mm²</a></li></ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de comprobación técnica:</strong> esta calculadora es una herramienta de apoyo y usa
+      fórmulas simplificadas. Comprueba los datos de entrada, las condiciones reales de la instalación y sigue las normas locales aplicables
+      antes de realizar cualquier trabajo. En caso de duda, consulta a un profesional cualificado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Enlaces institucionales">
+      <a href="../../sobre.html">Acerca de</a>
+      <a href="../../privacidade.html">Privacidad</a>
+      <a href="../../contato.html">Contacto</a>
+    </nav>
+    <p>jediel.com — herramientas de cálculo para uso técnico. Comprueba siempre los resultados antes de aplicarlos en campo.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
