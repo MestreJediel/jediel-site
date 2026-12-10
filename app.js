@@ -317,4 +317,39 @@ if (typeof document !== 'undefined') {
     const r=conversorModbus({reg1:val('mb-reg1'), reg2:val('mb-reg2')});
     set('mb-resultado', `${r.hex1} ${r.hex2} · UINT32: ${r.uint32} · INT32: ${r.int32} · FLOAT32: ${fmt(r.float32,4)} · FLOAT32 swap: ${fmt(r.float32Swap,4)} · INT16: ${r.int16_1} / ${r.int16_2}`);
   });
+
+  /* Compartilhar resultado no WhatsApp (somente páginas de calculadora) */
+  const resultados = document.querySelectorAll('.result');
+  if (resultados.length) {
+    const rotulo = {pt: 'Compartilhar resultado no WhatsApp',
+      en: 'Share result on WhatsApp', es: 'Compartir resultado en WhatsApp'}[L];
+    const linha = document.createElement('p');
+    linha.className = 'share-row';
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'whatsapp-button';
+    botao.textContent = rotulo;
+    botao.addEventListener('click', () => {
+      const titulo = (document.title || 'jediel.com').split(' | ')[0].trim();
+      const textoResultado = Array.from(resultados)
+        .map(el => el.textContent.trim()).filter(Boolean).join(' · ');
+      const canonica = document.querySelector('link[rel="canonical"]')?.href;
+      const url = canonica || window.location.href.split('#')[0];
+      const texto = [titulo, textoResultado, url].filter(Boolean).join('\n');
+      window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+    });
+    linha.appendChild(botao);
+    resultados[resultados.length - 1].after(linha);
+  }
+
+  /* PWA: registra o service worker (offline após o primeiro acesso) */
+  if ('serviceWorker' in navigator &&
+      (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+    try {
+      const scriptUrl = document.currentScript?.src;
+      const raiz = scriptUrl ? new URL('.', scriptUrl) : new URL('./', window.location.href);
+      navigator.serviceWorker.register(new URL('sw.js', raiz), {scope: raiz.pathname})
+        .catch(() => { /* offline é opcional: nunca quebra a página */ });
+    } catch (_) { /* idem */ }
+  }
 }
