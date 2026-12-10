@@ -103,8 +103,6 @@
   <div class="wrap">
     <h1>Calculadora de escala 4–20 mA</h1>
     <p class="lead">Informe o início (LRV) e o fim (URV) da faixa do instrumento para converter entre corrente de loop e valor de processo.</p>
-    <!-- Espaço reservado para futuro anúncio ou link de afiliado relacionado a esta ferramenta.
-         Inserir somente código/links reais e identificados como publicidade. -->
     <section class="calc" aria-label="Calculadora">
       <div class="fields">
         <div><label for="e-lrv">Início da faixa (LRV)</label><input id="e-lrv" type="number" inputmode="decimal" step="any" value="0"></div>
@@ -130,6 +128,24 @@
       <div class="faq"><details><summary>Quanto vale 12 mA em uma escala 4–20 mA?</summary><p>Vale 50% do span, ou seja, o ponto médio entre LRV e URV. Em uma faixa de 0 a 10 bar, 12 mA correspondem a 5 bar.</p></details><details><summary>Por que o sinal começa em 4 mA e não em 0 mA?</summary><p>O zero vivo permite distinguir o valor mínimo do processo de uma falha como cabo rompido ou falta de alimentação, situação em que a corrente tende a 0 mA.</p></details><details><summary>Para que serve o resistor de 250 Ω?</summary><p>Ele converte 4–20 mA em 1–5 V para entradas que leem tensão. A calculadora mostra a tensão correspondente à corrente informada.</p></details><details><summary>Posso usar a calculadora com faixa invertida?</summary><p>A relação linear continua sendo definida por LRV e URV, mas confira se transmissor, CLP e supervisório aceitam e interpretam a faixa invertida da mesma forma.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../pt100/">Converter resistência Pt100/Pt1000 em temperatura</a></li><li><a href="../termopar/">Converter milivolts de termopar em temperatura</a></li><li><a href="../divisor-tensao-led/">Calcular divisor de tensão e resistor para LED</a></li></ul>
+    </section>
+
+
+    <section class="affiliate-products" aria-labelledby="produtos-relacionados">
+      <h2 id="produtos-relacionados">Produtos relacionados</h2>
+      <p class="affiliate-disclosure">Links de afiliado: posso receber comissão por compras qualificadas, sem custo adicional para você.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <h3>Transmissor 4–20 mA</h3>
+          <p>Para converter a variável do processo em sinal padrão de corrente para CLP, indicador ou registrador.</p>
+          <a class="affiliate-button" href="https://www.amazon.com.br/s?k=transmissor+4-20mA&amp;tag=jedielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opções na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <h3>Calibrador de loop 4–20 mA</h3>
+          <p>Para simular e ler sinais do loop durante testes de entrada, escala e fiação.</p>
+          <a class="affiliate-button" href="https://www.amazon.com.br/s?k=calibrador+de+loop+4-20mA&amp;tag=jedielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opções na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
     </section>
 
     <div class="aviso" role="note">
