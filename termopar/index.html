@@ -11,6 +11,10 @@
 <link rel="alternate" hreflang="es" href="https://www.jediel.com/es/termopar/">
 <link rel="alternate" hreflang="x-default" href="https://www.jediel.com/termopar/">
 <link rel="stylesheet" href="../style.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -131,21 +135,7 @@
     <h2>Exemplo</h2>
     <p>Um termopar tipo K a 300 °C gera 12,209 mV em relação a 0 °C. Com a junta fria a 25 °C, o instrumento mede aproximadamente 11,209 mV e compensa a diferença internamente.</p>
 
-    <section class="guide" data-seo-content aria-label="Guia prático">
-      <h2>Quando usar</h2>
-      <p>Use para conferir termopar com multímetro em milivolts, simular sinal em controlador, verificar compensação de junta fria e investigar leitura de temperatura deslocada. Ela mostra a tensão que o instrumento realmente recebe nos terminais, não apenas o valor tabelado em relação a 0 °C.</p>
-      <h2>Como interpretar o resultado</h2>
-      <ul class="check-list"><li>A tensão medida depende da diferença entre a junta de medição e a junta fria nos terminais do instrumento.</li><li>Se a tensão medida for 0 mV, a temperatura do processo é igual à temperatura da junta fria, e não necessariamente 0 °C.</li><li>O instrumento soma internamente a compensação da junta fria para exibir a temperatura do processo.</li><li>Polaridade invertida tende a fazer a leitura se mover no sentido contrário quando o processo aquece.</li><li>Ruído, aterramento, emendas com materiais inadequados e cabo de extensão de outro tipo podem introduzir erro porque o sinal é de poucos milivolts.</li></ul>
-      <h2>Erros comuns</h2>
-      <ul class="check-list errors"><li>Comparar a tensão medida diretamente com a tabela referida a 0 °C sem considerar a junta fria.</li><li>Usar cabo de extensão ou conector de tipo diferente do termopar.</li><li>Inverter a polaridade dos condutores.</li><li>Configurar o controlador para tipo J com sensor tipo K instalado, ou o contrário.</li><li>Medir milivolts com pontas e conexões em temperaturas muito diferentes sem perceber o efeito das junções adicionais.</li></ul>
-      <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>Por que o termopar não mede a tensão da tabela a 0 °C?</summary><p>Porque a tensão gerada depende da diferença entre a junta quente e a junta fria. Se os terminais estiverem a 25 °C, o instrumento recebe a tensão correspondente a essa diferença e compensa o restante.</p></details><details><summary>O que significa medir 0 mV no termopar?</summary><p>Significa que a junta de medição e a junta fria estão na mesma temperatura. Se os terminais estiverem a 25 °C, o processo também estará próximo de 25 °C.</p></details><details><summary>Posso trocar termopar tipo K por tipo J?</summary><p>Não sem reconfigurar o instrumento e conferir faixa, cabo de extensão e aplicação. Cada tipo tem relação própria entre temperatura e milivolts.</p></details><details><summary>Leitura caindo quando o forno aquece indica o quê?</summary><p>Uma causa comum é polaridade invertida. Confira também o tipo configurado no controlador e a identificação dos condutores.</p></details></div>
-      <h2>Calculadoras relacionadas</h2>
-      <ul class="related-links"><li><a href="../pt100/">Converter Pt100/Pt1000 em temperatura</a></li><li><a href="../escala-4-20ma/">Escalar transmissor 4–20 mA</a></li><li><a href="../divisor-tensao-led/">Calcular divisor de tensão e resistor para LED</a></li></ul>
-    </section>
-
-
-    <section class="affiliate-products" aria-labelledby="produtos-relacionados">
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="produtos-relacionados">
       <h2 id="produtos-relacionados">Produtos relacionados</h2>
       <p class="affiliate-disclosure">Links de afiliado: posso receber comissão por compras qualificadas, sem custo adicional para você.</p>
       <div class="affiliate-grid">
@@ -187,6 +177,20 @@
         </article>
       </div>
     </section>
+
+    <section class="guide" data-seo-content aria-label="Guia prático">
+      <h2>Quando usar</h2>
+      <p>Use para conferir termopar com multímetro em milivolts, simular sinal em controlador, verificar compensação de junta fria e investigar leitura de temperatura deslocada. Ela mostra a tensão que o instrumento realmente recebe nos terminais, não apenas o valor tabelado em relação a 0 °C.</p>
+      <h2>Como interpretar o resultado</h2>
+      <ul class="check-list"><li>A tensão medida depende da diferença entre a junta de medição e a junta fria nos terminais do instrumento.</li><li>Se a tensão medida for 0 mV, a temperatura do processo é igual à temperatura da junta fria, e não necessariamente 0 °C.</li><li>O instrumento soma internamente a compensação da junta fria para exibir a temperatura do processo.</li><li>Polaridade invertida tende a fazer a leitura se mover no sentido contrário quando o processo aquece.</li><li>Ruído, aterramento, emendas com materiais inadequados e cabo de extensão de outro tipo podem introduzir erro porque o sinal é de poucos milivolts.</li></ul>
+      <h2>Erros comuns</h2>
+      <ul class="check-list errors"><li>Comparar a tensão medida diretamente com a tabela referida a 0 °C sem considerar a junta fria.</li><li>Usar cabo de extensão ou conector de tipo diferente do termopar.</li><li>Inverter a polaridade dos condutores.</li><li>Configurar o controlador para tipo J com sensor tipo K instalado, ou o contrário.</li><li>Medir milivolts com pontas e conexões em temperaturas muito diferentes sem perceber o efeito das junções adicionais.</li></ul>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq"><details><summary>Por que o termopar não mede a tensão da tabela a 0 °C?</summary><p>Porque a tensão gerada depende da diferença entre a junta quente e a junta fria. Se os terminais estiverem a 25 °C, o instrumento recebe a tensão correspondente a essa diferença e compensa o restante.</p></details><details><summary>O que significa medir 0 mV no termopar?</summary><p>Significa que a junta de medição e a junta fria estão na mesma temperatura. Se os terminais estiverem a 25 °C, o processo também estará próximo de 25 °C.</p></details><details><summary>Posso trocar termopar tipo K por tipo J?</summary><p>Não sem reconfigurar o instrumento e conferir faixa, cabo de extensão e aplicação. Cada tipo tem relação própria entre temperatura e milivolts.</p></details><details><summary>Leitura caindo quando o forno aquece indica o quê?</summary><p>Uma causa comum é polaridade invertida. Confira também o tipo configurado no controlador e a identificação dos condutores.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../pt100/">Converter Pt100/Pt1000 em temperatura</a></li><li><a href="../escala-4-20ma/">Escalar transmissor 4–20 mA</a></li><li><a href="../divisor-tensao-led/">Calcular divisor de tensão e resistor para LED</a></li></ul>
+    </section>
+
 
     <div class="aviso" role="note">
       <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa
