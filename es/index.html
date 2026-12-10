@@ -85,6 +85,78 @@
           "position": 8,
           "name": "Conversor de AWG a mm²",
           "url": "https://www.jediel.com/es/awg-mm2/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Calculadora de la ley de Ohm y potencia",
+          "url": "https://www.jediel.com/es/lei-de-ohm/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Código de colores de resistencia",
+          "url": "https://www.jediel.com/es/codigo-resistor/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Corriente de motor trifásico",
+          "url": "https://www.jediel.com/es/corrente-motor/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "Corrección del factor de potencia",
+          "url": "https://www.jediel.com/es/correcao-fator-potencia/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "Autonomía de batería",
+          "url": "https://www.jediel.com/es/autonomia-bateria/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "Sección de cable e interruptor",
+          "url": "https://www.jediel.com/es/bitola-cabo-disjuntor/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "Dimensionamiento solar básico",
+          "url": "https://www.jediel.com/es/dimensionamento-solar/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "Escala de sensores y PLC",
+          "url": "https://www.jediel.com/es/escala-sensores-clp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "Conversor Modbus y registros",
+          "url": "https://www.jediel.com/es/conversor-modbus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "Guía de compra de multímetro",
+          "url": "https://www.jediel.com/es/guia-multimetro/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "Guía de compra de pinza amperimétrica",
+          "url": "https://www.jediel.com/es/guia-alicate-amperimetro/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "Guía de compra de herramientas",
+          "url": "https://www.jediel.com/es/guia-ferramentas/"
         }
       ]
     }
@@ -109,6 +181,15 @@
         <a href="termopar/">Termopar</a>
         <a href="divisor-tensao-led/">Divisor y LED</a>
         <a href="awg-mm2/">AWG × mm²</a>
+        <a href="lei-de-ohm/">Ley de Ohm</a>
+        <a href="codigo-resistor/">Código de resistencia</a>
+        <a href="corrente-motor/">Corriente de motor</a>
+        <a href="correcao-fator-potencia/">Factor de potencia</a>
+        <a href="autonomia-bateria/">Autonomía de batería</a>
+        <a href="bitola-cabo-disjuntor/">Cable e interruptor</a>
+        <a href="dimensionamento-solar/">Dimensionamiento solar</a>
+        <a href="escala-sensores-clp/">Sensores y PLC</a>
+        <a href="conversor-modbus/">Conversor Modbus</a>
     </nav>
   </div>
 </header>
@@ -136,14 +217,26 @@
       <article class="card card-termopar"><span class="icon" aria-hidden="true">🔥</span><h2><a href="termopar/">Termopar tipo K y J</a></h2><p>Temperatura × milivoltios con compensación de junta fría (ITS-90).</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
       <article class="card card-divisor"><span class="icon" aria-hidden="true">🔆</span><h2><a href="divisor-tensao-led/">Divisor de tensión y resistencia para LED</a></h2><p>Tensión de salida del divisor y resistencia comercial E12 para LED.</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
       <article class="card card-awg"><span class="icon" aria-hidden="true">📏</span><h2><a href="awg-mm2/">Conversión AWG × mm²</a></h2><p>Calibre AWG, diámetro y sección en mm², en ambos sentidos.</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
+      <article class="card card-ohm"><span class="icon" aria-hidden="true">Ω</span><h2><a href="lei-de-ohm/">Calculadora de la ley de Ohm y potencia</a></h2><p>Ingresa dos valores conocidos y obtén tensión, corriente, resistencia y potencia.</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
+      <article class="card card-resistor"><span class="icon" aria-hidden="true">🎨</span><h2><a href="codigo-resistor/">Código de colores de resistencia</a></h2><p>Selecciona los colores de las bandas y mira la resistencia nominal y el rango de tolerancia.</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
+      <article class="card card-motor"><span class="icon" aria-hidden="true">⚙️</span><h2><a href="corrente-motor/">Corriente de motor trifásico</a></h2><p>Estima la corriente de línea del motor desde la potencia en el eje, tensión, factor de potencia y rendimiento.</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
+      <article class="card card-fator"><span class="icon" aria-hidden="true">∿</span><h2><a href="correcao-fator-potencia/">Corrección del factor de potencia</a></h2><p>Descubre cuántos kvar de capacitor se necesitan para pasar del FP actual al deseado.</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
+      <article class="card card-bateria"><span class="icon" aria-hidden="true">🔋</span><h2><a href="autonomia-bateria/">Autonomía de batería</a></h2><p>Estima el tiempo de respaldo desde la capacidad en Ah, tensión, carga y profundidad de descarga.</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
+      <article class="card card-bitola"><span class="icon" aria-hidden="true">🧵</span><h2><a href="bitola-cabo-disjuntor/">Sección de cable e interruptor</a></h2><p>Predimensiona cable de cobre e interruptor considerando capacidad aproximada y caída de tensión hasta 4%.</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
+      <article class="card card-solar"><span class="icon" aria-hidden="true">☀️</span><h2><a href="dimensionamento-solar/">Dimensionamiento solar básico</a></h2><p>Estima la potencia de paneles y el banco de baterías desde el consumo diario y las horas de sol pico.</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
+      <article class="card card-clp"><span class="icon" aria-hidden="true">🏭</span><h2><a href="escala-sensores-clp/">Escala de sensores y PLC</a></h2><p>Convierte la señal del sensor en valor de ingeniería y cuenta analógica para configurar la entrada del PLC.</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
+      <article class="card card-modbus"><span class="icon" aria-hidden="true">🔢</span><h2><a href="conversor-modbus/">Conversor Modbus y registros</a></h2><p>Ingresa dos registros de 16 bits y mira hexadecimal, enteros y punto flotante en ambos órdenes de palabra.</p><span class="cta" aria-hidden="true">Abrir calculadora <span class="arrow">→</span></span></article>
+      <article class="card card-guia"><span class="icon" aria-hidden="true">🧭</span><h2><a href="guia-multimetro/">Guía de compra de multímetro</a></h2><p>Elige por tipo de medición y seguridad, no solo por precio: categoría CAT, True RMS y precisión importan en campo.</p><span class="cta" aria-hidden="true">Leer guía <span class="arrow">→</span></span></article>
+      <article class="card card-guia"><span class="icon" aria-hidden="true">🦀</span><h2><a href="guia-alicate-amperimetro/">Guía de compra de pinza amperimétrica</a></h2><p>Elige por la corriente que mides, apertura de la pinza y seguridad; True RMS e inrush ayudan en motor y variador.</p><span class="cta" aria-hidden="true">Leer guía <span class="arrow">→</span></span></article>
+      <article class="card card-guia"><span class="icon" aria-hidden="true">🧰</span><h2><a href="guia-ferramentas/">Guía de compra de herramientas</a></h2><p>Arma el kit según tu trabajo: aislamiento, calidad de punta y ergonomía valen más que la cantidad de piezas.</p><span class="cta" aria-hidden="true">Leer guía <span class="arrow">→</span></span></article>
     </div>
 
     <section class="categories" data-seo-categories aria-labelledby="categorias">
       <h2 id="categorias" class="section-title">Herramientas por tipo de trabajo</h2>
       <div class="category-grid">
-        <article class="category category-eletrica"><h3>Instalaciones eléctricas</h3><p>Comprueba cable, corriente y consumo antes de montar o corregir un circuito.</p><ul><li><a href="queda-de-tensao/">Caída de tensión y sección</a></li><li><a href="corrente-potencia/">Corriente a partir de la potencia</a></li><li><a href="consumo-energia/">Consumo y costo en kWh</a></li><li><a href="awg-mm2/">Conversión AWG × mm²</a></li></ul></article>
-        <article class="category category-automacao"><h3>Instrumentación y automatización</h3><p>Escala transmisores y comprueba sensores de temperatura en campo.</p><ul><li><a href="escala-4-20ma/">Escala 4–20 mA</a></li><li><a href="pt100/">Pt100 y Pt1000</a></li><li><a href="termopar/">Termopar tipo K y J</a></li></ul></article>
-        <article class="category category-eletronica"><h3>Electrónica de banco</h3><p>Haz cálculos rápidos de señal, referencia de tensión y LED indicador.</p><ul><li><a href="divisor-tensao-led/">Divisor de tensión y resistencia para LED</a></li><li><a href="escala-4-20ma/">Señal analógica 4–20 mA</a></li></ul></article>
+        <article class="category category-eletrica"><h3>Instalaciones eléctricas</h3><p>Comprueba cable, corriente y consumo antes de montar o corregir un circuito.</p><ul><li><a href="queda-de-tensao/">Caída de tensión y sección</a></li><li><a href="corrente-potencia/">Corriente a partir de la potencia</a></li><li><a href="consumo-energia/">Consumo y costo en kWh</a></li><li><a href="awg-mm2/">Conversión AWG × mm²</a></li><li><a href="lei-de-ohm/">Calculadora de la ley de Ohm y potencia</a></li><li><a href="bitola-cabo-disjuntor/">Sección de cable e interruptor</a></li><li><a href="corrente-motor/">Corriente de motor trifásico</a></li><li><a href="correcao-fator-potencia/">Corrección del factor de potencia</a></li><li><a href="dimensionamento-solar/">Dimensionamiento solar básico</a></li><li><a href="autonomia-bateria/">Autonomía de batería</a></li></ul></article>
+        <article class="category category-automacao"><h3>Instrumentación y automatización</h3><p>Escala transmisores y comprueba sensores de temperatura en campo.</p><ul><li><a href="escala-4-20ma/">Escala 4–20 mA</a></li><li><a href="pt100/">Pt100 y Pt1000</a></li><li><a href="termopar/">Termopar tipo K y J</a></li><li><a href="escala-sensores-clp/">Escala de sensores y PLC</a></li><li><a href="conversor-modbus/">Conversor Modbus y registros</a></li></ul></article>
+        <article class="category category-eletronica"><h3>Electrónica de banco</h3><p>Haz cálculos rápidos de señal, referencia de tensión y LED indicador.</p><ul><li><a href="divisor-tensao-led/">Divisor de tensión y resistencia para LED</a></li><li><a href="escala-4-20ma/">Señal analógica 4–20 mA</a></li><li><a href="codigo-resistor/">Código de colores de resistencia</a></li><li><a href="lei-de-ohm/">Calculadora de la ley de Ohm y potencia</a></li><li><a href="guia-multimetro/">Guía de compra de multímetro</a></li><li><a href="guia-alicate-amperimetro/">Guía de compra de pinza amperimétrica</a></li><li><a href="guia-ferramentas/">Guía de compra de herramientas</a></li></ul></article>
       </div>
     </section>
     <section class="how" aria-labelledby="como-usar">
