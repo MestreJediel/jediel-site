@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power factor correction capacitor calculator (kvar) | jediel.com</title>
+<meta name="description" content="Calculate capacitor kvar to raise power factor and the resulting three-phase current reduction.">
+<link rel="canonical" href="https://www.jediel.com/en/correcao-fator-potencia/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/correcao-fator-potencia/">
+<link rel="alternate" hreflang="en" href="https://www.jediel.com/en/correcao-fator-potencia/">
+<link rel="alternate" hreflang="es" href="https://www.jediel.com/es/correcao-fator-potencia/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/correcao-fator-potencia/">
+<link rel="stylesheet" href="../../style.css">
+<meta name="theme-color" content="#9333ea">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Power factor correction capacitor calculator (kvar) | jediel.com">
+<meta property="og:description" content="Calculate capacitor kvar to raise power factor and the resulting three-phase current reduction.">
+<meta property="og:url" content="https://www.jediel.com/en/correcao-fator-potencia/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Power factor correction capacitor calculator (kvar) | jediel.com">
+<meta name="twitter:description" content="Calculate capacitor kvar to raise power factor and the resulting three-phase current reduction.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Power factor correction",
+      "url": "https://www.jediel.com/en/correcao-fator-potencia/",
+      "description": "Calculate capacitor kvar to raise power factor and the resulting three-phase current reduction.",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many kvar to correct 50 kW from 0.75 to 0.95?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 27.6 kvar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What PF should I target?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually near 0.95 inductive, respecting local utility limits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do capacitors cut the energy bill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They cut current, losses and reactive penalties; kWh use changes little."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Fixed or automatic bank?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Automatic when load varies during the day; fixed only for constant load."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-fator">
+<a class="skip-link" href="#conteudo">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><a href="../index.html">jediel.com</a></div>
+    <p class="tagline">Free technical calculators for electricity, electronics and industrial automation.</p>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../queda-de-tensao/">Voltage drop</a>
+        <a href="../consumo-energia/">Energy use</a>
+        <a href="../corrente-potencia/">Current × power</a>
+        <a href="../escala-4-20ma/">4–20 mA scaling</a>
+        <a href="../pt100/">Pt100/Pt1000</a>
+        <a href="../termopar/">Thermocouple</a>
+        <a href="../divisor-tensao-led/">Divider &amp; LED</a>
+        <a href="../awg-mm2/">AWG × mm²</a>
+        <a href="../lei-de-ohm/">Ohm&#x27;s law</a>
+        <a href="../codigo-resistor/">Resistor code</a>
+        <a href="../corrente-motor/">Motor current</a>
+        <a href="../correcao-fator-potencia/" aria-current="page">Power factor</a>
+        <a href="../autonomia-bateria/">Battery runtime</a>
+        <a href="../bitola-cabo-disjuntor/">Cable &amp; breaker</a>
+        <a href="../dimensionamento-solar/">Solar sizing</a>
+        <a href="../escala-sensores-clp/">Sensors &amp; PLC</a>
+        <a href="../conversor-modbus/">Modbus converter</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Idioma / Language / Idioma"><a href="../../correcao-fator-potencia/" hreflang="pt-BR" lang="pt-BR">PT</a> | <a href="./" hreflang="en" lang="en" aria-current="true">EN</a> | <a href="../../es/correcao-fator-potencia/" hreflang="es" lang="es">ES</a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Power factor correction</h1>
+    <p class="lead">Find how many capacitor kvar are needed to go from current PF to target PF.</p>
+    <section class="calc" aria-label="Calculator">
+      <div class="fields">
+        <div><label for="fp-potencia">Active power <span class="unit">(kW)</span></label><input id="fp-potencia" type="number" inputmode="decimal" step="any" value="50"></div>
+        <div><label for="fp-atual">Current PF</label><input id="fp-atual" type="number" inputmode="decimal" step="any" value="0.75"></div>
+        <div><label for="fp-desejado">Target PF</label><input id="fp-desejado" type="number" inputmode="decimal" step="any" value="0.95"></div>
+        <div><label for="fp-tensao">Three-phase voltage <span class="unit">(V)</span></label><input id="fp-tensao" type="number" inputmode="decimal" step="any" value="380"></div>
+      <p class="result" id="fp-resultado" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2>How it works</h2>
+    <p class="formula">Qc = P × (tan φ₁ − tan φ₂), with φ = arccos(PF)</p>
+    <h2>Example</h2>
+    <p>A 50 kW load from PF 0.75 to 0.95 needs about 27.6 kvar; current falls from 101 A to 80 A at 380 V.</p>
+
+    <section class="guide" data-seo-content aria-label="Practical guide">
+      <h2>When to use</h2>
+      <p>Use it to pre-size a capacitor bank, estimate current savings and check low power factor penalties.</p>
+      <h2>How to interpret the result</h2>
+      <ul class="check-list"><li>Result is total capacitive reactive power; automatic banks split it into steps.</li><li>Overcorrection makes PF capacitive, also penalized and prone to overvoltage.</li><li>Harmonic loads may need detuning reactors to protect capacitors.</li><li>Current after correction falls in proportion to current and target PF.</li></ul>
+      <h2>Common mistakes</h2>
+      <ul class="check-list errors"><li>Sizing from apparent kVA instead of active kW.</li><li>Installing a large fixed bank on a highly variable load.</li><li>Ignoring harmonics from drives and rectifiers.</li><li>Using capacitors with unsuitable voltage rating.</li></ul>
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>How many kvar to correct 50 kW from 0.75 to 0.95?</summary><p>About 27.6 kvar.</p></details><details><summary>What PF should I target?</summary><p>Usually near 0.95 inductive, respecting local utility limits.</p></details><details><summary>Do capacitors cut the energy bill?</summary><p>They cut current, losses and reactive penalties; kWh use changes little.</p></details><details><summary>Fixed or automatic bank?</summary><p>Automatic when load varies during the day; fixed only for constant load.</p></details></div>
+      <h2>Related calculators</h2>
+      <ul class="related-links"><li><a href="../corrente-motor/">Three-phase motor current</a></li><li><a href="../corrente-potencia/">Current × power</a></li><li><a href="../consumo-energia/">Energy use</a></li></ul>
+    </section>
+
+    <section class="affiliate-products" aria-labelledby="related-products">
+      <h2 id="related-products">Related products</h2>
+      <p class="affiliate-disclosure">Affiliate links: I may earn a commission on qualifying purchases, at no additional cost to you.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="38" y="20" width="44" height="56" rx="9" fill="#9333ea"/><path d="M50 20 V10 M70 20 V10" stroke="#33475c" stroke-width="5" stroke-linecap="round"/><text x="60" y="56" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#fff">kvar</text></svg></div>
+          <h3>Power factor correction capacitor</h3>
+          <p>Three-phase capacitor cell for a correction bank, by kvar and voltage.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=power+factor+correction+capacitor&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">See options on Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><rect x="24" y="16" width="72" height="58" rx="8" fill="#9333ea"/><rect x="33" y="25" width="54" height="22" rx="3" fill="#fff"/><text x="60" y="41" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#9333ea">FP 0,95</text><circle cx="42" cy="60" r="5" fill="#ffd166"/><circle cx="60" cy="60" r="5" fill="#3fd0b6"/><circle cx="78" cy="60" r="5" fill="#fff"/></svg></div>
+          <h3>Power factor controller</h3>
+          <p>Switches automatic bank steps according to installation load.</p>
+          <a class="affiliate-button" href="https://www.amazon.com/s?k=power+factor+controller&amp;tag=jesielcom-20" rel="sponsored nofollow noopener" target="_blank">See options on Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Technical check notice:</strong> this calculator is a supporting tool and uses simplified formulas. Check the input data and the real installation conditions, and follow the applicable local codes and standards before doing any work. If in doubt, consult a qualified professional.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../../sobre.html">About</a>
+      <a href="../../privacidade.html">Privacy</a>
+      <a href="../../contato.html">Contact</a>
+    </nav>
+    <p>jediel.com — calculation tools for technical use. Always check the results before applying them in the field.</p>
+  </div>
+</footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
