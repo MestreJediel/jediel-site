@@ -11,6 +11,10 @@
 <link rel="alternate" hreflang="es" href="https://www.jediel.com/es/consumo-energia/">
 <link rel="alternate" hreflang="x-default" href="https://www.jediel.com/consumo-energia/">
 <link rel="stylesheet" href="../style.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#075fb8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#063a7d">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -131,21 +135,7 @@
     <h2>Exemplo</h2>
     <p>Um equipamento de 1500 W ligado 8 h por dia, 22 dias por mês, consome 264 kWh/mês. Com tarifa de R$ 0,95/kWh, o custo estimado é de R$ 250,80/mês, sem considerar impostos e bandeiras tarifárias.</p>
 
-    <section class="guide" data-seo-content aria-label="Guia prático">
-      <h2>Quando usar</h2>
-      <p>Use para estimar o gasto de chuveiro, ar-condicionado, motor, bomba, iluminação, aquecedor ou qualquer equipamento antes de trocar o aparelho ou mudar o tempo de uso. Também serve para conferir se um consumo mensal elevado pode vir de uma carga específica.</p>
-      <h2>Como interpretar o resultado</h2>
-      <ul class="check-list"><li>O consumo diário mostra o efeito do tempo de funcionamento; o mensal multiplica esse uso pelos dias informados.</li><li>O custo é uma estimativa pela tarifa digitada. A conta real pode incluir impostos, bandeiras, taxa de iluminação, demanda e outros itens conforme o contrato.</li><li>Se o equipamento liga e desliga por termostato ou controle, a potência da placa não representa o consumo médio durante todo o período. Nesse caso, informe uma potência média ou reduza as horas equivalentes.</li><li>Potência em watts não é consumo: o consumo em kWh depende de quanto tempo essa potência é mantida.</li></ul>
-      <h2>Erros comuns</h2>
-      <ul class="check-list errors"><li>Usar a potência máxima da placa como se o equipamento ficasse sempre em plena carga.</li><li>Esquecer o consumo em espera de fontes, controles e equipamentos que permanecem energizados.</li><li>Comparar o resultado diretamente com a fatura sem considerar impostos, bandeiras e demais cobranças.</li><li>Informar a tarifa em centavos quando o campo pede reais por kWh.</li><li>Contar 30 dias para uma carga usada apenas em dias úteis.</li></ul>
-      <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>Como calcular o consumo de um aparelho em kWh?</summary><p>Divida a potência em watts por 1000 para obter kW e multiplique pelas horas de uso. Por exemplo, 1500 W por 8 horas correspondem a 12 kWh.</p></details><details><summary>Qual tarifa devo informar?</summary><p>Use o valor em R$/kWh da sua fatura ou contrato. Para uma estimativa mais próxima do total, alguns usuários dividem o valor variável da conta pelos kWh consumidos, mas isso mistura impostos e outros itens.</p></details><details><summary>Por que o resultado pode diferir da conta de luz?</summary><p>Porque a fatura pode incluir impostos, bandeiras tarifárias, iluminação pública, demanda e outras cargas. Além disso, muitos equipamentos variam a potência durante o funcionamento.</p></details><details><summary>Ar-condicionado e geladeira consomem sempre a potência da placa?</summary><p>Não necessariamente. Compressor e controles podem modular ou desligar, então a potência média ao longo do dia pode ser menor que a máxima indicada.</p></details></div>
-      <h2>Calculadoras relacionadas</h2>
-      <ul class="related-links"><li><a href="../corrente-potencia/">Calcular corrente a partir da potência</a></li><li><a href="../queda-de-tensao/">Conferir queda de tensão e bitola do cabo</a></li><li><a href="../awg-mm2/">Converter AWG para mm²</a></li></ul>
-    </section>
-
-
-    <section class="affiliate-products" aria-labelledby="produtos-relacionados">
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="produtos-relacionados">
       <h2 id="produtos-relacionados">Produtos relacionados</h2>
       <p class="affiliate-disclosure">Links de afiliado: posso receber comissão por compras qualificadas, sem custo adicional para você.</p>
       <div class="affiliate-grid">
@@ -186,6 +176,20 @@
         </article>
       </div>
     </section>
+
+    <section class="guide" data-seo-content aria-label="Guia prático">
+      <h2>Quando usar</h2>
+      <p>Use para estimar o gasto de chuveiro, ar-condicionado, motor, bomba, iluminação, aquecedor ou qualquer equipamento antes de trocar o aparelho ou mudar o tempo de uso. Também serve para conferir se um consumo mensal elevado pode vir de uma carga específica.</p>
+      <h2>Como interpretar o resultado</h2>
+      <ul class="check-list"><li>O consumo diário mostra o efeito do tempo de funcionamento; o mensal multiplica esse uso pelos dias informados.</li><li>O custo é uma estimativa pela tarifa digitada. A conta real pode incluir impostos, bandeiras, taxa de iluminação, demanda e outros itens conforme o contrato.</li><li>Se o equipamento liga e desliga por termostato ou controle, a potência da placa não representa o consumo médio durante todo o período. Nesse caso, informe uma potência média ou reduza as horas equivalentes.</li><li>Potência em watts não é consumo: o consumo em kWh depende de quanto tempo essa potência é mantida.</li></ul>
+      <h2>Erros comuns</h2>
+      <ul class="check-list errors"><li>Usar a potência máxima da placa como se o equipamento ficasse sempre em plena carga.</li><li>Esquecer o consumo em espera de fontes, controles e equipamentos que permanecem energizados.</li><li>Comparar o resultado diretamente com a fatura sem considerar impostos, bandeiras e demais cobranças.</li><li>Informar a tarifa em centavos quando o campo pede reais por kWh.</li><li>Contar 30 dias para uma carga usada apenas em dias úteis.</li></ul>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq"><details><summary>Como calcular o consumo de um aparelho em kWh?</summary><p>Divida a potência em watts por 1000 para obter kW e multiplique pelas horas de uso. Por exemplo, 1500 W por 8 horas correspondem a 12 kWh.</p></details><details><summary>Qual tarifa devo informar?</summary><p>Use o valor em R$/kWh da sua fatura ou contrato. Para uma estimativa mais próxima do total, alguns usuários dividem o valor variável da conta pelos kWh consumidos, mas isso mistura impostos e outros itens.</p></details><details><summary>Por que o resultado pode diferir da conta de luz?</summary><p>Porque a fatura pode incluir impostos, bandeiras tarifárias, iluminação pública, demanda e outras cargas. Além disso, muitos equipamentos variam a potência durante o funcionamento.</p></details><details><summary>Ar-condicionado e geladeira consomem sempre a potência da placa?</summary><p>Não necessariamente. Compressor e controles podem modular ou desligar, então a potência média ao longo do dia pode ser menor que a máxima indicada.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../corrente-potencia/">Calcular corrente a partir da potência</a></li><li><a href="../queda-de-tensao/">Conferir queda de tensão e bitola do cabo</a></li><li><a href="../awg-mm2/">Converter AWG para mm²</a></li></ul>
+    </section>
+
 
     <div class="aviso" role="note">
       <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa
