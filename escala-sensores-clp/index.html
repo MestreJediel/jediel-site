@@ -11,6 +11,10 @@
 <link rel="alternate" hreflang="es" href="https://www.jediel.com/es/escala-sensores-clp/">
 <link rel="alternate" hreflang="x-default" href="https://www.jediel.com/escala-sensores-clp/">
 <link rel="stylesheet" href="../style.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0d9488">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
@@ -132,20 +136,7 @@
     <h2>Exemplo</h2>
     <p>Sinal de 12 mA em faixa 4–20 mA para 0–10 bar: 5 bar, 50% e contagem 13824 em entrada 0–27648.</p>
 
-    <section class="guide" data-seo-content aria-label="Guia prático">
-      <h2>Quando usar</h2>
-      <p>Use ao comissionar transmissor, conferir escala no CLP/IHM e diagnosticar leitura fora do esperado.</p>
-      <h2>Como interpretar o resultado</h2>
-      <ul class="check-list"><li>Sinal abaixo do mínimo ou acima do máximo indica subfaixa, sobrefaixa ou falha, conforme configuração.</li><li>Contagem depende do módulo analógico; Siemens usa 27648 como nominal em muitos módulos.</li><li>Unidade de engenharia é a do processo: bar, °C, m³/h, nível etc.</li><li>Confira se a entrada está configurada para corrente ou tensão conforme o sensor.</li></ul>
-      <h2>Erros comuns</h2>
-      <ul class="check-list errors"><li>Escalar 4–20 mA como se fosse 0–20 mA.</li><li>Trocar mínimo e máximo de engenharia em sensor invertido sem intenção.</li><li>Usar contagem de outro fabricante de CLP.</li><li>Esquecer alimentação do transmissor e resistor de carga quando aplicável.</li></ul>
-      <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>12 mA em 0–10 bar vale quanto?</summary><p>5 bar, metade da faixa.</p></details><details><summary>Por que 27648?</summary><p>É a contagem nominal de muitos módulos analógicos Siemens para o valor máximo nominal.</p></details><details><summary>Serve para 0–10 V?</summary><p>Sim: informe sinal mínimo 0 e máximo 10.</p></details><details><summary>Sinal de 3,6 mA é falha?</summary><p>Em muitos transmissores, correntes abaixo de 4 mA indicam falha ou subfaixa; confira o manual.</p></details></div>
-      <h2>Calculadoras relacionadas</h2>
-      <ul class="related-links"><li><a href="../escala-4-20ma/">Escala 4–20 mA</a></li><li><a href="../conversor-modbus/">Conversor Modbus e registradores</a></li><li><a href="../pt100/">Pt100/Pt1000</a></li></ul>
-    </section>
-
-    <section class="affiliate-products" aria-labelledby="produtos-relacionados">
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="produtos-relacionados">
       <h2 id="produtos-relacionados">Produtos relacionados</h2>
       <p class="affiliate-disclosure">Links de afiliado: posso receber comissão por compras qualificadas, sem custo adicional para você.</p>
       <div class="affiliate-grid">
@@ -169,6 +160,20 @@
         </article>
       </div>
     </section>
+
+    <section class="guide" data-seo-content aria-label="Guia prático">
+      <h2>Quando usar</h2>
+      <p>Use ao comissionar transmissor, conferir escala no CLP/IHM e diagnosticar leitura fora do esperado.</p>
+      <h2>Como interpretar o resultado</h2>
+      <ul class="check-list"><li>Sinal abaixo do mínimo ou acima do máximo indica subfaixa, sobrefaixa ou falha, conforme configuração.</li><li>Contagem depende do módulo analógico; Siemens usa 27648 como nominal em muitos módulos.</li><li>Unidade de engenharia é a do processo: bar, °C, m³/h, nível etc.</li><li>Confira se a entrada está configurada para corrente ou tensão conforme o sensor.</li></ul>
+      <h2>Erros comuns</h2>
+      <ul class="check-list errors"><li>Escalar 4–20 mA como se fosse 0–20 mA.</li><li>Trocar mínimo e máximo de engenharia em sensor invertido sem intenção.</li><li>Usar contagem de outro fabricante de CLP.</li><li>Esquecer alimentação do transmissor e resistor de carga quando aplicável.</li></ul>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq"><details><summary>12 mA em 0–10 bar vale quanto?</summary><p>5 bar, metade da faixa.</p></details><details><summary>Por que 27648?</summary><p>É a contagem nominal de muitos módulos analógicos Siemens para o valor máximo nominal.</p></details><details><summary>Serve para 0–10 V?</summary><p>Sim: informe sinal mínimo 0 e máximo 10.</p></details><details><summary>Sinal de 3,6 mA é falha?</summary><p>Em muitos transmissores, correntes abaixo de 4 mA indicam falha ou subfaixa; confira o manual.</p></details></div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links"><li><a href="../escala-4-20ma/">Escala 4–20 mA</a></li><li><a href="../conversor-modbus/">Conversor Modbus e registradores</a></li><li><a href="../pt100/">Pt100/Pt1000</a></li></ul>
+    </section>
+
 
     <div class="aviso" role="note">
       <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa fórmulas simplificadas. Confira os dados de entrada, as condições reais da instalação e as normas aplicáveis antes de executar qualquer serviço. Em caso de dúvida, consulte um profissional habilitado.
