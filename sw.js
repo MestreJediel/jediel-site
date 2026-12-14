@@ -2,7 +2,7 @@
 /* Service worker do jediel.com — uso offline após o primeiro acesso.
    GitHub Pages: caminhos relativos ao escopo (raiz do site). */
 
-const CACHE = 'jediel-v9';
+const CACHE = 'jediel-v10';
 
 const PRECACHE = [
   './',
@@ -23,6 +23,7 @@ const PRECACHE = [
   'pl/',
   'sv/',
   'manual-de-campo/',
+  'biblioteca-classica/',
   'en/manual-de-campo/',
   'es/manual-de-campo/',
   'fr/manual-de-campo/',
@@ -310,6 +311,7 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.registration.navigationPreload?.enable())
       .then(() => self.clients.claim())
   );
 });
@@ -322,16 +324,34 @@ self.addEventListener('fetch', event => {
   if (url.pathname.endsWith('.pdf')) return; // PDFs grandes: rede normal
 
   if (request.mode === 'navigate') {
-    // Páginas: rede primeiro (conteúdo sempre atual), cache como reserva offline.
+    // Navegação: página em cache abre na hora (sem splash/home intermediária)
+    // e é atualizada em segundo plano para a próxima visita. Sem cache,
+    // busca na rede; offline sem cache nunca cai na home.
+    const atualizar = (async () => {
+      try {
+        const preload = await event.preloadResponse;
+        const response = preload || await fetch(request);
+        if (response && response.ok) {
+          const cache = await caches.open(CACHE);
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch (_) {
+        return null;
+      }
+    })();
+    event.waitUntil(atualizar);
     event.respondWith(
-      fetch(request)
-        .then(response => {
-          const copy = response.clone();
-          caches.open(CACHE).then(cache => cache.put(request, copy));
-          return response;
-        })
-        .catch(() => caches.match(request, { ignoreSearch: true })
-          .then(cached => cached || caches.match('./')))
+      caches.match(request, { ignoreSearch: true }).then(cached =>
+        cached || atualizar.then(response => response || new Response(
+          '<!doctype html><html lang="pt-BR"><meta charset="utf-8">' +
+          '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+          '<title>Sem conexão | jediel.com</title>' +
+          '<p style="font-family:system-ui;padding:24px">Sem conexão no momento. ' +
+          'Reconecte e recarregue esta página.</p></html>',
+          { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+        ))
+      )
     );
     return;
   }

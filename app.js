@@ -622,6 +622,7 @@ if (typeof document !== 'undefined') {
       const scriptUrl = document.currentScript?.src;
       const raiz = scriptUrl ? new URL('.', scriptUrl) : new URL('./', window.location.href);
       navigator.serviceWorker.register(new URL('sw.js', raiz), {scope: raiz.pathname})
+        .then(registro => registro.update())
         .catch(() => { /* offline é opcional: nunca quebra a página */ });
     } catch (_) { /* idem */ }
   }
