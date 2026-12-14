@@ -107,5 +107,21 @@ Um livro por mês já muda seu repertório em um ano; um por semana, são 52 cl�
 Project Gutenberg. O valor do produto está na curadoria, organização, formatos e entrega pronta.
 Grafia de época preservada em parte dos títulos e textos.<br>
 <a href="https://www.jediel.com/">jediel.com</a></footer>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  const tinhaControlador = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    try {
+      if (tinhaControlador && !sessionStorage.getItem('jediel-sw-recarregou')) {
+        sessionStorage.setItem('jediel-sw-recarregou', '1');
+        location.reload();
+      }
+    } catch (_) {}
+  });
+  navigator.serviceWorker.register('../sw.js', { scope: '../' })
+    .then(registro => registro.update())
+    .catch(() => {});
+}
+</script>
 </body>
 </html>

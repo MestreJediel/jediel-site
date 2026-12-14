@@ -98,5 +98,21 @@ para ler no celular, Kindle, tablet ou computador — sem travar na escolha do p
 <details><summary>A ortografia é atual?</summary><p>Parte das edições preserva a ortografia de época, característica das traduções clássicas.</p></details>
 </section>
 <footer>As obras desta biblioteca são clássicos de domínio público, reunidos de acervos públicos e organizados para leitura offline. Biblioteca Internacional Essencial — 100 clássicos internacionais traduzidos em EPUB e PDF.</footer>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  const tinhaControlador = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    try {
+      if (tinhaControlador && !sessionStorage.getItem('jediel-sw-recarregou')) {
+        sessionStorage.setItem('jediel-sw-recarregou', '1');
+        location.reload();
+      }
+    } catch (_) {}
+  });
+  navigator.serviceWorker.register('../sw.js', { scope: '../' })
+    .then(registro => registro.update())
+    .catch(() => {});
+}
+</script>
 </body>
 </html>

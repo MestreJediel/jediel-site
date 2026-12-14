@@ -2,7 +2,7 @@
 /* Service worker do jediel.com — uso offline após o primeiro acesso.
    GitHub Pages: caminhos relativos ao escopo (raiz do site). */
 
-const CACHE = 'jediel-v11';
+const CACHE = 'jediel-v12';
 
 const PRECACHE = [
   './',
@@ -24,6 +24,7 @@ const PRECACHE = [
   'sv/',
   'manual-de-campo/',
   'biblioteca-classica/',
+  'biblioteca-internacional/',
   'en/manual-de-campo/',
   'es/manual-de-campo/',
   'fr/manual-de-campo/',
@@ -324,13 +325,11 @@ self.addEventListener('fetch', event => {
   if (url.pathname.endsWith('.pdf')) return; // PDFs grandes: rede normal
 
   if (request.mode === 'navigate') {
-    // Navegação: página em cache abre na hora (sem splash/home intermediária)
-    // e é atualizada em segundo plano para a próxima visita. Sem cache,
-    // busca na rede; offline sem cache nunca cai na home.
-    const atualizar = (async () => {
+    const paginaComercial = /(^|\/)(biblioteca-classica|biblioteca-internacional|manual-de-campo|amostra-gratis)(\/|$)/.test(url.pathname);
+    const buscarERenovar = async () => {
       try {
         const preload = await event.preloadResponse;
-        const response = preload || await fetch(request);
+        const response = preload || await fetch(request, { cache: 'no-cache' });
         if (response && response.ok) {
           const cache = await caches.open(CACHE);
           await cache.put(request, response.clone());
@@ -339,18 +338,36 @@ self.addEventListener('fetch', event => {
       } catch (_) {
         return null;
       }
-    })();
+    };
+    const semConexao = () => new Response(
+      '<!doctype html><html lang="pt-BR"><meta charset="utf-8">' +
+      '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<title>Sem conexão | jediel.com</title>' +
+      '<p style="font-family:system-ui;padding:24px">Sem conexão no momento. ' +
+      'Reconecte e recarregue esta página.</p></html>',
+      { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+    );
+
+    if (paginaComercial) {
+      // Páginas de venda: rede primeiro para preço/amostra/oferta nunca
+      // ficarem presos numa versão antiga; cache só como reserva offline.
+      event.respondWith(
+        buscarERenovar().then(async response =>
+          response || await caches.match(request, { ignoreSearch: true }) || semConexao()
+        )
+      );
+      return;
+    }
+
+    // Demais navegações (calculadoras/guias): página em cache abre na hora
+    // (sem splash/home intermediária) e é atualizada em segundo plano para
+    // a próxima visita. Sem cache, busca na rede; offline sem cache nunca
+    // cai na home.
+    const atualizar = buscarERenovar();
     event.waitUntil(atualizar);
     event.respondWith(
       caches.match(request, { ignoreSearch: true }).then(cached =>
-        cached || atualizar.then(response => response || new Response(
-          '<!doctype html><html lang="pt-BR"><meta charset="utf-8">' +
-          '<meta name="viewport" content="width=device-width,initial-scale=1">' +
-          '<title>Sem conexão | jediel.com</title>' +
-          '<p style="font-family:system-ui;padding:24px">Sem conexão no momento. ' +
-          'Reconecte e recarregue esta página.</p></html>',
-          { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
-        ))
+        cached || atualizar.then(response => response || semConexao())
       )
     );
     return;
