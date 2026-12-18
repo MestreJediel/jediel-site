@@ -115,11 +115,33 @@
       <span class="icone" aria-hidden="true">📚</span>
       <span>Bibliotecas</span>
     </a>
-    <a href="https://wa.me/5544999293169?text=Ol%C3%A1!%20Vim%20pelo%20aplicativo%20Ferramentas%20EPR." target="_blank" rel="noopener">
+    <a id="contato-whatsapp" href="whatsapp://send?phone=5544999293169&amp;text=Ol%C3%A1!%20Vim%20pelo%20aplicativo%20Ferramentas%20EPR." data-fallback="https://wa.me/5544999293169?text=Ol%C3%A1!%20Vim%20pelo%20aplicativo%20Ferramentas%20EPR.">
       <span class="icone" aria-hidden="true">💬</span>
       <span>Contato</span>
     </a>
   </footer>
+<script>
+  (function () {
+    var contato = document.getElementById('contato-whatsapp');
+    if (!contato) return;
+    contato.addEventListener('click', function () {
+      var fallback = contato.getAttribute('data-fallback');
+      if (!fallback) return;
+      var timer = window.setTimeout(function () {
+        window.location.href = fallback;
+      }, 1500);
+      function cancelar() { window.clearTimeout(timer); }
+      window.addEventListener('blur', cancelar, { once: true });
+      window.addEventListener('pagehide', cancelar, { once: true });
+      document.addEventListener('visibilitychange', function aoMudar() {
+        if (document.hidden) {
+          cancelar();
+          document.removeEventListener('visibilitychange', aoMudar);
+        }
+      });
+    });
+  })();
+</script>
 <script>
   if ('serviceWorker' in navigator &&
       (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
