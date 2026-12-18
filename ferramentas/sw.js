@@ -4,12 +4,14 @@
    este registro só controla navegações dentro de /ferramentas/, por ser o
    escopo mais específico para esse caminho. */
 
-const CACHE = 'ferramentas-epr-v1';
+const CACHE = 'ferramentas-epr-v2';
 const PRECACHE = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'icon.svg'
+  'icon.svg',
+  'icon-192.png',
+  'icon-512.png'
 ];
 
 self.addEventListener('install', event => {
