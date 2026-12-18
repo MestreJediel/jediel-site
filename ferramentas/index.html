@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#013159">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <title>Ferramentas EPR</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -77,5 +81,12 @@
       <span>Grafana</span>
     </a>
   </nav>
+<script>
+  if ('serviceWorker' in navigator &&
+      (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('sw.js', { scope: '/ferramentas/' })
+      .catch(() => { /* instalável mesmo sem SW; offline é bônus */ });
+  }
+</script>
 </body>
 </html>

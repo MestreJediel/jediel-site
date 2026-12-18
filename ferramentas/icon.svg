@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#013159"/>
+  <ellipse cx="200" cy="1200" rx="500" ry="500" fill="#0F4C86"/>
+  <!-- chave de fenda -->
+  <g transform="rotate(45 512 512)">
+    <rect x="130" y="442" width="300" height="140" rx="70" fill="#2E7FC2"/>
+    <rect x="210" y="442" width="26" height="140" rx="13" fill="#ffffff"/>
+    <rect x="280" y="442" width="26" height="140" rx="13" fill="#ffffff"/>
+    <rect x="350" y="442" width="26" height="140" rx="13" fill="#ffffff"/>
+    <rect x="430" y="488" width="360" height="48" fill="#ffffff"/>
+    <polygon points="790,488 900,512 790,536" fill="#ffffff"/>
+  </g>
+  <!-- chave de boca -->
+  <g transform="rotate(-45 512 512)">
+    <rect x="250" y="458" width="540" height="108" rx="54" fill="#85BC9C"/>
+    <circle cx="250" cy="512" r="100" fill="#85BC9C"/>
+    <circle cx="250" cy="512" r="45" fill="#013159"/>
+    <path d="M800 372 a140 140 0 1 0 0 280 l-70 -70 a70 70 0 1 1 0 -140 z" fill="#85BC9C"/>
+  </g>
+  <circle cx="512" cy="512" r="60" fill="#013159" stroke="#ffffff" stroke-width="14"/>
+  <circle cx="512" cy="512" r="20" fill="#85BC9C"/>
+</svg>
