@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ferramentas EPR</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #013159;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 32px;
+  }
+  h1 {
+    color: #ffffff;
+    font-size: clamp(30px, 8vw, 44px);
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+  .linha {
+    width: 72px;
+    height: 4px;
+    border-radius: 2px;
+    background: #85BC9C;
+    margin: 16px 0 40px;
+  }
+  nav {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  a.botao {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 104px;
+    padding: 24px 28px;
+    border-radius: 20px;
+    color: #ffffff;
+    font-size: clamp(22px, 6vw, 30px);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    -webkit-tap-highlight-color: transparent;
+  }
+  a.botao:active { transform: scale(0.98); }
+  a.botao .icone { font-size: 40px; line-height: 1; flex: 0 0 auto; }
+  .verde { background: #85BC9C; }
+  .azul-epr { background: #0F4C86; }
+  .azul-ceu { background: #2E7FC2; }
+</style>
+</head>
+<body>
+  <h1>Ferramentas EPR</h1>
+  <div class="linha"></div>
+  <nav>
+    <a class="botao verde" href="https://www.jediel.com/checklist-gnsuyd/">
+      <span class="icone" aria-hidden="true">📋</span>
+      <span>Checklist da Preventiva</span>
+    </a>
+    <a class="botao azul-epr" href="https://www.jediel.com/troca-de-turno/">
+      <span class="icone" aria-hidden="true">🔄</span>
+      <span>Troca de Turno</span>
+    </a>
+    <a class="botao azul-ceu" href="https://www.jediel.com/grafana/">
+      <span class="icone" aria-hidden="true">📊</span>
+      <span>Grafana</span>
+    </a>
+  </nav>
+</body>
+</html>
