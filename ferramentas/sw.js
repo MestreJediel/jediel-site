@@ -4,7 +4,7 @@
    este registro só controla navegações dentro de /ferramentas/, por ser o
    escopo mais específico para esse caminho. */
 
-const CACHE = 'ferramentas-epr-v3';
+const CACHE = 'ferramentas-epr-v4';
 const PRECACHE = [
   './',
   'index.html',
