@@ -215,6 +215,34 @@ function pagehead(title,sub){return `<div class="pagehead"><div class="eyebrow">
 function modal(title,html){$("#modalTitle").textContent=title;$("#modalBody").innerHTML=html;$("#modalback").classList.add("show")}
 function closeModal(){$("#modalback").classList.remove("show")}
 $("#modalback").addEventListener("click",e=>{if(e.target.id==="modalback")closeModal()});
+function pinHash(v){let h=0;for(let i=0;i<v.length;i++){h=(h*31+v.charCodeAt(i))>>>0}return String(h)}
+function isAdmin(){return sessionStorage.getItem("coral.admin")==="1"}
+function adminLogin(){
+ const saved=localStorage.getItem("coral.pinHash");
+ if(!saved){
+   modal("Definir código de administrador",`<p class="sub">Primeira ativação neste aparelho: defina o código que Jediel, Cristina e Rafael usarão para editar. Guarde bem — ele fica só neste navegador.</p>
+   <div class="field"><label>Novo código</label><input id="pin1" type="password" inputmode="numeric" autocomplete="new-password"></div>
+   <div class="field"><label>Repita o código</label><input id="pin2" type="password" inputmode="numeric" autocomplete="new-password"></div>
+   <button class="btn" onclick="adminSetPin()">Definir e entrar</button>`);
+ }else{
+   modal("Modo administrador",`<p class="sub">Edição liberada só para Jediel, Cristina Polonio de Holanda e Rafael Maximo de Souza.</p>
+   <div class="field"><label>Código</label><input id="pin1" type="password" inputmode="numeric" autocomplete="current-password"></div>
+   <button class="btn" onclick="adminCheckPin()">Entrar</button>`);
+ }
+}
+function adminSetPin(){
+ const a=$("#pin1").value,b=$("#pin2").value;
+ if(a.length<4){toast("Use pelo menos 4 dígitos.");return}
+ if(a!==b){toast("Os códigos não conferem.");return}
+ localStorage.setItem("coral.pinHash",pinHash(a));
+ sessionStorage.setItem("coral.admin","1");closeModal();toast("Modo administrador ativado.");render();
+}
+function adminCheckPin(){
+ if(pinHash($("#pin1").value)===localStorage.getItem("coral.pinHash")){
+   sessionStorage.setItem("coral.admin","1");closeModal();toast("Modo administrador ativado.");render();
+ }else toast("Código incorreto.");
+}
+function adminLogout(){sessionStorage.removeItem("coral.admin");toast("Modo consulta.");render()}
 const LOCALNOTE=`<p class="localnote">As alterações feitas aqui ficam salvas neste aparelho, por enquanto.</p>`;
 
 /* ---------- tocador único ---------- */
@@ -243,7 +271,7 @@ function eventCard(e){
   </div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
    <button class="btn secondary small" onclick="event.stopPropagation();${open}">${e.type==="Ensaio"?"Abrir tela do ensaio →":"Abrir roteiro da missa →"}</button>
-   <button class="btn outline small" onclick="event.stopPropagation();editEvent('${e.id}')">Editar</button>
+   ${isAdmin()?`<button class="btn outline small" onclick="event.stopPropagation();editEvent('${e.id}')">Editar</button>`:""}
    <button class="btn outline small" onclick="event.stopPropagation();go('presencas',{eventId:'${e.id}'})">Presença</button>
   </div></div>`;
 }
@@ -320,7 +348,7 @@ function pageEnsaio(){
   +repertoireList(e.id)
   +`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
      <button class="btn gold" onclick="openMassMode('${e.id}')">Abrir só o repertório</button>
-     <button class="btn outline" onclick="editEvent('${e.id}')">Editar data, horário ou local</button></div>`
+     ${isAdmin()?`<button class="btn outline" onclick="editEvent('${e.id}')">Editar data, horário ou local</button>`:""}</div>`
   +LOCALNOTE;
 }
 function pageMissa(){
@@ -333,7 +361,7 @@ function pageMissa(){
   +litNote+repertoireList(e.id)
   +`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
      <button class="btn gold" onclick="openMassMode('${e.id}')">Abrir só o repertório</button>
-     <button class="btn outline" onclick="editEvent('${e.id}')">Editar data, horário ou local</button></div>`
+     ${isAdmin()?`<button class="btn outline" onclick="editEvent('${e.id}')">Editar data, horário ou local</button>`:""}</div>`
   +LOCALNOTE;
 }
 function pageRepertorios(){
@@ -343,6 +371,15 @@ function pageRepertorios(){
   +(missa?`<h3>Próxima missa</h3>${eventCard(missa)}`:"");
 }
 function openMoment(eventId,moment){
+ if(!isAdmin()){
+   const v=repFor(eventId)[moment];const s=v&&v.songId?songById(v.songId):null;
+   const lit=(moment==="Aclamação ao Evangelho"||moment==="Salmo responsorial")?liturgyFor(eventId,moment):"";
+   modal(moment,`<p style="font-size:21px"><strong>${esc(momentSongLabel(eventId,moment))}</strong></p>
+    ${lit?`<div class="lyrics">${esc(lit)}</div>`:""}
+    ${s&&s.letra?`<div class="lyrics">${esc(s.letra)}</div>`:""}
+    <p class="localnote">Consulta livre. Para alterar o repertório, um administrador entra pelo botão Administração.</p>`);
+   return;
+ }
  const isLit=(moment==="Aclamação ao Evangelho"||moment==="Salmo responsorial");
  const songs=ALLSONGS.filter(s=>catMatches(songCat(s),moment));
  const cur=repFor(eventId)[moment];
@@ -487,10 +524,10 @@ function pageMusica(){
     <div class="lyrics">${esc(s.letra||"Letra ainda não cadastrada — a conferir.")}</div>
     ${s.fonteLetra?`<p><a href="${esc(s.fonteLetra)}" target="_blank" rel="noopener">Fonte da letra</a></p>`:""}
    </div>
-   <div class="card" style="margin-top:14px"><h3>Categoria</h3>
+   ${isAdmin()?`<div class="card" style="margin-top:14px"><h3>Categoria</h3>
     <div class="field"><label>Momento litúrgico</label>
      <select id="songMomento">${MOMENTS.concat(["Geral","Mariano","Adoração","Família"]).map(m=>`<option ${songCat(s)===m?"selected":""}>${m}</option>`).join("")}</select></div>
-    <button class="btn secondary" onclick="saveSongCat('${s.id}')">Salvar categoria</button>${LOCALNOTE}</div>`;
+    <button class="btn secondary" onclick="saveSongCat('${s.id}')">Salvar categoria</button>${LOCALNOTE}</div>`:""}`;
 }
 function changeTone(dir){
  const s=songById(view.id);if(!s)return;
@@ -536,7 +573,7 @@ function trackRow(a){
   <div class="listrow" style="border:0;padding:0">
    <button class="playbtn" style="width:52px;height:52px" onclick="playTrack('${a.src}',${JSON.stringify(audioTitle(a)).replace(/"/g,"&quot;")},'${fmtDate(a.date)} · ${esc(a.location)}')" aria-label="Ouvir">▶</button>
    <div class="grow"><strong>${esc(audioTitle(a))}</strong><small>${fmtDate(a.date)} · ${esc(a.location)}${dur?" · "+dur:""}</small></div>
-   <button class="btn outline small" onclick="renameAudio('${a.src}')">Editar nome</button>
+   ${isAdmin()?`<button class="btn outline small" onclick="renameAudio('${a.src}')">Editar nome</button>`:""}
   </div></div>`;
 }
 function pageGravDate(){
@@ -587,18 +624,18 @@ function pagePresencas(){
      const ms=members.filter(m=>m.naipe===n);if(!ms.length)return "";
      return `<div class="card" style="margin-bottom:14px"><h3>${n}</h3>${ms.map(m=>`
       <div class="listrow"><div class="grow"><strong>${esc(m.nome)}</strong></div>
-       <button class="btn small ${att[m.id]==="sim"?"":"secondary"}" onclick="setAtt('${sel}','${m.id}','sim')">Vou</button>
-       <button class="btn small ${att[m.id]==="nao"?"":"outline"}" onclick="setAtt('${sel}','${m.id}','nao')">Não vou</button>
+       ${isAdmin()?`<button class="btn small ${att[m.id]==="sim"?"":"secondary"}" onclick="setAtt('${sel}','${m.id}','sim')">Confirmado</button>
+       <button class="btn small ${att[m.id]==="nao"?"":"outline"}" onclick="setAtt('${sel}','${m.id}','nao')">Ausente</button>`:`<span class="tag ${att[m.id]==="sim"?"":att[m.id]==="nao"?"gray":"gold"}">${att[m.id]==="sim"?"Confirmado":att[m.id]==="nao"?"Ausente":"Pendente"}</span>`}
       </div>`).join("")}</div>`;
    }).join("")
   :`<div class="notice">Ainda não há integrantes cadastrados. Cadastre abaixo — nome e naipe de cada um.</div>`}
-  <div class="card"><h3>Cadastrar integrante</h3>
+  ${isAdmin()?`<div class="card"><h3>Cadastrar integrante</h3>
    <div class="field"><label>Nome</label><input id="memberName" placeholder="Nome completo"></div>
    <div class="field"><label>Naipe</label><select id="memberNaipe">${NAIPES.map(n=>`<option>${n}</option>`).join("")}</select></div>
-   <button class="btn" onclick="addMember()">Cadastrar</button>${LOCALNOTE}</div>
+   <button class="btn" onclick="addMember()">Cadastrar</button>${LOCALNOTE}</div>`:`<p class="localnote">Cadastro e confirmações são feitos pelos administradores (Jediel, Cristina e Rafael).</p>`}
   ${members.length?`<div class="card" style="margin-top:14px"><h3>Integrantes (${members.length})</h3>
    ${members.map(m=>`<div class="listrow"><div class="grow"><strong>${esc(m.nome)}</strong><small>${esc(m.naipe)}</small></div>
-     <button class="btn outline small" onclick="removeMember('${m.id}')">Remover</button></div>`).join("")}</div>`:""}`;
+     ${isAdmin()?`<button class="btn outline small" onclick="removeMember('${m.id}')">Remover</button>`:""}</div>`).join("")}</div>`:""}`;
 }
 function addMember(){
  const nome=$("#memberName").value.trim();if(!nome){toast("Escreva o nome.");return}
@@ -615,17 +652,20 @@ function setAtt(eventId,memberId,val){
 /* ---------- administração ---------- */
 function pageAdmin(){
  return pagehead("Administração","Responsáveis pelo portal e cópia de segurança dos dados deste aparelho.")
+ +`<div class="card" style="margin-bottom:14px"><h3>${isAdmin()?"Modo administrador ativado":"Modo consulta"}</h3>
+   <p class="sub">${isAdmin()?"Você pode editar repertório, nomes, ensaios, integrantes e presenças neste aparelho.":"Todos podem consultar, ouvir e abrir o repertório. Alterações são só dos administradores."}</p>
+   <div style="margin-top:12px">${isAdmin()?`<button class="btn secondary" onclick="adminLogout()">Sair do modo administrador</button>`:`<button class="btn" onclick="adminLogin()">Entrar como administrador</button>`}</div></div>`
  +`<div class="card" style="margin-bottom:14px"><h3>Administradores</h3>
    <div class="listrow"><div class="grow"><strong>Jediel</strong><small>Administrador geral</small></div></div>
    <div class="listrow"><div class="grow"><strong>Cristina Polonio de Holanda</strong><small>Repertórios e organização</small></div></div>
    <div class="listrow"><div class="grow"><strong>Rafael Maximo de Souza</strong><small>Administração</small></div></div></div>
-  <div class="card"><h3>Dados deste aparelho</h3>
+  ${isAdmin()?`<div class="card"><h3>Dados deste aparelho</h3>
    <p class="sub">Repertórios, presenças, integrantes e nomes editados ficam salvos neste aparelho por enquanto, sem sincronização entre celulares.</p>
    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
     <button class="btn secondary" onclick="exportData()">Baixar cópia (JSON)</button>
     <label class="btn outline" style="display:inline-flex;align-items:center">Restaurar cópia
      <input type="file" accept=".json" style="display:none" onchange="importData(this)"></label>
-   </div></div>`;
+   </div></div>`:""}`;
 }
 function exportData(){
  const data={renames,repertoire,eventEdits,members,attendance,songEdits,liturgyEdits};
