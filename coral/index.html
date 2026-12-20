@@ -690,6 +690,18 @@ function pagePresencas(){
  return pagehead("Presenças","Confirmação para ensaios e missas, por naipe.")
  +`<div class="field"><label>Evento</label><select id="attEvent" onchange="go('presencas',{eventId:this.value},false)">
    ${evs.map(e=>`<option value="${e.id}" ${e.id===sel?"selected":""}>${e.type} · ${fmtDate(e.date)} · ${e.time}</option>`).join("")}</select></div>
+  ${members.length?`<div class="card" style="margin-bottom:16px"><h3>Confirmar minha presença</h3>
+   <p class="sub">Escolha seu nome e toque em “Vou” ou “Não vou”. Vale para o ensaio e para a missa — é só trocar o evento acima. Não precisa de login.</p>
+   <div class="field"><label>Meu nome</label><select id="meuNome" onchange="localStorage.setItem('coral.meuNome',this.value);render()">
+    <option value="">Escolha seu nome…</option>
+    ${members.map(m=>`<option value="${m.id}" ${localStorage.getItem("coral.meuNome")===m.id?"selected":""}>${esc(m.nome)} · ${esc(m.naipe)}</option>`).join("")}</select></div>
+   ${(()=>{const meu=localStorage.getItem("coral.meuNome")||"";const resp=meu?att[meu]:"";const evSel=evs.find(e=>e.id===sel);
+     return meu?`<p style="margin:8px 0"><strong>${evSel?evSel.type+" de "+fmtDate(evSel.date):""}:</strong> ${resp==="sim"?"você confirmou que vai ✓":resp==="nao"?"você avisou que não vai":"ainda sem resposta"}</p>
+   <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <button class="btn ${resp==="sim"?"":"secondary"}" style="flex:1;min-height:56px;font-size:20px" onclick="confirmSelf('${sel}','sim')">Vou</button>
+    <button class="btn ${resp==="nao"?"":"outline"}" style="flex:1;min-height:56px;font-size:20px" onclick="confirmSelf('${sel}','nao')">Não vou</button>
+   </div>`:`<p class="localnote">Depois de escolher, o nome fica lembrado neste aparelho.</p>`})()}
+  </div>`:""}
   <div class="grid g2" style="margin-bottom:16px">
    ${NAIPES.map(n=>{const c=counts(n);return c.total?`<div class="card"><h3>${n}</h3>
      <p style="margin:0"><span class="tag">${c.sim} confirmados</span> <span class="tag gold">${c.total-c.sim-c.nao} pendentes</span> <span class="tag gray">${c.nao} ausentes</span></p></div>`:""}).join("")}
@@ -706,7 +718,7 @@ function pagePresencas(){
   ${isAdmin()?`<div class="card"><h3>Cadastrar integrante</h3>
    <div class="field"><label>Nome</label><input id="memberName" placeholder="Nome completo"></div>
    <div class="field"><label>Naipe</label><select id="memberNaipe">${NAIPES.map(n=>`<option>${n}</option>`).join("")}</select></div>
-   <button class="btn" onclick="addMember()">Cadastrar</button>${LOCALNOTE}</div>`:`<p class="localnote">Cadastro e confirmações são feitos pelos administradores (Jediel, Cristina e Rafael).</p>`}
+   <button class="btn" onclick="addMember()">Cadastrar</button>${LOCALNOTE}</div>`:`<p class="localnote">Cada integrante confirma a própria presença acima, sem login. Cadastro de integrantes é feito pelos administradores (Jediel, Cristina e Rafael).</p>`}
   ${members.length?`<div class="card" style="margin-top:14px"><h3>Integrantes (${members.length})</h3>
    ${members.map(m=>`<div class="listrow"><div class="grow"><strong>${esc(m.nome)}</strong><small>${esc(m.naipe)}</small></div>
      ${isAdmin()?`<button class="btn outline small" onclick="removeMember('${m.id}')">Remover</button>`:""}</div>`).join("")}</div>`:""}`;
@@ -717,6 +729,19 @@ function addMember(){
  store.set("members",members);toast("Integrante cadastrado.");render();
 }
 function removeMember(id){members=members.filter(m=>m.id!==id);store.set("members",members);render()}
+async function confirmSelf(eventId,resposta){
+ const memberId=localStorage.getItem("coral.meuNome")||"";
+ if(!memberId){toast("Escolha seu nome primeiro.");return}
+ try{
+  const r=await fetch(API+"/presenca",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({eventId,memberId,resposta})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.erro||"falha");
+  attendance[eventId]=attendance[eventId]||{};attendance[eventId][memberId]=resposta;
+  try{localStorage.setItem("coral.attendance",JSON.stringify(attendance))}catch(e){}
+  toast(resposta==="sim"?"Presença confirmada. Obrigado!":"Aviso registrado. Obrigado por avisar.");
+  render();
+ }catch(e){toast("Não consegui salvar agora. Confira a internet e tente de novo.")}
+}
 function setAtt(eventId,memberId,val){
  attendance[eventId]=attendance[eventId]||{};
  attendance[eventId][memberId]=attendance[eventId][memberId]===val?"":val;
