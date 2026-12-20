@@ -213,11 +213,11 @@ function genEvents(){
  for(let i=0;i<8;i++){
    let first=new Date(y,m-1,1,12);let off=(7-first.getDay())%7;let day=1+off;
    let iso=y+"-"+String(m).padStart(2,"0")+"-"+String(day).padStart(2,"0");
-   if(iso>=start)evs.push({id:"missa-"+iso,type:"Missa",date:iso,time:"08:30",place:"Santuário de Nossa Senhora do Perpétuo Socorro · Umuarama"});
+   if(iso>=start&&iso>="2027-02-01")evs.push({id:"missa-"+iso,type:"Missa",date:iso,time:"08:30",place:"Santuário de Nossa Senhora do Perpétuo Socorro · Umuarama"});
    m++;if(m>12){m=1;y++}
  }
- /* férias: sem missa em dezembro/2026; salmo/aclamação de 27/12 guardados em LITURGIA */
- return evs.filter((e,i,a)=>a.findIndex(x=>x.id===e.id)===i).map(e=>Object.assign({},e,eventEdits[e.id]||{})).sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
+ /* férias: sem missa em dezembro/2026 nem em 03/01/2027; missas retomam em 07/02/2027; salmo/aclamação de 27/12 guardados em LITURGIA */
+ return evs.filter((e,i,a)=>a.findIndex(x=>x.id===e.id)===i).map(e=>Object.assign({},e,eventEdits[e.id]||{})).filter(e=>e.date>=start) /* compromisso que já passou some da agenda e das presenças */.sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
 }
 function nextEvent(type){return genEvents().find(e=>e.type===type)}
 function eventById(id){return genEvents().find(e=>e.id===id)}
