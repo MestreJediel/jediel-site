@@ -203,7 +203,7 @@ function addDays(iso,n){const d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+
 /* ---------- eventos: ensaios segundas 20:00 Black Soul; missa 1º domingo 08:30 Perpétuo ---------- */
 function genEvents(){
  const evs=[];const start=todayISO();
- let d=start;
+ let d=start<"2027-01-11"?"2027-01-11":start; /* férias: próximo ensaio 11/01/2027 */
  for(let i=0;i<370&&evs.filter(e=>e.type==="Ensaio").length<16;i++){
    const dt=new Date(d+"T12:00:00");
    if(dt.getDay()===1)evs.push({id:"ensaio-"+d,type:"Ensaio",date:d,time:"20:00",place:"Black Soul Instituto de Música · Umuarama"});
