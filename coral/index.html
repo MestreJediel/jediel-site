@@ -92,10 +92,17 @@ button{cursor:pointer}
 .massitem strong{font-size:24px}
 .bottomnav{display:none}
 .mobilemenu{display:none}
+.scrim{display:none}
+.googlebox{display:grid;justify-items:center;gap:10px;padding:22px 16px;border:3px solid var(--vinho);border-radius:18px;background:#fff;margin-bottom:16px;text-align:center}
+.googlebox strong{font-size:24px;color:var(--vinho)}
+.googlebox p{margin:0;color:var(--muted);font-size:18px}
+#googleBtnPage{min-height:56px;display:grid;place-items:center}
 @media(max-width:760px){
  .shell{display:block}
  .sidebar{position:fixed;z-index:28;inset:0 auto 0 0;width:290px;transform:translateX(-105%);transition:.2s;overflow:auto}
- .sidebar.open{transform:translateX(0)}
+ .sidebar.open{transform:translateX(0);box-shadow:12px 0 40px rgba(30,16,24,.35)}
+ .scrim{display:block;position:fixed;inset:0;background:rgba(30,16,24,.45);z-index:27;opacity:0;pointer-events:none;transition:.2s}
+ .scrim.show{opacity:1;pointer-events:auto}
  .mobilemenu{display:inline-flex}
  .content{padding:20px 14px}
  .g2,.g3{grid-template-columns:1fr}
@@ -110,6 +117,7 @@ button{cursor:pointer}
 }
 </style></head>
 <body>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
 <div class="shell">
 <aside class="sidebar" id="sidebar">
  <div class="brand"><div class="brandmark">♫</div><div><strong>CORAL BELO ANJO</strong><small>Santuário Perpétuo Socorro</small></div></div>
@@ -228,14 +236,34 @@ function back(){
  if(prev){view=prev;render();window.scrollTo(0,0)}
 }
 $("#backBtn").addEventListener("click",back);
-$("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
+function setMenu(open){$("#sidebar").classList.toggle("open",open);$("#scrim").classList.toggle("show",open)}
+function closeMenu(){setMenu(false)}
+$("#menuBtn").addEventListener("click",e=>{e.stopPropagation();setMenu(!$("#sidebar").classList.contains("open"))});
+$("#scrim").addEventListener("click",closeMenu);
+document.addEventListener("click",e=>{
+ if(!$("#sidebar").classList.contains("open"))return;
+ if(e.target.closest("#sidebar")||e.target.closest("#menuBtn"))return;
+ closeMenu();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+let touchStartX=null,touchStartY=null;
+document.addEventListener("touchstart",e=>{
+ if(!$("#sidebar").classList.contains("open"))return;
+ const t=e.changedTouches[0];touchStartX=t.clientX;touchStartY=t.clientY;
+},{passive:true});
+document.addEventListener("touchend",e=>{
+ if(touchStartX===null||!$("#sidebar").classList.contains("open"))return;
+ const t=e.changedTouches[0],dx=t.clientX-touchStartX,dy=t.clientY-touchStartY;
+ if(dx<-60&&Math.abs(dx)>Math.abs(dy))closeMenu();
+ touchStartX=null;touchStartY=null;
+},{passive:true});
 function navHTML(){
  return PAGES.map(p=>`<button data-page="${p[0]}" class="${view.page===p[0]?"active":""}"><span>${p[1]}</span>${p[2]}</button>`).join("");
 }
 function renderNav(){
  $("#nav").innerHTML=navHTML();
  $("#bottomnav").innerHTML=PAGES.slice(0,5).map(p=>`<button data-page="${p[0]}" class="${view.page===p[0]?"active":""}"><span>${p[1]}</span>${p[2].replace(" das missas","").replace(" musical","")}</button>`).join("");
- document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{$("#sidebar").classList.remove("open");historyStack=[];go(b.dataset.page,{},false)});
+ document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{closeMenu();historyStack=[];go(b.dataset.page,{},false)});
  const cur=PAGES.find(p=>p[0]===view.page);
  $("#crumb").textContent=cur?cur[2]:"";
  $("#backBtn").style.display=historyStack.length?"":"none";
@@ -257,7 +285,7 @@ function adminLogin(){
 function mountGoogleButton(){
  const start=()=>{
   google.accounts.id.initialize({client_id:serverConfig.googleClientId,callback:onGoogleCredential});
-  google.accounts.id.renderButton(document.getElementById("googleBtn"),{theme:"outline",size:"large",text:"signin_with",locale:"pt-BR"});
+  const alvo=document.getElementById("googleBtnPage")||document.getElementById("googleBtn");if(alvo)google.accounts.id.renderButton(alvo,{theme:"outline",size:"large",text:"signin_with",locale:"pt-BR",width:320});
  };
  if(window.google&&google.accounts)return start();
  const sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.onload=start;document.head.appendChild(sc);
@@ -325,11 +353,6 @@ function pageInicio(){
    <div class="cover-copy"><div class="eyebrow">Coral Belo Anjo</div>
    <h2>Se queres saber no que cremos, vem ouvir o que cantamos.</h2>
    <p>Santuário de Nossa Senhora do Perpétuo Socorro · Umuarama/PR</p></div></div>
-  <div class="grid g3" style="margin-bottom:18px">
-   <div class="card"><div class="stat">${ALLSONGS.length}</div><div class="statlabel">Músicas na biblioteca</div></div>
-   <div class="card"><div class="stat">${AUDIO.length}</div><div class="statlabel">Gravações das missas</div></div>
-   <div class="card"><div class="stat">${members.length}</div><div class="statlabel">Integrantes cadastrados</div></div>
-  </div>
   ${missa?`<div class="card" style="margin-bottom:14px"><h3>Próxima missa</h3>${eventCard(missa)}</div>`:""}
   ${ensaio?`<div class="card" style="margin-bottom:14px"><h3>Próximo ensaio</h3>${eventCard(ensaio)}</div>`:""}
   <div class="card"><h3>Agenda próxima</h3>${evs.map(eventCard).join("")}
@@ -694,10 +717,15 @@ function setAtt(eventId,memberId,val){
 
 /* ---------- administração ---------- */
 function pageAdmin(){
+ const googlePronto=serverConfig.loginGooglePronto&&serverConfig.googleClientId;
  return pagehead("Administração","Responsáveis pelo portal e cópia de segurança dos dados deste aparelho.")
- +`<div class="card" style="margin-bottom:14px"><h3>${isAdmin()?"Modo administrador ativado":"Modo consulta"}</h3>
-   <p class="sub">${isAdmin()?"Você pode editar repertório, nomes, ensaios, integrantes e presenças. Entrando com a conta Google, as alterações ficam salvas para todos.":"Todos podem consultar, ouvir e abrir o repertório. Alterações são só dos administradores."}</p>
-   <div style="margin-top:12px">${isAdmin()?`<button class="btn secondary" onclick="adminLogout()">Sair do modo administrador</button>`:`<button class="btn" onclick="adminLogin()">Entrar como administrador</button>`}</div></div>`
+ +(isAdmin()?`<div class="card" style="margin-bottom:14px"><h3>Modo administrador ativado</h3>
+   <p class="sub">Você pode editar repertório, nomes, ensaios, integrantes e presenças. Entrando com a conta Google, as alterações ficam salvas para todos.</p>
+   <div style="margin-top:12px"><button class="btn secondary" onclick="adminLogout()">Sair do modo administrador</button></div></div>`
+  :`<div class="googlebox"><strong>Entrar com Google</strong>
+   <p>Só para os administradores: Jediel, Cristina e Rafael.<br>Quem não entra só consulta.</p>
+   ${googlePronto?`<div id="googleBtnPage"></div>`:`<p>Carregando o botão do Google…</p>`}
+   <button class="btn outline small" onclick="adminLogin()">Entrar com código (reserva)</button></div>`)
  +`<div class="card" style="margin-bottom:14px"><h3>Administradores</h3>
    <div class="listrow"><div class="grow"><strong>Jediel</strong><small>Administrador geral</small></div></div>
    <div class="listrow"><div class="grow"><strong>Cristina Polonio de Holanda</strong><small>Repertórios e organização</small></div></div>
@@ -735,6 +763,7 @@ function render(){
   missa:pageMissa,biblioteca:pageBiblioteca,musica:pageMusica,gravacoes:pageGravacoes,
   presencas:pagePresencas,admin:pageAdmin};
  $("#app").innerHTML=(pages[view.page]||pageInicio)();
+ if(view.page==="admin"&&!isAdmin()&&serverConfig.loginGooglePronto&&serverConfig.googleClientId)mountGoogleButton();
 }
 render();
 loadServerState();
