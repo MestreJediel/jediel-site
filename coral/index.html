@@ -74,7 +74,7 @@ button{cursor:pointer}
 .modalhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 .modalhead h3{margin:0;font-size:23px}
 .close{border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 16px;font-weight:700;min-height:48px}
-.lyrics{white-space:pre-wrap;text-transform:uppercase;font-size:20px;line-height:1.65;background:#fdf9f4;border:2px solid var(--line);border-radius:14px;padding:18px}
+.lyrics{white-space:pre;overflow-x:auto;text-transform:uppercase;font-size:20px;line-height:1.65;background:#fdf9f4;border:2px solid var(--line);border-radius:14px;padding:18px}
 .cifra{white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:18px;background:#f6f1f4;border-radius:12px;padding:14px}
 .playerbar{position:fixed;left:0;right:0;bottom:0;background:#3d1f31;color:#fff;z-index:25;padding:12px 18px;display:none;align-items:center;gap:14px;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
 .playerbar.show{display:flex}
@@ -225,20 +225,107 @@ function eventById(id){return genEvents().find(e=>e.id===id)}
 /* ---------- navegação com voltar ---------- */
 const PAGES=[["inicio","⌂","Início"],["agenda","▦","Agenda"],["repertorios","♫","Repertórios"],["biblioteca","▣","Biblioteca musical"],["gravacoes","◖","Gravações das missas"],["presencas","✓","Presenças"],["admin","⚙","Administração"]];
 let view={page:"inicio"};
-let historyStack=[];
-function go(page,params,push=true){
- if(push&&view.page)historyStack.push(JSON.parse(JSON.stringify(view)));
- view=Object.assign({page},params||{});
+/* Histórico interno: o voltar do celular navega dentro do portal
+   (tela anterior -> seção -> Início) e só sai estando no Início. */
+const TOP_PAGES=new Set(PAGES.map(p=>p[0]));
+let navEntries=[{view:{page:"inicio"},overlay:null}];
+let navIdx=0,pendingAfterPop=null;
+const cloneView=v=>JSON.parse(JSON.stringify(v));
+function currentEntry(){return navEntries[navIdx]}
+function historyState(){const e=currentEntry();return{coral:1,idx:navIdx,view:e.view,overlay:e.overlay}}
+function pushEntry(v,overlay){
+ navEntries=navEntries.slice(0,navIdx+1);
+ navEntries.push({view:cloneView(v),overlay:overlay||null});
+ navIdx++;
+ try{history.pushState(historyState(),"")}catch(e){}
+}
+function replaceEntry(v,overlay){
+ navEntries[navIdx]={view:cloneView(v),overlay:overlay||null};
+ try{history.replaceState(historyState(),"")}catch(e){}
+}
+try{history.replaceState(historyState(),"")}catch(e){}
+function applyEntry(e){
+ view=cloneView(e.view);
+ setMenuRaw(false);
+ $("#modalback").classList.remove("show");
+ $("#massmode").classList.remove("show");
  render();
+ const ov=e.overlay;
+ if(ov&&ov.type==="menu")setMenuRaw(true);
+ else if(ov&&ov.type==="modal"){
+  $("#modalTitle").textContent=ov.title;$("#modalBody").innerHTML=ov.html;
+  $("#modalback").classList.add("show");
+  if(document.getElementById("googleBtn"))mountGoogleButton();
+ }
+ else if(ov&&ov.type==="mass"){
+  if(ov.idx<0)renderMassList(ov.eventId);else renderMassItem(ov.eventId,ov.idx);
+ }
+ fitLyrics();
  window.scrollTo(0,0);
 }
+window.addEventListener("popstate",e=>{
+ const st=e.state;
+ if(!st||st.coral!==1)return;
+ navIdx=Math.max(0,Math.min(st.idx||0,navEntries.length-1));
+ if(pendingAfterPop){const fn=pendingAfterPop;pendingAfterPop=null;fn();return}
+ applyEntry(navEntries[navIdx]||{view:st.view||{page:"inicio"},overlay:st.overlay||null});
+});
+function go(page,params,push=true){
+ const target=Object.assign({page},params||{});
+ const ov=currentEntry()&&currentEntry().overlay;
+ if(ov&&ov.type==="menu"){pendingAfterPop=()=>go(page,params,push);history.back();return}
+ setMenuRaw(false);$("#modalback").classList.remove("show");$("#massmode").classList.remove("show");
+ if(push===false){replaceEntry(target,null);view=target;render();window.scrollTo(0,0);return}
+ if(TOP_PAGES.has(page)){
+  if(page==="inicio"){
+   if(navIdx===0){view=target;render();window.scrollTo(0,0);return}
+   pendingAfterPop=()=>applyEntry(currentEntry());
+   history.go(-navIdx);return;
+  }
+  if(navIdx===0)pushEntry(target,null);
+  else if(navIdx===1&&TOP_PAGES.has(view.page)&&!ov)replaceEntry(target,null);
+  else{pendingAfterPop=()=>{replaceEntry(target,null);view=target;render();window.scrollTo(0,0)};history.go(-(navIdx-1));return}
+  view=target;render();window.scrollTo(0,0);return;
+ }
+ pushEntry(target,null);
+ view=target;render();window.scrollTo(0,0);
+}
 function back(){
- const prev=historyStack.pop();
- if(prev){view=prev;render();window.scrollTo(0,0)}
+ if(navIdx>0)history.back();
+ else if(view.page!=="inicio")go("inicio");
 }
 $("#backBtn").addEventListener("click",back);
-function setMenu(open){$("#sidebar").classList.toggle("open",open);$("#scrim").classList.toggle("show",open)}
+function setMenuRaw(open){$("#sidebar").classList.toggle("open",open);$("#scrim").classList.toggle("show",open)}
+function setMenu(open){
+ const isOpen=$("#sidebar").classList.contains("open");
+ if(open===isOpen)return;
+ if(open){pushEntry(view,{type:"menu"});setMenuRaw(true)}
+ else if(currentEntry()&&currentEntry().overlay&&currentEntry().overlay.type==="menu")history.back();
+ else setMenuRaw(false);
+}
 function closeMenu(){setMenu(false)}
+/* Letra: fonte se adapta para cada verso caber numa linha só no celular,
+   reduzindo só o necessário a partir do tamanho base (20px / 24px modo missa). */
+const fitCanvas=document.createElement("canvas").getContext("2d");
+function fitLyrics(){
+ if(!fitCanvas)return;
+ document.querySelectorAll(".lyrics").forEach(el=>{
+  if(!el.clientWidth)return;
+  if(!el.dataset.base)el.dataset.base=parseFloat(getComputedStyle(el).fontSize)||20;
+  const base=parseFloat(el.dataset.base);
+  const lines=el.textContent.toUpperCase().split("\n").map(l=>l.trim()).filter(Boolean);
+  if(!lines.length)return;
+  const cs=getComputedStyle(el);
+  fitCanvas.font=(cs.fontWeight||"400")+" 100px "+cs.fontFamily;
+  const widest=Math.max(...lines.map(l=>fitCanvas.measureText(l).width));
+  const avail=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;
+  let size=base;
+  if(widest>0)size=Math.min(base,Math.floor(avail/widest*100));
+  el.style.fontSize=Math.max(10,size)+"px";
+ });
+}
+let fitTimer=null;
+window.addEventListener("resize",()=>{clearTimeout(fitTimer);fitTimer=setTimeout(fitLyrics,120)});
 $("#menuBtn").addEventListener("click",e=>{e.stopPropagation();setMenu(!$("#sidebar").classList.contains("open"))});
 $("#scrim").addEventListener("click",closeMenu);
 document.addEventListener("click",e=>{
@@ -246,7 +333,7 @@ document.addEventListener("click",e=>{
  if(e.target.closest("#sidebar")||e.target.closest("#menuBtn"))return;
  closeMenu();
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const ov=currentEntry()&&currentEntry().overlay;if(ov)back();else closeMenu()}});
 let touchStartX=null,touchStartY=null;
 document.addEventListener("touchstart",e=>{
  if(!$("#sidebar").classList.contains("open"))return;
@@ -264,14 +351,22 @@ function navHTML(){
 function renderNav(){
  $("#nav").innerHTML=navHTML();
  $("#bottomnav").innerHTML=PAGES.slice(0,5).map(p=>`<button data-page="${p[0]}" class="${view.page===p[0]?"active":""}"><span>${p[1]}</span>${p[2].replace(" das missas","").replace(" musical","")}</button>`).join("");
- document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{closeMenu();historyStack=[];go(b.dataset.page,{},false)});
+ document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));
  const cur=PAGES.find(p=>p[0]===view.page);
  $("#crumb").textContent=cur?cur[2]:"";
- $("#backBtn").style.display=historyStack.length?"":"none";
+ $("#backBtn").style.display=navIdx>0?"":"none";
 }
 function pagehead(title,sub){return `<div class="pagehead"><div class="eyebrow">Coral Belo Anjo · Umuarama – PR</div><h1>${title}</h1>${sub?`<p class="sub">${sub}</p>`:""}</div>`}
-function modal(title,html){$("#modalTitle").textContent=title;$("#modalBody").innerHTML=html;$("#modalback").classList.add("show")}
-function closeModal(){$("#modalback").classList.remove("show")}
+function modal(title,html){
+ const ov={type:"modal",title,html};
+ if(currentEntry()&&currentEntry().overlay&&currentEntry().overlay.type==="modal")replaceEntry(view,ov);
+ else pushEntry(view,ov);
+ $("#modalTitle").textContent=title;$("#modalBody").innerHTML=html;$("#modalback").classList.add("show");fitLyrics();
+}
+function closeModal(){
+ if(currentEntry()&&currentEntry().overlay&&currentEntry().overlay.type==="modal")history.back();
+ else $("#modalback").classList.remove("show");
+}
 $("#modalback").addEventListener("click",e=>{if(e.target.id==="modalback")closeModal()});
 function pinHash(v){let h=0;for(let i=0;i<v.length;i++){h=(h*31+v.charCodeAt(i))>>>0}return String(h)}
 function isAdmin(){return Boolean(adminToken())||sessionStorage.getItem("coral.admin")==="1"}
@@ -518,6 +613,12 @@ function massItems(eventId){
  });
 }
 function openMassMode(eventId){
+ const ov=currentEntry()&&currentEntry().overlay;
+ if(ov&&ov.type==="mass"&&ov.eventId===eventId&&ov.idx>=0){history.back();return}
+ if(!(ov&&ov.type==="mass"&&ov.eventId===eventId))pushEntry(view,{type:"mass",eventId,idx:-1});
+ renderMassList(eventId);
+}
+function renderMassList(eventId){
  const e=eventById(eventId);massState={eventId,idx:-1};
  const items=massItems(eventId).map((it,i)=>
   `<button class="massitem" onclick="massItem('${eventId}',${i})">
@@ -529,6 +630,13 @@ function openMassMode(eventId){
 function massItem(eventId,idx){
  const items=massItems(eventId);
  if(idx<0||idx>=items.length)return;
+ const ov=currentEntry()&&currentEntry().overlay;
+ if(!(ov&&ov.type==="mass"&&ov.eventId===eventId&&ov.idx===idx))pushEntry(view,{type:"mass",eventId,idx});
+ renderMassItem(eventId,idx);
+}
+function renderMassItem(eventId,idx){
+ const items=massItems(eventId);
+ if(idx<0||idx>=items.length)return;
  massState={eventId,idx};
  const it=items[idx],s=it.songId?songById(it.songId):null;
  const letra=it.lit||(s?songLetra(s):"");
@@ -538,7 +646,9 @@ function massItem(eventId,idx){
   ${s&&s.tom?`<p class="sub">Tom: ${esc(s.tom)}</p>`:""}
   <div class="lyrics" style="font-size:24px">${esc(letra||"Letra ainda não cadastrada — a conferir.")}</div>
   <p class="sub" style="text-align:center;margin-top:18px">Arraste para cima: próxima · para baixo: anterior</p>`;
+ $("#massmode").classList.add("show");
  $("#massmode").scrollTop=0;
+ fitLyrics();
 }
 function massSong(songId,eventId){
  const i=massItems(eventId).findIndex(it=>it.songId===songId);
@@ -560,7 +670,10 @@ document.addEventListener("touchend",e=>{
  if(dy<0&&start.bottom)massItem(massState.eventId,massState.idx+1);
  else if(dy>0&&start.top<=4)massItem(massState.eventId,massState.idx-1);
 },{passive:true});
-function closeMassMode(){$("#massmode").classList.remove("show")}
+function closeMassMode(){
+ if(currentEntry()&&currentEntry().overlay&&currentEntry().overlay.type==="mass")history.back();
+ else $("#massmode").classList.remove("show");
+}
 
 /* ---------- biblioteca ---------- */
 function pageBiblioteca(){
@@ -836,6 +949,7 @@ function render(){
   presencas:pagePresencas,admin:pageAdmin};
  $("#app").innerHTML=(pages[view.page]||pageInicio)();
  if(view.page==="admin"&&!isAdmin()&&serverConfig.loginGooglePronto&&serverConfig.googleClientId)mountGoogleButton();
+ fitLyrics();
 }
 render();
 loadServerState();
