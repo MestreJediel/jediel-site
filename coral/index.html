@@ -216,7 +216,7 @@ function genEvents(){
    if(iso>=start)evs.push({id:"missa-"+iso,type:"Missa",date:iso,time:"08:30",place:"Santuário de Nossa Senhora do Perpétuo Socorro · Umuarama"});
    m++;if(m>12){m=1;y++}
  }
- evs.push({id:'missa-2026-12-27',type:'Missa',date:'2026-12-27',time:'08:30',place:'Santuário de Nossa Senhora do Perpétuo Socorro · Umuarama'});
+ /* férias: sem missa em dezembro/2026; salmo/aclamação de 27/12 guardados em LITURGIA */
  return evs.filter((e,i,a)=>a.findIndex(x=>x.id===e.id)===i).map(e=>Object.assign({},e,eventEdits[e.id]||{})).sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
 }
 function nextEvent(type){return genEvents().find(e=>e.type===type)}
