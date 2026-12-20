@@ -638,16 +638,16 @@ function renameAudio(src){
   <div class="field"><label>Nome</label><input id="renameInput" value="${esc(audioTitle(a))}"></div>
   <button class="btn" onclick="saveRename('${src}')">Salvar</button>
   ${renames[src]?`<button class="btn outline" onclick="clearRename('${src}')">Voltar ao nome original</button>`:""}
-  <p class="localnote">A renomeação fica salva neste aparelho por enquanto.</p>`);
+  <p class="localnote">Entrando com a conta Google, a renomeação fica salva para todos.</p>`);
 }
 function saveRename(src){
  const v=$("#renameInput").value.trim();if(!v)return;
- renames[src]=v;store.set("renames",renames);closeModal();toast("Nome salvo neste aparelho.");render();
+ renames[src]=v;store.set("renames",renames);closeModal();toast("Nome salvo.");render();
 }
 function clearRename(src){delete renames[src];store.set("renames",renames);closeModal();render()}
 
 /* ---------- presenças ---------- */
-const NAIPES=["Soprano","Contralto","Tenor","Baixo","Instrumentos","Outro"];
+const NAIPES=["Maestro","Soprano","Contralto","Tenor","Baixo","Instrumentos","Outro"];
 function pagePresencas(){
  const evs=genEvents().slice(0,6);
  const sel=view.eventId||(evs[0]&&evs[0].id);
@@ -703,7 +703,7 @@ function pageAdmin(){
    <div class="listrow"><div class="grow"><strong>Cristina Polonio de Holanda</strong><small>Repertórios e organização</small></div></div>
    <div class="listrow"><div class="grow"><strong>Rafael Maximo de Souza</strong><small>Administração</small></div></div></div>
   ${isAdmin()?`<div class="card"><h3>Dados deste aparelho</h3>
-   <p class="sub">Repertórios, presenças, integrantes e nomes editados ficam salvos neste aparelho por enquanto, sem sincronização entre celulares.</p>
+   <p class="sub">Entrando com a conta Google, repertórios, presenças, integrantes e nomes editados ficam salvos no servidor para todos. A cópia JSON é reserva.</p>
    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
     <button class="btn secondary" onclick="exportData()">Baixar cópia (JSON)</button>
     <label class="btn outline" style="display:inline-flex;align-items:center">Restaurar cópia
