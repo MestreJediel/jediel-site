@@ -145,10 +145,39 @@ const MOMENTS=["Entrada","Ato Penitencial","Glória","Salmo responsorial","Aclam
 const NO_MUSIC=["Pai-Nosso / rito da paz"];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const API="https://coral-api.jediel.com";
+let serverConfig={googleClientId:"",loginGooglePronto:false};
+let syncStatus="consulta";
 const store={
  get(k,d){try{const v=localStorage.getItem("coral."+k);return v?JSON.parse(v):d}catch(e){return d}},
- set(k,v){try{localStorage.setItem("coral."+k,JSON.stringify(v))}catch(e){}}
+ set(k,v){try{localStorage.setItem("coral."+k,JSON.stringify(v))}catch(e){} syncKey(k,v)}
 };
+function adminToken(){return localStorage.getItem("coral.session")||""}
+function syncKey(k,v){
+ const t=adminToken(); if(!t)return;
+ fetch(API+"/state/"+k,{method:"PUT",headers:{"Content-Type":"application/json","Authorization":"Bearer "+t},body:JSON.stringify(v)})
+  .then(r=>{if(r.ok){syncStatus="salvo-no-servidor"}else if(r.status===401){localStorage.removeItem("coral.session");localStorage.removeItem("coral.adminEmail");toast("Sessão expirada. Entre de novo como administrador.");render()}else toast("Não consegui salvar no servidor agora; ficou neste aparelho.")})
+  .catch(()=>toast("Sem conexão com o servidor; alteração ficou neste aparelho."));
+}
+async function loadServerState(){
+ try{
+  const [rc,rs]=await Promise.all([fetch(API+"/config"),fetch(API+"/state")]);
+  if(rc.ok)serverConfig=await rc.json();
+  if(rs.ok){
+   const d=await rs.json(); const st=d.state||{};
+   if(st.renames)renames=st.renames;
+   if(st.repertoire)repertoire=st.repertoire;
+   if(st.eventEdits)eventEdits=st.eventEdits;
+   if(st.members)members=st.members;
+   if(st.attendance)attendance=st.attendance;
+   if(st.songEdits)songEdits=st.songEdits;
+   if(st.liturgyEdits)liturgyEdits=st.liturgyEdits;
+   for(const k of Object.keys(st)){try{localStorage.setItem("coral."+k,JSON.stringify(st[k]))}catch(e){}}
+   syncStatus="servidor";
+  }
+ }catch(e){syncStatus="offline"}
+ render();
+}
 let renames=store.get("renames",{});
 let repertoire=store.get("repertoire",{});
 let eventEdits=store.get("eventEdits",{});
@@ -216,34 +245,48 @@ function modal(title,html){$("#modalTitle").textContent=title;$("#modalBody").in
 function closeModal(){$("#modalback").classList.remove("show")}
 $("#modalback").addEventListener("click",e=>{if(e.target.id==="modalback")closeModal()});
 function pinHash(v){let h=0;for(let i=0;i<v.length;i++){h=(h*31+v.charCodeAt(i))>>>0}return String(h)}
-function isAdmin(){return sessionStorage.getItem("coral.admin")==="1"}
+function isAdmin(){return Boolean(adminToken())||sessionStorage.getItem("coral.admin")==="1"}
 function adminLogin(){
- const saved=localStorage.getItem("coral.pinHash");
- if(!saved){
-   modal("Definir código de administrador",`<p class="sub">Primeira ativação neste aparelho: defina o código que Jediel, Cristina e Rafael usarão para editar. Guarde bem — ele fica só neste navegador.</p>
-   <div class="field"><label>Novo código</label><input id="pin1" type="password" inputmode="numeric" autocomplete="new-password"></div>
-   <div class="field"><label>Repita o código</label><input id="pin2" type="password" inputmode="numeric" autocomplete="new-password"></div>
-   <button class="btn" onclick="adminSetPin()">Definir e entrar</button>`);
- }else{
-   modal("Modo administrador",`<p class="sub">Edição liberada só para Jediel, Cristina Polonio de Holanda e Rafael Maximo de Souza.</p>
-   <div class="field"><label>Código</label><input id="pin1" type="password" inputmode="numeric" autocomplete="current-password"></div>
-   <button class="btn" onclick="adminCheckPin()">Entrar</button>`);
- }
+ const googlePronto=serverConfig.loginGooglePronto&&serverConfig.googleClientId;
+ modal("Entrar como administrador",`<p class="sub">Alterações só para Jediel, Cristina Polonio de Holanda e Rafael Maximo de Souza, cada um com a própria conta Google. Quem não entra só consulta.</p>
+ ${googlePronto?`<div id="googleBtn" style="margin:14px 0"></div>`:`<p class="localnote">O login com Google está sendo ligado. Por enquanto, use o código de administrador deste aparelho; as alterações ficam neste aparelho até o login Google ser ativado.</p>`}
+ <div class="field"><label>Código de administrador (reserva)</label><input id="pin1" type="password" inputmode="numeric" autocomplete="current-password"></div>
+ <button class="btn secondary" onclick="adminCheckPin()">Entrar com código</button>`);
+ if(googlePronto)mountGoogleButton();
 }
-function adminSetPin(){
- const a=$("#pin1").value,b=$("#pin2").value;
- if(a.length<4){toast("Use pelo menos 4 dígitos.");return}
- if(a!==b){toast("Os códigos não conferem.");return}
- localStorage.setItem("coral.pinHash",pinHash(a));
- sessionStorage.setItem("coral.admin","1");closeModal();toast("Modo administrador ativado.");render();
+function mountGoogleButton(){
+ const start=()=>{
+  google.accounts.id.initialize({client_id:serverConfig.googleClientId,callback:onGoogleCredential});
+  google.accounts.id.renderButton(document.getElementById("googleBtn"),{theme:"outline",size:"large",text:"signin_with",locale:"pt-BR"});
+ };
+ if(window.google&&google.accounts)return start();
+ const sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.onload=start;document.head.appendChild(sc);
+}
+async function onGoogleCredential(resp){
+ try{
+  const r=await fetch(API+"/auth/google",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({credential:resp.credential})});
+  const d=await r.json();
+  if(!r.ok){toast(d.erro==="email-nao-autorizado"?"Esta conta Google não está na lista de administradores.":"Não consegui entrar. Tente de novo.");return}
+  localStorage.setItem("coral.session",d.token);
+  localStorage.setItem("coral.adminEmail",d.email);
+  closeModal();toast("Bem-vindo(a), "+(d.nome||d.email)+". Alterações serão salvas para todos.");
+  await loadServerState();
+ }catch(e){toast("Sem conexão com o servidor. Tente de novo.")}
 }
 function adminCheckPin(){
- if(pinHash($("#pin1").value)===localStorage.getItem("coral.pinHash")){
+ const saved=localStorage.getItem("coral.pinHash");
+ if(!saved){
+   const a=$("#pin1").value;
+   if(a.length<4){toast("Defina um código com pelo menos 4 dígitos.");return}
+   localStorage.setItem("coral.pinHash",pinHash(a));
+   sessionStorage.setItem("coral.admin","1");closeModal();toast("Código definido. Modo administrador deste aparelho ativado.");render();return;
+ }
+ if(pinHash($("#pin1").value)===saved){
    sessionStorage.setItem("coral.admin","1");closeModal();toast("Modo administrador ativado.");render();
  }else toast("Código incorreto.");
 }
-function adminLogout(){sessionStorage.removeItem("coral.admin");toast("Modo consulta.");render()}
-const LOCALNOTE=`<p class="localnote">As alterações feitas aqui ficam salvas neste aparelho, por enquanto.</p>`;
+function adminLogout(){sessionStorage.removeItem("coral.admin");localStorage.removeItem("coral.session");localStorage.removeItem("coral.adminEmail");toast("Modo consulta.");render()}
+const LOCALNOTE=`<p class="localnote">${adminToken()?"Alterações salvas no servidor, visíveis para todos.":"Para alterar e salvar para todos, entre como administrador com a conta Google."}</p>`;
 
 /* ---------- tocador único ---------- */
 const audioEl=$("#audio");
@@ -653,7 +696,7 @@ function setAtt(eventId,memberId,val){
 function pageAdmin(){
  return pagehead("Administração","Responsáveis pelo portal e cópia de segurança dos dados deste aparelho.")
  +`<div class="card" style="margin-bottom:14px"><h3>${isAdmin()?"Modo administrador ativado":"Modo consulta"}</h3>
-   <p class="sub">${isAdmin()?"Você pode editar repertório, nomes, ensaios, integrantes e presenças neste aparelho.":"Todos podem consultar, ouvir e abrir o repertório. Alterações são só dos administradores."}</p>
+   <p class="sub">${isAdmin()?"Você pode editar repertório, nomes, ensaios, integrantes e presenças. Entrando com a conta Google, as alterações ficam salvas para todos.":"Todos podem consultar, ouvir e abrir o repertório. Alterações são só dos administradores."}</p>
    <div style="margin-top:12px">${isAdmin()?`<button class="btn secondary" onclick="adminLogout()">Sair do modo administrador</button>`:`<button class="btn" onclick="adminLogin()">Entrar como administrador</button>`}</div></div>`
  +`<div class="card" style="margin-bottom:14px"><h3>Administradores</h3>
    <div class="listrow"><div class="grow"><strong>Jediel</strong><small>Administrador geral</small></div></div>
@@ -694,5 +737,6 @@ function render(){
  $("#app").innerHTML=(pages[view.page]||pageInicio)();
 }
 render();
+loadServerState();
 
 </script></body></html>
