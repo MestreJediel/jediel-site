@@ -1182,6 +1182,12 @@ function cleanAudioTitle(raw){
        t=MOMENT_WORDS[normTxt(m[1])]+" — "+m[2]}}           /* momento + título */
  t=t.charAt(0).toUpperCase()+t.slice(1);
  t=t.replace(/— ([a-zà-ÿ])/g,(m,c)=>"— "+c.toUpperCase());
+ /* grafia correta dos nomes em latim/grego (só exibição; origem e R2 intactos) */
+ t=t.replace(/\bgl[óo]ria in excelso(?: deo)?\b/gi,"Gloria in excelsis Deo")
+    .replace(/\bkirie\s*e?leison\b/gi,"Kyrie eleison")
+    .replace(/\bkirie\b/gi,"Kyrie")
+    .replace(/\banima christi\b/gi,"Anima Christi")
+    .replace(/\bagnus dei\b/gi,"Agnus Dei");
  return t.trim();
 }
 function audioTitle(a){return renames[a.src]||cleanAudioTitle(a.title)}
