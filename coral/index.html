@@ -297,7 +297,7 @@ function nextEvent(type){return genEvents().find(e=>e.type===type)}
 function eventById(id){return genEvents().find(e=>e.id===id)}
 
 /* ---------- navegação com voltar ---------- */
-const PAGES=[["inicio","⌂","Início"],["agenda","▦","Agenda"],["biblioteca","▣","Biblioteca musical"],["gravacoes","◖","Gravações das missas"],["documentos","▤","Documentos"],["presencas","✓","Presenças"],["admin","⚙","Administração"]];
+const PAGES=[["inicio","⌂","Início"],["agenda","▦","Agenda"],["biblioteca","▣","Biblioteca musical"],["gravacoes","◖","Gravações das missas"],["documentos","▤","Documentos litúrgicos"],["presencas","✓","Presenças"],["admin","⚙","Administração"]];
 let view={page:"inicio"};
 /* Histórico interno: o voltar do celular navega dentro do portal
    (tela anterior -> seção -> Início) e só sai estando no Início. */
@@ -1142,14 +1142,14 @@ function pageDocumentos(){
  if(d)return pageDocumento(d);
  const shelf=(key,titulo,sub)=>`<h2 class="docshelf">${titulo}</h2><p class="sub docintro">${sub}</p>`
   +DOCUMENTOS.filter(x=>x.prateleira===key).map(docCard).join("");
- return pagehead("Documentos","Documentos oficiais da Igreja e da CNBB sobre canto e música na liturgia, em fichas-resumo para o coral.")
+ return pagehead("Documentos litúrgicos","Documentos oficiais da Igreja e da CNBB sobre canto e música na liturgia, em fichas-resumo para o coral.")
  +`<div class="notice"><strong>Como ler esta área:</strong> cada ficha resume com palavras próprias e indica a fonte oficial ou a edição oficial. <strong>Norma</strong> obriga; <strong>magistério</strong> ensina e orienta com autoridade; <strong>subsídio orientativo</strong> ajuda na prática, sem ser lei. Nos documentos históricos, os princípios permanecem, mas a disciplina antiga vale só onde a regra atual não dispõe diferente.</div>`
  +shelf("essenciais","Essenciais","Os documentos que orientam diretamente a escolha e a execução dos cantos hoje.")
  +shelf("historicos","Históricos e complementares","A tradição que formou as regras atuais e textos complementares vigentes. Nos históricos, leia o aviso de cada ficha.")
  +shelf("referencia","Repertório de referência","Referência de cantos para consultar; não substitui as normas.");
 }
 function pageDocumento(d){
- return `<p style="margin:0 0 14px"><button class="btn secondary" onclick="back()">← Voltar aos documentos</button></p>`
+ return `<p style="margin:0 0 14px"><button class="btn secondary" onclick="back()">← Voltar aos documentos litúrgicos</button></p>`
  +pagehead(esc(d.titulo),esc(d.resumo))
  +(d.historico?`<div class="notice"><strong>Documento histórico:</strong> os princípios permanecem válidos; a disciplina antiga está superada onde a regra atual dispõe diferente. Para a prática de hoje, confira a IGMR e as normas vigentes.</div>`:"")
  +`<div class="card"><dl class="docmeta">
@@ -1165,7 +1165,7 @@ function pageDocumento(d){
    <a class="btn" href="${esc(d.fonte)}" target="_blank" rel="noopener">${esc(d.fonteRotulo||"Abrir fonte oficial")}</a>
    ${d.consulta?`<p class="sub" style="margin-top:8px">${esc(d.consultaNota||"Cópia para consulta.")}</p><a class="btn secondary" href="${esc(d.consulta)}" target="_blank" rel="noopener">${esc(d.consultaRotulo||"Cópia para consulta")}</a>`:""}
   </div>
-  <p style="margin-top:16px"><button class="btn secondary" onclick="back()">← Voltar aos documentos</button></p>`;
+  <p style="margin-top:16px"><button class="btn secondary" onclick="back()">← Voltar aos documentos litúrgicos</button></p>`;
 }
 
 /* ---------- biblioteca ---------- */
