@@ -1044,6 +1044,8 @@ function audioRank(a){
  if(t.includes(" ambientacao "))return 0;
  if(t.includes("santo anjo"))return 11;
  if(t.includes("consagra"))return 12;
+ if(t.includes("anima christi"))return 10;                 /* sempre Pós-comunhão (Jediel) */
+ if(t.includes("pelas estradas da vida"))return 13;       /* sempre Final (Jediel) */
  if(t.includes("pos comunh")||t.includes("acao de gracas"))return 10;
  if(t.includes("quanto a nos devemos gloriar"))return 1;   /* antífona de entrada, Quinta Santa */
  if(t.includes("jesus erguendo"))return 5.5;               /* lava-pés, após o Evangelho */
@@ -1115,6 +1117,8 @@ function audioMoment(a){
  const t=normTxt(audioTitle(a)+" "+a.title);
  if(t.includes("santo anjo"))return "Distribuição dos pães às crianças";
  if(t.includes("consagra"))return "Consagração a Nossa Senhora";
+ if(t.includes("anima christi"))return "Pós-comunhão";     /* sempre Pós-comunhão (Jediel) */
+ if(t.includes("pelas estradas da vida"))return "Final";   /* sempre Final (Jediel) */
  if(t.includes("pos comunh")||t.includes("pos-comunh")||t.includes("acao de gracas"))return "Pós-comunhão";
  if(t.includes("ambientacao"))return "Ambientação";
  if(t.includes("final"))return "Final";
