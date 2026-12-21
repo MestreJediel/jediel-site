@@ -44,11 +44,16 @@ button{cursor:pointer}
 .cover-copy h2{font-size:clamp(28px,4.5vw,42px);line-height:1.12;margin:6px 0}
 .cover-copy p{margin:0;font-size:19px}
 .cover .eyebrow{color:#ffe2ad}
-.listrow{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.listrow{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.listrow .grow{flex:1 1 150px}
 .listrow:last-child{border:0}
 .grow{flex:1;min-width:0}.grow strong{display:block;font-size:19px}.grow small{display:block;color:var(--muted);font-size:16px}
 .datebox{width:58px;height:58px;border-radius:13px;background:#f9e8ee;color:var(--vinho);display:grid;place-content:center;text-align:center;flex-shrink:0}
 .datebox b{font-size:22px;line-height:1}.datebox small{font-size:13px;text-transform:uppercase;font-weight:700}
+.eventhead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.eventhead .tag{margin-left:auto}
+.eventtext strong{display:block;font-size:19px;line-height:1.35}
+.eventtext small{display:block;color:var(--muted);font-size:16px;line-height:1.4;margin-top:2px}
 .tag{display:inline-flex;border-radius:99px;padding:4px 12px;font-size:15px;font-weight:700;background:#e2f0e7;color:var(--ok);white-space:nowrap}
 .tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .pickchoose{flex-shrink:0;font-weight:700;color:var(--vinho)}
@@ -540,11 +545,11 @@ function eventCard(e){
  const d=e.date.slice(8),mon=new Date(e.date+"T12:00:00").toLocaleDateString("pt-BR",{month:"short"}).replace(".","");
  const open=e.type==="Ensaio"?`go('ensaio',{id:'${e.id}'})`:`go('missa',{id:'${e.id}'})`;
  return `<div class="card" style="margin-bottom:12px;cursor:pointer" onclick="${open}" role="button" tabindex="0">
-  <div class="listrow" style="border:0;padding:0">
+  <div class="eventhead">
    <div class="datebox"><b>${d}</b><small>${mon}</small></div>
-   <div class="grow"><strong>${e.type} · ${fmtDate(e.date)} (${weekday(e.date)})</strong><small>${e.time} · ${esc(e.place)}</small></div>
    <span class="tag ${e.type==="Missa"?"gold":"blue"}">${e.type}</span>
   </div>
+  <div class="eventtext"><strong>${e.type} · ${fmtDate(e.date)} (${weekday(e.date)})</strong><small>${e.time} · ${esc(e.place)}</small></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
    <button class="btn secondary small" onclick="event.stopPropagation();${open}">${e.type==="Ensaio"?"Abrir tela do ensaio →":"Abrir roteiro da missa →"}</button>
    ${isAdmin()?`<button class="btn outline small" onclick="event.stopPropagation();editEvent('${e.id}')">Editar</button>`:""}
