@@ -163,11 +163,14 @@ const store={
  set(k,v){try{localStorage.setItem("coral."+k,JSON.stringify(v))}catch(e){} syncKey(k,v)}
 };
 function adminToken(){return localStorage.getItem("coral.session")||""}
-function syncKey(k,v){
- const t=adminToken(); if(!t)return;
- fetch(API+"/state/"+k,{method:"PUT",headers:{"Content-Type":"application/json","Authorization":"Bearer "+t},body:JSON.stringify(v)})
-  .then(r=>{if(r.ok){syncStatus="salvo-no-servidor"}else if(r.status===401){localStorage.removeItem("coral.session");localStorage.removeItem("coral.adminEmail");toast("Sessão expirada. Entre de novo como administrador.");render()}else toast("Não consegui salvar no servidor agora; ficou neste aparelho.")})
-  .catch(()=>toast("Sem conexão com o servidor; alteração ficou neste aparelho."));
+function syncKey(k,v,quiet){
+ const t=adminToken(); if(!t)return Promise.resolve(false);
+ return fetch(API+"/state/"+k,{method:"PUT",headers:{"Content-Type":"application/json","Authorization":"Bearer "+t},body:JSON.stringify(v)})
+  .then(r=>{if(r.ok){syncStatus="salvo-no-servidor";return true}
+   if(r.status===401){localStorage.removeItem("coral.session");localStorage.removeItem("coral.adminEmail");if(!quiet){toast("Sessão expirada. Entre de novo como administrador.");render()}}
+   else if(!quiet)toast("Não consegui salvar no servidor agora; ficou neste aparelho.");
+   return false})
+  .catch(()=>{if(!quiet)toast("Sem conexão com o servidor; alteração ficou neste aparelho.");return false});
 }
 async function loadServerState(){
  try{
@@ -411,7 +414,7 @@ function adminCheckPin(){
  }else toast("Código incorreto.");
 }
 function adminLogout(){sessionStorage.removeItem("coral.admin");localStorage.removeItem("coral.session");localStorage.removeItem("coral.adminEmail");toast("Modo consulta.");render()}
-const LOCALNOTE=`<p class="localnote">${adminToken()?"Alterações salvas no servidor, visíveis para todos.":"Para alterar e salvar para todos, entre como administrador com a conta Google."}</p>`;
+function localNote(){return `<p class="localnote">${adminToken()?"Alterações salvas no servidor, visíveis para todos.":"Para alterar e salvar para todos, entre como administrador com a conta Google."}</p>`}
 
 /* ---------- tocador único ---------- */
 const audioEl=$("#audio");
@@ -461,7 +464,7 @@ function pageInicio(){
 function pageAgenda(){
  const evs=genEvents();
  return pagehead("Agenda","Ensaios às segundas-feiras, 20:00, no Black Soul Instituto de Música. Missas no Santuário Perpétuo Socorro.")
-  +evs.map(eventCard).join("")+LOCALNOTE;
+  +evs.map(eventCard).join("")+localNote();
 }
 function editEvent(id){
  const e=eventById(id);if(!e)return;
@@ -469,7 +472,7 @@ function editEvent(id){
   <div class="field"><label>Data</label><input type="date" id="evDate" value="${e.date}"></div>
   <div class="field"><label>Horário</label><input type="time" id="evTime" value="${e.time}"></div>
   <div class="field"><label>Local</label><input id="evPlace" value="${esc(e.place)}"></div>
-  <button class="btn" onclick="saveEvent('${id}')">Salvar</button>${LOCALNOTE}`);
+  <button class="btn" onclick="saveEvent('${id}')">Salvar</button>${localNote()}`);
 }
 function saveEvent(id){
  eventEdits[id]={date:$("#evDate").value,time:$("#evTime").value,place:$("#evPlace").value};
@@ -553,7 +556,7 @@ function pageEnsaio(){
   +`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
      <button class="btn gold" onclick="openMassMode('${e.id}')">Abrir só o repertório</button>
      ${isAdmin()?`<button class="btn outline" onclick="editEvent('${e.id}')">Editar data, horário ou local</button>`:""}</div>`
-  +LOCALNOTE;
+  +localNote();
 }
 function pageMissa(){
  const e=eventById(view.id)||nextEvent("Missa");
@@ -567,7 +570,7 @@ function pageMissa(){
   +`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
      <button class="btn gold" onclick="openMassMode('${e.id}')">Abrir só o repertório</button>
      ${isAdmin()?`<button class="btn outline" onclick="editEvent('${e.id}')">Editar data, horário ou local</button>`:""}</div>`
-  +LOCALNOTE;
+  +localNote();
 }
 function pageRepertorios(){
  const ensaio=nextEvent("Ensaio"),missa=nextEvent("Missa");
@@ -619,7 +622,7 @@ function openMoment(eventId,moment){
   <div id="pickList">${pickRows(eventId,moment,songs)}</div>
   <button class="btn outline" style="margin-top:12px" onclick="pickAll('${eventId}','${moment}')">Escolher de outro momento</button>
   ${cur?`<button class="btn outline" onclick="clearMoment('${eventId}','${moment}')">Limpar este momento</button>`:""}
-  ${LOCALNOTE}`);
+  ${localNote()}`);
 }
 function catMatches(cat,moment){
  const c=(cat||"").toLowerCase(),m=moment.toLowerCase();
@@ -797,11 +800,11 @@ function pageMusica(){
    ${isAdmin()?`<div class="card" style="margin-top:14px"><h3>Editar letra</h3>
     <div class="field"><label>Letra (um verso por linha)</label>
      <textarea id="songLetraEdit" rows="12" style="text-transform:uppercase">${esc(songLetra(s))}</textarea></div>
-    <button class="btn secondary" onclick="saveSongLetra('${s.id}')">Salvar letra</button>${LOCALNOTE}</div>
+    <button class="btn secondary" onclick="saveSongLetra('${s.id}')">Salvar letra</button>${localNote()}</div>
    <div class="card" style="margin-top:14px"><h3>Categoria</h3>
     <div class="field"><label>Momento litúrgico</label>
      <select id="songMomento">${MOMENTS.concat(["Geral","Mariano","Adoração","Família"]).map(m=>`<option ${songCat(s)===m?"selected":""}>${m}</option>`).join("")}</select></div>
-    <button class="btn secondary" onclick="saveSongCat('${s.id}')">Salvar categoria</button>${LOCALNOTE}</div>`:""}`;
+    <button class="btn secondary" onclick="saveSongCat('${s.id}')">Salvar categoria</button>${localNote()}</div>`:""}`;
 }
 function changeTone(dir){
  const s=songById(view.id);if(!s)return;
@@ -811,14 +814,16 @@ function changeTone(dir){
  if(tomEl&&s.tom)tomEl.textContent=transposeSteps===0?s.tom:transposeChord(s.tom,transposeSteps);
  $("#toneSteps").textContent=transposeSteps===0?"":(transposeSteps>0?"+"+transposeSteps:transposeSteps)+" meio(s) tom(ns)";
 }
-function saveSongLetra(id){
- songEdits[id]=Object.assign({},songEdits[id],{letra:$("#songLetraEdit").value.toUpperCase()});
- store.set("songEdits",songEdits);toast("Letra salva.");render();
+async function saveSongEdit(id,patch,label){
+ if(!adminToken()){toast("Entre como administrador com a conta Google para salvar para todos.");return}
+ songEdits[id]=Object.assign({},songEdits[id],patch);
+ try{localStorage.setItem("coral.songEdits",JSON.stringify(songEdits))}catch(e){}
+ const ok=await syncKey("songEdits",songEdits,true);
+ toast(ok?label+" salva no servidor.":"Não consegui salvar no servidor agora. Confira a internet e tente de novo.");
+ render();
 }
-function saveSongCat(id){
- songEdits[id]=Object.assign({},songEdits[id],{momento:$("#songMomento").value});
- store.set("songEdits",songEdits);toast("Categoria salva neste aparelho.");render();
-}
+function saveSongLetra(id){saveSongEdit(id,{letra:$("#songLetraEdit").value.toUpperCase()},"Letra")}
+function saveSongCat(id){saveSongEdit(id,{momento:$("#songMomento").value},"Categoria")}
 
 /* ---------- gravações das missas ---------- */
 function audioTitle(a){return renames[a.src]||a.title.replace(/\.mp3$/i,"")}
@@ -861,7 +866,7 @@ function pageGravDate(){
  const items=AUDIO.filter(a=>a.location===view.parish&&a.date===view.date)
    .sort((a,b)=>trackNum(a)-trackNum(b)||a.title.localeCompare(b.title));
  return pagehead("Missa de "+fmtDate(view.date),`${weekday(view.date)} · ${esc(view.parish)} · ${items.length} gravações`)
-  +items.map(trackRow).join("")+LOCALNOTE;
+  +items.map(trackRow).join("")+localNote();
 }
 /* Momento inferido pelo nome da gravação (palavra-chave); sem palavra, fica sem momento. */
 function audioMoment(a){
@@ -944,7 +949,7 @@ function pagePresencas(){
   ${isAdmin()?`<div class="card"><h3>Cadastrar integrante</h3>
    <div class="field"><label>Nome</label><input id="memberName" placeholder="Nome completo"></div>
    <div class="field"><label>Naipe</label><select id="memberNaipe">${NAIPES.map(n=>`<option>${n}</option>`).join("")}</select></div>
-   <button class="btn" onclick="addMember()">Cadastrar</button>${LOCALNOTE}</div>`:`<p class="localnote">Cada integrante confirma a própria presença acima, sem login. Cadastro de integrantes é feito pelos administradores (Jediel, Cristina e Rafael).</p>`}
+   <button class="btn" onclick="addMember()">Cadastrar</button>${localNote()}</div>`:`<p class="localnote">Cada integrante confirma a própria presença acima, sem login. Cadastro de integrantes é feito pelos administradores (Jediel, Cristina e Rafael).</p>`}
   ${members.length?`<div class="card" style="margin-top:14px"><h3>Integrantes (${members.length})</h3>
    ${members.map(m=>`<div class="listrow"><div class="grow"><strong>${esc(m.nome)}</strong><small>${esc(m.naipe)}</small></div>
      ${isAdmin()?`<button class="btn outline small" onclick="removeMember('${m.id}')">Remover</button>`:""}</div>`).join("")}</div>`:""}`;
