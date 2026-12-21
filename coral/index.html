@@ -72,20 +72,23 @@ button{cursor:pointer}
 .localnote{color:var(--muted);font-size:15px;margin-top:14px}
 .modalback{position:fixed;inset:0;background:rgba(30,16,24,.72);z-index:30;display:none;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
 .modalback.show{display:flex}
-.modal{background:#fff;border-radius:18px;padding:24px;max-width:640px;width:100%;margin:auto}
+.modal{background:#fff;border-radius:18px;padding:16px;max-width:640px;width:100%;margin:auto}
 .modalhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-.modalhead h3{margin:0;font-size:23px}
-.close{border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 16px;font-weight:700;min-height:48px}
-.lyrics{white-space:pre;overflow-x:auto;text-transform:uppercase;font-size:20px;line-height:1.65;background:#fdf9f4;border:2px solid var(--line);border-radius:14px;padding:18px}
-.fontctl{display:grid;gap:10px;width:100%;max-width:100%;margin:0 0 12px;container-type:inline-size}
-.fontctl .fontlabel{display:block;min-width:0;font-weight:800;color:var(--vinho);font-size:clamp(13px,4.2vw,20px);font-size:clamp(12px,6cqw,20px);line-height:1.3;white-space:nowrap}
+.modalhead h3{margin:0;font-size:19px}
+.close{border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-weight:700;min-height:40px;font-size:15px}
+.lyrics{white-space:pre;overflow-x:auto;text-transform:uppercase;font-size:22px;line-height:1.55;font-weight:700;color:#000;background:#fff;border:2px solid #d8c7cf;border-radius:14px;padding:14px}
+.lyrichead{margin:0 0 10px}.lyrichead .lyricmeta{display:block;color:var(--muted);font-size:14px;line-height:1.35}
+.lyrichead h1,.lyrichead h2{font-size:20px;line-height:1.25;margin:2px 0 0}
+.lyricfoot{margin-top:12px;display:grid;gap:8px;justify-items:start}.lyricfoot p{font-size:14px;margin:0}
+.fontctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;max-width:100%;margin:0}
+.fontctl .fontlabel{display:block;min-width:0;font-weight:700;color:var(--vinho);font-size:13px;line-height:1.3;white-space:nowrap}
 .fontctl .fontscope{color:var(--muted);font-weight:600}
-.fontrow{display:grid;grid-template-columns:minmax(52px,62px) minmax(64px,1fr) minmax(52px,62px);align-items:center;gap:10px;width:100%;max-width:420px}
-.fontbtn{width:100%;height:56px;border:2px solid var(--vinho);border-radius:14px;background:#fff;color:var(--vinho);font-size:24px;font-weight:800}
+.fontrow{display:grid;grid-template-columns:42px 48px 42px;align-items:center;gap:4px}
+.fontbtn{width:100%;height:38px;border:2px solid var(--vinho);border-radius:9px;background:#fff;color:var(--vinho);font-size:16px;font-weight:800;padding:0}
 .fontbtn:active{background:#f3e2ea}
-.fontvalue{min-width:0;text-align:center;font-size:20px;font-weight:800;white-space:nowrap}
-.fontreset{justify-self:start;max-width:100%;min-height:56px;white-space:normal}
-.fontstatus{min-height:1.4em;color:var(--muted);font-size:15px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.fontvalue{min-width:0;text-align:center;font-size:14px;font-weight:800;white-space:nowrap}
+.fontreset{max-width:100%;min-height:38px;padding:6px 10px;font-size:14px;white-space:nowrap}
+.fontstatus{flex-basis:100%;color:var(--muted);font-size:12px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
 .cifra{white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:18px;background:#f6f1f4;border-radius:12px;padding:14px}
 .playerbar{position:fixed;left:0;right:0;bottom:0;background:#3d1f31;color:#fff;z-index:25;padding:12px 82px 12px 18px;display:none;align-items:center;gap:14px;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
 .playerbar.show{display:flex}
@@ -96,9 +99,9 @@ button{cursor:pointer}
 .playerclose{position:absolute;right:14px;top:12px;width:54px;height:54px;border-radius:50%;border:3px solid #f4d79f;background:#f4d79f;color:#4c2a1e;font-size:28px;font-weight:800;line-height:1;flex-shrink:0;cursor:pointer}
 .playbtn{width:56px;height:56px;border-radius:50%;border:0;background:#f4d79f;color:#4c2a1e;font-size:24px;font-weight:800;flex-shrink:0}
 .toast{position:fixed;bottom:110px;right:20px;background:#3d1f31;color:#fff;padding:14px 18px;border-radius:12px;display:none;z-index:40;font-size:17px}
-.massmode{position:fixed;inset:0;background:#fffdf9;z-index:35;display:none;overflow:auto;padding:22px}
+.massmode{position:fixed;inset:0;background:#fdf9f4;z-index:35;display:none;overflow:auto;padding:14px}
 .massmode.show{display:block}
-.massmode h2{font-size:30px;margin:8px 0 18px}
+.massmode h2{font-size:20px;margin:2px 0 0}
 .massitem{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
 .massitem small{display:block;color:var(--vinho);font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.06em}
 .massitem strong{font-size:24px}
@@ -703,13 +706,28 @@ function liturgyFor(eventId,moment){
  }
  return "";
 }
+function liturgyParts(moment,text){
+ const raw=String(text||"").trim();
+ if(!raw)return{title:moment,ref:"",body:""};
+ const lines=raw.split("\n"),first=lines[0].trim(),rest=lines.slice(1).join("\n").trim();
+ if(moment==="Salmo responsorial"){
+  const m=first.match(/^salmo(?:\s+responsorial)?\s+(\d+(?:\(\d+\))?)\s*(?:,|—|–|-)?\s*(.*)$/i);
+  if(m){
+   const extra=(m[2]||"").trim();
+   if(/^R\./i.test(extra))return{title:"Salmo responsorial "+m[1],ref:"",body:(extra+"\n"+rest).trim()};
+   return{title:"Salmo responsorial "+m[1],ref:extra,body:rest};
+  }
+ }
+ if(moment==="Aclamação ao Evangelho")return{title:moment,ref:"",body:raw};
+ return{title:first,ref:"",body:raw};
+}
 function repertoireList(eventId){
  return MOMENTS.map((m,i)=>{
   if(NO_MUSIC.includes(m))return `<div class="moment" style="cursor:default"><span class="num">${i+1}</span><span class="grow"><strong>${m}</strong><small>Sem música</small></span></div>`;
   let sub=momentSongLabel(eventId,m);
   if(m==="Aclamação ao Evangelho"||m==="Salmo responsorial"){
     const lit=liturgyFor(eventId,m);
-    if(lit)sub=lit.split("\n")[0];
+    if(lit)sub=liturgyParts(m,lit).title;
   }
   return `<button class="moment" onclick="openMoment('${eventId}','${m}')"><span class="num">${i+1}</span><span class="grow"><strong>${m}</strong><small>${esc(sub)}</small></span><span aria-hidden="true">›</span></button>`;
  }).join("");
@@ -773,11 +791,15 @@ function openMoment(eventId,moment){
  if(!isAdmin()){
    const v=repFor(eventId)[moment];const s=v&&v.songId?songById(v.songId):null;
    const lit=(moment==="Aclamação ao Evangelho"||moment==="Salmo responsorial")?liturgyFor(eventId,moment):"";
-   modal(moment,`<p style="font-size:21px"><strong>${esc(momentSongLabel(eventId,moment))}</strong></p>
-    ${(lit||(s&&songLetra(s)))?fontControls():""}
-    ${lit?`<div class="lyrics">${esc(lit)}</div>`:""}
-    ${s&&songLetra(s)?`<div class="lyrics">${esc(songLetra(s))}</div>`:""}
-    <p class="localnote">Consulta livre. Para alterar o repertório, um administrador entra pelo botão Administração.</p>`);
+   const parts=lit?liturgyParts(moment,lit):null;
+   modal(moment,`<div class="lyrichead"><h2>${esc(parts?parts.title:momentSongLabel(eventId,moment))}</h2></div>
+    ${parts&&parts.body?`<div class="lyrics">${esc(parts.body)}</div>`:""}
+    ${s&&songLetra(s)?`<div class="lyrics" style="margin-top:10px">${esc(songLetra(s))}</div>`:""}
+    <div class="lyricfoot">
+     ${parts&&parts.ref?`<p class="sub">Referência: ${esc(parts.ref)}</p>`:""}
+     ${((parts&&parts.body)||(s&&songLetra(s)))?fontControls():""}
+     <p class="localnote" style="margin:0">Consulta livre. Para alterar o repertório, um administrador entra pelo botão Administração.</p>
+    </div>`);
    return;
  }
  const isLit=(moment==="Aclamação ao Evangelho"||moment==="Salmo responsorial");
@@ -833,7 +855,7 @@ function massItems(eventId){
   let label=momentSongLabel(eventId,m),songId=null,lit="";
   const v=repFor(eventId)[m];if(v&&v.songId)songId=v.songId;
   if(m==="Aclamação ao Evangelho"||m==="Salmo responsorial"){
-    lit=liturgyFor(eventId,m)||"";if(lit)label=lit.split("\n")[0];
+    lit=liturgyFor(eventId,m)||"";if(lit)label=liturgyParts(m,lit).title;
   }
   return {moment:m,label,songId,lit};
  });
@@ -865,14 +887,18 @@ function renderMassItem(eventId,idx){
  if(idx<0||idx>=items.length)return;
  massState={eventId,idx};
  const it=items[idx],s=it.songId?songById(it.songId):null;
- const letra=it.lit||(s?songLetra(s):"");
- $("#massmode").innerHTML=`<button class="btn outline small" onclick="openMassMode('${eventId}')">← Repertório</button>
-  <p class="sub" style="margin:10px 0 0">${esc(it.moment)} · ${idx+1} de ${items.length}</p>
-  <h2>${esc(s?s.titulo:it.label)}</h2>
-  ${s&&songTom(s)?`<p class="sub">Tom: ${esc(songTom(s))}</p>`:""}
-  ${letra?fontControls():""}
-  <div class="lyrics" style="font-size:24px">${esc(letra||"Letra ainda não cadastrada — a conferir.")}</div>
-  <p class="sub" style="text-align:center;margin-top:18px">Arraste para cima: próxima · para baixo: anterior</p>`;
+ const parts=it.lit?liturgyParts(it.moment,it.lit):null;
+ const letra=parts?parts.body:(s?songLetra(s):"");
+ $("#massmode").innerHTML=`<div class="lyrichead"><span class="lyricmeta">${esc(it.moment)} · ${idx+1} de ${items.length}</span>
+   <h2>${esc(parts?parts.title:(s?s.titulo:it.label))}</h2></div>
+  <div class="lyrics" style="font-size:26px">${esc(letra||"Letra ainda não cadastrada — a conferir.")}</div>
+  <div class="lyricfoot">
+   <button class="btn outline small" onclick="openMassMode('${eventId}')">← Repertório</button>
+   ${s&&songTom(s)?`<p class="sub">Tom: ${esc(songTom(s))}</p>`:""}
+   ${parts&&parts.ref?`<p class="sub">Referência: ${esc(parts.ref)}</p>`:""}
+   ${letra?fontControls():""}
+   <p class="sub">Arraste para cima: próxima · para baixo: anterior</p>
+  </div>`;
  $("#massmode").classList.add("show");
  $("#massmode").scrollTop=0;
  fitLyrics();
@@ -955,7 +981,7 @@ function pageMusica(){
  transposeSteps=0;
  const tomAtual=songTom(s),cifraAtual=songCifra(s),partituraAtual=songPartitura(s);
  const cifraEditada=Boolean(songEdits[s.id]&&typeof songEdits[s.id].cifra==="string"&&songEdits[s.id].cifra!==(s.cifra||""));
- return pagehead(esc(s.titulo),`${esc(songCatLabel(s))}${s.tempo?" · "+esc(s.tempo):""}${songAutor(s)?" · "+esc(songAutor(s)):""}`)
+ return `<div class="lyrichead"><span class="lyricmeta">${esc(songCatLabel(s))}${s.tempo?" · "+esc(s.tempo):""}${songAutor(s)?" · "+esc(songAutor(s)):""}</span><h1>${esc(s.titulo)}</h1></div>`
  +`${isCoralSong(s)?`<p><span class="tag blue">Repertório do coral</span></p>`:""}
    ${songAConferir(s)?`<div class="notice">Cifra/tom/partitura ainda a conferir para esta música.</div>`:""}
    <div class="card" style="margin-bottom:14px"><h3>Tom e cifra</h3>
@@ -985,10 +1011,12 @@ function pageMusica(){
     <div class="field"><label>Partitura (link)</label>
      <input id="songPartituraEdit" value="${esc(partituraAtual)}" placeholder="https://… (link da partitura)"></div>
     <button class="btn secondary" onclick="saveSongDados('${s.id}')">Salvar autor, tom, cifra e partitura</button>${localNote()}</div>`:""}
-   <div class="card"><h3>Letra</h3>
-    ${songLetra(s)?fontControls():""}
+   <div class="card" style="padding:14px"><h3 style="font-size:16px;margin-bottom:8px">Letra</h3>
     <div class="lyrics">${esc(songLetra(s)||"Letra ainda não cadastrada — a conferir.")}</div>
-    ${s.fonteLetra?`<p><a href="${esc(s.fonteLetra)}" target="_blank" rel="noopener">Fonte da letra</a></p>`:""}
+    <div class="lyricfoot">
+     ${songLetra(s)?fontControls():""}
+     ${s.fonteLetra?`<p><a href="${esc(s.fonteLetra)}" target="_blank" rel="noopener">Fonte da letra</a></p>`:""}
+    </div>
    </div>
    ${adminToken()?`<div class="card" style="margin-top:14px"><h3>Editar letra</h3>
     <div class="field"><label>Letra (um verso por linha)</label>
