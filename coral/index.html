@@ -67,6 +67,8 @@ button{cursor:pointer}
 .searchbar input,.searchbar select{border:2px solid var(--line);border-radius:11px;padding:12px;background:#fff;min-height:52px;font-size:18px;max-width:100%;min-width:0}
 .searchbar input{flex:1 1 200px}
 .searchbar select{flex:1 1 140px;font-size:17px;padding-left:10px;padding-right:6px}
+.searchbar.libfiltros input{flex:1 1 100%}
+.searchbar.libfiltros select{flex:1 1 calc(50% - 5px)}
 .bigbtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px;font-size:19px;min-height:64px}
 .bigbtn:hover{border-color:var(--vinho2)}
 .bigbtn .grow small{color:var(--muted)}
@@ -1173,7 +1175,7 @@ function pageBiblioteca(){
  const etiquetas=[...new Set(visibleSongs().map(s=>songTag(s)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
  const tempos=[...new Set(visibleSongs().map(s=>s.tempo).filter(Boolean))].sort();
  return pagehead("Biblioteca musical","Músicas do repertório do coral e do banco, por momento e tempo litúrgico. Toque numa música para ver letra, cifra e tom.")
- +`<div class="searchbar">
+ +`<div class="searchbar libfiltros">
    <input id="songSearch" type="search" placeholder="Buscar música ou autor…" oninput="filterSongs()">
    <select id="songCat" aria-label="Filtrar por momento" onchange="filterSongs()"><option value="">Momentos</option>${cats.map(c=>`<option>${esc(c)}</option>`).join("")}</select>
    <select id="songTag" aria-label="Filtrar por etiqueta" onchange="filterSongs()"><option value="">Etiquetas</option>${etiquetas.map(c=>`<option>${esc(c)}</option>`).join("")}</select>
