@@ -64,8 +64,9 @@ button{cursor:pointer}
 .field input,.field select,.field textarea{width:100%;border:2px solid var(--line);border-radius:11px;padding:12px;background:#fff;color:var(--ink);min-height:52px}
 .field textarea{min-height:110px}
 .searchbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.searchbar input,.searchbar select{border:2px solid var(--line);border-radius:11px;padding:12px;background:#fff;min-height:52px;font-size:18px}
-.searchbar input{flex:1;min-width:200px}
+.searchbar input,.searchbar select{border:2px solid var(--line);border-radius:11px;padding:12px;background:#fff;min-height:52px;font-size:18px;max-width:100%;min-width:0}
+.searchbar input{flex:1 1 200px}
+.searchbar select{flex:1 1 160px}
 .bigbtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px;font-size:19px;min-height:64px}
 .bigbtn:hover{border-color:var(--vinho2)}
 .bigbtn .grow small{color:var(--muted)}
@@ -81,7 +82,7 @@ button{cursor:pointer}
 .modalhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 .modalhead h3{margin:0;font-size:19px}
 .close{border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-weight:700;min-height:40px;font-size:15px}
-.lyrics{white-space:pre;overflow-x:auto;text-transform:uppercase;font-size:22px;line-height:1.55;font-weight:700;color:#000;background:#fff;border:2px solid #d8c7cf;border-radius:14px;padding:14px}
+.lyrics{white-space:pre-wrap;overflow-wrap:break-word;text-transform:uppercase;font-size:22px;line-height:1.55;font-weight:700;color:#000;background:#fff;border:2px solid #d8c7cf;border-radius:14px;padding:14px}
 .lyrichead{margin:0 0 10px}.lyrichead .lyricmeta{display:block;color:var(--muted);font-size:14px;line-height:1.35}
 .lyrichead h1,.lyrichead h2{font-size:20px;line-height:1.25;margin:2px 0 0}
 .lyricfoot{margin-top:12px;display:grid;gap:8px;justify-items:start}.lyricfoot p{font-size:14px;margin:0}
@@ -124,19 +125,30 @@ button{cursor:pointer}
  .scrim{display:block;position:fixed;inset:0;background:rgba(30,16,24,.45);z-index:27;opacity:0;pointer-events:none;transition:.2s}
  .scrim.show{opacity:1;pointer-events:auto}
  .mobilemenu{display:inline-flex}
+ .topbar{gap:8px;padding:8px 12px}
+ .topbar .btn{white-space:nowrap;padding:9px 12px}
+ .crumb{min-width:0;font-size:15px}
  .content{padding:20px 14px}
  .g2,.g3{grid-template-columns:1fr}
  .pagehead h1{font-size:29px}
  .bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--line);display:flex;justify-content:space-around;padding:6px 2px calc(6px + env(safe-area-inset-bottom));z-index:20}
- .bottomnav button{border:0;background:none;color:var(--muted);font-size:13px;font-weight:700;display:grid;justify-items:center;gap:1px;min-height:52px;padding:4px 6px}
+ .bottomnav button{border:0;background:none;color:var(--muted);font-size:12px;font-weight:700;display:grid;justify-items:center;gap:1px;min-height:52px;padding:4px 1px;flex:1 1 0;min-width:0}
  .bottomnav span{font-size:21px}
  .bottomnav button.active{color:var(--vinho)}
  .main{padding-bottom:190px}
- .playerbar{bottom:64px;flex-wrap:wrap}
+ .playerbar{bottom:64px;padding:12px 14px}
+ .playerbar.show{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center}
+ .playerbar .ptitle{grid-column:1/-1;grid-row:1;padding-right:64px}
+ .playerbar .ptitle strong{white-space:normal}
+ .playerbar .playbtn{grid-row:2}
+ .playerbar audio{grid-row:2;grid-column:2;width:100%;min-width:0}
  .cover{min-height:250px}
  .trackrow{flex-wrap:wrap}
  .trackrow .grow{flex:1 1 calc(100% - 66px)}
  .trackrow .btn{margin-left:66px}
+}
+@media(max-width:340px){
+ .bottomnav button{font-size:10px;overflow:hidden}
 }
 </style></head>
 <body>
@@ -433,8 +445,11 @@ function fitLyrics(){
   const avail=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;
   let size=base;
   if(widest>0)size=Math.min(base,avail/widest*100);
+  /* Piso de leitura: abaixo disto o verso longo quebra em duas linhas
+     (pre-wrap) em vez de a letra inteira encolher ou cortar à direita. */
+  size=Math.max(Math.round(base*0.75),size);
   size*=effectiveLyricsFont()/100;
-  el.style.fontSize=Math.max(10,Math.round(size*10)/10)+"px";
+  el.style.fontSize=Math.max(12,Math.round(size*10)/10)+"px";
  });
 }
 let fitTimer=null;
@@ -466,7 +481,7 @@ function renderNav(){
  $("#bottomnav").innerHTML=PAGES.slice(0,5).map(p=>`<button data-page="${p[0]}" class="${view.page===p[0]?"active":""}"><span>${p[1]}</span>${p[2].replace(" das missas","").replace(" musical","")}</button>`).join("");
  document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));
  const cur=PAGES.find(p=>p[0]===view.page);
- $("#crumb").textContent=cur?cur[2]:"";
+ $("#crumb").textContent=cur?cur[2]:({ensaio:"Ensaio",missa:"Roteiro da missa",musica:"Música"}[view.page]||"");
  $("#backBtn").style.display=navIdx>0?"":"none";
 }
 function pagehead(title,sub){return `<div class="pagehead"><div class="eyebrow">Coral Belo Anjo · Umuarama – PR</div><h1>${title}</h1>${sub?`<p class="sub">${sub}</p>`:""}</div>`}
@@ -494,7 +509,7 @@ function adminLogin(){
 function mountGoogleButton(){
  const start=()=>{
   google.accounts.id.initialize({client_id:serverConfig.googleClientId,callback:onGoogleCredential});
-  const alvo=document.getElementById("googleBtnPage")||document.getElementById("googleBtn");if(alvo)google.accounts.id.renderButton(alvo,{theme:"outline",size:"large",text:"signin_with",locale:"pt-BR",width:320});
+  const alvo=document.getElementById("googleBtnPage")||document.getElementById("googleBtn");if(alvo)google.accounts.id.renderButton(alvo,{theme:"outline",size:"large",text:"signin_with",locale:"pt-BR",width:Math.max(200,Math.min(320,(alvo&&alvo.clientWidth)||320))});
  };
  if(window.google&&google.accounts)return start();
  const sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.onload=start;document.head.appendChild(sc);
