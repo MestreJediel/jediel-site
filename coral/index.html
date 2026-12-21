@@ -49,7 +49,9 @@ button{cursor:pointer}
 .grow{flex:1;min-width:0}.grow strong{display:block;font-size:19px}.grow small{display:block;color:var(--muted);font-size:16px}
 .datebox{width:58px;height:58px;border-radius:13px;background:#f9e8ee;color:var(--vinho);display:grid;place-content:center;text-align:center;flex-shrink:0}
 .datebox b{font-size:22px;line-height:1}.datebox small{font-size:13px;text-transform:uppercase;font-weight:700}
-.tag{display:inline-flex;border-radius:99px;padding:4px 12px;font-size:15px;font-weight:700;background:#e2f0e7;color:var(--ok)}
+.tag{display:inline-flex;border-radius:99px;padding:4px 12px;font-size:15px;font-weight:700;background:#e2f0e7;color:var(--ok);white-space:nowrap}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pickchoose{flex-shrink:0;font-weight:700;color:var(--vinho)}
 .tag.gold{background:#fdf0d3;color:#7c5410}.tag.blue{background:#e1ecf7;color:var(--blue)}.tag.gray{background:#efe9ec;color:var(--muted)}
 .stat{font-size:34px;font-weight:800;line-height:1.1}.statlabel{font-size:16px;color:var(--muted)}
 .field{display:grid;gap:6px;margin-bottom:14px}
@@ -115,6 +117,9 @@ button{cursor:pointer}
  .main{padding-bottom:190px}
  .playerbar{bottom:64px;flex-wrap:wrap}
  .cover{min-height:250px}
+ .trackrow{flex-wrap:wrap}
+ .trackrow .grow{flex:1 1 calc(100% - 66px)}
+ .trackrow .btn{margin-left:66px}
 }
 </style></head>
 <body>
@@ -659,7 +664,7 @@ function pageRepertorios(){
 function pickRows(eventId,moment,list){
  if(!list.length)return `<p class="sub">Nenhuma música encontrada.</p>`;
  return list.map(s=>`<button class="bigbtn" onclick="pickSong('${eventId}','${moment}','${s.id}')">
-   <span class="grow"><strong>${esc(s.titulo)}</strong><small>${esc(songCatLabel(s))}${songAutor(s)?" · "+esc(songAutor(s)):""}${songTom(s)?" · Tom "+esc(songTom(s)):""}${isCoralSong(s)?" · Repertório do coral":""}</small></span><span>Escolher</span></button>`).join("");
+   <span class="grow"><strong>${esc(s.titulo)}</strong><small>${esc(songCatLabel(s))}${songAutor(s)?" · "+esc(songAutor(s)):""}${songTom(s)?" · Tom "+esc(songTom(s)):""}${isCoralSong(s)?" · Repertório do coral":""}</small></span><span class="pickchoose">Escolher</span></button>`).join("");
 }
 function normTxt(t){return (t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function searchPick(eventId,moment){
@@ -829,8 +834,8 @@ function songRows(list){
  if(!list.length)return `<div class="card"><p class="sub">Nenhuma música encontrada.</p></div>`;
  return list.map(s=>`<button class="bigbtn" onclick="go('musica',{id:'${s.id}'})">
    <span class="grow"><strong>${esc(s.titulo)}</strong>
-   <small>${esc(songCatLabel(s))}${s.tempo?" · "+esc(s.tempo):""}${songAutor(s)?" · "+esc(songAutor(s)):""}${songTom(s)?" · Tom "+esc(songTom(s)):""}</small></span>
-   ${isCoralSong(s)?`<span class="tag blue">Repertório do coral</span>`:""}${songAConferir(s)?`<span class="tag gold">A conferir</span>`:""}
+   <small>${esc(songCatLabel(s))}${s.tempo?" · "+esc(s.tempo):""}${songAutor(s)?" · "+esc(songAutor(s)):""}${songTom(s)?" · Tom "+esc(songTom(s)):""}</small>
+   ${(isCoralSong(s)||songAConferir(s))?`<span class="tagrow">${isCoralSong(s)?`<span class="tag blue">Repertório do coral</span>`:""}${songAConferir(s)?`<span class="tag gold">A conferir</span>`:""}</span>`:""}</span>
   </button>`).join("");
 }
 function filterSongs(){
@@ -1103,7 +1108,7 @@ function pageGravParish(){
 function trackRow(a){
  const dur=a.duration?Math.floor(a.duration/60)+":"+String(Math.round(a.duration%60)).padStart(2,"0"):"";
  return `<div class="card" style="margin-bottom:10px;padding:14px 18px">
-  <div class="listrow" style="border:0;padding:0">
+  <div class="listrow trackrow" style="border:0;padding:0">
    <button class="playbtn" style="width:52px;height:52px" onclick="playTrack('${a.src}',${JSON.stringify(audioTitle(a)).replace(/"/g,"&quot;")},'${fmtDate(a.date)} · ${esc(shortLocation(a.location))}')" aria-label="Ouvir">▶</button>
    <div class="grow"><strong>${esc(audioTitle(a))}</strong><small>${fmtDate(a.date)} · ${esc(shortLocation(a.location))}${dur?" · "+dur:""}${audioMoment(a)?" · "+esc(audioMoment(a)):""}</small></div>
    ${isAdmin()?`<button class="btn outline small" onclick="renameAudio('${a.src}')">Editar nome</button>`:""}
