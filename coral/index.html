@@ -937,7 +937,61 @@ async function restoreSong(id){
 }
 
 /* ---------- gravações das missas ---------- */
-function audioTitle(a){return renames[a.src]||a.title.replace(/\.mp3$/i,"")}
+/* Padronização só de exibição (2026-12-21): nome de origem e arquivo no R2 intactos;
+   renome salvo pelo administrador tem prioridade. */
+const SHORT_LOCATION={
+ "Santuário de Nossa Senhora do Perpétuo Socorro – Umuarama/PR":"Perpétuo Socorro",
+ "Paróquia São José Operário – Umuarama/PR":"São José Operário",
+ "Paróquia Nossa Senhora Aparecida – Icaraíma/PR":"N. Sra. Aparecida · Icaraíma",
+ "Paróquia Nossa Senhora Aparecida – Umuarama/PR":"N. Sra. Aparecida · Umuarama",
+ "Paróquia Nossa Senhora de Fátima – Alto Paraíso/PR":"N. Sra. de Fátima · Alto Paraíso",
+ "Capela Nossa Senhora de Fátima – Jaboticabeira/PR":"N. Sra. de Fátima · Jaboticabeira"};
+function shortLocation(loc){return SHORT_LOCATION[loc]||loc}
+const MOMENT_WORDS={entrada:"Entrada",ato:"Ato","ato penitencial":"Ato Penitencial",gloria:"Glória",
+ salmo:"Salmo",salmos:"Salmo",aclamacao:"Aclamação",aleluia:"Aleluia",ofertorio:"Ofertório",
+ santo:"Santo","santo anjo":"Santo Anjo",cordeiro:"Cordeiro",comunhao:"Comunhão",
+ "pos comunhao":"Pós-comunhão",final:"Final",ambientacao:"Ambientação",oracao:"Oração",
+ consagracao:"Consagração","consagracao nossa senhora":"Consagração a Nossa Senhora",
+ kirie:"Kyrie",kyrie:"Kyrie",perdao:"Perdão",bencao:"Bênção"};
+const MOMENT_ONLY=Object.assign({},MOMENT_WORDS,{ato:"Ato Penitencial",cordeiro:"Cordeiro de Deus"});
+function cleanAudioTitle(raw){
+ let t=String(raw||"").replace(/\.(mp3|m4a)$/i,"").replace(/[\u200b\ufeff]/g,"")
+   .replace(/_/g," ").replace(/\s+/g," ").trim();
+ t=t.replace(/^audiomix\s+(audiocutter\s+)?/i,"");            /* prefixo do editor de áudio */
+ t=t.replace(/^\d{2}-\d{2}-\d{4}\s*[-–—]\s*/,"");          /* data no começo do nome */
+ t=t.replace(/^\d{1,3}([.,]\d)?[-–]\d{2}[-–]\d{2}[-–]\d{4}\s+/,""); /* sequência + data */
+ t=t.replace(/^\d{1,2}[-–]\d{1,2} de [a-zç]+\.? \d{2}\.\d{2}\s*[-–—]\s*/i,""); /* sequência + dia/hora */
+ const seqOnly=t.match(/^(\d{1,2})$/);if(seqOnly)return "Gravação "+seqOnly[1]; /* nome era só o número */
+ t=t.replace(/^\d{1,3}([.,]\d)?\s*[-–—._]?\s*/,"");          /* número de sequência da missa */
+ t=t.replace(/\s*\(\d+\)\s*$/,"").replace(/\s+\d+°\s*$/,"").replace(/\s*[-–—]\s*$/,"");
+ t=t.replace(/\s*[-–—]\s*missa natal\s*[-–—]\s*icaraima 24 de dez 2023$/i,"");
+ t=t.replace(/\s*[-–—]*\s*(nossa sra ap|nsa ap|icaraima 24 de dez 2023)$/i,"").replace(/\s*[-–—]\s*$/,"");
+ const letters0=t.replace(/[^A-Za-zÀ-ÿ]/g,"");
+ if(letters0.length>3&&letters0===letters0.toUpperCase())
+   t=t.toLowerCase().replace(/\b(deus|jesus|cristo|maria|senhor|espirito|santo|santa|nossa|senhora|deo|dei)\b/g,
+     w=>w.charAt(0).toUpperCase()+w.slice(1));
+ t=t.replace(/\s*-{2,}\s*/g," — ").replace(/\s+[-–]\s+/g," — ");
+ t=t.replace(/^([A-Za-zÀ-ÿ]+)-(?=\S)/,(m,w)=>MOMENT_WORDS[normTxt(w)]?MOMENT_WORDS[normTxt(w)]+" — ":m);
+ t=t.replace(/^entrada\s+\d+\s*(?=—)/i,"Entrada ");
+ const whole=MOMENT_ONLY[normTxt(t)];if(whole)return whole;
+ const parts=t.split(" — ");
+ if(parts.length>1){const seg=parts[0].trim();const c=MOMENT_WORDS[normTxt(seg)];
+   if(c)parts[0]=c;
+   else{const m=seg.match(/^([A-Za-zÀ-ÿ]+)\s+(.+)$/);
+     if(m&&MOMENT_WORDS[normTxt(m[1])])parts[0]=MOMENT_WORDS[normTxt(m[1])]+" "+m[2]}
+   t=parts.join(" — ")}
+ else{const two=t.match(/^(pós comunhão|pos comunhao|ato penitencial|santo anjo)\s+(.+)$/i);
+   if(two)t=MOMENT_WORDS[normTxt(two[1])]+" — "+two[2];
+   else{const m=t.match(/^([A-Za-zÀ-ÿ]+)\s+(.+)$/);
+     if(m&&["salmo","salmos","aclamacao","gloria"].includes(normTxt(m[1])))
+       t=MOMENT_WORDS[normTxt(m[1])]+" "+m[2];              /* momento + quem cantou */
+     else if(m&&["cordeiro","comunhao","entrada","final","ofertorio","santo"].includes(normTxt(m[1])))
+       t=MOMENT_WORDS[normTxt(m[1])]+" — "+m[2]}}           /* momento + título */
+ t=t.charAt(0).toUpperCase()+t.slice(1);
+ t=t.replace(/— ([a-zà-ÿ])/g,(m,c)=>"— "+c.toUpperCase());
+ return t.trim();
+}
+function audioTitle(a){return renames[a.src]||cleanAudioTitle(a.title)}
 function trackNum(a){const m=a.title.match(/^(\d+)/);return m?+m[1]:999}
 function pageGravacoes(){
  if(view.parish&&view.date)return pageGravDate();
@@ -958,25 +1012,24 @@ function pageGravParish(){
  return pagehead(esc(view.parish),"Missas em ordem cronológica. Toque numa data para ouvir as músicas daquela missa.")
  +dates.map(d=>{
    const n=items.filter(a=>a.date===d).length;
-   const label=items.find(a=>a.date===d).celebration;
    return `<button class="bigbtn" onclick="go('gravacoes',{parish:${JSON.stringify(view.parish).replace(/"/g,"&quot;")},date:'${d}'})">
     <span class="datebox"><b>${d.slice(8)}</b><small>${new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{month:"short"}).replace(".","")}</small></span>
-    <span class="grow"><strong>${fmtDate(d)} (${weekday(d)})</strong><small>${esc(label)} · ${n} gravações</small></span><span>›</span></button>`;
+    <span class="grow"><strong>${fmtDate(d)} (${weekday(d)})</strong><small>${esc(shortLocation(view.parish))} · ${n} gravações</small></span><span>›</span></button>`;
  }).join("");
 }
 function trackRow(a){
  const dur=a.duration?Math.floor(a.duration/60)+":"+String(Math.round(a.duration%60)).padStart(2,"0"):"";
  return `<div class="card" style="margin-bottom:10px;padding:14px 18px">
   <div class="listrow" style="border:0;padding:0">
-   <button class="playbtn" style="width:52px;height:52px" onclick="playTrack('${a.src}',${JSON.stringify(audioTitle(a)).replace(/"/g,"&quot;")},'${fmtDate(a.date)} · ${esc(a.location)}')" aria-label="Ouvir">▶</button>
-   <div class="grow"><strong>${esc(audioTitle(a))}</strong><small>${fmtDate(a.date)} · ${esc(a.location)}${dur?" · "+dur:""}${audioMoment(a)?" · "+esc(audioMoment(a)):""}</small></div>
+   <button class="playbtn" style="width:52px;height:52px" onclick="playTrack('${a.src}',${JSON.stringify(audioTitle(a)).replace(/"/g,"&quot;")},'${fmtDate(a.date)} · ${esc(shortLocation(a.location))}')" aria-label="Ouvir">▶</button>
+   <div class="grow"><strong>${esc(audioTitle(a))}</strong><small>${fmtDate(a.date)} · ${esc(shortLocation(a.location))}${dur?" · "+dur:""}${audioMoment(a)?" · "+esc(audioMoment(a)):""}</small></div>
    ${isAdmin()?`<button class="btn outline small" onclick="renameAudio('${a.src}')">Editar nome</button>`:""}
   </div></div>`;
 }
 function pageGravDate(){
  const items=AUDIO.filter(a=>a.location===view.parish&&a.date===view.date)
    .sort((a,b)=>trackNum(a)-trackNum(b)||a.title.localeCompare(b.title));
- return pagehead("Missa de "+fmtDate(view.date),`${weekday(view.date)} · ${esc(view.parish)} · ${items.length} gravações`)
+ return pagehead("Missa de "+fmtDate(view.date),`${weekday(view.date)} · ${esc(shortLocation(view.parish))} · ${items.length} gravações`)
   +items.map(trackRow).join("")+localNote();
 }
 /* Momento inferido pelo nome da gravação (palavra-chave); sem palavra, fica sem momento. */
@@ -1002,7 +1055,7 @@ function searchAudio(){
  const mom=$("#audioMoment")?$("#audioMoment").value:"";
  const box=$("#audioResults");
  if(!q&&!mom){box.innerHTML="";return}
- const items=AUDIO.filter(a=>(!q||normTxt(audioTitle(a)+" "+a.celebration+" "+a.location).includes(q))&&(!mom||audioMoment(a)===mom)).slice(0,80);
+ const items=AUDIO.filter(a=>(!q||normTxt(audioTitle(a)+" "+a.title+" "+a.celebration+" "+a.location+" "+shortLocation(a.location)).includes(q))&&(!mom||audioMoment(a)===mom)).slice(0,80);
  box.innerHTML=(items.length?`<p class="sub">${items.length} gravação(ões)${mom?" — "+esc(mom):""}</p>`+items.map(trackRow).join(""):`<p class="sub">Nada encontrado.</p>`);
 }
 function renameAudio(src){
