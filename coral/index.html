@@ -285,6 +285,12 @@ function go(page,params,push=true){
  if(ov&&ov.type==="menu"){pendingAfterPop=()=>go(page,params,push);history.back();return}
  setMenuRaw(false);$("#modalback").classList.remove("show");$("#massmode").classList.remove("show");
  if(push===false){replaceEntry(target,null);view=target;render();window.scrollTo(0,0);return}
+ /* Subnível de página principal (ex.: Gravações -> paróquia -> dia da missa,
+    Presenças de um evento) entra na pilha: o voltar percorre um passo por vez.
+    Sem parâmetros é a raiz da seção e mantém o comportamento de trocar de seção. */
+ if(TOP_PAGES.has(page)&&params&&Object.keys(params).length){
+  pushEntry(target,null);view=target;render();window.scrollTo(0,0);return;
+ }
  if(TOP_PAGES.has(page)){
   if(page==="inicio"){
    if(navIdx===0){view=target;render();window.scrollTo(0,0);return}
@@ -1130,7 +1136,8 @@ function importData(input){
 
 /* ---------- render ---------- */
 function render(){
- try{sessionStorage.setItem("coral.view",JSON.stringify(view))}catch(e){}
+ try{sessionStorage.setItem("coral.view",JSON.stringify(view));
+  sessionStorage.setItem("coral.nav",JSON.stringify({idx:navIdx,entries:navEntries.map(e=>({view:e.view}))}))}catch(e){}
  renderNav();
  const pages={inicio:pageInicio,agenda:pageAgenda,repertorios:pageRepertorios,ensaio:pageEnsaio,
   missa:pageMissa,biblioteca:pageBiblioteca,musica:pageMusica,gravacoes:pageGravacoes,
@@ -1145,8 +1152,21 @@ try{
  const saved=JSON.parse(sessionStorage.getItem("coral.view")||"null");
  if(navType==="reload"&&saved&&saved.page&&saved.page!=="inicio"){
    view=saved;
-   navEntries=[{view:{page:"inicio"},overlay:null},{view:cloneView(view),overlay:null}];
-   navIdx=1;
+   const nav=JSON.parse(sessionStorage.getItem("coral.nav")||"null");
+   if(nav&&Array.isArray(nav.entries)&&nav.entries.length&&nav.entries[nav.idx]&&JSON.stringify(nav.entries[nav.idx].view)===JSON.stringify(saved)){
+     navEntries=nav.entries.map(e=>({view:e.view,overlay:null}));
+     navIdx=nav.idx;
+   }else if(saved.page==="gravacoes"&&saved.parish){
+     navEntries=[{view:{page:"inicio"},overlay:null},{view:{page:"gravacoes"},overlay:null},{view:{page:"gravacoes",parish:saved.parish},overlay:null}];
+     if(saved.date)navEntries.push({view:cloneView(view),overlay:null});
+     navIdx=navEntries.length-1;
+   }else if(saved.page==="musica"){
+     navEntries=[{view:{page:"inicio"},overlay:null},{view:{page:"biblioteca"},overlay:null},{view:cloneView(view),overlay:null}];
+     navIdx=2;
+   }else{
+     navEntries=[{view:{page:"inicio"},overlay:null},{view:cloneView(view),overlay:null}];
+     navIdx=1;
+   }
    try{history.replaceState(historyState(),"")}catch(e){}
  }
 }catch(e){}
