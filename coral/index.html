@@ -76,12 +76,13 @@ button{cursor:pointer}
 .close{border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 16px;font-weight:700;min-height:48px}
 .lyrics{white-space:pre;overflow-x:auto;text-transform:uppercase;font-size:20px;line-height:1.65;background:#fdf9f4;border:2px solid var(--line);border-radius:14px;padding:18px}
 .cifra{white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:18px;background:#f6f1f4;border-radius:12px;padding:14px}
-.playerbar{position:fixed;left:0;right:0;bottom:0;background:#3d1f31;color:#fff;z-index:25;padding:12px 18px;display:none;align-items:center;gap:14px;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
+.playerbar{position:fixed;left:0;right:0;bottom:0;background:#3d1f31;color:#fff;z-index:25;padding:12px 82px 12px 18px;display:none;align-items:center;gap:14px;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
 .playerbar.show{display:flex}
 .playerbar .ptitle{flex:1;min-width:0}
 .playerbar .ptitle strong{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .playerbar .ptitle small{color:#efc9d8;font-size:14px}
 .playerbar audio{flex:1;min-width:160px;height:44px}
+.playerclose{position:absolute;right:14px;top:12px;width:54px;height:54px;border-radius:50%;border:3px solid #f4d79f;background:#f4d79f;color:#4c2a1e;font-size:28px;font-weight:800;line-height:1;flex-shrink:0;cursor:pointer}
 .playbtn{width:56px;height:56px;border-radius:50%;border:0;background:#f4d79f;color:#4c2a1e;font-size:24px;font-weight:800;flex-shrink:0}
 .toast{position:fixed;bottom:110px;right:20px;background:#3d1f31;color:#fff;padding:14px 18px;border-radius:12px;display:none;z-index:40;font-size:17px}
 .massmode{position:fixed;inset:0;background:#fffdf9;z-index:35;display:none;overflow:auto;padding:22px}
@@ -138,6 +139,7 @@ button{cursor:pointer}
  <button class="playbtn" id="playBtn" aria-label="Tocar ou pausar">▶</button>
  <div class="ptitle"><strong id="ptitle"></strong><small id="psub"></small></div>
  <audio id="audio" controls preload="none"></audio>
+ <button class="playerclose" id="playerClose" aria-label="Fechar o player" title="Fechar o player">✕</button>
 </div>
 <div class="modalback" id="modalback"><div class="modal"><div class="modalhead"><h3 id="modalTitle"></h3><button class="close" onclick="closeModal()">Fechar ✕</button></div><div id="modalBody"></div></div></div>
 <div class="massmode" id="massmode"></div>
@@ -432,6 +434,7 @@ function playTrack(src,title,sub){
 audioEl.addEventListener("play",()=>$("#playBtn").textContent="❚❚");
 audioEl.addEventListener("pause",()=>$("#playBtn").textContent="▶");
 $("#playBtn").onclick=()=>{if(audioEl.paused)audioEl.play();else audioEl.pause()};
+$("#playerClose").onclick=()=>{audioEl.pause();audioEl.removeAttribute("src");audioEl.load();currentTrack=null;$("#playerbar").classList.remove("show")};
 
 /* ---------- início / agenda ---------- */
 function eventCard(e){
