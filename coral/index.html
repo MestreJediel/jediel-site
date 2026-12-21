@@ -77,6 +77,13 @@ button{cursor:pointer}
 .modalhead h3{margin:0;font-size:23px}
 .close{border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 16px;font-weight:700;min-height:48px}
 .lyrics{white-space:pre;overflow-x:auto;text-transform:uppercase;font-size:20px;line-height:1.65;background:#fdf9f4;border:2px solid var(--line);border-radius:14px;padding:18px}
+.fontctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.fontctl .fontlabel{font-weight:800;color:var(--vinho);margin-right:auto}
+.fontctl .fontlabel small{display:block;color:var(--muted);font-weight:600;font-size:15px}
+.fontbtn{width:62px;height:56px;border:2px solid var(--vinho);border-radius:14px;background:#fff;color:var(--vinho);font-size:24px;font-weight:800;flex-shrink:0}
+.fontbtn:active{background:#f3e2ea}
+.fontvalue{min-width:66px;text-align:center;font-size:20px;font-weight:800}
+.fontreset{min-height:56px;flex-shrink:0}
 .cifra{white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:18px;background:#f6f1f4;border-radius:12px;padding:14px}
 .playerbar{position:fixed;left:0;right:0;bottom:0;background:#3d1f31;color:#fff;z-index:25;padding:12px 82px 12px 18px;display:none;align-items:center;gap:14px;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
 .playerbar.show{display:flex}
@@ -194,6 +201,12 @@ async function loadServerState(){
    if(st.songEdits)songEdits=st.songEdits;
    if(st.liturgyEdits)liturgyEdits=st.liturgyEdits;
    if(st.deletedSongs)deletedSongs=st.deletedSongs;
+   if(!lyricsFontAdminTouched){
+     lyricsFontDefault=validLyricsFont(st.lyricsFontDefault===undefined?100:st.lyricsFontDefault);
+     lyricsFontConfirmed=lyricsFontDefault;
+     try{localStorage.setItem("coral.lyricsFontDefault",JSON.stringify(lyricsFontDefault))}catch(e){}
+   }
+   lyricsFontAdminTouched=false;
    for(const k of Object.keys(st)){try{localStorage.setItem("coral."+k,JSON.stringify(st[k]))}catch(e){}}
    syncStatus="servidor";
   }
@@ -208,6 +221,13 @@ let attendance=store.get("attendance",{});
 let songEdits=store.get("songEdits",{});
 let liturgyEdits=store.get("liturgyEdits",{});
 let deletedSongs=store.get("deletedSongs",{}); /* músicas excluídas da biblioteca pelo administrador (restaurável) */
+/* Fonte das letras (%): o administrador define o padrão para todos (servidor);
+   o usuário comum ajusta só neste aparelho. Sem ajuste no aparelho, vale o padrão. */
+let lyricsFontDefault=validLyricsFont(store.get("lyricsFontDefault",100));
+let lyricsFontLocal=lyricsFontLocalValue();
+let lyricsFontConfirmed=lyricsFontDefault;
+let lyricsFontAdminTouched=false;
+let lyricsFontSyncChain=Promise.resolve();
 function toast(t){const el=$("#toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",2800)}
 function fmtDate(iso){if(!iso)return "";const[y,m,d]=iso.split("-");return d+"/"+m+"/"+y}
 function weekday(iso){return new Date(iso+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"long"})}
@@ -324,8 +344,65 @@ function setMenu(open){
  else setMenuRaw(false);
 }
 function closeMenu(){setMenu(false)}
+/* Fonte das letras: escala de 70% a 160%, de 10 em 10.
+   Administrador (login Google) altera o padrão para todos, salvo no servidor;
+   usuário comum altera só neste aparelho. */
+function validLyricsFont(v){
+ if(v===null||v===undefined||v==="")return 100;
+ const n=Math.round(Number(v)/10)*10;
+ return Number.isFinite(n)?Math.min(160,Math.max(70,n)):100;
+}
+function lyricsFontLocalValue(){
+ try{const raw=localStorage.getItem("coral.lyricsFontLocal");
+  return raw===null?null:validLyricsFont(JSON.parse(raw))}catch(e){return null}
+}
+function effectiveLyricsFont(){
+ return adminToken()?lyricsFontDefault:(lyricsFontLocal===null?lyricsFontDefault:lyricsFontLocal);
+}
+function fontControls(){
+ return `<div class="fontctl"><span class="fontlabel">Fonte da letra<small class="fontscope">${adminToken()?"para todos":"neste aparelho"}</small></span>
+  <button class="fontbtn" onclick="changeLyricsFont(-10)" aria-label="Diminuir a fonte da letra">A−</button>
+  <span class="fontvalue">${effectiveLyricsFont()}%</span>
+  <button class="fontbtn" onclick="changeLyricsFont(10)" aria-label="Aumentar a fonte da letra">A+</button>
+  <button class="btn outline fontreset" onclick="resetLyricsFont()">${adminToken()?"Padrão":"Usar padrão"}</button></div>`;
+}
+function applyLyricsFont(status){
+ document.querySelectorAll(".fontvalue").forEach(el=>el.textContent=effectiveLyricsFont()+"%");
+ document.querySelectorAll(".fontscope").forEach(el=>el.textContent=status||(adminToken()?"para todos":"neste aparelho"));
+ fitLyrics();
+}
+function changeLyricsFont(delta){
+ if(adminToken()){setAdminLyricsFont(validLyricsFont(lyricsFontDefault+delta));return}
+ lyricsFontLocal=validLyricsFont(effectiveLyricsFont()+delta);
+ try{localStorage.setItem("coral.lyricsFontLocal",JSON.stringify(lyricsFontLocal))}catch(e){}
+ applyLyricsFont();
+}
+function resetLyricsFont(){
+ if(adminToken()){setAdminLyricsFont(100);return}
+ lyricsFontLocal=null;
+ try{localStorage.removeItem("coral.lyricsFontLocal")}catch(e){}
+ applyLyricsFont();toast("Fonte da letra voltou ao padrão do administrador.");
+}
+function setAdminLyricsFont(value){
+ if(value===lyricsFontDefault){applyLyricsFont();return}
+ lyricsFontDefault=value;lyricsFontAdminTouched=true;
+ try{localStorage.setItem("coral.lyricsFontDefault",JSON.stringify(value))}catch(e){}
+ applyLyricsFont("salvando para todos…");
+ lyricsFontSyncChain=lyricsFontSyncChain.then(async()=>{
+  const ok=await syncKey("lyricsFontDefault",value,true);
+  if(ok){
+   lyricsFontConfirmed=value;
+   if(lyricsFontDefault===value)applyLyricsFont("salvo para todos ✓");
+  }else if(lyricsFontDefault===value){
+   lyricsFontDefault=lyricsFontConfirmed;
+   try{localStorage.setItem("coral.lyricsFontDefault",JSON.stringify(lyricsFontDefault))}catch(e){}
+   render();toast("Não consegui salvar a fonte para todos; voltou ao padrão anterior.");
+  }
+ });
+}
 /* Letra: fonte se adapta para cada verso caber numa linha só no celular,
-   reduzindo só o necessário a partir do tamanho base (20px / 24px modo missa). */
+   reduzindo só o necessário a partir do tamanho base (20px / 24px modo missa),
+   multiplicada pela escala escolhida nos botões A− / A+. */
 const fitCanvas=document.createElement("canvas").getContext("2d");
 function fitLyrics(){
  if(!fitCanvas)return;
@@ -340,8 +417,9 @@ function fitLyrics(){
   const widest=Math.max(...lines.map(l=>fitCanvas.measureText(l).width));
   const avail=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;
   let size=base;
-  if(widest>0)size=Math.min(base,Math.floor(avail/widest*100));
-  el.style.fontSize=Math.max(10,size)+"px";
+  if(widest>0)size=Math.min(base,avail/widest*100);
+  size*=effectiveLyricsFont()/100;
+  el.style.fontSize=Math.max(10,Math.round(size*10)/10)+"px";
  });
 }
 let fitTimer=null;
@@ -689,6 +767,7 @@ function openMoment(eventId,moment){
    const v=repFor(eventId)[moment];const s=v&&v.songId?songById(v.songId):null;
    const lit=(moment==="Aclamação ao Evangelho"||moment==="Salmo responsorial")?liturgyFor(eventId,moment):"";
    modal(moment,`<p style="font-size:21px"><strong>${esc(momentSongLabel(eventId,moment))}</strong></p>
+    ${(lit||(s&&songLetra(s)))?fontControls():""}
     ${lit?`<div class="lyrics">${esc(lit)}</div>`:""}
     ${s&&songLetra(s)?`<div class="lyrics">${esc(songLetra(s))}</div>`:""}
     <p class="localnote">Consulta livre. Para alterar o repertório, um administrador entra pelo botão Administração.</p>`);
@@ -784,6 +863,7 @@ function renderMassItem(eventId,idx){
   <p class="sub" style="margin:10px 0 0">${esc(it.moment)} · ${idx+1} de ${items.length}</p>
   <h2>${esc(s?s.titulo:it.label)}</h2>
   ${s&&songTom(s)?`<p class="sub">Tom: ${esc(songTom(s))}</p>`:""}
+  ${letra?fontControls():""}
   <div class="lyrics" style="font-size:24px">${esc(letra||"Letra ainda não cadastrada — a conferir.")}</div>
   <p class="sub" style="text-align:center;margin-top:18px">Arraste para cima: próxima · para baixo: anterior</p>`;
  $("#massmode").classList.add("show");
@@ -899,6 +979,7 @@ function pageMusica(){
      <input id="songPartituraEdit" value="${esc(partituraAtual)}" placeholder="https://… (link da partitura)"></div>
     <button class="btn secondary" onclick="saveSongDados('${s.id}')">Salvar autor, tom, cifra e partitura</button>${localNote()}</div>`:""}
    <div class="card"><h3>Letra</h3>
+    ${songLetra(s)?fontControls():""}
     <div class="lyrics">${esc(songLetra(s)||"Letra ainda não cadastrada — a conferir.")}</div>
     ${s.fonteLetra?`<p><a href="${esc(s.fonteLetra)}" target="_blank" rel="noopener">Fonte da letra</a></p>`:""}
    </div>
@@ -1260,7 +1341,7 @@ function pageAdmin(){
    </div></div>`:""}`;
 }
 function exportData(){
- const data={renames,repertoire,eventEdits,members,attendance,songEdits,liturgyEdits,deletedSongs};
+ const data={renames,repertoire,eventEdits,members,attendance,songEdits,liturgyEdits,deletedSongs,lyricsFontDefault};
  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="coral-belo-anjo-copia.json";a.click();URL.revokeObjectURL(a.href);
@@ -1271,7 +1352,8 @@ function importData(input){
   try{const d=JSON.parse(t);
    renames=d.renames||{};repertoire=d.repertoire||{};eventEdits=d.eventEdits||{};
    members=d.members||[];attendance=d.attendance||{};songEdits=d.songEdits||{};liturgyEdits=d.liturgyEdits||{};deletedSongs=d.deletedSongs||{};
-   ["renames","repertoire","eventEdits","members","attendance","songEdits","liturgyEdits","deletedSongs"].forEach(k=>store.set(k,eval(k)));
+   lyricsFontDefault=validLyricsFont(d.lyricsFontDefault===undefined?lyricsFontDefault:d.lyricsFontDefault);
+   ["renames","repertoire","eventEdits","members","attendance","songEdits","liturgyEdits","deletedSongs","lyricsFontDefault"].forEach(k=>store.set(k,eval(k)));
    toast("Cópia restaurada.");render();
   }catch(e){toast("Arquivo inválido.")}
  });
