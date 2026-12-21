@@ -821,7 +821,7 @@ function searchPick(eventId,moment){
 }
 function filterPick(eventId,moment){
  const sel=$("#pickTag"),tag=sel?sel.value:"";
- const list=visibleSongs().filter(s=>catMatches(songCat(s),moment,s)&&(!tag||songTag(s)===tag||s.tempo===tag));
+ const list=visibleSongs().filter(s=>catMatches(songCat(s),moment,s)&&(!tag||songTag(s)===tag||tempoMatches(s,tag)));
  const box=$("#pickList");if(box)box.innerHTML=pickRows(eventId,moment,list);
 }
 function pickAll(eventId,moment){
@@ -1191,11 +1191,27 @@ function songRows(list){
    ${(isCoralSong(s)||songAConferir(s))?`<span class="tagrow">${isCoralSong(s)?`<span class="tag blue">Repertório do coral</span>`:""}${songAConferir(s)?`<span class="tag gold">A conferir</span>`:""}</span>`:""}</span>
   </button>`).join("");
 }
+/* As músicas do repertório do coral não têm tempo litúrgico marcado (só as do
+   banco têm). Sem essa regra, filtrar "Tempo Comum + Repertório do coral" não
+   encontrava nada. Música sem tempo (uso geral) entra no Tempo Comum; quem tem
+   etiqueta de tempo (Advento, Quaresma, Ascensão…) entra no tempo dela; nos
+   tempos específicos só entra quem tem a marca, para não despejar o
+   repertório inteiro num tempo que não é o dela. */
+function tempoMatches(s,tempo){
+ if(!tempo)return true;
+ const t=String(s.tempo||"").trim();
+ if(t&&t!=="Geral")return t===tempo;
+ const tag=songTag(s);
+ const tagTempo={"Ascensão":"Páscoa","Lava-pés":"Quaresma","Quaresmal":"Quaresma"}[tag]
+  ||["Advento","Natal","Quaresma","Páscoa","Tempo Comum","Mariano","Santíssimo"].find(x=>tag.includes(x))||"";
+ if(tagTempo)return tagTempo===tempo;
+ return tempo==="Tempo Comum";
+}
 function filterSongs(){
  const q=normSearch(($("#songSearch").value||"").trim());
  const cat=$("#songCat").value,tagEl=$("#songTag"),tag=tagEl?tagEl.value:"",tempo=$("#songTempo").value,origem=$("#songOrigem").value;
  const list=visibleSongs().filter(s=>
-  (!cat||songCat(s)===cat)&&(!tag||songTag(s)===tag)&&(!tempo||s.tempo===tempo)&&
+  (!cat||songCat(s)===cat)&&(!tag||songTag(s)===tag)&&tempoMatches(s,tempo)&&
   (!origem||(origem==="coral"?isCoralSong(s):!isCoralSong(s)))&&
   matchesSearch(s,q));
  if(q)list.sort((a,b)=>searchRank(a,q)-searchRank(b,q));
