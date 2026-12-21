@@ -876,12 +876,10 @@ function pageMusica(){
     ${cifraAtual?`<div class="cifra" id="cifraBox" style="margin-top:14px">${esc(cifraAtual)}</div>`:`<p class="sub" style="margin-top:10px">Cifra ainda não cadastrada — a conferir.</p>`}
     ${s.fonteCifra&&!cifraEditada?`<p><a href="${esc(s.fonteCifra)}" target="_blank" rel="noopener">Fonte da cifra</a></p>`:""}
     ${partituraAtual?`<p><a href="${esc(partituraAtual)}" target="_blank" rel="noopener">Partitura</a></p>`:`<p class="sub">Partitura: a conferir.</p>`}
+    ${adminToken()?`<p style="margin-top:14px"><button class="btn" onclick="document.getElementById('songDadosEditor').scrollIntoView({behavior:'smooth',block:'start'})">${tomAtual?"Editar":"Cadastrar"} tom, cifra e autor</button></p>`
+     :`<div class="notice" style="margin-top:14px"><strong>Para cadastrar tom, cifra e autor</strong>, entre como administrador com a conta Google (Jediel, Cristina ou Rafael). Sem entrar, esta página é só consulta.<div style="margin-top:10px"><button class="btn" onclick="adminLogin()">Entrar como administrador</button></div></div>`}
    </div>
-   <div class="card"><h3>Letra</h3>
-    <div class="lyrics">${esc(songLetra(s)||"Letra ainda não cadastrada — a conferir.")}</div>
-    ${s.fonteLetra?`<p><a href="${esc(s.fonteLetra)}" target="_blank" rel="noopener">Fonte da letra</a></p>`:""}
-   </div>
-   ${isAdmin()?`<div class="card" style="margin-top:14px"><h3>Autor, tom, cifra e partitura</h3>
+   ${adminToken()?`<div class="card" id="songDadosEditor" style="margin-bottom:14px"><h3>Autor, tom, cifra e partitura</h3>
     <div class="field"><label>Autor / compositor</label>
      <input id="songAutorEdit" value="${esc(songAutor(s))}" placeholder="Nome do autor ou compositor"></div>
     <div class="field"><label>Tom (escolher)</label>
@@ -894,8 +892,12 @@ function pageMusica(){
      <span class="sub">Sobe/desce o tom transpondo a cifra junto.</span></div>
     <div class="field"><label>Partitura (link)</label>
      <input id="songPartituraEdit" value="${esc(partituraAtual)}" placeholder="https://… (link da partitura)"></div>
-    <button class="btn secondary" onclick="saveSongDados('${s.id}')">Salvar autor, tom, cifra e partitura</button>${localNote()}</div>
-   <div class="card" style="margin-top:14px"><h3>Editar letra</h3>
+    <button class="btn secondary" onclick="saveSongDados('${s.id}')">Salvar autor, tom, cifra e partitura</button>${localNote()}</div>`:""}
+   <div class="card"><h3>Letra</h3>
+    <div class="lyrics">${esc(songLetra(s)||"Letra ainda não cadastrada — a conferir.")}</div>
+    ${s.fonteLetra?`<p><a href="${esc(s.fonteLetra)}" target="_blank" rel="noopener">Fonte da letra</a></p>`:""}
+   </div>
+   ${adminToken()?`<div class="card" style="margin-top:14px"><h3>Editar letra</h3>
     <div class="field"><label>Letra (um verso por linha)</label>
      <textarea id="songLetraEdit" rows="12" style="text-transform:uppercase">${esc(songLetra(s))}</textarea></div>
     <button class="btn secondary" onclick="saveSongLetra('${s.id}')">Salvar letra</button>${localNote()}</div>
@@ -1230,7 +1232,7 @@ function setAtt(eventId,memberId,val){
 function pageAdmin(){
  const googlePronto=serverConfig.loginGooglePronto&&serverConfig.googleClientId;
  return pagehead("Administração","Responsáveis pelo portal e cópia de segurança dos dados deste aparelho.")
- +(isAdmin()?`<div class="card" style="margin-bottom:14px"><h3>Modo administrador ativado</h3>
+ +(adminToken()?`<div class="card" style="margin-bottom:14px"><h3>Modo administrador ativado</h3>
    <p class="sub">Você pode editar repertório, nomes, ensaios, integrantes e presenças. Entrando com a conta Google, as alterações ficam salvas para todos.</p>
    <div style="margin-top:12px"><button class="btn secondary" onclick="adminLogout()">Sair do modo administrador</button></div></div>`
   :`<div class="googlebox"><strong>Entrar com Google</strong>
@@ -1279,7 +1281,7 @@ function render(){
   missa:pageMissa,biblioteca:pageBiblioteca,musica:pageMusica,gravacoes:pageGravacoes,
   presencas:pagePresencas,admin:pageAdmin};
  $("#app").innerHTML=(pages[view.page]||pageInicio)();
- if(view.page==="admin"&&!isAdmin()&&serverConfig.loginGooglePronto&&serverConfig.googleClientId)mountGoogleButton();
+ if(view.page==="admin"&&!adminToken()&&serverConfig.loginGooglePronto&&serverConfig.googleClientId)mountGoogleButton();
  fitLyrics();
 }
 /* Puxar para recarregar numa subpágina: restaura a tela atual após o reload. */
