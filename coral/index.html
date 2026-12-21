@@ -66,7 +66,7 @@ button{cursor:pointer}
 .searchbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .searchbar input,.searchbar select{border:2px solid var(--line);border-radius:11px;padding:12px;background:#fff;min-height:52px;font-size:18px;max-width:100%;min-width:0}
 .searchbar input{flex:1 1 200px}
-.searchbar select{flex:1 1 160px}
+.searchbar select{flex:1 1 140px;font-size:17px;padding-left:10px;padding-right:6px}
 .bigbtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px;font-size:19px;min-height:64px}
 .bigbtn:hover{border-color:var(--vinho2)}
 .bigbtn .grow small{color:var(--muted)}
@@ -1175,9 +1175,9 @@ function pageBiblioteca(){
  return pagehead("Biblioteca musical","Músicas do repertório do coral e do banco, por momento e tempo litúrgico. Toque numa música para ver letra, cifra e tom.")
  +`<div class="searchbar">
    <input id="songSearch" type="search" placeholder="Buscar música ou autor…" oninput="filterSongs()">
-   <select id="songCat" onchange="filterSongs()"><option value="">Todos os momentos</option>${cats.map(c=>`<option>${esc(c)}</option>`).join("")}</select>
-   <select id="songTag" onchange="filterSongs()"><option value="">Todas as etiquetas</option>${etiquetas.map(c=>`<option>${esc(c)}</option>`).join("")}</select>
-   <select id="songTempo" onchange="filterSongs()"><option value="">Todos os tempos</option>${tempos.map(c=>`<option>${esc(c)}</option>`).join("")}</select>
+   <select id="songCat" aria-label="Filtrar por momento" onchange="filterSongs()"><option value="">Momentos</option>${cats.map(c=>`<option>${esc(c)}</option>`).join("")}</select>
+   <select id="songTag" aria-label="Filtrar por etiqueta" onchange="filterSongs()"><option value="">Etiquetas</option>${etiquetas.map(c=>`<option>${esc(c)}</option>`).join("")}</select>
+   <select id="songTempo" aria-label="Filtrar por tempo litúrgico" onchange="filterSongs()"><option value="">Tempos</option>${tempos.map(c=>`<option>${esc(c)}</option>`).join("")}</select>
    <select id="songOrigem" onchange="filterSongs()"><option value="">Todas</option><option value="coral">Repertório do coral</option><option value="banco">Do banco</option></select>
   </div><div id="songList">${songRows(visibleSongs())}</div>`;
 }
@@ -1451,7 +1451,7 @@ function pageGravacoes(){
    .sort((a,b)=>b.n-a.n);
  return pagehead("Gravações das missas","Escolha a paróquia, depois a data da missa. São "+AUDIO.length+" gravações.")
  +`<div class="searchbar"><input id="audioSearch" type="search" placeholder="Buscar gravação em todas as paróquias…" oninput="searchAudio()">
-   <select id="audioMoment" onchange="searchAudio()"><option value="">Todos os momentos</option>${MOMENTS.map(m=>`<option>${m}</option>`).join("")}</select></div>
+   <select id="audioMoment" aria-label="Filtrar por momento" onchange="searchAudio()"><option value="">Momentos</option>${MOMENTS.map(m=>`<option>${m}</option>`).join("")}</select></div>
    <div id="audioResults"></div>`
  +order.map(o=>`<button class="bigbtn" onclick="go('gravacoes',{parish:${JSON.stringify(o.p).replace(/"/g,"&quot;")}})"><span class="grow"><strong>${esc(o.p)}</strong><small>${o.dates} missas · ${o.n} gravações</small></span><span>›</span></button>`).join("");
 }
