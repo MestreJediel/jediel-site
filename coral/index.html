@@ -74,6 +74,22 @@ button{cursor:pointer}
 .moment:hover{border-color:var(--vinho2)}
 .moment .num{width:46px;height:46px;border-radius:12px;background:#f9e8ee;color:var(--vinho);display:grid;place-items:center;font-weight:800;font-size:20px;flex-shrink:0}
 .moment strong{display:block;font-size:20px}.moment small{display:block;color:var(--muted);font-size:17px}
+.docshelf{margin:28px 0 6px;font-size:25px;line-height:1.25;color:var(--vinho)}
+.docintro{margin:0 0 14px}
+.doccard{align-items:flex-start}
+.doccard .grow strong{line-height:1.3}
+.doccard .grow small{line-height:1.45;margin-top:3px}
+.docmeta{display:grid;gap:0;margin:0}
+.docmeta div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.docmeta div:last-child{border-bottom:0}
+.docmeta dt{font-weight:800;color:var(--vinho)}
+.docmeta dd{margin:0;min-width:0}
+.docpoints{margin:10px 0 0;padding-left:24px}
+.docpoints li{margin:0 0 11px}
+.docsource{margin-top:16px}
+.docsource p{margin:0 0 12px}
+.docsource .btn{display:inline-flex;align-items:center;max-width:100%;white-space:normal;text-align:left;text-decoration:none;margin:0 8px 10px 0}
+@media(max-width:560px){.docmeta div{grid-template-columns:1fr;gap:2px}.docshelf{font-size:23px}}
 .notice{background:#fdf6e0;border:2px solid #ecd9a0;color:#5f4a10;border-radius:13px;padding:14px;font-size:17px;margin-bottom:16px}
 .localnote{color:var(--muted);font-size:15px;margin-top:14px}
 .modalback{position:fixed;inset:0;background:rgba(30,16,24,.72);z-index:30;display:none;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
@@ -279,7 +295,7 @@ function nextEvent(type){return genEvents().find(e=>e.type===type)}
 function eventById(id){return genEvents().find(e=>e.id===id)}
 
 /* ---------- navegação com voltar ---------- */
-const PAGES=[["inicio","⌂","Início"],["agenda","▦","Agenda"],["repertorios","♫","Repertórios"],["biblioteca","▣","Biblioteca musical"],["gravacoes","◖","Gravações das missas"],["presencas","✓","Presenças"],["admin","⚙","Administração"]];
+const PAGES=[["inicio","⌂","Início"],["agenda","▦","Agenda"],["repertorios","♫","Repertórios"],["biblioteca","▣","Biblioteca musical"],["gravacoes","◖","Gravações das missas"],["documentos","▤","Documentos"],["presencas","✓","Presenças"],["admin","⚙","Administração"]];
 let view={page:"inicio"};
 /* Histórico interno: o voltar do celular navega dentro do portal
    (tela anterior -> seção -> Início) e só sai estando no Início. */
@@ -964,6 +980,188 @@ function closeMassMode(){
  else $("#massmode").classList.remove("show");
 }
 
+
+/* ---------- documentos oficiais ---------- */
+/* Fichas-resumo escritas com palavras próprias. Os textos integrais ficam nas
+   fontes oficiais ou nas edições indicadas; nada da biblioteca de músicas é
+   alterado por esta área. */
+const DOC_CNBB_REFS="https://www.cnbb.org.br/documentos-e-referencias-bibliograficas-1/";
+const DOC_CNBB_IGMR="https://www.cnbb.org.br/edicoes-cnbb-lanca-instrucao-geral-do-missal-romano-e-introducao-ao-lecionario-e-estudo-da-cnbb-no-115-sobre-as-vestes-liturgicas/";
+const DOCUMENTOS=[
+ {id:"catecismo",prateleira:"essenciais",titulo:"Catecismo da Igreja Católica, nn. 1156–1158",ano:"1997",resumo:"Os critérios da Igreja para o canto e a música servirem à liturgia.",autoridade:"Igreja Católica — Catecismo promulgado por São João Paulo II; edição típica latina de 1997.",natureza:"Magistério — catecismo oficial.",vigencia:"Vigente.",pontos:[
+  "A tradição musical da Igreja é um tesouro de grande valor, porque o canto unido ao texto sagrado faz parte da liturgia solene.",
+  "Canto e música cumprem bem sua função quando estão unidos à ação litúrgica e unem beleza, participação de todos e solenidade da celebração.",
+  "Os textos cantados devem estar de acordo com a doutrina católica e inspirar-se sobretudo na Sagrada Escritura e nas fontes litúrgicas.",
+  "O canto religioso popular deve ser promovido segundo as normas da Igreja, pois ajuda a piedade e a participação do povo."],
+  fonte:"https://www.vatican.va/archive/cathechism_po/index_new/p2s1cap2_1135-1209_po.html",fonteRotulo:"Ler no site oficial do Vaticano",fonteNota:"Texto oficial em português; procure os números 1156 a 1158."},
+ {id:"sacrosanctum-concilium",prateleira:"essenciais",titulo:"Sacrosanctum Concilium, capítulo VI (nn. 112–121)",ano:"1963",resumo:"A base do Concílio Vaticano II para a música sacra na liturgia atual.",autoridade:"Concílio Ecumênico Vaticano II, promulgada pelo Papa Paulo VI em 4 de dezembro de 1963.",natureza:"Magistério — constituição conciliar. Os detalhes práticos de cada canto estão nas normas posteriores, como a IGMR.",vigencia:"Vigente; não foi revogada e fundamenta as regras atuais.",pontos:[
+  "O canto faz parte da missa, não é enfeite: a música ligada ao texto sagrado é tanto mais santa quanto mais unida estiver à ação litúrgica, como oração, comunhão e solenidade (n. 112).",
+  "A celebração ganha nobreza quando é cantada e o povo participa ativamente (n. 113).",
+  "O coral tem lugar próprio e deve ser promovido; ao mesmo tempo, os fiéis cantam a parte que lhes cabe (n. 114).",
+  "Cantores e compositores precisam de verdadeira formação litúrgica, não só musical (n. 115).",
+  "O canto gregoriano tem o primeiro lugar na liturgia romana, em igualdade de condições; outros gêneros, como a polifonia, não estão excluídos se combinarem com o espírito da celebração (n. 116).",
+  "O canto religioso popular deve ser promovido para o povo cantar também nas ações litúrgicas, conforme as rubricas (n. 118).",
+  "O órgão de tubos é muito estimado; outros instrumentos podem ser usados com o consentimento da autoridade competente, se servirem ao uso sagrado, à dignidade do templo e à edificação dos fiéis (n. 120).",
+  "As composições devem poder ser cantadas também por corais pequenos e favorecer a participação da assembleia; os textos devem concordar com a doutrina católica e inspirar-se na Escritura e nas fontes litúrgicas (n. 121)."],
+  fonte:"https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19631204_sacrosanctum-concilium_po.html",fonteRotulo:"Ler no site oficial do Vaticano",fonteNota:"Texto oficial em português; o capítulo VI trata da música sacra."},
+ {id:"igmr",prateleira:"essenciais",titulo:"Instrução Geral do Missal Romano — IGMR",ano:"2002 · Brasil 2023",resumo:"A regra prática atual para cada canto e cada função na missa.",autoridade:"Santa Sé; tradução e adaptações para o Brasil feitas pela CNBB e aprovadas pela Sé Apostólica.",natureza:"Norma litúrgica oficial.",vigencia:"Vigente. Terceira edição típica de 2002; a tradução brasileira é obrigatória desde 3 de dezembro de 2023.",pontos:[
+  "Dá-se grande importância ao canto na missa, com preferência pelas partes mais importantes, sobretudo as dialogadas entre presidente, ministros e povo; em igualdade de condições, o canto gregoriano tem o primeiro lugar.",
+  "O canto de entrada acompanha a procissão, introduz o mistério e o tempo litúrgico e ajuda a assembleia a se reunir como um só corpo.",
+  "Kyrie e Glória têm textos litúrgicos próprios e não devem ser trocados por cantos genéricos; o Glória segue as rubricas dos tempos litúrgicos.",
+  "O salmo responsorial é resposta à Palavra proclamada e deve, de preferência, ser cantado, com salmista e refrão da assembleia; a aclamação prepara a escuta do Evangelho.",
+  "Ofertório e comunhão acompanham a ação ritual, sem interrompê-la; o canto de comunhão expressa a unidade de quem recebe o mesmo Corpo de Cristo.",
+  "Santo e Cordeiro de Deus conservam o texto litúrgico próprio; não são espaços livres para qualquer música sobre o tema.",
+  "O coro sustenta e enriquece o canto, mas não toma a parte da assembleia; salmista e cantor têm funções próprias.",
+  "Instrumentos servem ao canto e à celebração; no Advento, na Quaresma e na Semana Santa, a regra pede sobriedade e silêncio instrumental, salvo para sustentar o canto e nas exceções previstas."],
+  fonte:DOC_CNBB_IGMR,fonteRotulo:"Ver a referência oficial da CNBB",fonteNota:"A edição oficial brasileira é publicada pelas Edições CNBB; a página da CNBB apresenta essa edição."},
+ {id:"musicam-sacram",prateleira:"essenciais",titulo:"Musicam Sacram",ano:"1967",resumo:"Como organizar canto, coro, cantor, assembleia e instrumentos.",autoridade:"Sagrada Congregação dos Ritos, com aprovação do Papa Paulo VI, em 5 de março de 1967.",natureza:"Norma — instrução sobre a música na sagrada liturgia.",vigencia:"Não revogada; seus princípios continuam citados pela IGMR. Onde a IGMR trata do mesmo ponto de modo diferente, vale a IGMR.",pontos:[
+  "A celebração cantada deve crescer por graus: primeiro os diálogos e respostas mais importantes, depois as partes do povo e os cantos próprios de cada momento.",
+  "O grupo de cantores executa bem as partes que lhe cabem e ajuda a participação ativa dos fiéis; não canta no lugar da assembleia.",
+  "Cantor, salmista, coro, presidente e assembleia têm funções distintas, que precisam ser preparadas e respeitadas.",
+  "A formação litúrgica e musical, os ensaios e a escolha prévia do repertório fazem parte do ministério.",
+  "O patrimônio do canto gregoriano e da polifonia deve ser conservado, ao lado de melodias novas para os textos em língua do povo.",
+  "Instrumentos sustentam o canto, facilitam a participação e criam unidade; nunca devem cobrir as vozes nem impedir a compreensão do texto.",
+  "Comissões de liturgia e música ajudam a orientar repertório, formação e prática nas dioceses e comunidades."],
+  fonte:DOC_CNBB_REFS,fonteRotulo:"Ver a referência oficial da CNBB",fonteNota:"A CNBB indica a instrução entre os documentos oficiais sobre música litúrgica.",consulta:"https://dj.org.br/wp-content/uploads/2020/10/Musicam-Sacram.pdf",consultaRotulo:"Cópia para consulta em português",consultaNota:"Cópia hospedada fora do site oficial."},
+ {id:"quirografo-2003",prateleira:"essenciais",titulo:"Quirógrafo de São João Paulo II sobre a música sacra",ano:"2003",resumo:"Santidade, boa forma e união com o rito, sem improvisação nem arbítrio.",autoridade:"Papa São João Paulo II, no centenário do motu proprio Tra le sollecitudini, de São Pio X.",natureza:"Magistério pontifício; não é uma lei nova.",vigencia:"Vigente como leitura magisterial atual dos princípios da música sacra.",pontos:[
+  "A música litúrgica deve ter santidade e estar unida à ação sagrada, não apenas enfeitar a celebração.",
+  "Texto, melodia e execução precisam corresponder ao mistério celebrado, ao rito e ao tempo litúrgico.",
+  "Simplicidade não é pobreza: pede-se arte verdadeira, capaz de ser rezada e cantada pela assembleia.",
+  "A inculturação é legítima quando acolhe a cultura do povo sem superficialidade e sem romper com a tradição da Igreja.",
+  "O canto gregoriano continua sinal de unidade da liturgia romana e referência para novas composições.",
+  "O coro guia e sustenta a assembleia; sua função é ministerial, não de apresentação.",
+  "A música da celebração não deve ficar entregue à improvisação ou ao gosto individual: pede direção harmoniosa, respeito às normas e formação sólida de pastores e leigos."],
+  fonte:"https://www.vatican.va/holy_father/john_paul_ii/letters/2003/documents/hf_jp-ii_let_20031203_musica-sacra_po.html",fonteRotulo:"Ler no site oficial do Vaticano",fonteNota:"Texto oficial em português."},
+ {id:"cnbb-estudos-79",prateleira:"essenciais",titulo:"CNBB — A música litúrgica no Brasil (Estudos n. 79)",ano:"1998",resumo:"A referência brasileira para repertório, ministérios e formação.",autoridade:"Conferência Nacional dos Bispos do Brasil — CNBB; edição Paulus em 1999.",natureza:"Subsídio orientativo oficial; não é lei.",vigencia:"Continua sendo a referência nacional da CNBB para a música litúrgica no Brasil.",pontos:[
+  "A meta é cantar a liturgia, e não apenas cantar durante a liturgia: cada canto deve nascer da função ritual que exerce.",
+  "Distingue canto sacro, canto evangelizador e canto litúrgico; nem toda música religiosa é automaticamente adequada a um momento da missa.",
+  "O repertório deve respeitar o tempo litúrgico, a Palavra proclamada, o rito e a capacidade real da assembleia.",
+  "Participação não é barulho nem quantidade de cantos: é o povo rezar cantando a parte que lhe cabe.",
+  "Regente, cantor, salmista, instrumentistas e coro exercem ministérios que pedem formação litúrgica, musical e espiritual.",
+  "A cultura musical brasileira pode e deve servir à liturgia, com critérios de texto, melodia, ritmo e execução."],
+  fonte:"https://www.cnbb.org.br/estudos-da-cnbb/",fonteRotulo:"Ver na página oficial da CNBB",fonteNota:"A CNBB relaciona o Estudo n. 79 entre seus estudos; a edição impressa é da Paulus."},
+ {id:"cnbb-canto-2005",prateleira:"essenciais",titulo:"CNBB — Canto e música na liturgia pós-Concílio Vaticano II",ano:"2005",resumo:"Síntese brasileira em quatro olhares: teológico, litúrgico, pastoral e estético.",autoridade:"Setor Música Litúrgica da Comissão Episcopal Pastoral para a Liturgia da CNBB; apresentado pela presidência da CNBB em 29 de setembro de 2005.",natureza:"Subsídio orientativo; não substitui as normas.",vigencia:"Orientação atual de síntese; não revoga o Estudo n. 79.",pontos:[
+  "Do ponto de vista teológico, a música litúrgica brota da fé da comunidade e ajuda a entrar no mistério celebrado.",
+  "Do ponto de vista litúrgico, cada canto tem função ritual: entrada, salmo, aclamação, ofertório, comunhão e demais momentos não são intercambiáveis.",
+  "Do ponto de vista pastoral, repertório e execução devem favorecer a participação real da assembleia concreta.",
+  "Do ponto de vista estético, palavra, melodia, ritmo e harmonia precisam formar uma unidade bela e rezável.",
+  "Formação permanente de músicos e cantores é parte do serviço, junto com ensaio e preparação da celebração."],
+  fonte:DOC_CNBB_REFS,fonteRotulo:"Ver referências oficiais da CNBB",fonteNota:"Página oficial da CNBB com documentos e referências de música litúrgica.",consulta:"https://dj.org.br/wp-content/uploads/2020/10/Canto-e-musica-na-liturgia-no-pos-concilio.pdf",consultaRotulo:"Cópia para consulta do subsídio",consultaNota:"Cópia hospedada fora do site oficial."},
+ {id:"introducao-lecionario",prateleira:"essenciais",titulo:"Introdução ao Lecionário — salmo e aclamações",ano:"1981 · Brasil 2023",resumo:"As normas do salmo responsorial e dos cantos da Liturgia da Palavra.",autoridade:"Congregação para o Culto Divino; edição brasileira publicada com a IGMR pelas Edições CNBB.",natureza:"Norma litúrgica oficial.",vigencia:"Vigente; segunda edição típica de 1981, na edição brasileira atual junto da IGMR.",pontos:[
+  "O salmo responsorial faz parte da Liturgia da Palavra: é a resposta orante da assembleia à leitura proclamada.",
+  "Pode ser cantado de modo responsorial, com refrão do povo e versículos do salmista, ou de modo direto, conforme a celebração.",
+  "O salmista precisa de competência em salmodia: dicção clara, compreensão do texto e capacidade de conduzir o refrão.",
+  "O refrão deve ser cantável pela assembleia; versículos bem proclamados ajudam a meditar a Palavra.",
+  "A aclamação ao Evangelho acolhe Cristo que fala; seu texto e sua forma seguem o Lecionário e a IGMR.",
+  "O salmo não deve ser substituído por um canto qualquer sobre o tema da leitura."],
+  fonte:DOC_CNBB_IGMR,fonteRotulo:"Ver a referência oficial da CNBB",fonteNota:"A edição oficial brasileira reúne IGMR e Introdução ao Lecionário, pelas Edições CNBB."},
+
+ {id:"tra-le-sollecitudini",prateleira:"historicos",historico:true,titulo:"Tra le sollecitudini — São Pio X",ano:"1903",resumo:"A restauração do canto gregoriano, da polifonia e da participação do povo.",autoridade:"Papa São Pio X, motu proprio de 22 de novembro de 1903.",natureza:"Norma histórica e magistério; à época, recebeu força de lei para a música sacra.",vigencia:"Documento histórico. Os princípios permanecem; a disciplina foi superada onde a regra atual dispõe diferente.",pontos:[
+  "A música sacra deve ter santidade, boa forma e universalidade: nada de profano no templo e nada que distraia do mistério.",
+  "O canto gregoriano é apresentado como modelo supremo e canto próprio da Igreja romana.",
+  "A polifonia clássica é valorizada como patrimônio a conservar e cultivar.",
+  "Os fiéis devem participar ativamente, e não assistir como espectadores mudos.",
+  "Textos litúrgicos devem ser respeitados, e os instrumentos ficam subordinados ao canto e ao rito.",
+  "Exemplos de disciplina superada: exclusão das mulheres do coro, proibições antigas de instrumentos e regras de língua próprias daquele tempo não descrevem a disciplina atual."],
+  fonte:"https://www.vatican.va/content/pius-x/pt/motu_proprio/documents/hf_p-x_motu-proprio_19031122_sollecitudini.html",fonteRotulo:"Ler no site oficial do Vaticano",fonteNota:"Texto oficial em português."},
+ {id:"divini-cultus",prateleira:"historicos",historico:true,titulo:"Divini cultus sanctitatem — Pio XI",ano:"1928",resumo:"Formação, canto gregoriano, polifonia e povo participando.",autoridade:"Papa Pio XI, constituição apostólica de 20 de dezembro de 1928.",natureza:"Magistério histórico — constituição apostólica.",vigencia:"Documento histórico. Os princípios permanecem; a disciplina deve ser lida com as normas atuais.",pontos:[
+  "A formação em canto gregoriano e música sacra deve começar cedo, nos seminários e nas comunidades.",
+  "Scholae e capelas musicais devem ser restauradas e cuidadas para servir bem à liturgia.",
+  "A polifonia sacra vem depois do gregoriano como grande patrimônio da Igreja.",
+  "A voz humana tem primazia sobre os instrumentos: na igreja devem ressoar as vozes do clero, dos cantores e do povo.",
+  "O órgão é o instrumento próprio tradicional, mas também ele deve evitar mistura do sagrado com o profano.",
+  "O povo não deve ficar como espectador mudo: deve alternar sua voz com a do sacerdote e da schola, segundo as normas."],
+  fonte:"https://www.vatican.va/content/pius-xi/la/apost_constitutions/documents/hf_p-xi_apc_19281220_divini-cultus-sanctitatem.html",fonteRotulo:"Ler no site oficial do Vaticano",fonteNota:"Texto oficial em latim."},
+ {id:"musicae-sacrae-disciplina",prateleira:"historicos",historico:true,titulo:"Musicae sacrae disciplina — Pio XII",ano:"1955",resumo:"Síntese pré-conciliar: arte a serviço do culto, gregoriano, polifonia e canto popular.",autoridade:"Papa Pio XII, encíclica de 25 de dezembro de 1955.",natureza:"Magistério histórico — encíclica.",vigencia:"Documento histórico. Os princípios permanecem; a disciplina deve ser lida com o Concílio e as normas atuais.",pontos:[
+  "A música sacra é serva da liturgia: sua finalidade é a glória de Deus e a santificação dos fiéis.",
+  "A liberdade do artista não é arbítrio; a arte religiosa pede fé, vida cristã e respeito ao fim sagrado da obra.",
+  "Canto gregoriano e polifonia são patrimônios centrais da Igreja latina.",
+  "O canto religioso popular tem valor pastoral e deve ser cultivado com critério.",
+  "Órgão e outros instrumentos podem servir ao culto, sem introduzir espírito profano no templo.",
+  "A Igreja vigia a música sacra para impedir abusos e, ao mesmo tempo, promover formação e progresso verdadeiro."],
+  fonte:"https://www.vatican.va/content/pius-xii/pt/encyclicals/documents/hf_p-xii_enc_25121955_musicae-sacrae.html",fonteRotulo:"Ler no site oficial do Vaticano",fonteNota:"Texto oficial em português."},
+ {id:"de-musica-sacra-1958",prateleira:"historicos",historico:true,titulo:"De musica sacra et sacra liturgia",ano:"1958",resumo:"Normas detalhadas pré-conciliares sobre formas da missa, cantos e ministérios.",autoridade:"Sagrada Congregação dos Ritos, instrução de 3 de setembro de 1958.",natureza:"Norma histórica — instrução.",vigencia:"Superada onde Sacrosanctum Concilium, Musicam Sacram e a IGMR dispõem diferente; vale como documento histórico.",pontos:[
+  "Organizava em detalhe as formas de missa e os graus de participação cantada antes da reforma conciliar.",
+  "Tratava dos tipos de canto, dos livros de canto e do patrimônio gregoriano e polifônico.",
+  "Dava normas sobre instrumentos, sinos, ministros do canto e formação musical e litúrgica.",
+  "Mostra o caminho que preparou a reforma: participação do povo, função ministerial do coro e cuidado com o texto litúrgico.",
+  "Para a prática de hoje, a referência direta é a IGMR, não esta instrução de 1958."],
+  fonte:DOC_CNBB_REFS,fonteRotulo:"Ver a referência oficial da CNBB",fonteNota:"A CNBB indica a instrução de 1958 entre os documentos da Sé Apostólica sobre música sacra."},
+ {id:"redemptionis-sacramentum",prateleira:"historicos",titulo:"Redemptionis Sacramentum",ano:"2004",resumo:"Protege os textos litúrgicos e o direito da comunidade a celebrar bem.",autoridade:"Congregação para o Culto Divino e a Disciplina dos Sacramentos, instrução de 25 de março de 2004.",natureza:"Norma vigente — instrução.",vigencia:"Vigente, como norma complementar sobre a Eucaristia.",pontos:[
+  "A comunidade tem direito a uma liturgia verdadeira, celebrada como a Igreja estabelece nos livros litúrgicos e nas normas.",
+  "Ninguém, nem mesmo o sacerdote, pode alterar por conta própria textos e ritos aprovados.",
+  "Leituras e salmo responsorial não devem ser substituídos por textos não bíblicos.",
+  "Durante a Oração Eucarística, os instrumentos devem em geral silenciar, salvo as aclamações aprovadas.",
+  "Para o coral, a lição prática é simples: criatividade musical sim, invenção contra o texto e contra a norma, não."],
+  fonte:"https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20040423_redemptionis-sacramentum_po.html",fonteRotulo:"Ler no site oficial do Vaticano",fonteNota:"Texto oficial em português."},
+ {id:"sacramentum-caritatis-42",prateleira:"historicos",titulo:"Sacramentum caritatis, n. 42 — Bento XVI",ano:"2007",resumo:"Nem todo canto serve: texto, melodia e execução conforme o mistério.",autoridade:"Papa Bento XVI, exortação apostólica pós-sinodal de 22 de fevereiro de 2007.",natureza:"Magistério vigente — exortação apostólica.",vigencia:"Vigente como orientação magisterial.",pontos:[
+  "Nem todos os cantos são igualmente adequados à liturgia; é preciso evitar improvisação genérica.",
+  "Gêneros que não respeitam o sentido da liturgia não devem ser introduzidos na celebração.",
+  "Texto, melodia e execução devem corresponder ao mistério celebrado, ao rito e aos tempos litúrgicos.",
+  "O canto gregoriano deve ser valorizado e empregado como canto próprio da liturgia romana.",
+  "Beleza, aqui, não é espetáculo: é a forma digna de celebrar o mistério da fé."],
+  fonte:"http://www.vatican.va/holy_father/benedict_xvi/apost_exhortations/documents/hf_ben-xvi_exh_20070222_sacramentum-caritatis_po.html",fonteRotulo:"Ler no site oficial do Vaticano",fonteNota:"Texto oficial em português; procure o número 42, sobre o canto litúrgico."},
+ {id:"desiderio-desideravi",prateleira:"historicos",titulo:"Desiderio Desideravi — Francisco",ano:"2022",resumo:"Formação litúrgica, beleza da celebração e nada de subjetivismo.",autoridade:"Papa Francisco, carta apostólica de 29 de junho de 2022.",natureza:"Magistério vigente — carta apostólica; não cria norma musical nova.",vigencia:"Vigente como orientação magisterial sobre formação litúrgica.",pontos:[
+  "A carta pede formação litúrgica de todo o povo de Deus, também de quem canta e toca.",
+  "A arte de celebrar, ars celebrandi, inclui cuidado com canto, música, gestos, silêncio e espaço.",
+  "As rubricas não são burocracia: servem ao mistério e protegem a celebração do gosto pessoal de cada um.",
+  "Beleza litúrgica não é estética vazia nem performance; é a verdade do mistério celebrada com dignidade.",
+  "Para o coral, reforça o caminho: estudar a liturgia, preparar bem e servir sem chamar atenção para si."],
+  fonte:"https://press.vatican.va/content/francesco/pt/apost_letters/documents/20220629-lettera-ap-desiderio-desideravi.pdf",fonteRotulo:"Ler no site oficial do Vaticano",fonteNota:"Texto oficial em português, em PDF."},
+ {id:"cnbb-doc-7",prateleira:"historicos",historico:true,titulo:"CNBB — Pastoral da música litúrgica no Brasil (Doc. n. 7)",ano:"1976",resumo:"O primeiro documento pastoral brasileiro pós-concílio sobre música litúrgica.",autoridade:"CNBB, aprovado pela Comissão Episcopal de Pastoral; apresentação de 25 de março de 1976.",natureza:"Subsídio orientativo histórico — documento pastoral.",vigencia:"Documento histórico brasileiro; foi atualizado na prática pelo Estudo n. 79 (1998) e pelo subsídio de 2005.",pontos:[
+  "Celebra a participação do povo, cada vez mais ativa, consciente, plena e frutuosa, como grande conquista da renovação litúrgica.",
+  "Parte da realidade das comunidades brasileiras para orientar a pastoral da música.",
+  "Insiste na função do canto dentro da liturgia, e não como enfeite ou intervalo da celebração.",
+  "A linguagem musical deve expressar de fato a oração e a fé do povo que celebra.",
+  "Foi complementado pelo Estudo sobre os cantos da missa, Estudos da CNBB n. 12, mais técnico.",
+  "Para hoje, deve ser lido junto do Estudo n. 79 e das normas vigentes."],
+  fonte:DOC_CNBB_REFS,fonteRotulo:"Ver a referência oficial da CNBB",fonteNota:"A CNBB relaciona o Documento n. 7 entre seus documentos de música litúrgica.",consulta:"https://dj.org.br/wp-content/uploads/2020/10/Pastoral-da-musica-doc-7.pdf",consultaRotulo:"Cópia para consulta do documento",consultaNota:"Cópia hospedada fora do site oficial."},
+
+ {id:"hinario-liturgico",prateleira:"referencia",titulo:"Hinário Litúrgico da CNBB",ano:"1985–2019",resumo:"Repertório brasileiro de referência para domingos, tempos e sacramentos — não é norma.",autoridade:"CNBB, com a Equipe de Reflexão de Música Litúrgica; edição Paulus.",natureza:"Repertório de referência vigente — não é norma nem lei.",vigencia:"Referência atual. Fascículos originais: I Advento e Natal (1985), II Quaresma e Páscoa (1987), III Tempo Comum (1990) e IV Sacramentos e Santos (1998). O fascículo III foi revisado e saiu em Ano A (2016), Ano B (2017) e Ano C (2019); os demais não tiveram a mesma revisão recente.",pontos:[
+  "Reúne cantos do Ordinário e do Próprio para domingos, tempos litúrgicos, sacramentos e santos, com partituras.",
+  "Ajuda a escolher repertório ligado ao domingo e ao tempo celebrado, em vez de escolher só pelo gosto ou pelo costume.",
+  "Quem governa a celebração é a IGMR e as normas vigentes; o Hinário é referência de repertório, não obrigação.",
+  "Parte do repertório usado pelas comunidades coincide com o Hinário porque ele reúne muitos dos cantos mais cantados no Brasil; isso não transforma cada canto em regra.",
+  "Uso certo no coral: consultar como referência, conferindo sempre momento, texto e tempo litúrgico pelas normas."],
+  fonte:"https://loja.paulus.com.br/hinario-liturgico-iii-domingo-do-tempo-comum-ano-a-o-ano-de-mateus/p",fonteRotulo:"Ver a edição oficial na Paulus",fonteNota:"Página da editora oficial para o Hinário Litúrgico III, Ano A; os outros volumes seguem a mesma coleção."}
+];
+function docCard(d){
+ return `<button class="bigbtn doccard" onclick="go('documentos',{doc:'${d.id}'})">
+  <span class="grow"><strong>${esc(d.titulo)}</strong>
+  <small>${esc(d.ano)} · ${esc(d.natureza)}</small>
+  <small>${esc(d.resumo)}</small></span><span aria-hidden="true">›</span></button>`;
+}
+function pageDocumentos(){
+ const d=DOCUMENTOS.find(x=>x.id===view.doc);
+ if(d)return pageDocumento(d);
+ const shelf=(key,titulo,sub)=>`<h2 class="docshelf">${titulo}</h2><p class="sub docintro">${sub}</p>`
+  +DOCUMENTOS.filter(x=>x.prateleira===key).map(docCard).join("");
+ return pagehead("Documentos","Documentos oficiais da Igreja e da CNBB sobre canto e música na liturgia, em fichas-resumo para o coral.")
+ +`<div class="notice"><strong>Como ler esta área:</strong> cada ficha resume com palavras próprias e indica a fonte oficial ou a edição oficial. <strong>Norma</strong> obriga; <strong>magistério</strong> ensina e orienta com autoridade; <strong>subsídio orientativo</strong> ajuda na prática, sem ser lei. Nos documentos históricos, os princípios permanecem, mas a disciplina antiga vale só onde a regra atual não dispõe diferente.</div>`
+ +shelf("essenciais","Essenciais","Os documentos que orientam diretamente a escolha e a execução dos cantos hoje.")
+ +shelf("historicos","Históricos e complementares","A tradição que formou as regras atuais e textos complementares vigentes. Nos históricos, leia o aviso de cada ficha.")
+ +shelf("referencia","Repertório de referência","Referência de cantos para consultar; não substitui as normas.");
+}
+function pageDocumento(d){
+ return `<p style="margin:0 0 14px"><button class="btn secondary" onclick="back()">← Voltar aos documentos</button></p>`
+ +pagehead(esc(d.titulo),esc(d.resumo))
+ +(d.historico?`<div class="notice"><strong>Documento histórico:</strong> os princípios permanecem válidos; a disciplina antiga está superada onde a regra atual dispõe diferente. Para a prática de hoje, confira a IGMR e as normas vigentes.</div>`:"")
+ +`<div class="card"><dl class="docmeta">
+   <div><dt>Ano</dt><dd>${esc(d.ano)}</dd></div>
+   <div><dt>Autoridade</dt><dd>${esc(d.autoridade)}</dd></div>
+   <div><dt>Natureza</dt><dd>${esc(d.natureza)}</dd></div>
+   <div><dt>Vigência</dt><dd>${esc(d.vigencia)}</dd></div>
+  </dl></div>
+  <h2 class="docshelf">O que este documento diz para o coral</h2>
+  <div class="card"><ul class="docpoints">${d.pontos.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>
+  <div class="card docsource"><h3>Fonte oficial</h3>
+   <p class="sub">${esc(d.fonteNota||"Fonte oficial indicada para leitura do documento.")}</p>
+   <a class="btn" href="${esc(d.fonte)}" target="_blank" rel="noopener">${esc(d.fonteRotulo||"Abrir fonte oficial")}</a>
+   ${d.consulta?`<p class="sub" style="margin-top:8px">${esc(d.consultaNota||"Cópia para consulta.")}</p><a class="btn secondary" href="${esc(d.consulta)}" target="_blank" rel="noopener">${esc(d.consultaRotulo||"Cópia para consulta")}</a>`:""}
+  </div>
+  <p style="margin-top:16px"><button class="btn secondary" onclick="back()">← Voltar aos documentos</button></p>`;
+}
+
 /* ---------- biblioteca ---------- */
 function pageBiblioteca(){
  const present=new Set(visibleSongs().map(s=>songCat(s)));
@@ -1442,7 +1640,7 @@ function render(){
   sessionStorage.setItem("coral.nav",JSON.stringify({idx:navIdx,entries:navEntries.map(e=>({view:e.view}))}))}catch(e){}
  renderNav();
  const pages={inicio:pageInicio,agenda:pageAgenda,repertorios:pageRepertorios,ensaio:pageEnsaio,
-  missa:pageMissa,biblioteca:pageBiblioteca,musica:pageMusica,gravacoes:pageGravacoes,
+  missa:pageMissa,biblioteca:pageBiblioteca,musica:pageMusica,gravacoes:pageGravacoes,documentos:pageDocumentos,
   presencas:pagePresencas,admin:pageAdmin};
  $("#app").innerHTML=(pages[view.page]||pageInicio)();
  if(view.page==="admin"&&!adminToken()&&serverConfig.loginGooglePronto&&serverConfig.googleClientId)mountGoogleButton();
