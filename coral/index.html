@@ -862,7 +862,13 @@ function massItems(eventId){
 }
 function openMassMode(eventId){
  const ov=currentEntry()&&currentEntry().overlay;
- if(ov&&ov.type==="mass"&&ov.eventId===eventId&&ov.idx>=0){history.back();return}
+ if(ov&&ov.type==="mass"&&ov.eventId===eventId&&ov.idx>=0){
+  /* ← Repertório: volta à lista. Como trocar de música não empilha
+     histórico, o passo anterior é a lista (ou a página de origem). */
+  const prev=navEntries[navIdx-1]&&navEntries[navIdx-1].overlay;
+  if(prev&&prev.type==="mass"&&prev.eventId===eventId&&prev.idx<0){history.back();return}
+  replaceEntry(view,{type:"mass",eventId,idx:-1});renderMassList(eventId);return;
+ }
  if(!(ov&&ov.type==="mass"&&ov.eventId===eventId))pushEntry(view,{type:"mass",eventId,idx:-1});
  renderMassList(eventId);
 }
@@ -879,7 +885,14 @@ function massItem(eventId,idx){
  const items=massItems(eventId);
  if(idx<0||idx>=items.length)return;
  const ov=currentEntry()&&currentEntry().overlay;
- if(!(ov&&ov.type==="mass"&&ov.eventId===eventId&&ov.idx===idx))pushEntry(view,{type:"mass",eventId,idx});
+ if(ov&&ov.type==="mass"&&ov.eventId===eventId&&ov.idx>=0){
+  /* Trocar de música NÃO empilha histórico: substitui a entrada atual.
+     Assim o voltar do aparelho sai direto para a lista do repertório,
+     sem percorrer música por música. */
+  if(ov.idx!==idx)replaceEntry(view,{type:"mass",eventId,idx});
+ }else if(!(ov&&ov.type==="mass"&&ov.eventId===eventId&&ov.idx===idx)){
+  pushEntry(view,{type:"mass",eventId,idx});
+ }
  renderMassItem(eventId,idx);
 }
 function renderMassItem(eventId,idx){
@@ -897,7 +910,7 @@ function renderMassItem(eventId,idx){
    ${s&&songTom(s)?`<p class="sub">Tom: ${esc(songTom(s))}</p>`:""}
    ${parts&&parts.ref?`<p class="sub">Referência: ${esc(parts.ref)}</p>`:""}
    ${letra?fontControls():""}
-   <p class="sub">Arraste para cima: próxima · para baixo: anterior</p>
+   <p class="sub">Arraste para a esquerda: próxima · para a direita: anterior</p>
   </div>`;
  $("#massmode").classList.add("show");
  $("#massmode").scrollTop=0;
@@ -908,20 +921,23 @@ function massSong(songId,eventId){
  if(i>=0)massItem(eventId,i);
 }
 let massTouch=null;
+/* Troca de música só no deslize HORIZONTAL: esquerda = próxima,
+   direita = anterior. O deslize vertical fica livre para rolar a
+   letra e ver as estrofes, sem trocar de música. */
 document.addEventListener("touchstart",e=>{
  const mm=$("#massmode");
  if(!mm||!mm.classList.contains("show")||massState.idx<0)return;
  const t=e.changedTouches[0];
- massTouch={y:t.clientY,x:t.clientX,top:mm.scrollTop,bottom:mm.scrollTop+mm.clientHeight>=mm.scrollHeight-4};
+ massTouch={y:t.clientY,x:t.clientX};
 },{passive:true});
 document.addEventListener("touchend",e=>{
  const mm=$("#massmode");
  if(!massTouch||!mm||!mm.classList.contains("show")||massState.idx<0){massTouch=null;return}
  const t=e.changedTouches[0],dy=t.clientY-massTouch.y,dx=t.clientX-massTouch.x;
- const start=massTouch;massTouch=null;
- if(Math.abs(dy)<70||Math.abs(dy)<Math.abs(dx)*1.5)return;
- if(dy<0&&start.bottom)massItem(massState.eventId,massState.idx+1);
- else if(dy>0&&start.top<=4)massItem(massState.eventId,massState.idx-1);
+ massTouch=null;
+ if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;
+ if(dx<0)massItem(massState.eventId,massState.idx+1);
+ else massItem(massState.eventId,massState.idx-1);
 },{passive:true});
 function closeMassMode(){
  if(currentEntry()&&currentEntry().overlay&&currentEntry().overlay.type==="mass")history.back();
