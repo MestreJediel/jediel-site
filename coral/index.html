@@ -185,6 +185,7 @@ async function loadServerState(){
    if(st.attendance)attendance=st.attendance;
    if(st.songEdits)songEdits=st.songEdits;
    if(st.liturgyEdits)liturgyEdits=st.liturgyEdits;
+   if(st.deletedSongs)deletedSongs=st.deletedSongs;
    for(const k of Object.keys(st)){try{localStorage.setItem("coral."+k,JSON.stringify(st[k]))}catch(e){}}
    syncStatus="servidor";
   }
@@ -198,6 +199,7 @@ let members=store.get("members",[]);
 let attendance=store.get("attendance",{});
 let songEdits=store.get("songEdits",{});
 let liturgyEdits=store.get("liturgyEdits",{});
+let deletedSongs=store.get("deletedSongs",{}); /* músicas excluídas da biblioteca pelo administrador (restaurável) */
 function toast(t){const el=$("#toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",2800)}
 function fmtDate(iso){if(!iso)return "";const[y,m,d]=iso.split("-");return d+"/"+m+"/"+y}
 function weekday(iso){return new Date(iso+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"long"})}
@@ -481,6 +483,8 @@ function saveEvent(id){
 
 /* ---------- repertório (ensaio e missa) ---------- */
 function songById(id){return ALLSONGS.find(s=>String(s.id)===String(id))}
+function isDeletedSong(s){return Boolean(deletedSongs&&deletedSongs[s.id])}
+function visibleSongs(){return ALLSONGS.filter(s=>!isDeletedSong(s))}
 function songCat(s){return (songEdits[s.id]&&songEdits[s.id].momento)||s.momento||"Geral"}
 function songLetra(s){return (songEdits[s.id]&&typeof songEdits[s.id].letra==="string")?songEdits[s.id].letra:(s.letra||"")}
 /* Repertório único e permanente: vale para todos os ensaios e para a missa,
@@ -588,12 +592,12 @@ function searchPick(eventId,moment){
  const q=normTxt($("#manualSong").value.trim());
  const box=$("#pickResults");if(!box)return;
  if(q.length<2){box.innerHTML="";return}
- const list=ALLSONGS.filter(s=>normTxt(s.titulo+" "+(s.autor||"")).includes(q)).slice(0,30);
+ const list=visibleSongs().filter(s=>normTxt(s.titulo+" "+(s.autor||"")).includes(q)).slice(0,30);
  box.innerHTML=`<h3 style="margin:16px 0 10px">Resultados em toda a biblioteca</h3>`+pickRows(eventId,moment,list);
 }
 function pickAll(eventId,moment){
  const box=$("#pickList");if(!box)return;
- box.innerHTML=pickRows(eventId,moment,ALLSONGS.slice().sort((a,b)=>a.titulo.localeCompare(b.titulo,"pt-BR")));
+ box.innerHTML=pickRows(eventId,moment,visibleSongs().slice().sort((a,b)=>a.titulo.localeCompare(b.titulo,"pt-BR")));
  const h=box.previousElementSibling;if(h)h.textContent="Toda a biblioteca — todos os momentos";
 }
 function openMoment(eventId,moment){
@@ -607,7 +611,7 @@ function openMoment(eventId,moment){
    return;
  }
  const isLit=(moment==="Aclamação ao Evangelho"||moment==="Salmo responsorial");
- const songs=ALLSONGS.filter(s=>catMatches(songCat(s),moment));
+ const songs=visibleSongs().filter(s=>catMatches(songCat(s),moment));
  const cur=repFor(eventId)[moment];
  modal(moment,`
   ${isLit?`<div class="field"><label>${moment==="Salmo responsorial"?"Salmo do dia":"Antífona da aclamação"}</label>
@@ -732,15 +736,15 @@ function closeMassMode(){
 
 /* ---------- biblioteca ---------- */
 function pageBiblioteca(){
- const cats=[...new Set(ALLSONGS.map(s=>songCat(s)))].sort();
- const tempos=[...new Set(ALLSONGS.map(s=>s.tempo).filter(Boolean))].sort();
+ const cats=[...new Set(visibleSongs().map(s=>songCat(s)))].sort();
+ const tempos=[...new Set(visibleSongs().map(s=>s.tempo).filter(Boolean))].sort();
  return pagehead("Biblioteca musical","Músicas que o coral já canta e sugestões por tempo litúrgico. Toque numa música para ver letra, cifra e tom.")
  +`<div class="searchbar">
    <input id="songSearch" type="search" placeholder="Buscar música ou autor…" oninput="filterSongs()">
    <select id="songCat" onchange="filterSongs()"><option value="">Todos os momentos</option>${cats.map(c=>`<option>${esc(c)}</option>`).join("")}</select>
    <select id="songTempo" onchange="filterSongs()"><option value="">Todos os tempos</option>${tempos.map(c=>`<option>${esc(c)}</option>`).join("")}</select>
    <select id="songOrigem" onchange="filterSongs()"><option value="">Todas</option><option value="coral">Do coral</option><option value="sugestao">Sugestões do banco</option></select>
-  </div><div id="songList">${songRows(ALLSONGS)}</div>`;
+  </div><div id="songList">${songRows(visibleSongs())}</div>`;
 }
 function songRows(list){
  if(!list.length)return `<div class="card"><p class="sub">Nenhuma música encontrada.</p></div>`;
@@ -753,7 +757,7 @@ function songRows(list){
 function filterSongs(){
  const q=($("#songSearch").value||"").toLowerCase();
  const cat=$("#songCat").value,tempo=$("#songTempo").value,origem=$("#songOrigem").value;
- const list=ALLSONGS.filter(s=>
+ const list=visibleSongs().filter(s=>
   (!cat||songCat(s)===cat)&&(!tempo||s.tempo===tempo)&&
   (!origem||(origem==="sugestao"?s.sugestao:!s.sugestao))&&
   (s.titulo+" "+(s.autor||"")).toLowerCase().includes(q));
@@ -804,7 +808,11 @@ function pageMusica(){
    <div class="card" style="margin-top:14px"><h3>Categoria</h3>
     <div class="field"><label>Momento litúrgico</label>
      <select id="songMomento">${MOMENTS.concat(["Geral","Mariano","Adoração","Família"]).map(m=>`<option ${songCat(s)===m?"selected":""}>${m}</option>`).join("")}</select></div>
-    <button class="btn secondary" onclick="saveSongCat('${s.id}')">Salvar categoria</button>${localNote()}</div>`:""}`;
+    <button class="btn secondary" onclick="saveSongCat('${s.id}')">Salvar categoria</button>${localNote()}</div>`:""}
+   ${adminToken()&&!isDeletedSong(s)?`<div class="card" style="margin-top:14px"><h3>Excluir da biblioteca</h3>
+    <p class="sub">Some da biblioteca e dos seletores para todos. Não apaga de vez: fica na lista de excluídas da Administração, onde pode ser restaurada.</p>
+    <button class="btn outline" onclick="confirmDeleteSong('${s.id}')">Excluir da biblioteca</button></div>`:""}
+   ${isDeletedSong(s)?`<div class="notice">Esta música está excluída da biblioteca.${adminToken()?" Para voltar, restaure na Administração.":""}</div>`:""}`;
 }
 function changeTone(dir){
  const s=songById(view.id);if(!s)return;
@@ -824,6 +832,37 @@ async function saveSongEdit(id,patch,label){
 }
 function saveSongLetra(id){saveSongEdit(id,{letra:$("#songLetraEdit").value.toUpperCase()},"Letra")}
 function saveSongCat(id){saveSongEdit(id,{momento:$("#songMomento").value},"Categoria")}
+function confirmDeleteSong(id){
+ if(!adminToken()){toast("Entre como administrador com a conta Google para excluir para todos.");return}
+ const s=songById(id);if(!s)return;
+ const rep=repFor(null);
+ const momentos=MOMENTS.filter(m=>rep[m]&&String(rep[m].songId)===String(id));
+ modal("Excluir da biblioteca",`<p style="font-size:20px"><strong>${esc(s.titulo)}</strong></p>
+  <p class="sub">Excluir esta música da biblioteca para todos? Ela some da biblioteca e dos seletores, mas não é apagada de vez: fica na lista de excluídas da Administração, onde pode ser restaurada.</p>
+  ${momentos.length?`<div class="notice">Atenção: esta música está no repertório atual (${momentos.map(esc).join(", ")}). Ela continua no repertório até ser trocada, mas some da biblioteca.</div>`:""}
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+   <button class="btn" onclick="deleteSong('${s.id}')">Excluir</button>
+   <button class="btn outline" onclick="closeModal()">Cancelar</button>
+  </div>`);
+}
+async function deleteSong(id){
+ if(!adminToken()){toast("Entre como administrador com a conta Google para excluir para todos.");return}
+ const s=songById(id);if(!s)return;
+ deletedSongs[id]={titulo:s.titulo,em:new Date().toISOString()};
+ try{localStorage.setItem("coral.deletedSongs",JSON.stringify(deletedSongs))}catch(e){}
+ const ok=await syncKey("deletedSongs",deletedSongs,true);
+ closeModal();
+ toast(ok?"Música excluída da biblioteca.":"Não consegui salvar no servidor agora. Confira a internet e tente de novo.");
+ if(ok)go("biblioteca");else render();
+}
+async function restoreSong(id){
+ if(!adminToken()){toast("Entre como administrador com a conta Google para restaurar para todos.");return}
+ delete deletedSongs[id];
+ try{localStorage.setItem("coral.deletedSongs",JSON.stringify(deletedSongs))}catch(e){}
+ const ok=await syncKey("deletedSongs",deletedSongs,true);
+ toast(ok?"Música restaurada na biblioteca.":"Não consegui salvar no servidor agora. Confira a internet e tente de novo.");
+ render();
+}
 
 /* ---------- gravações das missas ---------- */
 function audioTitle(a){return renames[a.src]||a.title.replace(/\.mp3$/i,"")}
@@ -994,6 +1033,9 @@ function pageAdmin(){
    <div class="listrow"><div class="grow"><strong>Jediel</strong><small>Administrador geral</small></div></div>
    <div class="listrow"><div class="grow"><strong>Cristina Polonio de Holanda</strong><small>Repertórios e organização</small></div></div>
    <div class="listrow"><div class="grow"><strong>Rafael Maximo de Souza</strong><small>Administração</small></div></div></div>
+  ${adminToken()?`<div class="card" style="margin-bottom:14px"><h3>Músicas excluídas da biblioteca</h3>
+   ${Object.keys(deletedSongs||{}).length?Object.keys(deletedSongs).map(id=>{const s=songById(id);const info=deletedSongs[id]||{};return `<div class="listrow"><div class="grow"><strong>${esc(s?s.titulo:(info.titulo||id))}</strong><small>${s?esc(songCat(s))+(s.autor?" · "+esc(s.autor):""):""}${info.em?" · excluída em "+fmtDate(String(info.em).slice(0,10)):""}</small></div><button class="btn outline small" onclick="restoreSong('${id}')">Restaurar</button></div>`}).join(""):`<p class="sub">Nenhuma música excluída.</p>`}
+   <p class="sub">Excluir não apaga a música de vez: ela só some da biblioteca e dos seletores, e pode ser restaurada aqui.</p></div>`:""}
   ${isAdmin()?`<div class="card"><h3>Dados deste aparelho</h3>
    <p class="sub">Entrando com a conta Google, repertórios, presenças, integrantes e nomes editados ficam salvos no servidor para todos. A cópia JSON é reserva.</p>
    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
@@ -1003,7 +1045,7 @@ function pageAdmin(){
    </div></div>`:""}`;
 }
 function exportData(){
- const data={renames,repertoire,eventEdits,members,attendance,songEdits,liturgyEdits};
+ const data={renames,repertoire,eventEdits,members,attendance,songEdits,liturgyEdits,deletedSongs};
  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="coral-belo-anjo-copia.json";a.click();URL.revokeObjectURL(a.href);
@@ -1013,8 +1055,8 @@ function importData(input){
  f.text().then(t=>{
   try{const d=JSON.parse(t);
    renames=d.renames||{};repertoire=d.repertoire||{};eventEdits=d.eventEdits||{};
-   members=d.members||[];attendance=d.attendance||{};songEdits=d.songEdits||{};liturgyEdits=d.liturgyEdits||{};
-   ["renames","repertoire","eventEdits","members","attendance","songEdits","liturgyEdits"].forEach(k=>store.set(k,eval(k)));
+   members=d.members||[];attendance=d.attendance||{};songEdits=d.songEdits||{};liturgyEdits=d.liturgyEdits||{};deletedSongs=d.deletedSongs||{};
+   ["renames","repertoire","eventEdits","members","attendance","songEdits","liturgyEdits","deletedSongs"].forEach(k=>store.set(k,eval(k)));
    toast("Cópia restaurada.");render();
   }catch(e){toast("Arquivo inválido.")}
  });
