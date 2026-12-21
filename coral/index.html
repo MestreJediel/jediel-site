@@ -1026,7 +1026,52 @@ function cleanAudioTitle(raw){
  return t.trim();
 }
 function audioTitle(a){return renames[a.src]||cleanAudioTitle(a.title)}
-function trackNum(a){const m=a.title.match(/^(\d+)/);return m?+m[1]:999}
+/* Ordem dentro da missa (2026-12-21): sequência litúrgica pelo momento inferido;
+   desempate pelo número de sequência original do arquivo. Momento fora do tradicional
+   com número original fica na posição desse número; sem número e sem momento claro,
+   vai para o fim (não chutar). Ambientação vem antes da Entrada. */
+function audioSeq(a){
+ let t=String(a.title||"").replace(/\.(mp3|m4a)$/i,"").replace(/_/g," ").trim();
+ t=t.replace(/^audiomix\s+(audiocutter\s+)?/i,"").replace(/^audiocutter\s+/i,"");
+ t=t.replace(/^\d{2}-\d{2}-\d{4}\s*[-–—]\s*/,"");
+ let m=t.match(/^\d{1,2} de [a-zç]+\.?[-–— ]+(\d{1,2})[-–—]/i);if(m)return +m[1];
+ if(/^\d{1,2} de [a-zç]+\.? \d{2}\.\d{2}/i.test(t))return 999;
+ m=t.match(/^(\d{1,3})(?:[.,](\d))?(?=[\s\-–—._]|$|[A-Za-zÀ-ÿ])/);
+ return m?parseFloat(m[1]+"."+(m[2]||"0")):999;
+}
+function audioRank(a){
+ const t=" "+normTxt(cleanAudioTitle(a.title)+" "+a.title).replace(/[_-]/g," ")+" ";
+ if(t.includes(" ambientacao "))return 0;
+ if(t.includes("santo anjo"))return 11;
+ if(t.includes("consagra"))return 12;
+ if(t.includes("pos comunh")||t.includes("acao de gracas"))return 10;
+ if(t.includes("quanto a nos devemos gloriar"))return 1;   /* antífona de entrada, Quinta Santa */
+ if(t.includes("jesus erguendo"))return 5.5;               /* lava-pés, após o Evangelho */
+ if(t.includes("eu quis comer esta ceia"))return 9;        /* comunhão, Quinta Santa */
+ if(/ final /.test(t))return 13;
+ if(t.includes("entrada"))return 1;
+ if(/ ato | penitencial | kyrie | kirie | confesso | perdao /.test(t))return 2;
+ if(/ gloria /.test(t))return 3;
+ if(t.includes("salmo"))return 4;
+ if(t.includes("aclama")||t.includes("aleluia"))return 5;
+ if(t.includes("ofert")||t.includes("se bendito")||t.includes("nossas ofertas"))return 6;
+ if(t.includes(" santo"))return 7;
+ if(t.includes("cordeiro"))return 8;
+ if(t.includes("comunh"))return 9;
+ return null;
+}
+function sortGravItems(items){
+ const d=items.map((a,i)=>({a,i,seq:audioSeq(a),rank:audioRank(a),eff:null}));
+ const bySeq=[...d].sort((x,y)=>x.seq-y.seq||x.i-y.i);
+ let prev=null;
+ bySeq.forEach((x,idx)=>{
+   if(x.rank!=null){x.eff=x.rank;prev=x.rank;return}
+   if(x.seq>=999){x.eff=99;return}
+   const next=bySeq.slice(idx+1).find(y=>y.rank!=null);
+   x.eff=prev!=null?prev+0.5:(next?next.rank-0.5:99);
+ });
+ return d.sort((x,y)=>x.eff-y.eff||x.seq-y.seq||x.a.title.localeCompare(y.a.title)).map(x=>x.a);
+}
 function pageGravacoes(){
  if(view.parish&&view.date)return pageGravDate();
  if(view.parish)return pageGravParish();
@@ -1061,8 +1106,7 @@ function trackRow(a){
   </div></div>`;
 }
 function pageGravDate(){
- const items=AUDIO.filter(a=>a.location===view.parish&&a.date===view.date)
-   .sort((a,b)=>trackNum(a)-trackNum(b)||a.title.localeCompare(b.title));
+ const items=sortGravItems(AUDIO.filter(a=>a.location===view.parish&&a.date===view.date));
  return pagehead("Missa de "+fmtDate(view.date),`${weekday(view.date)} · ${esc(shortLocation(view.parish))} · ${items.length} gravações`)
   +items.map(trackRow).join("")+localNote();
 }
@@ -1072,15 +1116,16 @@ function audioMoment(a){
  if(t.includes("santo anjo"))return "Distribuição dos pães às crianças";
  if(t.includes("consagra"))return "Consagração a Nossa Senhora";
  if(t.includes("pos comunh")||t.includes("pos-comunh")||t.includes("acao de gracas"))return "Pós-comunhão";
+ if(t.includes("ambientacao"))return "Ambientação";
+ if(t.includes("final"))return "Final";
  if(t.includes("entrada"))return "Entrada";
- if(t.includes("kirie")||t.includes("kyrie")||t.includes("penitencial"))return "Ato Penitencial";
+ if(t.includes("kirie")||t.includes("kyrie")||t.includes("penitencial")||/ ato /.test(" "+t.replace(/[_-]/g," ")+" "))return "Ato Penitencial";
  if(t.includes("gloria"))return "Glória";
  if(t.includes("salmo"))return "Salmo responsorial";
- if(t.includes("aclama"))return "Aclamação ao Evangelho";
+ if(t.includes("aclama")||t.includes("aleluia"))return "Aclamação ao Evangelho";
  if(t.includes("ofert"))return "Ofertório";
  if(t.includes("cordeiro"))return "Cordeiro de Deus";
  if(t.includes("comunh"))return "Comunhão";
- if(t.includes("final"))return "Final";
  if(t.includes("santo"))return "Santo";
  return "";
 }
