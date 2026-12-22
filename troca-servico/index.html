@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#013159">
+<title>Solicitação de Troca de Serviço — Ferramentas EPR</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#013159;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:24px 16px 40px;color:#fff}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:clamp(24px,6vw,34px);text-align:center;font-weight:800}
+.linha{width:72px;height:4px;border-radius:2px;background:#85BC9C;margin:14px auto 24px}
+label{display:block;font-weight:700;margin:18px 0 6px;font-size:16px}
+select,input{width:100%;padding:16px;font-size:17px;border-radius:14px;border:2px solid #85BC9C;background:#fff;color:#013159}
+.troca{background:rgba(255,255,255,.08);border-radius:16px;padding:16px;margin-top:18px}
+.troca h2{font-size:18px;color:#85BC9C}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dia{font-size:14px;color:#cfe3f5;margin-top:4px;min-height:18px}
+button{width:100%;padding:18px;font-size:19px;font-weight:800;border:0;border-radius:16px;margin-top:20px;cursor:pointer}
+.add{background:#0F4C86;color:#fff}
+.gerar{background:#85BC9C;color:#013159;font-size:21px}
+canvas{width:100%;height:150px;background:#fff;border-radius:14px;touch-action:none;display:block}
+.limpar{background:transparent;color:#cfe3f5;border:2px solid #cfe3f5;padding:10px;font-size:15px;margin-top:8px}
+.obs{background:rgba(255,255,255,.08);border-radius:14px;padding:16px;margin-top:20px;line-height:1.5}
+.voltar{display:block;text-align:center;color:#cfe3f5;margin-top:26px;font-size:16px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Solicitação de Troca de Serviço</h1><div class="linha"></div>
+<label>Técnico 1 (solicitante)</label><select id="tec1"></select>
+<label>Técnico 2 (colega que cobre)</label><select id="tec2"></select>
+<label>Coordenador</label><input id="coord" value="EDSON APARECIDO REZENDE DA SILVA">
+<div id="trocas"></div>
+<button class="add" onclick="addTroca()">+ Adicionar troca</button>
+<div class="obs" id="obs"></div>
+<label>Assinatura — Técnico 1</label><canvas id="sig1"></canvas><button class="limpar" onclick="limpar('sig1')">Limpar assinatura</button>
+<label>Assinatura — Técnico 2</label><canvas id="sig2"></canvas><button class="limpar" onclick="limpar('sig2')">Limpar assinatura</button>
+<label>Aprovação — Coordenador</label><canvas id="sig3"></canvas><button class="limpar" onclick="limpar('sig3')">Limpar assinatura</button>
+<button class="gerar" onclick="gerarPDF()">📄 Gerar PDF assinado</button>
+<a class="voltar" href="https://www.jediel.com/ferramentas/">← Ferramentas EPR</a>
+</div>
+<script>
+const NOMES=["BRUNO LIBORIO MATEUS","NEIMAR TRUBER","DOUGLAS ANTONIO LUIZ","EDSON APARECIDO REZENDE DA SILVA","GUILHERME MOSSMANN DE MELO","JEDIEL VAGNE DA SILVA","MACIEL LUIZ GOMES","MARCELO RODRIGUES DOS SANTOS","PAULO BRUNO DOS SANTOS","RONNIE ROBSON BATISTA","THIAGO HERCILIO CAMPOS","TIARLES WILIAM PAULO DA SILVA"];
+const DIAS=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+for(const id of["tec1","tec2"]){const s=document.getElementById(id);s.innerHTML='<option value="">— escolher —</option>'+NOMES.map(n=>`<option>${n}</option>`).join("");s.onchange=atualizar}
+document.getElementById("coord").oninput=atualizar;
+let n=0;
+function diaSemana(v){if(!v)return"";const[y,m,d]=v.split("-").map(Number);return DIAS[new Date(y,m-1,d).getDay()]}
+function fmt(v){if(!v)return"—";const[y,m,d]=v.split("-");return`${d}/${m}/${y} (${diaSemana(v)})`}
+function addTroca(){n++;const div=document.createElement("div");div.className="troca";div.innerHTML=`<h2>Troca ${n}</h2><div class="grid"><div><label>Data que Técnico 2 cobre</label><input type="date" class="d1"><div class="dia"></div></div><div><label>Data de compensação</label><input type="date" class="d2"><div class="dia"></div></div><div><label>Turno / horário</label><input class="turno" placeholder="Ex.: 07:00–19:00"></div><div><label>Motivo</label><input class="motivo" placeholder="Assuntos particulares"></div></div>`;document.getElementById("trocas").appendChild(div);div.querySelectorAll("input").forEach(i=>i.oninput=()=>{div.querySelectorAll(".dia")[0].textContent=diaSemana(div.querySelector(".d1").value);div.querySelectorAll(".dia")[1].textContent=diaSemana(div.querySelector(".d2").value);atualizar()});atualizar()}
+function dados(){return[...document.querySelectorAll(".troca")].map(t=>({d1:t.querySelector(".d1").value,d2:t.querySelector(".d2").value,turno:t.querySelector(".turno").value,motivo:t.querySelector(".motivo").value}))}
+function obsTexto(){const a=document.getElementById("tec1").value||"Técnico 1",b=document.getElementById("tec2").value||"Técnico 2";return`Observação: em cada troca, ${b} assume o turno de ${a} na data indicada; em compensação, ${a} assume o turno de ${b} na data de compensação.`}
+function atualizar(){document.getElementById("obs").textContent=obsTexto()}
+addTroca();addTroca();
+// assinatura
+for(const id of["sig1","sig2","sig3"]){const c=document.getElementById(id),ctx=c.getContext("2d");let draw=false,last=null;function size(){const r=c.getBoundingClientRect();c.width=r.width*2;c.height=300;ctx.lineWidth=4;ctx.lineCap="round";ctx.strokeStyle="#013159"}size();function pos(e){const r=c.getBoundingClientRect();return[(e.clientX-r.left)*2,(e.clientY-r.top)*2]}c.addEventListener("pointerdown",e=>{draw=true;last=pos(e);c.setPointerCapture(e.pointerId)});c.addEventListener("pointermove",e=>{if(!draw)return;const p=pos(e);ctx.beginPath();ctx.moveTo(last[0],last[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();last=p});c.addEventListener("pointerup",()=>draw=false)}
+function limpar(id){const c=document.getElementById(id);c.getContext("2d").clearRect(0,0,c.width,c.height)}
+async function gerarPDF(){
+ const a=document.getElementById("tec1").value,b=document.getElementById("tec2").value,coord=document.getElementById("coord").value;
+ if(!a||!b){alert("Escolha Técnico 1 e Técnico 2.");return}
+ const{jsPDF}=window.jspdf;const doc=new jsPDF({unit:"mm",format:"a4"});let y=20;
+ doc.setFontSize(17);doc.setFont(undefined,"bold");doc.text("Solicitação de Troca de Serviço",105,y,{align:"center"});y+=12;
+ doc.setFontSize(12);doc.setFont(undefined,"normal");
+ doc.text(`Para: ${coord}`,15,y);y+=7;doc.text(`De: ${a}`,15,y);y+=7;doc.text(`Colega: ${b}`,15,y);y+=7;
+ doc.text(`Data da solicitação: ${new Date().toLocaleDateString("pt-BR")}`,15,y);y+=12;
+ for(const t of dados()){if(!t.d1&&!t.d2)continue;doc.text(`${b} cobre: ${fmt(t.d1)}`,15,y);y+=7;doc.text(`Compensação (${a}): ${fmt(t.d2)}`,15,y);y+=7;if(t.turno){doc.text(`Turno/horário: ${t.turno}`,15,y);y+=7}if(t.motivo){doc.text(`Motivo: ${t.motivo}`,15,y);y+=7}y+=5}
+ y+=2;doc.text(doc.splitTextToSize(obsTexto(),180),15,y);y+=22;
+ for(const[id,nome,rot]of[["sig1",a,"Técnico 1"],["sig2",b,"Técnico 2"],["sig3",coord,"Aprovação do coordenador"]]){
+   const img=document.getElementById(id).toDataURL("image/png");doc.addImage(img,"PNG",15,y,80,30);y+=32;doc.line(15,y,95,y);y+=6;doc.text(`${nome} — ${rot}`,15,y);y+=14}
+ const blob=doc.output("blob");const file=new File([blob],"troca-de-servico.pdf",{type:"application/pdf"});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Solicitação de Troca de Serviço"})}
+ else{const u=URL.createObjectURL(blob);const l=document.createElement("a");l.href=u;l.download="troca-de-servico.pdf";l.click();URL.revokeObjectURL(u)}
+}
+</script></body></html>
