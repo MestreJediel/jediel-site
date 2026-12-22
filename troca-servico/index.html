@@ -54,7 +54,7 @@ function addTroca(){n++;const div=document.createElement("div");div.className="t
 function dados(){return[...document.querySelectorAll(".troca")].map(t=>({d1:t.querySelector(".d1").value,d2:t.querySelector(".d2").value,turno:t.querySelector(".turno").value,motivo:t.querySelector(".motivo").value}))}
 function obsTexto(){const a=document.getElementById("tec1").value||"Técnico 1",b=document.getElementById("tec2").value||"Técnico 2";return`Observação: em cada troca, ${b} assume o turno de ${a} na data indicada; em compensação, ${a} assume o turno de ${b} na data de compensação.`}
 function atualizar(){document.getElementById("obs").textContent=obsTexto()}
-addTroca();addTroca();
+addTroca();
 // assinatura
 for(const id of["sig1","sig2","sig3"]){const c=document.getElementById(id),ctx=c.getContext("2d");let draw=false,last=null;function size(){const r=c.getBoundingClientRect();c.width=r.width*2;c.height=300;ctx.lineWidth=4;ctx.lineCap="round";ctx.strokeStyle="#013159"}size();function pos(e){const r=c.getBoundingClientRect();return[(e.clientX-r.left)*2,(e.clientY-r.top)*2]}c.addEventListener("pointerdown",e=>{draw=true;last=pos(e);c.setPointerCapture(e.pointerId)});c.addEventListener("pointermove",e=>{if(!draw)return;const p=pos(e);ctx.beginPath();ctx.moveTo(last[0],last[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();last=p});c.addEventListener("pointerup",()=>draw=false)}
 function limpar(id){const c=document.getElementById(id);c.getContext("2d").clearRect(0,0,c.width,c.height)}
