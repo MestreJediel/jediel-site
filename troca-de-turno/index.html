@@ -4,8 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="refresh" content="0; url=https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=f6FYH6xshUSt-Oo8iWVuvmjlfAigKDJMlasj7kHtielURVdINVoxMzc5QkNHM1hYR1ZZWEZXS0ROWi4u">
 <title>Troca de turno</title>
+<script>
+  // O formulário é do Microsoft Forms e tem campo de anexar imagem.
+  // Dentro do app Ferramentas EPR (WebView) o seletor de arquivos não
+  // abre e a imagem não carrega; por isso, vindo de WebView no Android,
+  // abre no Chrome, onde o anexo e o login da empresa funcionam.
+  // Fora de WebView, redireciona direto como antes.
+  (function () {
+    var destino = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=f6FYH6xshUSt-Oo8iWVuvmjlfAigKDJMlasj7kHtielURVdINVoxMzc5QkNHM1hYR1ZZWEZXS0ROWi4u';
+    var ua = navigator.userAgent || '';
+    var emWebView = /Android/i.test(ua) && /;\s*wv\)/i.test(ua);
+    if (emWebView) {
+      var semHttps = destino.replace(/^https:\/\//, '');
+      window.location.href = 'intent://' + semHttps +
+        '#Intent;scheme=https;package=com.android.chrome' +
+        ';S.browser_fallback_url=' + encodeURIComponent(destino) + ';end';
+    } else {
+      window.location.replace(destino);
+    }
+  })();
+</script>
+<noscript>
+<meta http-equiv="refresh" content="0; url=https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=f6FYH6xshUSt-Oo8iWVuvmjlfAigKDJMlasj7kHtielURVdINVoxMzc5QkNHM1hYR1ZZWEZXS0ROWi4u">
+</noscript>
 </head>
 <body>
 <p>Redirecionando para o formulário… Se não abrir automaticamente, <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=f6FYH6xshUSt-Oo8iWVuvmjlfAigKDJMlasj7kHtielURVdINVoxMzc5QkNHM1hYR1ZZWEZXS0ROWi4u">Abrir formulário de troca de turno</a>.</p>
