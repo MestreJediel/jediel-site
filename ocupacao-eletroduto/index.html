@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantos cabos cabem no eletroduto? Calculadora de ocupação NBR 5410 | jediel.com</title>
+<meta name="description" content="Calcule a ocupação do eletroduto pela NBR 5410: limites de 53%, 31% e 40%, quantos cabos cabem e o tamanho mínimo do eletroduto.">
+<link rel="canonical" href="https://www.jediel.com/ocupacao-eletroduto/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/ocupacao-eletroduto/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/ocupacao-eletroduto/">
+<link rel="stylesheet" href="../style.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0e7490">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Quantos cabos cabem no eletroduto? Calculadora de ocupação NBR 5410 | jediel.com">
+<meta property="og:description" content="Calcule a ocupação do eletroduto pela NBR 5410: limites de 53%, 31% e 40%, quantos cabos cabem e o tamanho mínimo do eletroduto.">
+<meta property="og:url" content="https://www.jediel.com/ocupacao-eletroduto/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Quantos cabos cabem no eletroduto? Calculadora de ocupação NBR 5410 | jediel.com">
+<meta name="twitter:description" content="Calcule a ocupação do eletroduto pela NBR 5410: limites de 53%, 31% e 40%, quantos cabos cabem e o tamanho mínimo do eletroduto.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Ocupação de eletroduto (NBR 5410)",
+  "url": "https://www.jediel.com/ocupacao-eletroduto/",
+  "description": "Calcule a ocupação do eletroduto pela NBR 5410: limites de 53%, 31% e 40%, quantos cabos cabem e o tamanho mínimo do eletroduto.",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "browserRequirements": "Requer JavaScript",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}
+}
+</script>
+<style>
+.theme-eletroduto{--page:#0e7490;--page-ink:#155e75;--page-soft:#e0f2fe}
+@media (prefers-color-scheme:dark){.theme-eletroduto{--page-ink:#7dd3fc;--page-soft:#12303f}}
+.occ-bar{height:22px;border-radius:999px;background:var(--page-soft);border:2px solid var(--page);overflow:hidden;margin:.6rem 0 .3rem}
+.occ-fill{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#84cc16);transition:width .25s}
+.occ-fill.over{background:linear-gradient(90deg,#f59e0b,#dc2626)}
+.occ-scale{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+.free-note{font-weight:800;color:var(--page-ink)}
+.groups{display:grid;gap:1rem;margin-top:1rem}
+.group-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem}
+@media (max-width:560px){.group-row{grid-template-columns:1fr 1fr}.group-row>div:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body class="theme-eletroduto">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><span class="brand-name"><a href="../index.html">jediel.com</a><span class="brand-sub">Elétrica</span></span></div>
+    <nav class="site-nav" aria-label="Navegação principal">
+      <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Início</a></div>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Quantos cabos cabem no eletroduto?</h1>
+    <p class="lead">Calculadora de ocupação de eletroduto pela NBR 5410: informe o eletroduto e os cabos e veja a taxa de ocupação, o limite permitido (53%, 31% ou 40%) e o menor eletroduto que atende.</p>
+    <p class="free-note">Grátis · funciona offline</p>
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+        <div><label for="el-tipo">Tipo de eletroduto</label>
+          <select id="el-tipo">
+            <option value="corrugado" selected>Corrugado flexível (parede)</option>
+            <option value="rigido">PVC rígido roscável</option>
+          </select></div>
+        <div><label for="el-tamanho">Tamanho nominal <span class="unit">(mm)</span></label>
+          <select id="el-tamanho"></select></div>
+        <div><label for="el-interno">Diâmetro interno útil <span class="unit">(mm)</span></label>
+          <input id="el-interno" type="number" inputmode="decimal" step="any" value="18"></div>
+      </div>
+      <div class="groups">
+        <div class="group-row">
+          <div><label for="el-q1">Grupo 1 — quantidade</label><input id="el-q1" type="number" inputmode="numeric" step="1" min="0" value="4"></div>
+          <div><label for="el-s1">Seção <span class="unit">(mm²)</span></label>
+            <select id="el-s1" class="secao"><option>1,5</option><option>2,5</option><option>4</option><option selected>6</option><option>10</option><option>16</option><option>25</option></select></div>
+          <div><label for="el-d1">Ø externo do cabo <span class="unit">(mm)</span></label><input id="el-d1" type="number" inputmode="decimal" step="any" value="4.65"></div>
+        </div>
+        <div class="group-row">
+          <div><label for="el-q2">Grupo 2 — quantidade</label><input id="el-q2" type="number" inputmode="numeric" step="1" min="0" value="0"></div>
+          <div><label for="el-s2">Seção <span class="unit">(mm²)</span></label>
+            <select id="el-s2" class="secao"><option>1,5</option><option selected>2,5</option><option>4</option><option>6</option><option>10</option><option>16</option><option>25</option></select></div>
+          <div><label for="el-d2">Ø externo do cabo <span class="unit">(mm)</span></label><input id="el-d2" type="number" inputmode="decimal" step="any" value="3.55"></div>
+        </div>
+        <div class="group-row">
+          <div><label for="el-q3">Grupo 3 — quantidade</label><input id="el-q3" type="number" inputmode="numeric" step="1" min="0" value="0"></div>
+          <div><label for="el-s3">Seção <span class="unit">(mm²)</span></label>
+            <select id="el-s3" class="secao"><option selected>1,5</option><option>2,5</option><option>4</option><option>6</option><option>10</option><option>16</option><option>25</option></select></div>
+          <div><label for="el-d3">Ø externo do cabo <span class="unit">(mm)</span></label><input id="el-d3" type="number" inputmode="decimal" step="any" value="2.95"></div>
+        </div>
+        <div>
+          <div class="occ-bar" aria-hidden="true"><div class="occ-fill" id="el-barra"></div></div>
+          <div class="occ-scale"><span>0%</span><span id="el-escala-limite">limite 40%</span><span>100%</span></div>
+          <p class="result" id="el-resultado" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <h2>Como funciona</h2>
+    <p class="formula">Ocupação (%) = soma das áreas externas dos cabos ÷ área interna do eletroduto × 100 · área = π × Ø² ÷ 4</p>
+    <p>Pela NBR 5410 (item 6.2.11.1.6), a ocupação máxima é de <strong>53% com um condutor, 31% com dois e 40% com três ou mais</strong>. Conte todos os condutores do trecho: fases, neutro, retornos e terra. O diâmetro do cabo é o externo, com isolação — não a seção em mm². Os diâmetros pré-preenchidos são de referência (cabo flexível 750 V e eletrodutos comerciais); ajuste pelos dados do fabricante do material que você vai usar.</p>
+
+    <h2>Exemplo resolvido</h2>
+    <p>Alimentação de um motor trifásico 220 V: 3 fases + terra, 4 cabos de 6 mm² (Ø externo de referência 4,65 mm) em eletroduto corrugado de 25 mm (Ø interno útil de referência 18 mm). Área dos cabos: 4 × 17,0 = 68,0 mm². Área interna: 254,5 mm². Ocupação: 68,0 ÷ 254,5 = <strong>26,7%</strong>, abaixo do limite de 40% para três ou mais condutores — cabe, com folga para passar e retirar os cabos depois.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="produtos-relacionados">
+      <h2 id="produtos-relacionados">Produtos relacionados</h2>
+      <p class="affiliate-disclosure">Links de afiliado: posso receber comissão por compras qualificadas, sem custo adicional para você.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M10 70 q25-45 50 0 q25 45 50 0" fill="none" stroke="#0e7490" stroke-width="10" stroke-linecap="round"/><path d="M10 70 q25-45 50 0 q25 45 50 0" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round"/></svg></div>
+          <h3>Eletroduto corrugado</h3>
+          <p>Confira o diâmetro nominal e a classe (leve, médio ou reforçado) conforme o local da instalação.</p>
+          <a class="affiliate-button" href="https://www.amazon.com.br/s?k=eletroduto+corrugado+25mm&amp;tag=jedielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opções na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><path d="M15 75 q40-60 90-55" fill="none" stroke="#0e7490" stroke-width="5" stroke-linecap="round"/><circle cx="105" cy="20" r="8" fill="#f59e0b"/></svg></div>
+          <h3>Guia passa-fio</h3>
+          <p>Para puxar os cabos sem danificar a isolação, principalmente em trechos com curvas.</p>
+          <a class="affiliate-button" href="https://lista.mercadolivre.com.br/guia-passa-fio?matt_word=jed2025&amp;matt_tool=41982161" rel="sponsored nofollow noopener" target="_blank">Ver opções no Mercado Livre <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guia prático">
+      <h2>Quando usar</h2>
+      <p>Antes de fechar a parede ou a laje: para conferir se os circuitos previstos cabem no eletroduto escolhido e deixar folga para manutenção e ampliação futura.</p>
+      <h2>Como interpretar o resultado</h2>
+      <ul class="check-list">
+        <li>Abaixo do limite: os cabos passam e podem ser retirados depois, como pede a norma.</li>
+        <li>Perto do limite: funciona no papel, mas curva e trecho longo dificultam a passagem — considere o tamanho acima.</li>
+        <li>Acima do limite: aumente o eletroduto ou divida os circuitos em dois eletrodutos.</li>
+        <li>O resultado mostra também o menor tamanho comercial do tipo escolhido que atende ao limite.</li>
+      </ul>
+      <h2>Erros comuns</h2>
+      <ul class="check-list errors">
+        <li>Usar a seção do cabo (mm²) como se fosse a área ocupada — o que ocupa é o diâmetro externo com isolação.</li>
+        <li>Usar o diâmetro nominal/externo do eletroduto em vez do interno útil.</li>
+        <li>Esquecer neutro, terra e retornos na contagem dos condutores.</li>
+        <li>Aplicar 40% para dois condutores — com dois, o limite é 31%.</li>
+        <li>Encher o eletroduto sem folga: depois não passa guia nem sai cabo para manutenção.</li>
+      </ul>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq">
+        <details><summary>Quantos cabos de 2,5 mm² cabem em eletroduto de 25 mm?</summary><p>Com Ø externo de referência de 3,55 mm por cabo e Ø interno útil de 18 mm (corrugado 25), o limite de 40% permite até 10 cabos no cálculo de área. Na prática, agrupamento aquece os cabos e exige correção da capacidade de corrente — confira o projeto.</p></details>
+        <details><summary>Por que com dois cabos o limite é menor (31%)?</summary><p>Dois cabos lado a lado travam com facilidade nas curvas; a norma reduz a ocupação para garantir instalação e retirada sem esforço excessivo.</p></details>
+        <details><summary>Cabo multipolar conta como um ou vários?</summary><p>Conta como um condutor só, pelo diâmetro externo total do cabo multipolar. Informe esse diâmetro no campo Ø externo.</p></details>
+        <details><summary>Isso substitui o projeto elétrico?</summary><p>Não. É pré-dimensionamento da ocupação; capacidade de corrente, queda de tensão, proteção e agrupamento também precisam ser conferidos.</p></details>
+      </div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links">
+        <li><a href="../bitola-cabo-disjuntor/">Bitola do cabo e disjuntor</a></li>
+        <li><a href="../queda-de-tensao/">Queda de tensão</a></li>
+        <li><a href="../corrente-motor/">Corrente de motor trifásico</a></li>
+      </ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa diâmetros de referência. Confira os dados de entrada, as condições reais da instalação e as normas aplicáveis antes de executar qualquer serviço. Em caso de dúvida, consulte um profissional habilitado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../sobre.html">Sobre</a>
+      <a href="../privacidade.html">Privacidade</a>
+      <a href="../contato.html">Contato</a>
+      <a href="../bibliotecas/">Bibliotecas de livros em PDF e EPUB</a>
+    </nav>
+    <p>jediel.com — ferramentas de cálculo para uso técnico. Confira sempre os resultados antes de aplicar em campo.</p>
+    <p class="site-contact" style="margin-top:10px">Contato: <a href="mailto:contato@jediel.com">contato@jediel.com</a> · <a href="mailto:contato@jediel.com?subject=Reclama%C3%A7%C3%A3o%2C%20sugest%C3%A3o%20ou%20link%20quebrado%20-%20jediel.com">Reclamação, sugestão ou link quebrado? Avisar</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var tabelas={
+    corrugado:[[16,10],[20,14],[25,18],[32,24],[40,30]],
+    rigido:[[20,15.3],[25,20.2],[32,26.4],[40,34.8],[50,40],[60,51.4]]
+  };
+  var diametros={'1,5':2.95,'2,5':3.55,'4':4.05,'6':4.65,'10':6.0,'16':7.0,'25':8.6};
+  function $(id){return document.getElementById(id)}
+  function num(id){var v=parseFloat(($(id).value||'').replace(',','.'));return isNaN(v)?0:v}
+  function fmt(v,casas){return v.toFixed(casas).replace('.',',')}
+  function preencherTamanhos(){
+    var tipo=$('el-tipo').value, sel=$('el-tamanho');
+    sel.innerHTML='';
+    tabelas[tipo].forEach(function(t){
+      var o=document.createElement('option');o.value=t[0];o.textContent=t[0]+' mm';sel.appendChild(o);
+    });
+    sel.value = tipo==='corrugado' ? '25' : '25';
+    aplicarTamanho();
+  }
+  function aplicarTamanho(){
+    var tipo=$('el-tipo').value, tam=parseFloat($('el-tamanho').value);
+    var linha=tabelas[tipo].filter(function(t){return t[0]===tam})[0];
+    if(linha) $('el-interno').value=String(linha[1]);
+    calcular();
+  }
+  function calcular(){
+    var interno=num('el-interno');
+    var total=0, areaCabos=0;
+    [1,2,3].forEach(function(g){
+      var q=Math.max(0,Math.round(num('el-q'+g))), d=num('el-d'+g);
+      total+=q; areaCabos+=q*Math.PI*d*d/4;
+    });
+    var barra=$('el-barra'), res=$('el-resultado');
+    if(!interno||!total){res.textContent='Informe o eletroduto e pelo menos um cabo.';barra.style.width='0';return}
+    var areaInterna=Math.PI*interno*interno/4;
+    var ocupacao=areaCabos/areaInterna*100;
+    var limite= total===1?53 : total===2?31 : 40;
+    var cabe=ocupacao<=limite;
+    barra.style.width=Math.min(100,ocupacao)+'%';
+    barra.className='occ-fill'+(cabe?'':' over');
+    $('el-escala-limite').textContent='limite '+limite+'%';
+    var internoMin=Math.sqrt(4*(areaCabos/(limite/100))/Math.PI);
+    var tipo=$('el-tipo').value;
+    var sugerido=tabelas[tipo].filter(function(t){return t[1]>=internoMin})[0];
+    res.textContent=(cabe?'✅ Cabe: ':'⚠️ Não cabe: ')+fmt(ocupacao,1)+'% de ocupação ('+total+(total===1?' condutor':' condutores')+', limite '+limite+'%) · área dos cabos '+fmt(areaCabos,1)+' mm² de '+fmt(areaInterna,1)+' mm² internos · Ø interno mínimo '+fmt(internoMin,1)+' mm'+(sugerido?' · menor tamanho que atende: '+sugerido[0]+' mm':' · acima dos tamanhos tabelados: divida os circuitos');
+  }
+  $('el-tipo').addEventListener('change',preencherTamanhos);
+  $('el-tamanho').addEventListener('change',aplicarTamanho);
+  ['el-interno','el-q1','el-d1','el-q2','el-d2','el-q3','el-d3'].forEach(function(id){$(id).addEventListener('input',calcular)});
+  [1,2,3].forEach(function(g){
+    $('el-s'+g).addEventListener('change',function(){
+      $('el-d'+g).value=String(diametros[$('el-s'+g).value]);
+      calcular();
+    });
+  });
+  preencherTamanhos();
+})();
+</script>
+<script src="../app.js" defer></script>
+</body>
+</html>
