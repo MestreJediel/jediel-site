@@ -183,6 +183,7 @@ button{cursor:pointer}
   <button class="btn outline small" id="backBtn" style="display:none">← Voltar</button>
   <div class="crumb">Portal / <strong id="crumb">Início</strong></div>
  </header>
+ <div id="pendingBar" style="display:none;background:#fff3d6;color:#6b4a00;border-bottom:2px solid #e8cf8f;padding:10px 22px;font-size:16px"></div>
  <div class="content" id="app"></div>
 </main>
 </div>
@@ -218,36 +219,70 @@ const store={
  set(k,v){try{localStorage.setItem("coral."+k,JSON.stringify(v))}catch(e){} syncKey(k,v)}
 };
 function adminToken(){return localStorage.getItem("coral.session")||""}
+/* Fila de pendências offline: alteração feita sem internet fica marcada
+   neste aparelho e sobe sozinha quando a conexão voltar, antes de baixar
+   o estado do servidor — nada se perde nem é sobrescrito. */
+function pendingGet(){try{return JSON.parse(localStorage.getItem("coral.pending")||"{}")}catch(e){return{}}}
+function pendingSet(p){try{localStorage.setItem("coral.pending",JSON.stringify(p))}catch(e){}updatePendingBar()}
+function markPendingKey(k){const p=pendingGet();p.keys=p.keys||{};p.keys[k]=Date.now();pendingSet(p);return p.keys[k]}
+function clearPendingKey(k,ts){const p=pendingGet();if(p.keys&&p.keys[k]&&(!ts||p.keys[k]===ts)){delete p.keys[k];pendingSet(p)}}
+function updatePendingBar(){const el=document.querySelector("#pendingBar");if(!el)return;const p=pendingGet();const n=(p.keys?Object.keys(p.keys).length:0)+(p.presenca?p.presenca.length:0);el.style.display=n?"block":"none";el.textContent=n?"⏳ Alteração guardada neste aparelho, esperando a internet voltar para salvar no servidor.":""}
+async function flushPending(){
+ const p=pendingGet();const done={keys:[],presenca:[]};
+ if(p.presenca&&p.presenca.length){
+  const rest=[];
+  for(const item of p.presenca){
+   try{const r=await fetch(API+"/presenca",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(item)});if(r.ok)done.presenca.push(item);else rest.push(item)}
+   catch(e){rest.push(item)}
+  }
+  const p2=pendingGet();p2.presenca=rest;pendingSet(p2);
+ }
+ if(adminToken()&&p.keys){
+  for(const k of Object.keys(p.keys)){
+   const v=store.get(k,undefined);
+   if(v===undefined){clearPendingKey(k);continue}
+   if(await syncKey(k,v,true))done.keys.push(k);
+  }
+ }
+ return done;
+}
 function syncKey(k,v,quiet){
  const t=adminToken(); if(!t)return Promise.resolve(false);
+ const ts=markPendingKey(k);
  return fetch(API+"/state/"+k,{method:"PUT",headers:{"Content-Type":"application/json","Authorization":"Bearer "+t},body:JSON.stringify(v)})
-  .then(r=>{if(r.ok){syncStatus="salvo-no-servidor";return true}
+  .then(r=>{if(r.ok){clearPendingKey(k,ts);syncStatus="salvo-no-servidor";return true}
    if(r.status===401){localStorage.removeItem("coral.session");localStorage.removeItem("coral.adminEmail");if(!quiet){toast("Sessão expirada. Entre de novo como administrador.");render()}}
-   else if(!quiet)toast("Não consegui salvar no servidor agora; ficou neste aparelho.");
+   else if(!quiet)toast("Sem conexão com o servidor; alteração guardada neste aparelho e sobe sozinha quando a internet voltar.");
    return false})
-  .catch(()=>{if(!quiet)toast("Sem conexão com o servidor; alteração ficou neste aparelho.");return false});
+  .catch(()=>{if(!quiet)toast("Sem internet; alteração guardada neste aparelho e sobe sozinha quando a conexão voltar.");return false});
 }
 async function loadServerState(){
+ let flushed={keys:[],presenca:[]};
+ try{flushed=await flushPending()}catch(e){}
  try{
   const [rc,rs]=await Promise.all([fetch(API+"/config"),fetch(API+"/state")]);
   if(rc.ok)serverConfig=await rc.json();
   if(rs.ok){
    const d=await rs.json(); const st=d.state||{};
-   if(st.renames)renames=st.renames;
-   if(st.repertoire)repertoire=st.repertoire;
-   if(st.eventEdits)eventEdits=st.eventEdits;
-   if(st.members)members=st.members;
-   if(st.attendance)attendance=st.attendance;
-   if(st.songEdits)songEdits=st.songEdits;
-   if(st.liturgyEdits)liturgyEdits=st.liturgyEdits;
-   if(st.deletedSongs)deletedSongs=st.deletedSongs;
+   const pend=pendingGet();const pendKeys=pend.keys||{};
+   for(const k of flushed.keys)pendKeys[k]=1; /* recém-subido: local é mais novo que a leitura do servidor */
+   if(st.renames&&!pendKeys.renames)renames=st.renames;
+   if(st.repertoire&&!pendKeys.repertoire)repertoire=st.repertoire;
+   if(st.eventEdits&&!pendKeys.eventEdits)eventEdits=st.eventEdits;
+   if(st.members&&!pendKeys.members)members=st.members;
+   if(st.attendance&&!pendKeys.attendance)attendance=st.attendance;
+   const presencaLocal=[...(pend.presenca||[]),...flushed.presenca];
+   if(presencaLocal.length){for(const item of presencaLocal){attendance[item.eventId]=attendance[item.eventId]||{};attendance[item.eventId][item.memberId]=item.resposta}try{localStorage.setItem("coral.attendance",JSON.stringify(attendance))}catch(e){}}
+   if(st.songEdits&&!pendKeys.songEdits)songEdits=st.songEdits;
+   if(st.liturgyEdits&&!pendKeys.liturgyEdits)liturgyEdits=st.liturgyEdits;
+   if(st.deletedSongs&&!pendKeys.deletedSongs)deletedSongs=st.deletedSongs;
    if(!lyricsFontAdminTouched){
      lyricsFontDefault=validLyricsFont(st.lyricsFontDefault===undefined?100:st.lyricsFontDefault);
      lyricsFontConfirmed=lyricsFontDefault;
      try{localStorage.setItem("coral.lyricsFontDefault",JSON.stringify(lyricsFontDefault))}catch(e){}
    }
    lyricsFontAdminTouched=false;
-   for(const k of Object.keys(st)){try{localStorage.setItem("coral."+k,JSON.stringify(st[k]))}catch(e){}}
+   for(const k of Object.keys(st)){if(pendKeys[k])continue;try{localStorage.setItem("coral."+k,JSON.stringify(st[k]))}catch(e){}}
    syncStatus="servidor";
   }
  }catch(e){syncStatus="offline"}
@@ -1603,15 +1638,24 @@ function removeMember(id){members=members.filter(m=>m.id!==id);store.set("member
 async function confirmSelf(eventId,resposta){
  const memberId=localStorage.getItem("coral.meuNome")||"";
  if(!memberId){toast("Escolha seu nome primeiro.");return}
+ let r;
  try{
-  const r=await fetch(API+"/presenca",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({eventId,memberId,resposta})});
-  const d=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error(d.erro||"falha");
+  r=await fetch(API+"/presenca",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({eventId,memberId,resposta})});
+ }catch(e){
+  /* sem internet: guarda neste aparelho e confirma sozinho ao reconectar */
+  const p=pendingGet();p.presenca=(p.presenca||[]).filter(i=>!(i.eventId===eventId&&i.memberId===memberId));
+  p.presenca.push({eventId,memberId,resposta});pendingSet(p);
   attendance[eventId]=attendance[eventId]||{};attendance[eventId][memberId]=resposta;
-  try{localStorage.setItem("coral.attendance",JSON.stringify(attendance))}catch(e){}
-  toast(resposta==="sim"?"Presença confirmada. Obrigado!":"Aviso registrado. Obrigado por avisar.");
-  render();
- }catch(e){toast("Não consegui salvar agora. Confira a internet e tente de novo.")}
+  try{localStorage.setItem("coral.attendance",JSON.stringify(attendance))}catch(e2){}
+  toast("Sem internet: presença guardada neste aparelho; confirma sozinha quando a conexão voltar.");
+  render();return;
+ }
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok){toast(d.erro||"Não consegui salvar agora. Tente de novo.");return}
+ attendance[eventId]=attendance[eventId]||{};attendance[eventId][memberId]=resposta;
+ try{localStorage.setItem("coral.attendance",JSON.stringify(attendance))}catch(e){}
+ toast(resposta==="sim"?"Presença confirmada. Obrigado!":"Aviso registrado. Obrigado por avisar.");
+ render();
 }
 function setAtt(eventId,memberId,val){
  attendance[eventId]=attendance[eventId]||{};
@@ -1668,7 +1712,7 @@ function importData(input){
 function render(){
  try{sessionStorage.setItem("coral.view",JSON.stringify(view));
   sessionStorage.setItem("coral.nav",JSON.stringify({idx:navIdx,entries:navEntries.map(e=>({view:e.view}))}))}catch(e){}
- renderNav();
+ renderNav();updatePendingBar();
  const pages={inicio:pageInicio,agenda:pageAgenda,repertorios:pageRepertorios,ensaio:pageEnsaio,
   missa:pageMissa,biblioteca:pageBiblioteca,musica:pageMusica,gravacoes:pageGravacoes,documentos:pageDocumentos,
   presencas:pagePresencas,admin:pageAdmin};
@@ -1702,5 +1746,7 @@ try{
 }catch(e){}
 render();
 loadServerState();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{})}
+window.addEventListener("online",()=>loadServerState());
 
 </script></body></html>
