@@ -62,6 +62,7 @@
   .verde { background: #85BC9C; }
   .azul-epr { background: #0F4C86; }
   .azul-ceu { background: #2E7FC2; }
+  .turquesa { background: #1F8A8A; }
   footer {
     margin-top: auto;
     padding-top: 44px;
@@ -105,9 +106,9 @@
       <span class="icone" aria-hidden="true">📊</span>
       <span>Grafana</span>
     </a>
-    <a class="botao verde" href="https://www.jediel.com/troca-servico/">
-      <span class="icone" aria-hidden="true">✍️</span>
-      <span>Solicitação de Troca de Serviço</span>
+    <a class="botao turquesa" id="ponto-gent" href="intent://#Intent;package=br.com.lg.MyWay;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dbr.com.lg.MyWay;end" data-fallback="https://play.google.com/store/apps/details?id=br.com.lg.MyWay">
+      <span class="icone" aria-hidden="true">🕐</span>
+      <span>Ponto — Gen T</span>
     </a>
   </nav>
   <footer>
@@ -126,7 +127,8 @@
   </footer>
 <script>
   (function () {
-    var contato = document.getElementById('contato-whatsapp');
+    ['contato-whatsapp', 'ponto-gent'].forEach(function (id) {
+    var contato = document.getElementById(id);
     if (!contato) return;
     contato.addEventListener('click', function () {
       var fallback = contato.getAttribute('data-fallback');
@@ -143,6 +145,7 @@
           document.removeEventListener('visibilitychange', aoMudar);
         }
       });
+    });
     });
   })();
 </script>
