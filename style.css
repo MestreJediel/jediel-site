@@ -623,7 +623,7 @@ footer.site p{margin:0;max-width:46rem}
   .grid{grid-template-columns:repeat(3,1fr);gap:.6rem}
   .card{border-radius:20px;padding:.6rem .35rem;aspect-ratio:1/1.18}
   .card .icon{font-size:1.8rem;margin-bottom:.35rem}
-  .card h2,.card h3{font-size:.76rem;line-height:1.15;overflow-wrap:anywhere}
+  .card h2,.card h3{font-size:.76rem;line-height:1.15;overflow-wrap:break-word;hyphens:auto}
 }
 @media (max-width:340px){
   .grid{grid-template-columns:repeat(2,1fr);gap:.65rem}
