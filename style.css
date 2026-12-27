@@ -780,3 +780,17 @@ body:not(.home) main{padding-top:1.1rem}
 /* Link de contato legivel sobre o gradiente do rodape */
 footer.site p a{color:#ffe9a8}
 footer.site p a:hover{color:#fff}
+
+/* Chamada do pacote nas calculadoras e guias */
+.pacote-chamada-calculadora{margin:2.2rem 0;border:0;border-radius:20px;padding:1.6rem;background:linear-gradient(135deg,#063a7d 0%,#075fb8 55%,#007f6e 130%);color:#fff;box-shadow:0 14px 34px rgba(6,58,125,.28)}
+.pacote-chamada-calculadora .pc-eyebrow{margin:0 0 .5rem;font-size:.82rem;font-weight:800;letter-spacing:.08em;color:#ffd166}
+.pacote-chamada-calculadora h2{margin:0 0 .6rem;color:#fff;font-size:1.55rem;line-height:1.2}
+.pacote-chamada-calculadora p{margin:0;color:#eaf4ff;max-width:42rem}
+.pacote-chamada-calculadora .pc-linha{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;margin-top:1.1rem}
+.pacote-chamada-calculadora .pc-preco{margin:0;line-height:1.15}
+.pacote-chamada-calculadora .pc-preco strong{display:block;font-size:2rem;color:#ffd166}
+.pacote-chamada-calculadora .pc-preco small{display:block;color:#cfe6ff}
+.pacote-chamada-calculadora .pc-botao{display:inline-block;background:#ffd166;color:#3a2a00;font-weight:800;text-decoration:none;padding:.85rem 1.5rem;border-radius:999px;font-size:1.05rem}
+.pacote-chamada-calculadora .pc-botao:hover{background:#ffdf94;color:#3a2a00}
+.pacote-chamada-calculadora .pc-nota{margin-top:.9rem;font-size:.9rem;color:#cfe6ff}
+@media (max-width:560px){.pacote-chamada-calculadora{padding:1.25rem}.pacote-chamada-calculadora h2{font-size:1.35rem}.pacote-chamada-calculadora .pc-botao{width:100%;text-align:center;box-sizing:border-box}}
