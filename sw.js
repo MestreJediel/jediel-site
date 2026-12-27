@@ -2,7 +2,7 @@
 /* Service worker do jediel.com — uso offline após o primeiro acesso.
    GitHub Pages: caminhos relativos ao escopo (raiz do site). */
 
-const CACHE = 'jediel-v16';
+const CACHE = 'jediel-v17';
 
 const PRECACHE = [
   './',
@@ -36,6 +36,15 @@ const PRECACHE = [
   'nl/manual-de-campo/',
   'pl/manual-de-campo/',
   'sv/manual-de-campo/',
+  'pacote-completo/',
+  'en/pacote-completo/',
+  'es/pacote-completo/',
+  'fr/pacote-completo/',
+  'de/pacote-completo/',
+  'it/pacote-completo/',
+  'nl/pacote-completo/',
+  'pl/pacote-completo/',
+  'sv/pacote-completo/',
   'amostra-gratis/manual/',
   'sobre.html',
   'privacidade.html',
@@ -329,7 +338,7 @@ self.addEventListener('fetch', event => {
   if (url.pathname.endsWith('.pdf')) return; // PDFs grandes: rede normal
 
   if (request.mode === 'navigate') {
-    const paginaComercial = /(^|\/)(bibliotecas|biblioteca-classica|biblioteca-internacional|biblioteca-maconica|combo-bibliotecas|manual-de-campo|amostra-gratis)(\/|$)/.test(url.pathname);
+    const paginaComercial = /(^|\/)(bibliotecas|biblioteca-classica|biblioteca-internacional|biblioteca-maconica|combo-bibliotecas|manual-de-campo|pacote-completo|amostra-gratis)(\/|$)/.test(url.pathname);
     const buscarERenovar = async () => {
       try {
         const preload = await event.preloadResponse;
