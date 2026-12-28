@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#013159">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<title>UPS dos pórticos — Ferramentas EPR</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #013159;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 32px 16px calc(24px + env(safe-area-inset-bottom));
+  }
+  .conteudo { width: 100%; max-width: 1100px; margin: 0 auto; }
+  h1 {
+    color: #ffffff;
+    font-size: clamp(28px, 7vw, 42px);
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+  .linha {
+    width: 72px;
+    height: 4px;
+    border-radius: 2px;
+    background: #85BC9C;
+    margin: 16px auto 20px;
+  }
+  .aviso {
+    color: #cfe3f5;
+    font-size: 16px;
+    line-height: 1.45;
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 28px;
+  }
+  section {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 20px;
+    padding: 20px 16px 16px;
+    margin-bottom: 28px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+  h2 {
+    color: #ffffff;
+    font-size: clamp(21px, 5vw, 28px);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+  .descricao {
+    color: #cfe3f5;
+    font-size: 15px;
+    line-height: 1.45;
+    margin-bottom: 16px;
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    height: 70vh;
+    height: 70dvh;
+    min-height: 420px;
+    border: 0;
+    border-radius: 14px;
+    background: #ffffff;
+  }
+  a.tela-cheia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 72px;
+    margin-top: 16px;
+    padding: 18px 24px;
+    border-radius: 16px;
+    background: #85BC9C;
+    color: #ffffff;
+    font-size: clamp(19px, 5vw, 24px);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    -webkit-tap-highlight-color: transparent;
+  }
+  a.tela-cheia:active { transform: scale(0.98); }
+  .voltar {
+    display: block;
+    text-align: center;
+    color: #cfe3f5;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px;
+  }
+</style>
+</head>
+<body>
+  <main class="conteudo">
+    <h1>🔋 UPS dos pórticos</h1>
+    <div class="linha"></div>
+    <p class="aviso">Os painéis pedem o login do Grafana. Se o quadro abaixo ficar em branco, use o botão verde para abrir o painel direto.</p>
+
+    <section>
+      <h2>Tempo real — fases 1 e 2</h2>
+      <p class="descricao">Todos os pórticos numa tela só, últimas 3 horas, atualizando a cada minuto.</p>
+      <iframe title="UPS em tempo real — fases 1 e 2" loading="lazy" src="http://grafana.ff.fiscaltech.ind.br:8088/d/epr-ups-monitoring-completo/epr-monitoramento-ups-fases-1-e-2?orgId=1&amp;from=now-3h&amp;to=now&amp;timezone=America%2FSao_Paulo&amp;refresh=1m"></iframe>
+      <a class="tela-cheia" href="http://grafana.ff.fiscaltech.ind.br:8088/d/epr-ups-monitoring-completo/epr-monitoramento-ups-fases-1-e-2?orgId=1&amp;from=now-3h&amp;to=now&amp;timezone=America%2FSao_Paulo&amp;refresh=1m">⛶ Abrir em tela cheia</a>
+    </section>
+
+    <section>
+      <h2>Histórico — por pórtico, UPS e controlador</h2>
+      <p class="descricao">Como cada UPS se comportou ao longo do tempo.</p>
+      <iframe title="Histórico de UPS por pórtico, UPS e controlador" loading="lazy" src="http://grafana.ff.fiscaltech.ind.br:8088/d/hist-ups-epr/historico-ups-epr-portico-ups-e-controlador"></iframe>
+      <a class="tela-cheia" href="http://grafana.ff.fiscaltech.ind.br:8088/d/hist-ups-epr/historico-ups-epr-portico-ups-e-controlador">⛶ Abrir em tela cheia</a>
+    </section>
+
+    <a class="voltar" href="../">← Voltar ao Ferramentas EPR</a>
+  </main>
+</body>
+</html>
