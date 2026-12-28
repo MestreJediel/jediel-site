@@ -4,10 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="refresh" content="0; url=http://grafana.ff.fiscaltech.ind.br:8088/d/epr-ff-disp-tv/epr-disponibilidade-equipamento-ping-unificado?orgId=1&from=now-5m&to=now&timezone=browser&refresh=30s">
-<title>Grafana</title>
+<meta name="theme-color" content="#013159">
+<title>Grafana — Ferramentas EPR</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #013159;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px calc(20px + env(safe-area-inset-bottom));
+  }
+  h1 {
+    color: #ffffff;
+    font-size: clamp(30px, 8vw, 44px);
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+  .linha {
+    width: 72px;
+    height: 4px;
+    border-radius: 2px;
+    background: #85BC9C;
+    margin: 16px 0 40px;
+  }
+  nav {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  a.botao {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 104px;
+    padding: 24px 28px;
+    border-radius: 20px;
+    color: #ffffff;
+    font-size: clamp(22px, 6vw, 30px);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    -webkit-tap-highlight-color: transparent;
+  }
+  a.botao:active { transform: scale(0.98); }
+  a.botao .icone { font-size: 40px; line-height: 1; flex: 0 0 auto; }
+  a.botao small {
+    display: block;
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    opacity: 0.9;
+  }
+  .azul-ceu { background: #2E7FC2; }
+  .laranja { background: #C96A1B; }
+  .voltar {
+    margin-top: auto;
+    padding-top: 44px;
+    color: #cfe3f5;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+</style>
 </head>
 <body>
-<p>Redirecionando para o Grafana… Se não abrir automaticamente, <a href="http://grafana.ff.fiscaltech.ind.br:8088/d/epr-ff-disp-tv/epr-disponibilidade-equipamento-ping-unificado?orgId=1&from=now-5m&to=now&timezone=browser&refresh=30s">Abrir Grafana</a>.</p>
+  <h1>📊 Grafana</h1>
+  <div class="linha"></div>
+  <nav>
+    <a class="botao azul-ceu" href="http://grafana.ff.fiscaltech.ind.br:8088/d/epr-ff-disp-tv/epr-disponibilidade-equipamento-ping-unificado?orgId=1&amp;from=now-5m&amp;to=now&amp;timezone=browser&amp;refresh=30s">
+      <span class="icone" aria-hidden="true">🟢</span>
+      <span>Disponibilidade<small>Equipamentos dos pórticos no ar ou fora do ar</small></span>
+    </a>
+    <a class="botao laranja" href="http://grafana.ff.fiscaltech.ind.br:8088/d/epr-ups-monitoring-completo/epr-monitoramento-ups-fases-1-e-2?orgId=1&amp;from=now-3h&amp;to=now&amp;timezone=America%2FSao_Paulo&amp;refresh=1m">
+      <span class="icone" aria-hidden="true">🔋</span>
+      <span>UPS<small>Energia e baterias dos pórticos em tempo real</small></span>
+    </a>
+  </nav>
+  <a class="voltar" href="../ferramentas/">← Voltar ao Ferramentas EPR</a>
 </body>
 </html>
