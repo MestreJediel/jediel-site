@@ -59,23 +59,12 @@
     line-height: 1.45;
     margin-bottom: 16px;
   }
-  iframe {
-    display: block;
-    width: 100%;
-    height: 70vh;
-    height: 70dvh;
-    min-height: 420px;
-    border: 0;
-    border-radius: 14px;
-    background: #ffffff;
-  }
   a.tela-cheia {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
     min-height: 72px;
-    margin-top: 16px;
     padding: 18px 24px;
     border-radius: 16px;
     background: #85BC9C;
@@ -104,20 +93,18 @@
   <main class="conteudo">
     <h1>🔋 UPS dos pórticos</h1>
     <div class="linha"></div>
-    <p class="aviso">Os painéis pedem o login do Grafana. Se o quadro abaixo ficar em branco, use o botão verde para abrir o painel direto.</p>
+    <p class="aviso">Os painéis pedem o login do Grafana. Toque no botão verde para abrir cada painel direto.</p>
 
     <section>
       <h2>Tempo real — fases 1 e 2</h2>
       <p class="descricao">Todos os pórticos numa tela só, últimas 3 horas, atualizando a cada minuto.</p>
-      <iframe title="UPS em tempo real — fases 1 e 2" loading="lazy" src="http://grafana.ff.fiscaltech.ind.br:8088/d/epr-ups-monitoring-completo/epr-monitoramento-ups-fases-1-e-2?orgId=1&amp;from=now-3h&amp;to=now&amp;timezone=America%2FSao_Paulo&amp;refresh=1m"></iframe>
-      <a class="tela-cheia" href="http://grafana.ff.fiscaltech.ind.br:8088/d/epr-ups-monitoring-completo/epr-monitoramento-ups-fases-1-e-2?orgId=1&amp;from=now-3h&amp;to=now&amp;timezone=America%2FSao_Paulo&amp;refresh=1m">⛶ Abrir em tela cheia</a>
+      <a class="tela-cheia" href="http://grafana.ff.fiscaltech.ind.br:8088/d/epr-ups-monitoring-completo/epr-monitoramento-ups-fases-1-e-2?orgId=1&amp;from=now-3h&amp;to=now&amp;timezone=America%2FSao_Paulo&amp;refresh=1m">🔋 Abrir painel</a>
     </section>
 
     <section>
       <h2>Histórico — por pórtico, UPS e controlador</h2>
       <p class="descricao">Como cada UPS se comportou ao longo do tempo.</p>
-      <iframe title="Histórico de UPS por pórtico, UPS e controlador" loading="lazy" src="http://grafana.ff.fiscaltech.ind.br:8088/d/hist-ups-epr/historico-ups-epr-portico-ups-e-controlador"></iframe>
-      <a class="tela-cheia" href="http://grafana.ff.fiscaltech.ind.br:8088/d/hist-ups-epr/historico-ups-epr-portico-ups-e-controlador">⛶ Abrir em tela cheia</a>
+      <a class="tela-cheia" href="http://grafana.ff.fiscaltech.ind.br:8088/d/hist-ups-epr/historico-ups-epr-portico-ups-e-controlador">📈 Abrir painel</a>
     </section>
 
     <a class="voltar" href="../">← Voltar ao Ferramentas EPR</a>
