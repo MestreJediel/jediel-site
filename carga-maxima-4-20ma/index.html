@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular carga máxima da malha 4–20 mA: resistência em ohms | jediel.com</title>
+<meta name="description" content="Calcule a carga máxima da malha 4–20 mA em ohms: fonte, tensão mínima do transmissor, entrada do CLP, cabo e folga da malha. Grátis, funciona offline.">
+<link rel="canonical" href="https://www.jediel.com/carga-maxima-4-20ma/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.jediel.com/carga-maxima-4-20ma/">
+<link rel="alternate" hreflang="x-default" href="https://www.jediel.com/carga-maxima-4-20ma/">
+<link rel="stylesheet" href="../style.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d9488">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="jediel.com">
+<meta property="og:title" content="Calcular carga máxima da malha 4–20 mA: resistência em ohms | jediel.com">
+<meta property="og:description" content="Calcule a carga máxima da malha 4–20 mA em ohms: fonte, tensão mínima do transmissor, entrada do CLP, cabo e folga da malha. Grátis, funciona offline.">
+<meta property="og:url" content="https://www.jediel.com/carga-maxima-4-20ma/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calcular carga máxima da malha 4–20 mA: resistência em ohms | jediel.com">
+<meta name="twitter:description" content="Calcule a carga máxima da malha 4–20 mA em ohms: fonte, tensão mínima do transmissor, entrada do CLP, cabo e folga da malha. Grátis, funciona offline.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Carga máxima da malha 4–20 mA",
+  "url": "https://www.jediel.com/carga-maxima-4-20ma/",
+  "description": "Calcule a carga máxima da malha 4–20 mA em ohms e a folga da malha.",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "browserRequirements": "Requer JavaScript",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}
+}
+</script>
+<style>
+body{--page:#0d9488;--page-ink:#0f766e;--page-soft:#ccfbf1}
+@media (prefers-color-scheme:dark){body{--page-ink:#5eead4;--page-soft:#123a37}}
+.free-note{font-weight:800;color:var(--page-ink)}
+.load-bar{height:22px;border-radius:999px;background:var(--page-soft);border:2px solid var(--page);overflow:hidden;margin:.8rem 0 .3rem}
+.load-fill{height:100%;width:0;background:linear-gradient(90deg,#14b8a6,#22c55e);transition:width .25s}
+.load-fill.over{background:linear-gradient(90deg,#f59e0b,#dc2626)}
+.load-scale{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+table.loop{width:100%;border-collapse:collapse;margin:.8rem 0}
+table.loop th,table.loop td{border:1px solid var(--border,#d7dee8);padding:.5rem .6rem;text-align:left}
+table.loop th{background:var(--page-soft)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="mark" src="../jediel.jpg" alt="" aria-hidden="true" width="150" height="150"><span class="brand-name"><a href="../index.html">jediel.com</a><span class="brand-sub">Automação Industrial</span></span></div>
+    <nav class="site-nav" aria-label="Navegação principal">
+      <div class="nav-home-row"><a class="nav-home" href="../index.html"><span aria-hidden="true">⌂</span> Início</a></div>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap">
+    <h1>Qual a carga máxima da malha 4–20 mA?</h1>
+    <p class="lead">Calculadora de carga máxima do transmissor 4–20 mA a 2 fios: informe a fonte, a tensão mínima do transmissor e o que está em série na malha (entrada do CLP, cabo, barreira, indicador) e veja quantos ohms a malha aguenta e quanta folga sobra.</p>
+    <p class="free-note">Grátis · funciona offline</p>
+    <section class="calc" aria-label="Calculadora">
+      <div class="fields">
+        <div><label for="lm-fonte">Tensão da fonte da malha <span class="unit">(Vcc)</span></label>
+          <input id="lm-fonte" type="number" inputmode="decimal" step="any" value="24"></div>
+        <div><label for="lm-vmin">Tensão mínima do transmissor <span class="unit">(V, no datasheet)</span></label>
+          <input id="lm-vmin" type="number" inputmode="decimal" step="any" value="12"></div>
+        <div><label for="lm-imax">Corrente máxima da malha <span class="unit">(mA)</span></label>
+          <input id="lm-imax" type="number" inputmode="decimal" step="any" value="20"></div>
+        <div><label for="lm-entrada">Resistência da entrada do CLP <span class="unit">(Ω)</span></label>
+          <input id="lm-entrada" type="number" inputmode="decimal" step="any" value="250"></div>
+        <div><label for="lm-distancia">Distância até o transmissor <span class="unit">(m, só ida)</span></label>
+          <input id="lm-distancia" type="number" inputmode="decimal" step="any" value="100"></div>
+        <div><label for="lm-secao">Seção do cabo de sinal <span class="unit">(mm²)</span></label>
+          <select id="lm-secao"><option value="0.5">0,5</option><option value="0.75">0,75</option><option value="1" selected>1,0</option><option value="1.5">1,5</option><option value="2.5">2,5</option></select></div>
+        <div><label for="lm-outros">Outras resistências em série <span class="unit">(Ω: barreira, indicador, protetor)</span></label>
+          <input id="lm-outros" type="number" inputmode="decimal" step="any" value="0"></div>
+        <div><label for="lm-fixa">Quedas fixas em série <span class="unit">(V: isolador, diodo, indicador alimentado pela malha)</span></label>
+          <input id="lm-fixa" type="number" inputmode="decimal" step="any" value="0"></div>
+      </div>
+      <div class="load-bar" aria-hidden="true"><div class="load-fill" id="lm-barra"></div></div>
+      <div class="load-scale"><span>0 Ω</span><span id="lm-escala">carga máxima</span></div>
+      <p class="result" id="lm-resultado" aria-live="polite"></p>
+    </section>
+
+    <h2>Como calcular a carga máxima do transmissor 4–20 mA</h2>
+    <p class="formula">R<sub>máx</sub> = (V<sub>fonte</sub> − V<sub>mín transmissor</sub> − V<sub>quedas fixas</sub>) ÷ I<sub>máx</sub> · R<sub>cabo</sub> = 2 × distância × 0,0175 ÷ seção</p>
+    <p>Na malha a 2 fios, a mesma corrente passa por tudo que está em série: entrada do CLP, cabo (ida e volta), barreira, indicador e o próprio transmissor. A fonte precisa cobrir a tensão mínima do transmissor <strong>mais</strong> a queda em cada carga. O que sobra de tensão, dividido pela corrente máxima, é a resistência total que a malha aguenta. Nós conferimos sempre na corrente máxima: é nela que a queda é maior. Se o transmissor sinaliza falha acima de 20 mA (por exemplo, 21 mA ou mais, conforme o datasheet), use esse valor no campo de corrente máxima — senão a malha funciona na faixa normal e trava justamente no alarme.</p>
+    <table class="loop">
+      <tr><th>Fonte da malha</th><th>Carga máxima com transmissor de 12 V mínimo, a 20 mA</th></tr>
+      <tr><td>18 Vcc</td><td>300 Ω</td></tr>
+      <tr><td>24 Vcc</td><td>600 Ω</td></tr>
+      <tr><td>30 Vcc</td><td>900 Ω</td></tr>
+    </table>
+    <p>Repare: só a entrada de 250 Ω do CLP já consome 5 V a 20 mA (0,020 × 250). É o resistor clássico que transforma 4–20 mA em 1–5 V e que a comunicação HART espera encontrar na malha.</p>
+
+    <h2>Exemplo resolvido</h2>
+    <p>Transmissor de pressão a 2 fios, fonte de 24 Vcc, tensão mínima de 12 V no datasheet, entrada do CLP de 250 Ω e 100 m de cabo de 1,0 mm². Carga máxima: (24 − 12) ÷ 0,020 = <strong>600 Ω</strong>. Cabo ida e volta: 2 × 100 × 0,0175 ÷ 1,0 = 3,5 Ω. Carga atual: 250 + 3,5 = 253,5 Ω, com <strong>346,5 Ω de folga</strong>. A 20 mA sobram 24 − 0,020 × 253,5 = <strong>18,9 V</strong> nos bornes do transmissor, bem acima dos 12 V mínimos. Malha tranquila, com espaço para um indicador em série depois, se precisar.</p>
+
+    <section class="affiliate-products affiliate-products--compact" aria-labelledby="produtos-relacionados">
+      <h2 id="produtos-relacionados">Produtos relacionados</h2>
+      <p class="affiliate-disclosure">Links de afiliado: posso receber comissão por compras qualificadas, sem custo adicional para você.</p>
+      <div class="affiliate-grid">
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><circle cx="28" cy="45" r="16" fill="none" stroke="var(--page,#0d9488)" stroke-width="6"/><path d="M44 45h34" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/><rect x="78" y="28" width="30" height="34" rx="6" fill="none" stroke="var(--page,#0d9488)" stroke-width="6"/></svg></div>
+          <h3>Transmissor 4–20 mA</h3>
+          <p>Confira faixa, rosca de processo e tensão mínima de alimentação antes de trocar o transmissor.</p>
+          <a class="affiliate-button" href="https://www.amazon.com.br/s?k=transmissor+4-20mA&amp;tag=jedielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opções na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><circle cx="28" cy="45" r="16" fill="none" stroke="var(--page,#0d9488)" stroke-width="6"/><path d="M44 45h34" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/><rect x="78" y="28" width="30" height="34" rx="6" fill="none" stroke="var(--page,#0d9488)" stroke-width="6"/></svg></div>
+          <h3>Calibrador de loop 4–20 mA</h3>
+          <p>Para simular a malha e conferir entrada do CLP sem depender do processo.</p>
+          <a class="affiliate-button" href="https://www.amazon.com.br/s?k=calibrador+de+loop+4-20mA&amp;tag=jedielcom-20" rel="sponsored nofollow noopener" target="_blank">Ver opções na Amazon <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><circle cx="28" cy="45" r="16" fill="none" stroke="var(--page,#0d9488)" stroke-width="6"/><path d="M44 45h34" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/><rect x="78" y="28" width="30" height="34" rx="6" fill="none" stroke="var(--page,#0d9488)" stroke-width="6"/></svg></div>
+          <h3>Transmissor 4–20 mA no Mercado Livre</h3>
+          <p>Compare faixa de medição, saída e alimentação; o datasheet manda na carga máxima.</p>
+          <a class="affiliate-button" href="https://lista.mercadolivre.com.br/transmissor-4-20ma?matt_word=jed2025&amp;matt_tool=41982161" rel="sponsored nofollow noopener" target="_blank">Ver opções no Mercado Livre <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><circle cx="28" cy="45" r="16" fill="none" stroke="var(--page,#0d9488)" stroke-width="6"/><path d="M44 45h34" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/><rect x="78" y="28" width="30" height="34" rx="6" fill="none" stroke="var(--page,#0d9488)" stroke-width="6"/></svg></div>
+          <h3>Transmissor 4–20 mA na Shopee</h3>
+          <p>Opção para bancada e testes; confira especificação e prazo antes de comprar.</p>
+          <a class="affiliate-button" href="https://shopee.com.br/search?keyword=transmissor+4+20ma&amp;utm_source=an_18354091095&amp;utm_medium=affiliates&amp;utm_content=jedielpt----" rel="sponsored nofollow noopener" target="_blank">Ver opções na Shopee <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="affiliate-card">
+          <div class="affiliate-media" aria-hidden="true"><svg viewBox="0 0 120 90" focusable="false"><circle cx="28" cy="45" r="16" fill="none" stroke="var(--page,#0d9488)" stroke-width="6"/><path d="M44 45h34" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/><rect x="78" y="28" width="30" height="34" rx="6" fill="none" stroke="var(--page,#0d9488)" stroke-width="6"/></svg></div>
+          <h3>Transmissor 4–20 mA no eBay</h3>
+          <p>Opção internacional; confira especificações, prazo e impostos antes de comprar.</p>
+          <a class="affiliate-button" href="https://www.ebay.com/sch/i.html?_nkw=4-20ma+transmitter&amp;mkcid=1&amp;mkrid=711-53200-19255-0&amp;siteid=0&amp;campid=5339287931&amp;customid=jediel-pt&amp;toolid=10001&amp;mkevt=1" rel="sponsored nofollow noopener" target="_blank">Ver opções no eBay <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="pacote-chamada pacote-chamada-calculadora" id="chamada-pacote" aria-labelledby="chamada-pacote-titulo">
+      <p class="pc-eyebrow">🧰 MATERIAL DE CAMPO · FUNCIONA OFFLINE</p>
+      <h2 id="chamada-pacote-titulo">Calculou aqui? Leve o material completo para o campo</h2>
+      <p>Nós reunimos no <strong>Pacote Completo de Campo</strong> o Manual de Campo, os formulários, 10 planilhas de cálculo como esta e 10 fichas rápidas de diagnóstico — consultar, calcular e diagnosticar mesmo sem internet, no celular e no computador.</p>
+      <div class="pc-linha">
+        <p class="pc-preco"><strong>R$ 197,00</strong><small>Manual sozinho: R$ 97,00</small></p>
+        <a class="pc-botao" href="../pacote-completo/">Conhecer o Pacote Completo <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="pc-nota">Esta calculadora continua gratuita.</p>
+    </section>
+
+    <section class="guide" data-seo-content aria-label="Guia prático">
+      <h2>Quando usar</h2>
+      <p>Antes de ligar um transmissor novo, ao acrescentar indicador ou barreira numa malha que já existe, e quando o sinal “trava” antes de chegar a 20 mA: em 4–12 mA parece tudo normal, mas perto do fundo de escala a tensão acaba e a corrente não sobe mais.</p>
+      <h2>Como interpretar o resultado</h2>
+      <ul class="check-list">
+        <li>Folga positiva e tensão no transmissor acima do mínimo: a malha aguenta a carga atual.</li>
+        <li>Folga pequena (poucos ohms ou menos de 1 V acima do mínimo): funciona hoje, mas qualquer emenda oxidada ou troca de fonte derruba a malha. Nós preferimos deixar margem.</li>
+        <li>Folga negativa: a corrente máxima nunca chega. Saídas práticas: subir a tensão da fonte (dentro do limite do transmissor), tirar carga em série, usar entrada de menor resistência ou cabo de seção maior em trecho muito longo.</li>
+        <li>A distância máxima do cabo mostrada é só o limite elétrico da resistência; ruído, queda em emendas e boas práticas de instalação mandam bem antes disso.</li>
+      </ul>
+      <h2>Erros comuns</h2>
+      <ul class="check-list errors">
+        <li>Dividir a fonte inteira pela corrente (24 ÷ 0,020 = 1.200 Ω) e esquecer a tensão mínima do transmissor — o valor real costuma ser metade disso.</li>
+        <li>Calcular só a 20 mA quando o transmissor sinaliza falha com corrente maior.</li>
+        <li>Contar o cabo só na ida: a resistência é ida mais volta.</li>
+        <li>Esquecer barreira de segurança intrínseca, protetor de surto e indicador alimentado pela malha, todos em série.</li>
+        <li>Usar a tensão nominal da fonte sem conferir a tensão real nos bornes, com a malha em carga.</li>
+        <li>Medir a tensão do transmissor a 4 mA e concluir que está tudo bem: a queda nas cargas é mínima justamente aí.</li>
+      </ul>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq">
+        <details><summary>Qual a carga máxima de um transmissor 4–20 mA com fonte de 24 V?</summary><p>Depende da tensão mínima do transmissor. Com 12 V de mínimo e 20 mA: (24 − 12) ÷ 0,020 = 600 Ω no total, somando entrada do CLP, cabo e tudo que estiver em série.</p></details>
+        <details><summary>Por que a entrada do CLP costuma ser 250 Ω?</summary><p>Porque 250 Ω transforma 4 mA em 1 V e 20 mA em 5 V, faixa clássica das entradas analógicas, e é a resistência que a comunicação HART espera para funcionar bem.</p></details>
+        <details><summary>O sinal para em 17–18 mA e não sobe. Pode ser carga demais?</summary><p>Pode. É o sintoma clássico de falta de tensão: a malha vai bem até certo ponto e depois o transmissor não tem tensão para empurrar mais corrente. Confira a tensão nos bornes dele com o processo perto do fundo de escala e refaça esta conta.</p></details>
+        <details><summary>Posso colocar dois indicadores em série na mesma malha?</summary><p>Se a soma das quedas couber na folga, sim. Some a resistência ou a queda fixa de cada um nos campos desta calculadora e confira a tensão que sobra para o transmissor.</p></details>
+      </div>
+      <h2>Calculadoras relacionadas</h2>
+      <ul class="related-links">
+        <li><a href="../escala-4-20ma/">Converter 4–20 mA em valor de processo</a></li>
+        <li><a href="../escala-sensores-clp/">Escala de sensores e CLP</a></li>
+        <li><a href="../guia-sensor-indutivo-capacitivo/">Sensor indutivo ou capacitivo: como escolher</a></li>
+        <li><a href="../queda-de-tensao/">Queda de tensão e bitola do cabo</a></li>
+      </ul>
+    </section>
+
+    <div class="aviso" role="note">
+      <strong>Aviso de conferência técnica:</strong> esta calculadora é uma ferramenta de apoio e usa a resistividade de referência do cobre (0,0175 Ω·mm²/m). Confira o datasheet do transmissor, as condições reais da malha e as normas aplicáveis antes de aplicar em campo. Em caso de dúvida, consulte um profissional habilitado.
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Links institucionais">
+      <a href="../sobre.html">Sobre</a>
+      <a href="../privacidade.html">Privacidade</a>
+      <a href="../contato.html">Contato</a>
+      <a href="../bibliotecas/">Bibliotecas de livros em PDF e EPUB</a>
+    </nav>
+    <p>jediel.com — ferramentas de cálculo para uso técnico. Confira sempre os resultados antes de aplicar em campo.</p>
+    <p class="site-contact" style="margin-top:10px">Contato: <a href="mailto:contato@jediel.com">contato@jediel.com</a> · <a href="mailto:contato@jediel.com?subject=Reclama%C3%A7%C3%A3o%2C%20sugest%C3%A3o%20ou%20link%20quebrado%20-%20jediel.com">Reclamação, sugestão ou link quebrado? Avisar</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  function $(id){return document.getElementById(id)}
+  function num(id){var v=parseFloat(($(id).value||'').replace(',','.'));return isNaN(v)?0:v}
+  function fmt(v,casas){return v.toFixed(casas).replace('.',',')}
+  function calcular(){
+    var fonte=num('lm-fonte'), vmin=num('lm-vmin'), imax=num('lm-imax')/1000;
+    var entrada=num('lm-entrada'), dist=num('lm-distancia'), secao=parseFloat($('lm-secao').value)||1;
+    var outros=num('lm-outros'), fixa=num('lm-fixa');
+    var barra=$('lm-barra'), res=$('lm-resultado');
+    if(!fonte||!imax){res.textContent='Informe a fonte e a corrente máxima da malha.';barra.style.width='0';return}
+    var rCabo=2*dist*0.0175/secao;
+    var rMax=(fonte-vmin-fixa)/imax;
+    var rAtual=entrada+rCabo+outros;
+    var folga=rMax-rAtual;
+    var vTx=fonte-fixa-imax*rAtual;
+    var fonteMin=vmin+fixa+imax*rAtual;
+    var distMax=(rMax-entrada-outros)*secao/(2*0.0175);
+    var uso=rMax>0?rAtual/rMax*100:100;
+    barra.style.width=Math.min(100,Math.max(0,uso))+'%';
+    barra.className='load-fill'+(folga>=0?'':' over');
+    $('lm-escala').textContent='carga máxima '+fmt(Math.max(0,rMax),0)+' Ω';
+    if(rMax<=0){
+      res.textContent='⚠️ A fonte não cobre nem a tensão mínima do transmissor mais as quedas fixas. Suba a fonte ou reveja os valores do datasheet.';
+      return;
+    }
+    res.textContent=(folga>=0?'✅ A malha aguenta: ':'⚠️ Carga demais: ')
+      +'carga máxima de '+fmt(rMax,0)+' Ω · carga atual '+fmt(rAtual,1)+' Ω (entrada '+fmt(entrada,0)+' Ω + cabo ida e volta '+fmt(rCabo,1)+' Ω'
+      +(outros?' + outros '+fmt(outros,0)+' Ω':'')+') · folga de '+fmt(folga,1)+' Ω · tensão no transmissor na corrente máxima: '+fmt(vTx,1)+' V (mínimo '+fmt(vmin,1)+' V) · fonte mínima para esta carga: '+fmt(fonteMin,1)+' V'
+      +(distMax>0?' · distância máxima do cabo, só pelo limite elétrico: '+Math.round(distMax).toLocaleString('pt-BR')+' m':'');
+  }
+  ['lm-fonte','lm-vmin','lm-imax','lm-entrada','lm-distancia','lm-outros','lm-fixa'].forEach(function(id){$(id).addEventListener('input',calcular)});
+  $('lm-secao').addEventListener('change',calcular);
+  calcular();
+})();
+</script>
+<script src="../app.js" defer></script>
+</body>
+</html>

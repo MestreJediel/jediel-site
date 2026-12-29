@@ -2,7 +2,7 @@
 /* Service worker do jediel.com — uso offline após o primeiro acesso.
    GitHub Pages: caminhos relativos ao escopo (raiz do site). */
 
-const CACHE = 'jediel-v18';
+const CACHE = 'jediel-v19';
 
 const PRECACHE = [
   './',
@@ -79,6 +79,8 @@ const PRECACHE = [
   'guia-multimetro/',
   'guia-alicate-amperimetro/',
   'guia-ferramentas/',
+  'carga-maxima-4-20ma/',
+  'guia-sensor-indutivo-capacitivo/',
   'en/queda-de-tensao/',
   'en/consumo-energia/',
   'en/corrente-potencia/',
