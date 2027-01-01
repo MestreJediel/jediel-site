@@ -2,7 +2,7 @@
 /* Service worker do jediel.com — uso offline após o primeiro acesso.
    GitHub Pages: caminhos relativos ao escopo (raiz do site). */
 
-const CACHE = 'jediel-v21';
+const CACHE = 'jediel-v22';
 
 const PRECACHE = [
   './',
@@ -28,6 +28,17 @@ const PRECACHE = [
   'combo-bibliotecas/',
   'bibliotecas/',
   'biblioteca-maconica/',
+  'livros/',
+  'livros/dom-casmurro/',
+  'livros/memorias-postumas-de-bras-cubas/',
+  'livros/o-cortico/',
+  'livros/iracema/',
+  'livros/o-guarani/',
+  'livros/os-maias/',
+  'livros/o-primo-basilio/',
+  'livros/a-escrava-isaura/',
+  'livros/triste-fim-de-policarpo-quaresma/',
+  'livros/helena/',
   'en/manual-de-campo/',
   'es/manual-de-campo/',
   'fr/manual-de-campo/',
