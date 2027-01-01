@@ -794,3 +794,10 @@ footer.site p a:hover{color:#fff}
 .pacote-chamada-calculadora .pc-botao:hover{background:#ffdf94;color:#3a2a00}
 .pacote-chamada-calculadora .pc-nota{margin-top:.9rem;font-size:.9rem;color:#cfe6ff}
 @media (max-width:560px){.pacote-chamada-calculadora{padding:1.25rem}.pacote-chamada-calculadora h2{font-size:1.35rem}.pacote-chamada-calculadora .pc-botao{width:100%;text-align:center;box-sizing:border-box}}
+
+/* Recomendação principal do bloco de afiliados (conversão, 2027-01-01) */
+.affiliate-card--destaque{border:2px solid #f5a623;border-top:.55rem solid #f5a623;background:linear-gradient(180deg,#fff8ea,var(--surface));box-shadow:0 10px 28px rgba(245,166,35,.25)}
+.affiliate-badge{display:inline-block;align-self:flex-start;background:#f5a623;color:#3a2700;font-weight:800;font-size:.82rem;padding:.28rem .7rem;border-radius:999px;margin-bottom:.6rem}
+.affiliate-reco{color:var(--page-ink)!important;font-weight:600}
+.affiliate-card--destaque .affiliate-button{background:#f5a623;border-color:#d98e04;color:#3a2700}
+.pc-amostra{display:inline-block;margin-top:.6rem;font-weight:800;color:var(--page-ink)}
