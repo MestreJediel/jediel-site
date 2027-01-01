@@ -800,4 +800,12 @@ footer.site p a:hover{color:#fff}
 .affiliate-badge{display:inline-block;align-self:flex-start;background:#f5a623;color:#3a2700;font-weight:800;font-size:.82rem;padding:.28rem .7rem;border-radius:999px;margin-bottom:.6rem}
 .affiliate-reco{color:var(--page-ink)!important;font-weight:600}
 .affiliate-card--destaque .affiliate-button{background:#f5a623;border-color:#d98e04;color:#3a2700}
+@media (max-width:640px){
+  /* Card destaque tem selo + texto de recomendação a mais: no celular eles ocupam a largura toda,
+     senão caem na coluna estreita do ícone (84px) e o texto fica espremido. */
+  .affiliate-products--compact .affiliate-card--destaque .affiliate-badge{grid-column:1 / -1;justify-self:start}
+  .affiliate-products--compact .affiliate-card--destaque .affiliate-media{grid-row:auto / span 2}
+  .affiliate-products--compact .affiliate-card--destaque .affiliate-reco{grid-column:1 / -1;margin:.15rem 0 .8rem}
+  .affiliate-products--compact .affiliate-card--destaque .affiliate-button{grid-column:1 / -1;justify-self:start}
+}
 .pc-amostra{display:inline-block;margin-top:.6rem;font-weight:800;color:var(--page-ink)}
