@@ -2,7 +2,9 @@
 /* Service worker do jediel.com — uso offline após o primeiro acesso.
    GitHub Pages: caminhos relativos ao escopo (raiz do site). */
 
-const CACHE = 'jediel-v22';
+/* v24 (01/01/2027): home nova em 6 áreas com subbotões nos 9 idiomas.
+   As homes e /livros/ já estavam no precache abaixo. */
+const CACHE = 'jediel-v24';
 
 const PRECACHE = [
   './',

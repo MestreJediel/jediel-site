@@ -227,6 +227,302 @@
   ]
 }
 </script>
+<style>
+  /* Home em 6 áreas com subbotões (prévia aprovada por Jediel em 01/01/2027) */
+  #palco .section-title{font-size:clamp(1.4rem,4vw,1.8rem);margin:1.3rem 0 .25rem;letter-spacing:-.01em}
+  #palco .section-sub{color:var(--muted);margin:0 0 .9rem;font-size:1.02rem}
+
+  /* Busca */
+  .search-box{position:relative;margin:0 0 1.1rem}
+  .search-box label{position:absolute;left:-9999px}
+  .search-box .search-icon{
+    position:absolute;left:1.05rem;top:50%;transform:translateY(-50%);
+    font-size:1.3rem;pointer-events:none;
+  }
+  .search-box input{
+    width:100%;font:inherit;font-size:1.12rem;color:var(--text);
+    padding:1rem 3.4rem 1rem 3.1rem;border-radius:999px;min-height:58px;
+    border:2px solid var(--border);background:var(--surface);box-shadow:var(--shadow);
+  }
+  .search-box input::placeholder{color:var(--muted)}
+  .search-box input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 4px rgba(7,95,184,.22)}
+  .search-clear{
+    position:absolute;right:.45rem;top:50%;transform:translateY(-50%);
+    width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;
+    background:var(--border);color:var(--text);font-size:1.15rem;font-weight:800;
+  }
+  .search-clear[hidden]{display:none}
+
+  /* Toque no celular: um toque só, sem atraso nem zoom de duplo toque */
+  button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+  /* 6 botões de área */
+  .areas{display:grid;grid-template-columns:repeat(2,1fr);gap:.85rem}
+  @media (min-width:760px){.areas{grid-template-columns:repeat(3,1fr)}}
+  .area-btn{
+    --area:#075fb8;
+    position:relative;overflow:hidden;text-align:left;cursor:pointer;border:0;color:#fff;
+    font:inherit;border-radius:24px;padding:1.15rem 1.05rem 1rem;min-height:158px;
+    display:flex;flex-direction:column;gap:.3rem;
+    background:linear-gradient(155deg,
+      color-mix(in srgb,var(--area) 82%,#fff) 0%,
+      var(--area) 48%,
+      color-mix(in srgb,var(--area) 68%,#000) 100%);
+    box-shadow:0 12px 24px color-mix(in srgb,var(--area) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .15s ease,box-shadow .15s ease;
+  }
+  @media (hover:hover) and (pointer:fine){.area-btn:hover{transform:translateY(-3px)}}
+  .area-btn:active{transform:scale(.98)}
+  .area-btn .area-icon{font-size:2.5rem;line-height:1;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+  .area-btn .area-name{font-size:1.22rem;font-weight:900;line-height:1.18;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+  .area-btn .area-hint{font-size:.95rem;line-height:1.3;color:rgba(255,255,255,.94)}
+  .area-btn .area-count{
+    margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:.35rem;
+    background:rgba(255,255,255,.92);color:#17324f;font-weight:900;font-size:.92rem;
+    padding:.32rem .75rem;border-radius:999px;
+  }
+  .area-btn .area-chevron{
+    position:absolute;top:.9rem;right:.95rem;font-size:1.25rem;font-weight:900;
+    transition:transform .18s ease;text-shadow:0 1px 4px rgba(0,0,0,.4);
+  }
+  .area-btn[aria-expanded="true"]{outline:4px solid var(--sun);outline-offset:2px}
+  .area-btn[aria-expanded="true"] .area-chevron{transform:rotate(180deg)}
+  .area-eletrica{--area:#0b6fd6}
+  .area-automacao{--area:#009b84}
+  .area-solar{--area:#ea580c}
+  .area-consumo{--area:#7c3aed}
+  .area-casa{--area:#b45309}
+  .area-guias{--area:#be185d}
+
+
+
+  /* Ícones desenhados (SVG) — objeto real de cada tema */
+  .icone-svg{display:block}
+  .area-btn .area-icon{color:#fff}
+  .area-btn .area-icon .icone-svg{width:3.4rem;height:3.4rem;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+  .sub-btn .sub-icon{color:#fff}
+  .sub-btn .sub-icon .icone-svg{width:3.45rem;height:3.45rem;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}
+  #palco .card .icon{color:#fff}
+  #palco .card .icon .icone-svg{width:3rem;height:3rem;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}
+  .icone-inline{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.22em;margin-right:.15em}
+  .panel-head h2 .icone-inline,.group-title .icone-inline{color:var(--accent-dark)}
+  @media (prefers-color-scheme: dark){.panel-head h2 .icone-inline,.group-title .icone-inline{color:var(--accent)}}
+
+  /* Subbotões (2º nível) */
+  .subs{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+  @media (min-width:760px){.subs{grid-template-columns:repeat(3,1fr)}}
+  /* Subbotões com cor de verdade (Jediel, 01/01/2027: "muito sem sal,
+     muito branco"): fundo em gradiente na cor da área, brilho, listras
+     sutis, ícone grande em medalhão fosco e texto branco com contraste. */
+  .sub-btn{
+    --area:#075fb8;--area2:#064a8f;--brilho:rgba(255,209,102,.55);--angulo:150deg;
+    position:relative;overflow:hidden;text-align:left;cursor:pointer;
+    font:inherit;color:#fff;border:2px solid rgba(255,255,255,.35);
+    border-radius:24px;padding:1.05rem 1rem .95rem;min-height:172px;
+    display:flex;flex-direction:column;gap:.35rem;
+    background:
+      radial-gradient(190px 130px at 95% -25%,var(--brilho),transparent 65%),
+      radial-gradient(170px 150px at -12% 118%,rgba(255,255,255,.30),transparent 62%),
+      repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 10px,transparent 10px 22px),
+      linear-gradient(var(--angulo),
+        color-mix(in srgb,var(--area) 86%,#fff) 0%,
+        var(--area) 45%,
+        var(--area2) 100%);
+    box-shadow:0 14px 28px color-mix(in srgb,var(--area) 48%,transparent),
+      inset 0 1px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.20);
+    transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .subs .sub-btn:nth-child(2n){--angulo:205deg}
+  .subs .sub-btn:nth-child(3n){--angulo:122deg}
+  .sub-btn::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.20) 48%,transparent 64%)}
+  .sub-btn::after{content:"";position:absolute;right:-2.6rem;bottom:-3.2rem;pointer-events:none;
+    width:7.5rem;height:7.5rem;border-radius:50%;
+    border:1.15rem solid rgba(255,255,255,.13)}
+  @media (hover:hover) and (pointer:fine){.sub-btn:hover{transform:translateY(-3px) scale(1.01);
+    box-shadow:0 20px 36px color-mix(in srgb,var(--area) 55%,transparent),
+      inset 0 1px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.20)}}
+  .sub-btn:active{transform:scale(.98)}
+  .sub-btn .sub-icon{
+    position:relative;z-index:1;display:grid;place-items:center;
+    width:4.5rem;height:4.5rem;border-radius:20px;
+    background:radial-gradient(90px 70px at 30% 18%,rgba(255,255,255,.42),transparent 65%),
+      linear-gradient(150deg,rgba(255,255,255,.30),rgba(255,255,255,.12));
+    border:1.5px solid rgba(255,255,255,.55);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 8px 18px rgba(0,0,0,.28);
+  }
+  .sub-btn .sub-name{position:relative;z-index:1;min-width:0;max-width:100%;overflow-wrap:break-word;hyphens:auto;font-size:1.18rem;font-weight:900;line-height:1.2;
+    text-shadow:0 1px 5px rgba(0,0,0,.5)}
+  .sub-btn .sub-hint{position:relative;z-index:1;min-width:0;max-width:100%;overflow-wrap:break-word;font-size:.95rem;font-weight:600;line-height:1.3;
+    color:rgba(255,255,255,.97);text-shadow:0 1px 4px rgba(0,0,0,.45)}
+  .sub-btn .sub-count{position:relative;z-index:1;margin-top:auto;align-self:flex-start;
+    font-weight:900;font-size:.92rem;padding:.36rem .8rem;border-radius:999px;
+    color:color-mix(in srgb,var(--area) 68%,#000);background:#fff;
+    box-shadow:0 5px 14px rgba(0,0,0,.30)}
+  .sub-btn .sub-chevron{position:absolute;top:.85rem;right:.95rem;z-index:1;
+    font-size:1.35rem;font-weight:900;text-shadow:0 1px 5px rgba(0,0,0,.5)}
+  .sub-btn.vazio{border:2px dashed rgba(255,255,255,.75);filter:saturate(.58) brightness(.94)}
+  .sub-btn.vazio .sub-count{background:rgba(0,0,0,.42);color:#fff;
+    border:1px solid rgba(255,255,255,.55);box-shadow:none}
+  .sub-eletrica{--area:#0b6fd6;--area2:#0077b6;--brilho:rgba(0,212,255,.55)}
+  .sub-automacao{--area:#009b84;--area2:#00695c;--brilho:rgba(105,240,174,.50)}
+  .sub-solar{--area:#ea580c;--area2:#c2410c;--brilho:rgba(255,209,102,.70)}
+  .sub-consumo{--area:#7c3aed;--area2:#5b21b6;--brilho:rgba(240,171,252,.55)}
+  .sub-casa{--area:#b45309;--area2:#92400e;--brilho:rgba(255,183,71,.60)}
+  .sub-guias{--area:#be185d;--area2:#9d174d;--brilho:rgba(255,138,174,.55)}
+  .trilha{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:0 0 .8rem;font-weight:800}
+  .trilha .passo{padding:.35rem .8rem;border-radius:999px;background:var(--surface);
+    border:1px solid var(--border);font-size:.95rem}
+  .trilha .seta{color:var(--muted)}
+  .voltar-linha{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 0}
+  .voltar-btn{font:inherit;font-weight:900;cursor:pointer;min-height:50px;
+    padding:.65rem 1.15rem;border-radius:999px;border:2px solid var(--accent);
+    background:var(--surface);color:var(--accent-dark);font-size:1.02rem}
+  @media (prefers-color-scheme: dark){.voltar-btn{color:var(--accent)}}
+  .voltar-btn.principal{background:var(--accent);color:#fff}
+  @media (prefers-color-scheme: dark){.voltar-btn.principal{color:#0c1320}}
+
+  .show-all{
+    width:100%;margin-top:.85rem;min-height:54px;cursor:pointer;font:inherit;
+    font-size:1.05rem;font-weight:900;color:var(--accent-dark);
+    background:var(--surface);border:2px dashed var(--accent);border-radius:18px;
+  }
+  @media (prefers-color-scheme: dark){.show-all{color:var(--accent)}}
+
+  /* Painel da área / resultados */
+  [hidden]{display:none !important}
+  .panel{margin-top:.2rem}
+  .search-box{position:sticky;top:.5rem;z-index:20}
+  .voltar-linha{margin:0 0 1rem}
+  .voltar-btn{min-height:56px;font-size:1.08rem;padding:.8rem 1.4rem}
+  @keyframes trocaTela{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+  .panel.trocou{animation:trocaTela .18s ease}
+  @media (prefers-reduced-motion: reduce){.panel.trocou{animation:none}}
+  /* Tela interna em tela cheia, igual à escolha do Grafana:
+     substitui a tela, sem descer a página. */
+  body.tela-interna{overflow:hidden}
+  body.tela-interna #palco{
+    position:fixed;inset:0;z-index:60;overflow-y:auto;
+    background:var(--bg);padding:1rem 1rem calc(1.5rem + env(safe-area-inset-bottom));
+  }
+  .mini-brand{display:flex;align-items:baseline;gap:.6rem;margin:0 0 .9rem}
+  .mini-brand strong{font-size:1.45rem;letter-spacing:-.01em;color:var(--accent-dark)}
+  .mini-brand span{font-weight:800;letter-spacing:.14em;font-size:.8rem;color:var(--muted)}
+  @media (prefers-color-scheme: dark){.mini-brand strong{color:var(--accent)}}
+  .panel h2:focus{outline:none}
+  .panel-head{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;margin-bottom:.2rem}
+  .panel-head h2{font-size:clamp(1.45rem,4.5vw,1.9rem);margin:0;letter-spacing:-.01em}
+  .panel-count{
+    font-weight:900;font-size:.95rem;padding:.28rem .8rem;border-radius:999px;
+    background:var(--sun);color:#4a3500;
+  }
+  .panel-sub{color:var(--muted);margin:.1rem 0 1rem;font-size:1.02rem}
+  .group-title{font-size:1.2rem;margin:1.5rem 0 .7rem;display:flex;align-items:center;gap:.5rem}
+  .group-title:first-of-type{margin-top:.4rem}
+
+  #palco .grid{display:grid;grid-template-columns:1fr;gap:.9rem}
+  @media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+  /* Botões das calculadoras no mesmo espírito: fundo colorido em
+     gradiente na cor de cada ferramenta, nada de card branco. */
+  #palco .card{
+    --card:#075fb8;--card-ink:#075fb8;--card-soft:#e3f0ff;
+    position:relative;overflow:hidden;color:#fff;
+    border:2px solid rgba(255,255,255,.35);border-radius:24px;
+    padding:1.2rem 1.1rem 1.05rem;
+    background:
+      radial-gradient(220px 150px at 98% -30%,rgba(255,209,102,.50),transparent 65%),
+      radial-gradient(190px 160px at -12% 118%,rgba(255,255,255,.26),transparent 62%),
+      repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 10px,transparent 10px 22px),
+      linear-gradient(150deg,
+        color-mix(in srgb,var(--card) 74%,#000) 0%,
+        var(--card-ink) 55%,
+        color-mix(in srgb,var(--card-ink) 70%,#000) 100%);
+    box-shadow:0 14px 28px color-mix(in srgb,var(--card) 45%,transparent),
+      inset 0 1px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.20);
+    transition:transform .16s ease,box-shadow .16s ease;
+  }
+  #palco .card::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.18) 48%,transparent 64%)}
+  #palco .card::after{content:"";position:absolute;right:-2.8rem;bottom:-3.4rem;pointer-events:none;
+    width:8rem;height:8rem;border-radius:50%;border:1.2rem solid rgba(255,255,255,.12)}
+  @media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-3px) scale(1.01);
+    box-shadow:0 20px 36px color-mix(in srgb,var(--card) 55%,transparent),
+      inset 0 1px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.20)}}
+  #palco .card:active{transform:scale(.985)}
+  #palco .card .icon{
+    position:relative;z-index:1;display:inline-grid;place-items:center;
+    width:4.1rem;height:4.1rem;border-radius:19px;margin-bottom:.75rem;
+    background:radial-gradient(80px 62px at 30% 18%,rgba(255,255,255,.42),transparent 65%),
+      linear-gradient(150deg,rgba(255,255,255,.30),rgba(255,255,255,.12));
+    border:1.5px solid rgba(255,255,255,.55);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 8px 18px rgba(0,0,0,.28);
+  }
+  #palco .card h3{position:relative;z-index:1;margin:0 0 .4rem;font-size:1.22rem;line-height:1.3;
+    text-shadow:0 1px 5px rgba(0,0,0,.5)}
+  #palco .card h3 a{color:#fff;text-decoration:none}
+  #palco .card h3 a::after{content:"";position:absolute;inset:0;z-index:2}
+  #palco .card p{position:relative;z-index:1;color:rgba(255,255,255,.97);font-weight:550;
+    font-size:1rem;margin:0;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+  #palco .card .cta{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.35rem;
+    margin-top:.95rem;font-weight:900;font-size:1.02rem;
+    padding:.48rem 1rem;border-radius:999px;background:#fff;color:var(--card-ink);
+    box-shadow:0 5px 14px rgba(0,0,0,.30)}
+  .badge-novo{
+    position:absolute;top:.95rem;right:.95rem;background:#c2410c;color:#fff;
+    font-size:.8rem;font-weight:900;letter-spacing:.05em;padding:.28rem .7rem;border-radius:999px;
+    border:1.5px solid #fff;z-index:3;
+    box-shadow:0 4px 12px rgba(194,65,12,.4);
+  }
+
+  #palco .empty{
+    background:linear-gradient(150deg,
+      color-mix(in srgb,var(--sun) 38%,var(--surface)),
+      color-mix(in srgb,#ff8aae 26%,var(--surface)));
+    border:2px dashed #ea580c;border-radius:24px;
+    padding:1.8rem 1.4rem;text-align:center;box-shadow:var(--shadow);
+  }
+  #palco .empty .empty-icon{font-size:3rem;line-height:1}
+  #palco .empty h3{font-size:1.35rem;margin:.7rem 0 .4rem}
+  #palco .empty p{color:var(--muted);font-size:1.05rem;max-width:34rem;margin:.3rem auto}
+  #palco .suggest{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin-top:1.1rem}
+  #palco .suggest button{
+    font:inherit;font-weight:800;cursor:pointer;min-height:44px;
+    padding:.55rem 1.05rem;border-radius:999px;border:2px solid var(--accent);
+    background:var(--surface);color:var(--accent-dark);
+  }
+  @media (prefers-color-scheme: dark){.suggest button{color:var(--accent)}}
+
+
+  @media (max-width:560px){
+    #palco .area-btn{min-height:150px;padding:1rem .9rem .9rem}
+    #palco .area-btn .area-name{font-size:1.14rem}
+  }
+  /* Chamada discreta dos livros clássicos (/livros/, só em português) */
+  .livros-call{
+    margin:1.6rem 0 0;padding:1.3rem 1.4rem;border-radius:24px;color:#fdf8ec;
+    background:linear-gradient(135deg,#2e1f0e,#7a5220);box-shadow:var(--shadow);
+  }
+  .livros-call .livros-eyebrow{margin:0 0 .4rem;font-weight:800;letter-spacing:.04em;
+    text-transform:uppercase;font-size:.85rem;color:#ffd98a}
+  .livros-call h2{margin:0 0 .5rem;font-size:clamp(1.3rem,4vw,1.7rem);line-height:1.2}
+  .livros-call p{margin:.4rem 0 1rem;max-width:42rem}
+  .livros-call a.livros-btn{
+    display:inline-flex;align-items:center;min-height:48px;padding:.7rem 1.3rem;
+    border-radius:999px;background:#ffd98a;color:#2e1f0e;font-weight:900;text-decoration:none;
+  }
+  .pacote-link{margin:1rem 0 0;font-weight:700}
+
+  /* Neutraliza os botões quadrados da home antiga (style.css) dentro do palco */
+  #palco .grid{display:grid;grid-template-columns:1fr;gap:.9rem;margin:0}
+  @media (min-width:640px){#palco .grid{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:960px){#palco .grid{grid-template-columns:repeat(3,1fr)}}
+  #palco .card{display:block;aspect-ratio:auto;text-align:left}
+  #palco .card p{display:block}
+  #palco .card .cta{display:inline-flex}
+  #palco .area-name,#palco .sub-name{overflow-wrap:anywhere;hyphens:auto}
+  #palco .area-hint,#palco .sub-hint{overflow-wrap:break-word;hyphens:auto}
+</style>
 </head>
 <body class="home">
 <a class="skip-link" href="#conteudo">Zum Inhalt springen</a>
@@ -253,42 +549,26 @@
         <li>Für den Außeneinsatz gemacht</li>
       </ul>
     </section>
-    <h2 class="section-title">Wählen Sie Ihren Rechner</h2>
-    <p class="section-sub">Tippen Sie auf eine Karte, um das Werkzeug zu öffnen. Jede hat ihre eigene Farbe, damit Sie schnell finden, was Sie brauchen.</p>
-    <div class="grid">
-      <article class="card card-queda"><span class="icon" aria-hidden="true">⚡</span><h2><a href="queda-de-tensao/">Spannungsfall und Kabelquerschnitt</a></h2><p>Spannungsfall in Volt und %, Spannung an der Last und Mindestquerschnitt für die 4-%-Grenze.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-consumo"><span class="icon" aria-hidden="true">❄️</span><h2><a href="btu-ar-condicionado/">BTU der Klimaanlage</a></h2><p>Wie viele BTU pro m² nach Raum, Personen und Sonne.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-consumo"><span class="icon" aria-hidden="true">💡</span><h2><a href="consumo-energia/">Energieverbrauch und Kosten</a></h2><p>kWh pro Tag und Monat und geschätzte Kosten aus dem eingetragenen Preis.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-corrente"><span class="icon" aria-hidden="true">🔌</span><h2><a href="corrente-potencia/">Strom × Leistung</a></h2><p>Strom aus Leistung, mit Leistungsfaktor, einphasig oder Drehstrom.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-escala"><span class="icon" aria-hidden="true">🎚️</span><h2><a href="escala-4-20ma/">Skalierung 4–20 mA</a></h2><p>Rechnet mA in Prozesswert und Prozesswert in mA um.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-pt100"><span class="icon" aria-hidden="true">🌡️</span><h2><a href="pt100/">Pt100 / Pt1000</a></h2><p>Widerstand × Temperatur nach IEC 60751, in beide Richtungen.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-termopar"><span class="icon" aria-hidden="true">🔥</span><h2><a href="termopar/">Thermoelement Typ K und J</a></h2><p>Temperatur × Millivolt mit Kompensation der Vergleichsstelle (ITS-90).</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-divisor"><span class="icon" aria-hidden="true">🔆</span><h2><a href="divisor-tensao-led/">Spannungsteiler und LED-Widerstand</a></h2><p>Ausgangsspannung des Teilers und Normwiderstand E12 für eine LED.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-awg"><span class="icon" aria-hidden="true">📏</span><h2><a href="awg-mm2/">Umrechnung AWG × mm²</a></h2><p>AWG-Nummer, Durchmesser und Querschnitt in mm², in beide Richtungen.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-ohm"><span class="icon" aria-hidden="true">Ω</span><h2><a href="lei-de-ohm/">Rechner für Ohmsches Gesetz und Leistung</a></h2><p>Tragen Sie zwei beliebige bekannte Werte ein und erhalten Sie Spannung, Strom, Widerstand und Leistung.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-resistor"><span class="icon" aria-hidden="true">🎨</span><h2><a href="codigo-resistor/">Widerstands-Farbcode</a></h2><p>Wählen Sie die Ringfarben und sehen Sie Nennwiderstand und Toleranzbereich.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-motor"><span class="icon" aria-hidden="true">⚙️</span><h2><a href="corrente-motor/">Strom eines Drehstrommotors</a></h2><p>Schätzen Sie den Motor-Leitungsstrom aus Wellenleistung, Spannung, Leistungsfaktor und Wirkungsgrad.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-fator"><span class="icon" aria-hidden="true">∿</span><h2><a href="correcao-fator-potencia/">Leistungsfaktor-Kompensation</a></h2><p>Finden Sie heraus, wie viele Kondensator-kvar nötig sind, um vom aktuellen zum Ziel-Leistungsfaktor zu kommen.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-bateria"><span class="icon" aria-hidden="true">🔋</span><h2><a href="autonomia-bateria/">Batterielaufzeit</a></h2><p>Schätzen Sie die Überbrückungszeit aus Ah-Kapazität, Spannung, Last und Entladetiefe.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-bitola"><span class="icon" aria-hidden="true">🧵</span><h2><a href="bitola-cabo-disjuntor/">Kabelquerschnitt und Leitungsschutzschalter</a></h2><p>Kupferkabel und Leitungsschutzschalter vorbemessen, mit ungefährer Strombelastbarkeit und Spannungsfall bis 4 %.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-solar"><span class="icon" aria-hidden="true">☀️</span><h2><a href="dimensionamento-solar/">Grundlegende Solarauslegung</a></h2><p>Schätzen Sie Modulleistung und Batteriebank aus Tagesverbrauch und Volllaststunden Sonne.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-solar-pro card-paineis-serie-paralelo"><span class="icon" aria-hidden="true">🔆</span><h2><a href="paineis-serie-paralelo/">Module in Reihe und parallel</a></h2><p>Module in Reihe erhöhen die Spannung und parallele Strings den Strom, ohne Vmp mit Voc zu verwechseln.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-solar-pro card-faixa-mppt-inversor"><span class="icon" aria-hidden="true">🎛️</span><h2><a href="faixa-mppt-inversor/">MPPT-Bereich und Module pro String</a></h2><p>Finden Sie heraus, wie viele Module in Reihe zwischen MPPT-Minimum, MPPT-Maximum und maximaler Wechselrichterspannung passen.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-solar-pro card-cabo-solar"><span class="icon" aria-hidden="true">🧵</span><h2><a href="cabo-solar/">Solarkabel: Spannungsfall und Querschnitt</a></h2><p>Prüfen Sie, ob das String- oder Wechselrichterkabel auf der Strecke wenig Spannung verliert.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-solar-pro card-fusivel-string-solar"><span class="icon" aria-hidden="true">🛡️</span><h2><a href="fusivel-string-solar/">Solar-Stringsicherung</a></h2><p>Prüfen Sie, wann parallele Strings Strom in einen fehlerhaften String zurückspeisen können.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-solar-pro card-geracao-solar-economia"><span class="icon" aria-hidden="true">💰</span><h2><a href="geracao-solar-economia/">Solarerzeugung, Ersparnis und Amortisation</a></h2><p>Wandeln Sie installierte kWp in monatliche kWh, geschätzte Ersparnis und einfache Amortisationszeit um.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-solar-pro card-potencia-inversor-solar"><span class="icon" aria-hidden="true">🔄</span><h2><a href="potencia-inversor-solar/">Solar-Wechselrichter und Überdimensionierung</a></h2><p>Sehen Sie, ob Module und Wechselrichter zusammenpassen oder das Clipping am Mittag übermäßig wird.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-solar-pro card-bateria-solar"><span class="icon" aria-hidden="true">🔋</span><h2><a href="bateria-solar/">Solarbatterie und Wiederaufladung</a></h2><p>Legen Sie die Batteriebank für die Tageslast aus und sehen Sie, ob die Module die Energie in vernünftiger Zeit ersetzen.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-solar-pro card-inclinacao-painel-solar"><span class="icon" aria-hidden="true">🧭</span><h2><a href="inclinacao-painel-solar/">Solarneigung und Ausrichtung</a></h2><p>Verwenden Sie den Breitengrad, um eine Ausgangsneigung zu finden und wohin die Module zeigen sollten.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-solar-pro card-sombreamento-solar"><span class="icon" aria-hidden="true">🌥️</span><h2><a href="sombreamento-solar/">Verschattung und Solarverlust</a></h2><p>Sehen Sie, wie viel Teilverschattung von der Monatserzeugung nehmen kann, bevor Sie das Layout ändern oder Optimierer hinzufügen.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-clp"><span class="icon" aria-hidden="true">🏭</span><h2><a href="escala-sensores-clp/">Skalierung von Sensor und SPS</a></h2><p>Rechnen Sie das Sensorsignal in physikalischen Wert und Analog-Zählwert um, um den SPS-Eingang zu konfigurieren.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-modbus"><span class="icon" aria-hidden="true">🔢</span><h2><a href="conversor-modbus/">Modbus- und Register-Umrechner</a></h2><p>Tragen Sie zwei 16-Bit-Register ein und sehen Sie Hex, Ganzzahlen und Gleitkomma in beiden Wortreihenfolgen.</p><span class="cta" aria-hidden="true">Rechner öffnen <span class="arrow">→</span></span></article>
-      <article class="card card-guia"><span class="icon" aria-hidden="true">🧭</span><h2><a href="guia-multimetro/">Kaufberatung Multimeter</a></h2><p>Wählen Sie nach Messart und Sicherheit, nicht nur nach dem Preis: CAT-Kategorie, True RMS und Genauigkeit zählen im Außeneinsatz.</p><span class="cta" aria-hidden="true">Ratgeber lesen <span class="arrow">→</span></span></article>
-      <article class="card card-guia"><span class="icon" aria-hidden="true">🦀</span><h2><a href="guia-alicate-amperimetro/">Kaufberatung Stromzange</a></h2><p>Wählen Sie nach dem zu messenden Strom, der Zangenöffnung und der Sicherheit; True RMS und Anlaufstrommessung helfen bei Motoren und Antrieben.</p><span class="cta" aria-hidden="true">Ratgeber lesen <span class="arrow">→</span></span></article>
-      <article class="card card-guia"><span class="icon" aria-hidden="true">🧰</span><h2><a href="guia-ferramentas/">Kaufberatung Werkzeuge</a></h2><p>Stellen Sie das Set nach Ihrer Arbeit zusammen: Isolierung, Spitzenqualität und Ergonomie zählen mehr als die Stückzahl.</p><span class="cta" aria-hidden="true">Ratgeber lesen <span class="arrow">→</span></span></article>
+    <div id="palco">
+    <div class="mini-brand" id="miniBrand" hidden><strong>jediel.com</strong><span>AUTOMATION</span></div>
+    <h2 class="section-title" id="tituloAreas">Bereich wählen</h2>
+    <p class="section-sub" id="subAreas">Heute gibt es <strong>30 Werkzeuge</strong>: 27 Rechner und 3 Ratgeber. Tippen Sie auf einen Bereich und der Bildschirm wechselt zu seinen <strong>Untertasten</strong>, ohne nach unten zu scrollen. Tippen Sie auf eine Untertaste und der Bildschirm wechselt zu den Rechnern dieser Gruppe. Oder suchen Sie direkt nach dem Namen.</p>
+
+    <div class="search-box">
+      <label for="busca">Rechner oder Ratgeber suchen</label>
+      <span class="search-icon" aria-hidden="true">🔎</span>
+      <input type="search" id="busca" placeholder="Suchen: Batterie, Motor, BTU, Multimeter…" autocomplete="off">
+      <button type="button" class="search-clear" id="buscaLimpar" aria-label="Suche löschen" hidden>✕</button>
     </div>
 
-    <section class="manual-promo" aria-labelledby="manual-promo-titulo">
+    <div class="areas" id="areas" role="group" aria-label="Werkzeugbereiche"></div>
+    <button type="button" class="show-all" id="verTodas">Alle 30 Werkzeuge auf einmal sehen</button>
+    <noscript><p class="section-sub">Ohne JavaScript nutzen Sie die Werkzeugliste nach Arbeitsart weiter unten auf dieser Seite.</p></noscript>
+
+    <section class="panel" id="painel" aria-live="polite" hidden></section>
+    </div><!-- /palco -->
+
+<section class="manual-promo" aria-labelledby="manual-promo-titulo">
       <div class="manual-promo-text">
         <p class="manual-promo-eyebrow">📘 Neu · PDF zum Herunterladen</p>
         <h2 id="manual-promo-titulo">Praxishandbuch: Automatisierung, Elektrik und Elektronik</h2>
@@ -300,8 +580,26 @@
         <a class="manual-button" href="manual-de-campo/">Handbuch ansehen <span aria-hidden="true">→</span></a>
       </div>
     </section>
+    <p class="pacote-link"><a href="pacote-completo/">Alles zusammen? Sehen Sie sich das Komplette Feldpaket an: Handbuch + Tabellen + Diagnosekarten →</a></p>
 
-    <section class="categories" data-seo-categories aria-labelledby="categorias">
+    <!-- combo-dois-mundos -->
+    <section class="manual-final-cta" aria-labelledby="combo-dois-mundos-de">
+      <h2 id="combo-dois-mundos-de">🧰 Erweitertes Baustellenhandbuch + Komplettpaket (auf Englisch)</h2>
+      <p>Das Handbuch ist gewachsen: 302 Seiten auf Englisch, vom Fundament bis zur Übergabe. Im Komplettpaket mit 10 Berechnungstabellen, 10 Prüfkarten und druckbaren Formularen — sehr praktisch für schnelle Abfragen, auch offline.</p>
+      <p class="manual-price"><strong>Handbuch US$ 19 · Komplettpaket US$ 39 · Kombo mit dem Elektropaket US$ 59</strong></p>
+      <a class="manual-button" href="https://obra.jediel.com/de/combo-dois-mundos/">Paket ansehen →</a>
+      <p><a href="https://obra.jediel.com/de/pacote-completo-obra/">Komplettpaket Bau</a></p>
+    </section>
+
+
+        <section class="livros-call" aria-labelledby="livros-titulo-de">
+      <p class="livros-eyebrow">📚 In Ruhe lesen</p>
+      <h2 id="livros-titulo-de">Klassische Bücher kostenlos online lesen (auf Portugiesisch)</h2>
+      <p>Dom Casmurro, O Cortiço, Iracema, Os Maias und mehr: Zusammenfassung, Figuren, Analyse und der Anfang jedes Buchs zum Online-Lesen, kostenlos. Der Bücherbereich ist auf Portugiesisch.</p>
+      <a class="livros-btn" href="../livros/">Bücher ansehen →</a>
+    </section>
+
+<section class="categories" data-seo-categories aria-labelledby="categorias">
       <h2 id="categorias" class="section-title">Werkzeuge nach Arbeitsart</h2>
       <div class="category-grid">
         <article class="category category-eletrica"><h3>Elektroinstallationen</h3><p>Prüfen Sie Kabel, Strom und Energieverbrauch, bevor Sie einen Stromkreis aufbauen oder reparieren.</p><ul><li><a href="queda-de-tensao/">Spannungsfall und Kabelquerschnitt</a></li><li><a href="corrente-potencia/">Strom aus Leistung</a></li><li><a href="consumo-energia/">Energieverbrauch und Kosten in kWh</a></li><li><a href="awg-mm2/">Umrechnung AWG × mm²</a></li><li><a href="lei-de-ohm/">Rechner für Ohmsches Gesetz und Leistung</a></li><li><a href="bitola-cabo-disjuntor/">Kabelquerschnitt und Leitungsschutzschalter</a></li><li><a href="corrente-motor/">Strom eines Drehstrommotors</a></li><li><a href="correcao-fator-potencia/">Leistungsfaktor-Kompensation</a></li><li><a href="dimensionamento-solar/">Grundlegende Solarauslegung</a></li><li><a href="autonomia-bateria/">Batterielaufzeit</a></li></ul></article>
@@ -335,6 +633,385 @@
   <p class="site-contact" style="margin-top:10px">Kontakt: <a href="mailto:contato@jediel.com">contato@jediel.com</a> · <a href="mailto:contato@jediel.com?subject=Beschwerde%2C%20Vorschlag%20oder%20defekter%20Link%20-%20jediel.com">Beschwerde, Vorschlag oder defekter Link? Melden</a></p>
 </div>
 </footer>
+<script>
+var ICONES = {
+  "raio": '<path d="M38.9 6 L20.5 35.9 L30.85 35.9 L25.1 58.9 L45.8 29.0 L34.3 29.0 Z" fill="#FFB300" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
+  "clp-painel": '<rect x="10" y="12" width="44" height="34" rx="5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="19" width="18" height="12" rx="2" fill="#29B6F6"/><circle cx="44" cy="22" r="3" fill="#43A047"/><circle cx="44" cy="31" r="3" fill="#FFB300"/><path d="M17 39 h30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 46 v8 M32 46 v8 M44 46 v8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "painel-sol": '<g stroke="#FFB300" stroke-width="3.5" stroke-linecap="round"><line x1="47" y1="4" x2="47" y2="0"/><line x1="55" y1="7" x2="58" y2="4"/><line x1="58" y1="15" x2="62" y2="15"/><line x1="55" y1="23" x2="58" y2="26"/><line x1="47" y1="26" x2="47" y2="30"/><line x1="39" y1="23" x2="36" y2="26"/><line x1="36" y1="15" x2="32" y2="15"/><line x1="39" y1="7" x2="36" y2="4"/></g><circle cx="47" cy="15" r="6.5" fill="#FFB300"/><path d="M8 34 L42 26 L50 46 L16 54 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#29B6F6" fill-opacity=".35"/><path d="M19 32 L27 52 M31 29 L39 49 M11 41 L46 33" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "medidor": '<rect x="14" y="8" width="36" height="48" rx="6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="27" r="11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 27 L38 20" stroke="#E53935" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="27" r="2.6" fill="currentColor"/><path d="M34.04 40 L28.6 48.84 L31.66 48.84 L29.96 55.64 L36.08 46.8 L32.68 46.8 Z" fill="#FFB300" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
+  "casa": '<path d="M8 30 L32 10 L56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 26 v28 h34 V26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="27" y="38" width="10" height="16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#FFB300" fill-opacity=".5"/><path d="M15 54 h34" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "livro": '<path d="M32 16 C26 11 17 10 10 12 V50 C17 48 26 49 32 54 C38 49 47 48 54 50 V12 C47 10 38 11 32 16 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16 V54" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 20 c4-1 8 0 11 2 M16 28 c4-1 8 0 11 2 M37 22 c3-2 7-3 11-2 M37 30 c3-2 7-3 11-2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "bobina-cabo": '<circle cx="26" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="32" r="10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="32" r="3.4" fill="currentColor"/><path d="M40 20 C50 14 54 20 53 28 C52 36 58 40 58 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 48 h5" stroke="#E53935" stroke-width="5" stroke-linecap="round"/>',
+  "motor": '<rect x="10" y="20" width="34" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 20 v26 M24 20 v26 M31 20 v26 M38 20 v26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="12" width="14" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#FFB300" fill-opacity=".55"/><path d="M44 33 h12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 28 v10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 46 v6 M40 46 v6 M8 54 h40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "gerador": '<rect x="8" y="18" width="48" height="30" rx="6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 18 c0-6 6-8 14-8 s14 2 14 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="25" width="16" height="10" rx="2" fill="#29B6F6"/><path d="M46.0 23 L38.0 36.0 L42.5 36.0 L40.0 46.0 L49.0 33.0 L44.0 33.0 Z" fill="#FFB300" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="20" cy="52" r="5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="52" r="5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "terra": '<path d="M32 6 v26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 32 h36 M20 40 h24 M26 48 h12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 56 c6-4 12 2 18-2 s12 2 18-2 s6 0 8 2" stroke="#43A047" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="32" cy="6" r="3.4" fill="#43A047"/>',
+  "velocimetro": '<path d="M10 44 A24 24 0 0 1 54 44" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 36 l4 3 M32 20 v6 M48 36 l-4 3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 44 L44 30" stroke="#E53935" stroke-width="4.5" stroke-linecap="round"/><circle cx="32" cy="44" r="4" fill="currentColor"/><path d="M14 54 h36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "resistor-zig": '<path d="M4 32 h8 l4-12 8 24 8-24 8 24 8-24 4 12 h8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="32" r="3" fill="currentColor"/><circle cx="60" cy="32" r="3" fill="currentColor"/>',
+  "sinais-grafico": '<path d="M10 8 v46 h46" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 46 C24 46 26 20 36 18 C44 16 48 14 54 12" stroke="#43A047" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="14" cy="46" r="3.6" fill="#43A047"/><circle cx="54" cy="12" r="3.6" fill="#43A047"/>',
+  "termometro": '<path d="M28 8 a6 6 0 0 1 12 0 v26 a12 12 0 1 1 -12 0 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="46" r="6" fill="#E53935"/><path d="M34 46 V22" stroke="#E53935" stroke-width="5" stroke-linecap="round"/><path d="M46 16 h7 M46 26 h7 M46 36 h7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "sensor": '<rect x="8" y="24" width="26" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 24 v16 M20 24 v16 M26 24 v16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 20 a16 16 0 0 1 0 24 M50 14 a24 24 0 0 1 0 36" stroke="#FFB300" stroke-width="4" fill="none" stroke-linecap="round"/>',
+  "rede-clp": '<rect x="6" y="22" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="30" r="2.6" fill="#43A047"/><circle cx="22" cy="30" r="2.6" fill="#FFB300"/><path d="M12 39 h12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="14" r="6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#29B6F6" fill-opacity=".4"/><circle cx="54" cy="40" r="6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#29B6F6" fill-opacity=".4"/><path d="M30 28 L45 17 M30 40 L48 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "fonte-din": '<path d="M8 52 h48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="14" width="32" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 22 h18 M23 29 h18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="40" r="3" fill="#43A047"/><path d="M28.92 34 L23.8 42.32 L26.68 42.32 L25.08 48.72 L30.84 40.4 L27.64 40.4 Z" fill="#FFB300" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M22 48 v4 M42 48 v4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "projeto-prancheta": '<rect x="14" y="10" width="36" height="46" rx="4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="5" width="16" height="9" rx="3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#FFB300" fill-opacity=".6"/><path d="M21 28 l6 6 L40 21" stroke="#43A047" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 44 h22 M21 50 h14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "painel-grade": '<path d="M10 16 h44 l-5 30 H15 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#29B6F6" fill-opacity=".35"/><path d="M24 16 l-2 30 M38 16 l1 30 M12 31 h40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 46 v8 M20 56 h24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "inversor": '<rect x="14" y="8" width="36" height="48" rx="6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="21" y="15" width="22" height="11" rx="2" fill="#29B6F6"/><path d="M21 40 c4-7 8-7 11 0 c3 7 7 7 11 0" stroke="#FFB300" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M21 49 h22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "bateria": '<rect x="8" y="18" width="42" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 27 h6 v12 h-6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="23" width="9" height="20" fill="#43A047"/><rect x="25" y="23" width="9" height="20" fill="#43A047"/><rect x="37" y="23" width="9" height="20" fill="#43A047" fill-opacity=".35"/>',
+  "telhado-painel": '<path d="M6 40 L32 20 L58 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 40 v14 h36 V40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 29 L42 29 L46 38 L26 38 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#29B6F6" fill-opacity=".45"/><g stroke="#FFB300" stroke-width="3.5" stroke-linecap="round"><line x1="52" y1="0" x2="52" y2="-4"/><line x1="60" y1="3" x2="63" y2="0"/><line x1="63" y1="11" x2="67" y2="11"/><line x1="60" y1="19" x2="63" y2="22"/><line x1="52" y1="22" x2="52" y2="26"/><line x1="44" y1="19" x2="41" y2="22"/><line x1="41" y1="11" x2="37" y2="11"/><line x1="44" y1="3" x2="41" y2="0"/></g><circle cx="52" cy="11" r="5" fill="#FFB300"/>',
+  "split-ac": '<rect x="8" y="12" width="48" height="17" rx="6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 23 h36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49" cy="18" r="2.4" fill="#43A047"/><path d="M18 36 c-3 5 3 7 0 12 M32 36 c-3 5 3 7 0 12 M46 36 c-3 5 3 7 0 12" stroke="#29B6F6" stroke-width="4" fill="none" stroke-linecap="round"/>',
+  "geladeira": '<rect x="18" y="6" width="28" height="52" rx="4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 24 h28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 13 v6 M40 30 v9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 40 l3 3 M29 40 l-3 3" stroke="#29B6F6" stroke-width="3.5" stroke-linecap="round"/>',
+  "chuveiro": '<path d="M32 6 v10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 28 a16 12 0 0 1 32 0 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#29B6F6" fill-opacity=".35"/><path d="M20 38 v5 M32 40 v5 M44 38 v5 M26 49 v5 M38 49 v5" stroke="#29B6F6" stroke-width="4" stroke-linecap="round"/>',
+  "lampada": '<path d="M32 8 a17 17 0 0 1 9 31 c-2 1.6-3 3.4-3 6 H26 c0-2.6-1-4.4-3-6 A17 17 0 0 1 32 8 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#FFB300" fill-opacity=".45"/><path d="M26 51 h12 M28 57 h8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M35.3 16 L26.5 30.3 L31.45 30.3 L28.7 41.3 L38.6 27.0 L33.1 27.0 Z" fill="#FFB300" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
+  "fatura": '<path d="M16 6 h32 v52 l-5-4 -5 4 -6-4 -5 4 -6-4 -5 4 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M35.0 12 L27.0 25.0 L31.5 25.0 L29.0 35.0 L38.0 22.0 L33.0 22.0 Z" fill="#FFB300" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M23 42 h18 M23 49 h12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "caixa-agua": '<path d="M14 14 h36 l-4 30 H18 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#29B6F6" fill-opacity=".3"/><path d="M14 14 c6-4 12 2 18-2 s12 2 18 2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 24 c4 6 6 9 6 12 a6 6 0 1 1 -12 0 c0-3 2-6 6-12 Z" fill="#29B6F6"/><path d="M20 44 v10 M44 44 v10 M14 56 h36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "boiler-sol": '<g stroke="#FFB300" stroke-width="3.5" stroke-linecap="round"><line x1="14" y1="2" x2="14" y2="-2"/><line x1="22" y1="5" x2="25" y2="2"/><line x1="25" y1="13" x2="29" y2="13"/><line x1="22" y1="21" x2="25" y2="24"/><line x1="14" y1="24" x2="14" y2="28"/><line x1="6" y1="21" x2="3" y2="24"/><line x1="3" y1="13" x2="-1" y2="13"/><line x1="6" y1="5" x2="3" y2="2"/></g><circle cx="14" cy="13" r="5.5" fill="#FFB300"/><rect x="28" y="10" width="24" height="44" rx="10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 26 h24 M28 40 h24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 30 c3 4 4 6 4 8 a4 4 0 1 1 -8 0 c0-2 1-4 4-8 Z" fill="#E53935"/>',
+  "tijolos": '<rect x="8" y="16" width="22" height="11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#E53935" fill-opacity=".35"/><rect x="34" y="16" width="22" height="11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#E53935" fill-opacity=".35"/><rect x="8" y="31" width="22" height="11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#E53935" fill-opacity=".35"/><rect x="34" y="31" width="22" height="11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#E53935" fill-opacity=".35"/><rect x="21" y="46" width="22" height="11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#E53935" fill-opacity=".35"/>',
+  "piscina": '<path d="M14 12 v22 M26 12 v22 M14 20 h12 M14 28 h12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 44 c6-5 12 3 18-2 s12 3 18-2 s12 3 16 0" stroke="#29B6F6" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M6 54 c6-5 12 3 18-2 s12 3 18-2 s12 3 16 0" stroke="#29B6F6" stroke-width="4.5" fill="none" stroke-linecap="round"/>',
+  "multimetro": '<rect x="16" y="6" width="30" height="46" rx="7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="22" y="13" width="18" height="10" rx="2" fill="#29B6F6"/><circle cx="31" cy="37" r="9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 37 L36 31" stroke="#E53935" stroke-width="4" stroke-linecap="round"/><path d="M24 52 C18 58 12 56 10 60 M38 52 C44 58 50 56 52 60" stroke="#E53935" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+  "maleta-ferramentas": '<rect x="8" y="24" width="48" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 24 v-5 a8 6 0 0 1 16 0 v5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 36 h48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="27" y="32" width="10" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#FFB300" fill-opacity=".6"/>',
+  "queda-tensao": '<path d="M8 16 h34" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 16 c8 0 8 10 4 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 32 l-7-1 4 7 Z" fill="#E53935"/><path d="M23.72 24 L13.8 40.120000000000005 L19.38 40.120000000000005 L16.28 52.519999999999996 L27.439999999999998 36.4 L21.24 36.4 Z" fill="#FFB300" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
+  "disjuntor": '<rect x="20" y="6" width="24" height="52" rx="4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="27" y="14" width="10" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#FFB300" fill-opacity=".55"/><path d="M32 22 v-4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 40 h12 M26 47 h12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "eletroduto": '<circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="26" r="7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#E53935" fill-opacity=".4"/><circle cx="41" cy="27" r="6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#29B6F6" fill-opacity=".45"/><circle cx="31" cy="42" r="7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#FFB300" fill-opacity=".5"/>',
+  "capacitor": '<path d="M32 6 v16 M32 42 v16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 22 h36 M14 42 h36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 32 c6-8 10 8 16 0" stroke="#FFB300" stroke-width="4" fill="none" stroke-linecap="round"/>',
+  "resistor-cores": '<path d="M4 32 h10 M50 32 h10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="22" width="36" height="20" rx="9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#FFB300" fill-opacity=".3"/><path d="M24 23 v18" stroke="#E53935" stroke-width="5"/><path d="M33 22 v20" stroke="#6A1B9A" stroke-width="5"/><path d="M42 23 v18" stroke="#43A047" stroke-width="5"/>',
+  "led": '<path d="M14 32 h12 M42 32 h12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 18 L42 32 L26 46 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#43A047" fill-opacity=".4"/><path d="M42 18 v28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 14 l6-7 M46 18 l8-5" stroke="#FFB300" stroke-width="4" stroke-linecap="round"/>',
+  "paquimetro": '<path d="M10 18 h44" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 18 v14 M16 32 h10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="30" y="12" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#FFB300" fill-opacity=".5"/><path d="M36 26 v14 M36 40 h-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="50" r="7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#E53935" fill-opacity=".35"/>',
+  "malha-loop": '<rect x="14" y="12" width="38" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="32" r="7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#FFB300" fill-opacity=".65"/><path d="M11 32 h6 M14 29 v6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="24" width="12" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#29B6F6" fill-opacity=".4"/><path d="M24 52 l3-5 5 10 5-10 3 5" stroke="#E53935" stroke-width="3.5" fill="none" stroke-linejoin="round"/>',
+  "termopar": '<path d="M14 8 C24 26 30 34 32 40 M50 8 C40 26 34 34 32 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="42" r="4.5" fill="#E53935"/><path d="M32 58 c-6-5-7-10-3-16 2 3 3 4 5 5 0-4 2-7 5-9 4 7 3 14-2 20 Z" fill="#FFB300"/>',
+  "modbus": '<rect x="8" y="14" width="48" height="36" rx="5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 14 v36 M32 14 v36 M44 14 v36" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="32" r="3" fill="#43A047"/><circle cx="38" cy="32" r="3" fill="#43A047"/><path d="M24 26 v12 M48 26 v12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "serie-paralelo": '<path d="M8 12 h20 l-3 18 H11 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#29B6F6" fill-opacity=".4"/><path d="M36 12 h20 l-3 18 H39 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#29B6F6" fill-opacity=".4"/><path d="M18 30 v10 M46 30 v10 M18 40 h28 M32 40 v10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="54" r="3.4" fill="#FFB300"/>',
+  "mppt-curva": '<path d="M10 8 v46 h46" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 48 C24 48 28 16 38 14 C46 13 50 22 54 34" stroke="#FFB300" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="38" cy="14" r="4.5" fill="#E53935"/><path d="M38 19 v35" stroke="#E53935" stroke-width="3" stroke-dasharray="4 5"/>',
+  "payback": '<path d="M10 8 v46 h46" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 46 L30 34 L40 38 L54 18" stroke="#43A047" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 18 l-9 1 4 8 Z" fill="#43A047"/><circle cx="24" cy="18" r="8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#FFB300" fill-opacity=".55"/><path d="M24 13 v10 M21 16 c0-2 6-2 6 0 c0 3-6 1-6 4 c0 2 6 2 6 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "bateria-sol": '<g stroke="#FFB300" stroke-width="3.5" stroke-linecap="round"><line x1="48" y1="2" x2="48" y2="-2"/><line x1="56" y1="5" x2="59" y2="2"/><line x1="59" y1="13" x2="63" y2="13"/><line x1="56" y1="21" x2="59" y2="24"/><line x1="48" y1="24" x2="48" y2="28"/><line x1="40" y1="21" x2="37" y2="24"/><line x1="37" y1="13" x2="33" y2="13"/><line x1="40" y1="5" x2="37" y2="2"/></g><circle cx="48" cy="13" r="6" fill="#FFB300"/><rect x="6" y="26" width="40" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 33 h6 v12 h-6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.4 30 L22.0 40.4 L25.6 40.4 L23.6 48.400000000000006 L30.8 38.0 L26.8 38.0 Z" fill="#FFB300" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
+  "bateria-relogio": '<rect x="6" y="24" width="38" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 31 h6 v12 h-6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="11" y="29" width="8" height="16" fill="#43A047"/><circle cx="46" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/><path d="M46 16 V9 M46 16 l5 3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "cabo-sol": '<g stroke="#FFB300" stroke-width="3.5" stroke-linecap="round"><line x1="50" y1="1" x2="50" y2="-3"/><line x1="58" y1="4" x2="61" y2="1"/><line x1="61" y1="12" x2="65" y2="12"/><line x1="58" y1="20" x2="61" y2="23"/><line x1="50" y1="23" x2="50" y2="27"/><line x1="42" y1="20" x2="39" y2="23"/><line x1="39" y1="12" x2="35" y2="12"/><line x1="42" y1="4" x2="39" y2="1"/></g><circle cx="50" cy="12" r="5.5" fill="#FFB300"/><circle cx="24" cy="38" r="16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="38" r="9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="38" r="3.2" fill="currentColor"/><path d="M37 28 C46 24 50 30 49 38" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "fusivel": '<path d="M4 32 h10 M50 32 h10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="24" width="36" height="16" rx="7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 32 h10 l3-5 4 10 3-5 h8" stroke="#E53935" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  "inclinacao": '<g stroke="#FFB300" stroke-width="3.5" stroke-linecap="round"><line x1="14" y1="1" x2="14" y2="-3"/><line x1="22" y1="4" x2="25" y2="1"/><line x1="25" y1="12" x2="29" y2="12"/><line x1="22" y1="20" x2="25" y2="23"/><line x1="14" y1="23" x2="14" y2="27"/><line x1="6" y1="20" x2="3" y2="23"/><line x1="3" y1="12" x2="-1" y2="12"/><line x1="6" y1="4" x2="3" y2="1"/></g><circle cx="14" cy="12" r="6" fill="#FFB300"/><path d="M8 54 h50" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 54 L50 30 L56 38 L24 54 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#29B6F6" fill-opacity=".4"/><path d="M34 54 a16 16 0 0 0 -4-11" stroke="#E53935" stroke-width="3.5" fill="none"/>',
+  "sombra-nuvem": '<path d="M20 34 a10 10 0 0 1 2-19 a13 13 0 0 1 24 3 a9 9 0 0 1 -2 16 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#29B6F6" fill-opacity=".3"/><path d="M12 46 h34 l-4 12 H16 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#90A4AE" fill-opacity=".45"/><path d="M23 46 l-2 12 M34 46 l1 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  "alicate-amperimetro": '<path d="M48 6 A20 20 0 1 0 56 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 6 l2 10 M56 30 l-9-3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="36" width="22" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="21" y="41" width="12" height="7" rx="1.5" fill="#29B6F6"/><circle cx="27" cy="53" r="3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+};
+
+/* Home em 6 áreas com subbotões — navegação tela-a-tela estilo Grafana
+   (prévia aprovada por Jediel em 01/01/2027): tocar numa área troca a tela
+   pelos subbotões dela; tocar num subbotão troca pelas calculadoras;
+   tocar numa calculadora abre a calculadora. Fechar, só pelo botão Voltar. */
+var T = {"soon": "0 · demnächst", "toolsSoon": "0 Werkzeuge · demnächst", "tool1": "1 Werkzeug", "tools": "{n} Werkzeuge", "tapArea": "Tippen, um die Untertasten zu öffnen.", "tapSub": " Tippen Sie auf eine Untertaste, um die Rechner dieser Gruppe zu sehen.", "subsAria": "Unterkategorien von {area}", "subHint": "{dica}. Tippen Sie auf einen Rechner, um ihn direkt zu öffnen.", "emptyTitle": "Diese Gruppe kommt noch", "emptyP1": "Hier gibt es noch keinen Rechner — deshalb steht dort <strong>0 · demnächst</strong>, ganz ohne Erfindung.", "emptyP2": "Mit <strong>1 neuen Rechner pro Tag</strong> in der Reihe füllt sich diese Untertaste nach und nach.", "allTitle": "🧰 Alle Werkzeuge", "allSub": "{calc} Rechner und {guides} Ratgeber, gruppiert in den 6 Bereichen und ihren Untertasten. Tippen Sie auf einen Rechner, um ihn direkt zu öffnen.", "emptySoon": "Demnächst — kommt in die Reihe mit 1 Rechner pro Tag.", "results": "🔎 Suchergebnis", "searching": "Suche in allen Bereichen nach „{term}“.", "nothing": "Nichts gefunden", "nothingHint": "Schreibweise prüfen oder ein kürzeres Wort versuchen. Einige Beispiele:", "suggest": ["Batterie", "Motor", "Solar", "Multimeter"], "backAreas": "← Zurück zu den Bereichen", "backSubs": "← Zurück zu den Untertasten", "crumbAreas": "Bereiche", "crumbAria": "Wo Sie sind", "newBadge": "NEU", "ctaCalc": "Rechner öffnen", "ctaGuide": "Ratgeber lesen"};
+var AREAS = [{"id": "eletrica", "nome": "Elektrik", "icone": "raio", "classe": "area-eletrica", "dica": "Kabel, Leitungsschutzschalter, Motor und Installation", "sub": "Kabel, Strom und Schutz prüfen, bevor ein Stromkreis aufgebaut oder korrigiert wird."}, {"id": "automacao", "nome": "Industrieautomation", "icone": "clp-painel", "classe": "area-automacao", "dica": "4–20 mA, Sensoren, SPS und Modbus", "sub": "Messumformer skalieren, Temperatursensoren und Register im Feld prüfen."}, {"id": "solar", "nome": "Solar und Batterien", "icone": "painel-sol", "classe": "area-solar", "dica": "Module, Wechselrichter, Batterie und Amortisation", "sub": "Strings, Wechselrichter, Kabel, Batterie, Neigung und Schatten zum Auslegen und Prüfen."}, {"id": "consumo", "nome": "Verbrauch und Stromrechnung", "icone": "medidor", "classe": "area-consumo", "dica": "BTU, kWh und was der Betrieb kostet", "sub": "Wie viel verbraucht wird, was es im Monat kostet und welche Größe sich lohnt."}, {"id": "casa", "nome": "Haus und Baustelle", "icone": "casa", "classe": "area-casa", "dica": "Kommt in der täglichen Produktionsreihe", "sub": "Rechner für Haus und Baustelle, jeden Tag einer mehr."}, {"id": "guias", "nome": "Ratgeber", "icone": "livro", "classe": "area-guias", "dica": "Das richtige Messgerät wählen", "sub": "Kauf- und Auswahlratgeber nach der Arbeit, die Sie machen — nicht nur nach dem Preis."}];
+var SUBS = {"eletrica": [{"id": "cabos", "nome": "Kabel und Leitungsschutz", "icone": "bobina-cabo", "dica": "Querschnitt, Spannungsfall, Rohr"}, {"id": "motores", "nome": "Motoren", "icone": "motor", "dica": "Strom, Anlauf, Kondensator"}, {"id": "geradores", "nome": "Generatoren und Transformatoren", "icone": "gerador", "dica": "kVA, Verbrauch und Laufzeit"}, {"id": "protecao", "nome": "Schutz und Erdung", "icone": "terra", "dica": "FI-Schalter, Überspannungsschutz, Erder und Kurzschluss"}, {"id": "potencia", "nome": "Leistung und Bedarf", "icone": "velocimetro", "dica": "kW, Leistungsfaktor, Bedarf"}, {"id": "eletronica", "nome": "Grundlagen Elektronik", "icone": "resistor-zig", "dica": "Ohmsches Gesetz, Widerstand, LED"}], "automacao": [{"id": "sinais", "nome": "Signale 4–20 mA und 0–10 V", "icone": "sinais-grafico", "dica": "Skalierung, Schleife und Messumformer"}, {"id": "temperatura", "nome": "Temperatur", "icone": "termometro", "dica": "Pt100, Thermoelement und Sensoren"}, {"id": "sensores", "nome": "Sensoren und Regelung", "icone": "sensor", "dica": "Encoder, PID, Lichtschranke"}, {"id": "clp-redes", "nome": "SPS und Industrienetze", "icone": "rede-clp", "dica": "Modbus, RS-485, PoE, Kameras"}, {"id": "acionamento", "nome": "Netzteile und Antrieb", "icone": "fonte-din", "dica": "24 V DC Netzteil, Thermorelais, Umrichter"}], "solar": [{"id": "projeto", "nome": "Planung und Wirtschaftlichkeit", "icone": "projeto-prancheta", "dica": "Wie viele Module, Amortisation, Inselbetrieb"}, {"id": "paineis", "nome": "Module und Strings", "icone": "painel-grade", "dica": "Reihe, parallel, MPPT, Sicherung"}, {"id": "inversor", "nome": "Wechselrichter und Laderegler", "icone": "inversor", "dica": "Überdimensionierung, MPPT × PWM"}, {"id": "baterias", "nome": "Batterien und USV", "icone": "bateria", "dica": "Bank, Laufzeit, Lithium und Blei"}, {"id": "instalacao", "nome": "Montage und Dach", "icone": "telhado-painel", "dica": "Kabel, Neigung, Schatten"}], "consumo": [{"id": "clima", "nome": "Klimaanlage und Klima", "icone": "split-ac", "dica": "BTU, Monatskosten, Ventilator"}, {"id": "cozinha", "nome": "Küche und Waschküche", "icone": "geladeira", "dica": "Kühlschrank, Ofen, Waschmaschine"}, {"id": "banho", "nome": "Dusche und Wassererwärmung", "icone": "chuveiro", "dica": "Dusche, Heizgerät, Boiler"}, {"id": "iluminacao", "nome": "Beleuchtung", "icone": "lampada", "dica": "Lumen pro m², Umstieg auf LED"}, {"id": "conta", "nome": "Stromrechnung und Tarife", "icone": "fatura", "dica": "kWh, Tarifstufen, zeitabhängiger Tarif"}], "casa": [{"id": "agua", "nome": "Wasser und Pumpen", "icone": "caixa-agua", "dica": "Wassertank, Brunnen, Druckerhöhung"}, {"id": "aquecimento", "nome": "Wassererwärmung", "icone": "boiler-sol", "dica": "Solarthermie und Boiler"}, {"id": "construcao", "nome": "Bau", "icone": "tijolos", "dica": "Beton, Ziegel und Material"}, {"id": "piscina", "nome": "Pool und Garten", "icone": "piscina", "dica": "Pumpe und Filterzeit"}], "guias": [{"id": "instrumentos", "nome": "Messgeräte", "icone": "multimetro", "dica": "Multimeter und Stromzange"}, {"id": "ferramentas", "nome": "Werkzeug", "icone": "maleta-ferramentas", "dica": "Ein Set passend zu Ihrer Arbeit"}, {"id": "sensores-guia", "nome": "Sensoren", "icone": "sensor", "dica": "Induktiv oder kapazitiv"}]};
+var ITENS = [{"area": "eletrica", "icone": "queda-tensao", "cor": "#0b6fd6", "ink": "#075fb8", "soft": "#e3f0ff", "slug": "queda-de-tensao", "sub": "cabos", "novo": false, "guia": false, "busca": "cabo bitola secao queda volts distancia", "titulo": "Spannungsfall und Kabelquerschnitt", "desc": "Spannungsfall in Volt und %, Spannung an der Last und Mindestquerschnitt für die 4-%-Grenze."}, {"area": "eletrica", "icone": "velocimetro", "cor": "#7c3aed", "ink": "#6525c4", "soft": "#f0e6ff", "slug": "corrente-potencia", "sub": "potencia", "novo": false, "guia": false, "busca": "amper watts kw trifasico monofasico", "titulo": "Strom × Leistung", "desc": "Strom aus Leistung, mit Leistungsfaktor, einphasig oder Drehstrom."}, {"area": "eletrica", "icone": "motor", "cor": "#2563eb", "ink": "#1d4ed8", "soft": "#dbeafe", "slug": "corrente-motor", "sub": "motores", "novo": false, "guia": false, "busca": "motor cv hp amper trifasico", "titulo": "Strom eines Drehstrommotors", "desc": "Schätzen Sie den Motor-Leitungsstrom aus Wellenleistung, Spannung, Leistungsfaktor und Wirkungsgrad."}, {"area": "eletrica", "icone": "disjuntor", "cor": "#dc2626", "ink": "#b91c1c", "soft": "#fee2e2", "slug": "bitola-cabo-disjuntor", "sub": "cabos", "novo": false, "guia": false, "busca": "disjuntor cabo cobre protecao chuveiro", "titulo": "Kabelquerschnitt und Leitungsschutzschalter", "desc": "Kupferkabel und Leitungsschutzschalter vorbemessen, mit ungefährer Strombelastbarkeit und Spannungsfall bis 4 %."}, {"area": "eletrica", "icone": "capacitor", "cor": "#9333ea", "ink": "#7e22ce", "soft": "#f3e8ff", "slug": "correcao-fator-potencia", "sub": "potencia", "novo": false, "guia": false, "busca": "capacitor kvar fp reativo multa", "titulo": "Leistungsfaktor-Kompensation", "desc": "Finden Sie heraus, wie viele Kondensator-kvar nötig sind, um vom aktuellen zum Ziel-Leistungsfaktor zu kommen."}, {"area": "eletrica", "icone": "resistor-zig", "cor": "#d97706", "ink": "#92400e", "soft": "#fef3c7", "slug": "lei-de-ohm", "sub": "eletronica", "novo": false, "guia": false, "busca": "ohm volts amper resistencia watts", "titulo": "Rechner für Ohmsches Gesetz und Leistung", "desc": "Tragen Sie zwei beliebige bekannte Werte ein und erhalten Sie Spannung, Strom, Widerstand und Leistung."}, {"area": "eletrica", "icone": "resistor-cores", "cor": "#b45309", "ink": "#92400e", "soft": "#ffedd5", "slug": "codigo-resistor", "sub": "eletronica", "novo": false, "guia": false, "busca": "resistor cores faixas tolerancia ohms", "titulo": "Widerstands-Farbcode", "desc": "Wählen Sie die Ringfarben und sehen Sie Nennwiderstand und Toleranzbereich."}, {"area": "eletrica", "icone": "led", "cor": "#1da35f", "ink": "#14703f", "soft": "#dcf5e5", "slug": "divisor-tensao-led", "sub": "eletronica", "novo": false, "guia": false, "busca": "led divisor resistor e12", "titulo": "Spannungsteiler und LED-Widerstand", "desc": "Ausgangsspannung des Teilers und Normwiderstand E12 für eine LED."}, {"area": "eletrica", "icone": "paquimetro", "cor": "#0891b2", "ink": "#006b8f", "soft": "#dff4fb", "slug": "awg-mm2", "sub": "cabos", "novo": false, "guia": false, "busca": "awg mm2 bitola conversao fio", "titulo": "Umrechnung AWG × mm²", "desc": "AWG-Nummer, Durchmesser und Querschnitt in mm², in beide Richtungen."}, {"area": "automacao", "icone": "sinais-grafico", "cor": "#009b84", "ink": "#006e5e", "soft": "#d9f4ee", "slug": "escala-4-20ma", "sub": "sinais", "novo": false, "guia": false, "busca": "4-20 ma escala transmissor sinal analogico", "titulo": "Skalierung 4–20 mA", "desc": "Rechnet mA in Prozesswert und Prozesswert in mA um."}, {"area": "automacao", "icone": "termometro", "cor": "#e0445e", "ink": "#b4233a", "soft": "#ffe4e8", "slug": "pt100", "sub": "temperatura", "novo": false, "guia": false, "busca": "pt100 pt1000 temperatura resistencia rtd", "titulo": "Pt100 / Pt1000", "desc": "Widerstand × Temperatur nach IEC 60751, in beide Richtungen."}, {"area": "automacao", "icone": "termopar", "cor": "#f26d1d", "ink": "#a84600", "soft": "#ffe8d6", "slug": "termopar", "sub": "temperatura", "novo": false, "guia": false, "busca": "termopar tipo k tipo j milivolts temperatura", "titulo": "Thermoelement Typ K und J", "desc": "Temperatur × Millivolt mit Kompensation der Vergleichsstelle (ITS-90)."}, {"area": "automacao", "icone": "clp-painel", "cor": "#0d9488", "ink": "#0f766e", "soft": "#ccfbf1", "slug": "escala-sensores-clp", "sub": "clp-redes", "novo": false, "guia": false, "busca": "clp sensor escala contagem analogica plc", "titulo": "Skalierung von Sensor und SPS", "desc": "Rechnen Sie das Sensorsignal in physikalischen Wert und Analog-Zählwert um, um den SPS-Eingang zu konfigurieren."}, {"area": "automacao", "icone": "modbus", "cor": "#4f46e5", "ink": "#4338ca", "soft": "#e0e7ff", "slug": "conversor-modbus", "sub": "clp-redes", "novo": false, "guia": false, "busca": "modbus registrador hexadecimal float rs485", "titulo": "Modbus- und Register-Umrechner", "desc": "Tragen Sie zwei 16-Bit-Register ein und sehen Sie Hex, Ganzzahlen und Gleitkomma in beiden Wortreihenfolgen."}, {"area": "solar", "icone": "painel-sol", "cor": "#ea580c", "ink": "#c2410c", "soft": "#ffedd5", "slug": "dimensionamento-solar", "sub": "projeto", "novo": false, "guia": false, "busca": "solar dimensionamento paineis placa kwp off grid", "titulo": "Grundlegende Solarauslegung", "desc": "Schätzen Sie Modulleistung und Batteriebank aus Tagesverbrauch und Volllaststunden Sonne."}, {"area": "solar", "icone": "serie-paralelo", "cor": "#f59e0b", "ink": "#b45309", "soft": "#fff7ed", "slug": "paineis-serie-paralelo", "sub": "paineis", "novo": false, "guia": false, "busca": "serie paralelo string voc vmp painel", "titulo": "Module in Reihe und parallel", "desc": "Module in Reihe erhöhen die Spannung und parallele Strings den Strom, ohne Vmp mit Voc zu verwechseln."}, {"area": "solar", "icone": "mppt-curva", "cor": "#0ea5e9", "ink": "#0369a1", "soft": "#e0f2fe", "slug": "faixa-mppt-inversor", "sub": "paineis", "novo": false, "guia": false, "busca": "mppt string inversor tensao maxima paineis", "titulo": "MPPT-Bereich und Module pro String", "desc": "Finden Sie heraus, wie viele Module in Reihe zwischen MPPT-Minimum, MPPT-Maximum und maximaler Wechselrichterspannung passen."}, {"area": "solar", "icone": "inversor", "cor": "#2563eb", "ink": "#1d4ed8", "soft": "#dbeafe", "slug": "potencia-inversor-solar", "sub": "inversor", "novo": false, "guia": false, "busca": "inversor oversizing clipping corte kwp", "titulo": "Solar-Wechselrichter und Überdimensionierung", "desc": "Sehen Sie, ob Module und Wechselrichter zusammenpassen oder das Clipping am Mittag übermäßig wird."}, {"area": "solar", "icone": "payback", "cor": "#16a34a", "ink": "#15803d", "soft": "#dcfce7", "slug": "geracao-solar-economia", "sub": "projeto", "novo": false, "guia": false, "busca": "payback economia geracao kwh retorno investimento", "titulo": "Solarerzeugung, Ersparnis und Amortisation", "desc": "Wandeln Sie installierte kWp in monatliche kWh, geschätzte Ersparnis und einfache Amortisationszeit um."}, {"area": "solar", "icone": "bateria-sol", "cor": "#059669", "ink": "#047857", "soft": "#d1fae5", "slug": "bateria-solar", "sub": "baterias", "novo": false, "guia": false, "busca": "bateria banco recarga ah solar estacionaria", "titulo": "Solarbatterie und Wiederaufladung", "desc": "Legen Sie die Batteriebank für die Tageslast aus und sehen Sie, ob die Module die Energie in vernünftiger Zeit ersetzen."}, {"area": "solar", "icone": "bateria-relogio", "cor": "#059669", "ink": "#047857", "soft": "#d1fae5", "slug": "autonomia-bateria", "sub": "baterias", "novo": false, "guia": false, "busca": "autonomia bateria backup nobreak ups ah horas", "titulo": "Batterielaufzeit", "desc": "Schätzen Sie die Überbrückungszeit aus Ah-Kapazität, Spannung, Last und Entladetiefe."}, {"area": "solar", "icone": "cabo-sol", "cor": "#dc2626", "ink": "#b91c1c", "soft": "#fee2e2", "slug": "cabo-solar", "sub": "instalacao", "novo": false, "guia": false, "busca": "cabo solar queda bitola string cc", "titulo": "Solarkabel: Spannungsfall und Querschnitt", "desc": "Prüfen Sie, ob das String- oder Wechselrichterkabel auf der Strecke wenig Spannung verliert."}, {"area": "solar", "icone": "fusivel", "cor": "#7c3aed", "ink": "#6d28d9", "soft": "#ede9fe", "slug": "fusivel-string-solar", "sub": "paineis", "novo": false, "guia": false, "busca": "fusivel string protecao paralelo reversa", "titulo": "Solar-Stringsicherung", "desc": "Prüfen Sie, wann parallele Strings Strom in einen fehlerhaften String zurückspeisen können."}, {"area": "solar", "icone": "inclinacao", "cor": "#0891b2", "ink": "#0e7490", "soft": "#cffafe", "slug": "inclinacao-painel-solar", "sub": "instalacao", "novo": false, "guia": false, "busca": "inclinacao orientacao latitude norte painel telhado", "titulo": "Solarneigung und Ausrichtung", "desc": "Verwenden Sie den Breitengrad, um eine Ausgangsneigung zu finden und wohin die Module zeigen sollten."}, {"area": "solar", "icone": "sombra-nuvem", "cor": "#64748b", "ink": "#475569", "soft": "#e2e8f0", "slug": "sombreamento-solar", "sub": "instalacao", "novo": false, "guia": false, "busca": "sombra sombreamento perda otimizador geracao", "titulo": "Verschattung und Solarverlust", "desc": "Sehen Sie, wie viel Teilverschattung von der Monatserzeugung nehmen kann, bevor Sie das Layout ändern oder Optimierer hinzufügen."}, {"area": "consumo", "icone": "split-ac", "cor": "#0284c7", "ink": "#0369a1", "soft": "#e0f2fe", "slug": "btu-ar-condicionado", "sub": "clima", "novo": true, "guia": false, "busca": "btu ar condicionado split quarto m2 tamanho", "titulo": "BTU der Klimaanlage", "desc": "Wie viele BTU pro m² nach Raum, Personen und Sonne."}, {"area": "consumo", "icone": "medidor", "cor": "#f2a007", "ink": "#8a5600", "soft": "#fff0cf", "slug": "consumo-energia", "sub": "conta", "novo": false, "guia": false, "busca": "consumo kwh conta de luz custo tarifa mes", "titulo": "Energieverbrauch und Kosten", "desc": "kWh pro Tag und Monat und geschätzte Kosten aus dem eingetragenen Preis."}, {"area": "guias", "icone": "multimetro", "cor": "#be185d", "ink": "#9d174d", "soft": "#fce7f3", "slug": "guia-multimetro", "sub": "instrumentos", "novo": false, "guia": true, "busca": "multimetro compra cat true rms instrumento", "titulo": "Kaufberatung Multimeter", "desc": "Wählen Sie nach Messart und Sicherheit, nicht nur nach dem Preis: CAT-Kategorie, True RMS und Genauigkeit zählen im Außeneinsatz."}, {"area": "guias", "icone": "alicate-amperimetro", "cor": "#be185d", "ink": "#9d174d", "soft": "#fce7f3", "slug": "guia-alicate-amperimetro", "sub": "instrumentos", "novo": false, "guia": true, "busca": "alicate amperimetro garra compra inrush", "titulo": "Kaufberatung Stromzange", "desc": "Wählen Sie nach dem zu messenden Strom, der Zangenöffnung und der Sicherheit; True RMS und Anlaufstrommessung helfen bei Motoren und Antrieben."}, {"area": "guias", "icone": "maleta-ferramentas", "cor": "#be185d", "ink": "#9d174d", "soft": "#fce7f3", "slug": "guia-ferramentas", "sub": "ferramentas", "novo": false, "guia": true, "busca": "ferramentas kit alicate chave compra", "titulo": "Kaufberatung Werkzeuge", "desc": "Stellen Sie das Set nach Ihrer Arbeit zusammen: Isolierung, Spitzenqualität und Ergonomie zählen mehr als die Stückzahl."}];
+
+function svgIcone(chave, classe){
+  var desenho = ICONES[chave] || ICONES["raio"];
+  return '<svg class="icone-svg ' + (classe||"") + '" viewBox="0 0 64 64" ' +
+    'aria-hidden="true" focusable="false">' + desenho + '</svg>';
+}
+function subsDaArea(id){ return SUBS[id] || []; }
+function subPorId(areaId, subId){
+  var lista = subsDaArea(areaId);
+  for (var i=0;i<lista.length;i++) if (lista[i].id===subId) return lista[i];
+  return null;
+}
+function itensDoSub(areaId, subId){
+  return ITENS.filter(function(it){ return it.area===areaId && it.sub===subId; });
+}
+function areaPorId(id){
+  for (var i=0;i<AREAS.length;i++) if (AREAS[i].id===id) return AREAS[i];
+  return null;
+}
+function itensDaArea(id){
+  return ITENS.filter(function(it){ return it.area===id; });
+}
+function contagemSub(n){
+  if (n===0) return T.soon;
+  if (n===1) return T.tool1;
+  return T.tools.replace("{n}", n);
+}
+function contagemTexto(n){
+  if (n===0) return T.toolsSoon;
+  if (n===1) return T.tool1;
+  return T.tools.replace("{n}", n);
+}
+function escaparHTML(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+          .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function normalizar(s){
+  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+
+var areasEl = document.getElementById("areas");
+var painelEl = document.getElementById("painel");
+var buscaEl = document.getElementById("busca");
+var limparEl = document.getElementById("buscaLimpar");
+var heroEl = document.querySelector("main .hero");
+var tituloAreasEl = document.getElementById("tituloAreas");
+var subAreasEl = document.getElementById("subAreas");
+var verTodasEl = document.getElementById("verTodas");
+var palcoEl = document.getElementById("palco");
+var miniBrandEl = document.getElementById("miniBrand");
+var abaixoEl = document.querySelectorAll(
+  ".manual-promo,.pacote-link,.manual-final-cta,.livros-call,.categories,.how,.aviso");
+var telaAtual = {tipo:"areas", areaId:null, subId:null};
+var telaAntesBusca = null;
+var posicaoInicio = 0;
+
+function mostrarTela(tipo){
+  var inicio = tipo === "areas";
+  if (!inicio && !document.body.classList.contains("tela-interna"))
+    posicaoInicio = window.scrollY;
+  heroEl.hidden = !inicio;
+  tituloAreasEl.hidden = !inicio;
+  subAreasEl.hidden = !inicio;
+  areasEl.hidden = !inicio;
+  verTodasEl.hidden = !inicio;
+  abaixoEl.forEach(function(el){ el.hidden = !inicio; });
+  painelEl.hidden = inicio;
+  miniBrandEl.hidden = inicio;
+  document.body.classList.toggle("tela-interna", !inicio);
+  if (!inicio){
+    palcoEl.scrollTop = 0;
+    painelEl.classList.remove("trocou");
+    void painelEl.offsetWidth;
+    painelEl.classList.add("trocou");
+    var cab = painelEl.querySelector("h2");
+    if (cab){ cab.setAttribute("tabindex","-1"); cab.focus({preventScroll:true}); }
+  }
+}
+function marcarHash(hash){
+  if (window.history && history.replaceState)
+    history.replaceState(null, "", hash);
+}
+function irParaAreas(){
+  telaAtual = {tipo:"areas", areaId:null, subId:null};
+  mostrarTela("areas");
+  marcarHash("#areas");
+  window.scrollTo(0, posicaoInicio);
+}
+
+AREAS.forEach(function(area){
+  var n = itensDaArea(area.id).length;
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "area-btn " + area.classe;
+  btn.id = "btn-" + area.id;
+  btn.setAttribute("aria-label",
+    area.nome + ", " + contagemTexto(n) + ". " + T.tapArea);
+  btn.innerHTML =
+    '<span class="area-chevron" aria-hidden="true">›</span>' +
+    '<span class="area-icon" aria-hidden="true">' + svgIcone(area.icone) + '</span>' +
+    '<span class="area-name">' + area.nome + '</span>' +
+    '<span class="area-hint">' + area.dica + '</span>' +
+    '<span class="area-count">' + contagemTexto(n) + '</span>';
+  btn.addEventListener("click", function(){
+    buscaEl.value = "";
+    limparEl.hidden = true;
+    renderArea(area.id);
+  });
+  areasEl.appendChild(btn);
+});
+
+function cardHTML(it){
+  return '<article class="card" style="--card:' + it.cor + ';--card-ink:' + it.ink +
+    ';--card-soft:' + it.soft + '">' +
+    (it.novo ? '<span class="badge-novo">' + T.newBadge + '</span>' : '') +
+    '<span class="icon" aria-hidden="true">' + svgIcone(it.icone) + '</span>' +
+    '<h3><a href="' + it.slug + '/">' + it.titulo + '</a></h3>' +
+    '<p>' + it.desc + '</p>' +
+    '<span class="cta" aria-hidden="true">' + (it.guia ? T.ctaGuide : T.ctaCalc) + ' →</span>' +
+    '</article>';
+}
+function trilhaHTML(passos){
+  return '<nav class="trilha" aria-label="' + T.crumbAria + '">' +
+    passos.map(function(passo,i){
+      return (i>0 ? '<span class="seta" aria-hidden="true">›</span>' : '') +
+        '<span class="passo">' + passo + '</span>';
+    }).join("") + '</nav>';
+}
+function voltarHTML(areaId){
+  return '<div class="voltar-linha">' +
+    (areaId
+      ? '<button type="button" class="voltar-btn principal" data-voltar-subs="' +
+        areaId + '">' + T.backSubs + '</button>'
+      : '<button type="button" class="voltar-btn principal" data-voltar-areas="1">' +
+        T.backAreas + '</button>') +
+    '</div>';
+}
+function ligarVoltar(){
+  painelEl.querySelectorAll("[data-voltar-subs]").forEach(function(b){
+    b.addEventListener("click", function(){
+      renderArea(b.getAttribute("data-voltar-subs"));
+    });
+  });
+  painelEl.querySelectorAll("[data-voltar-areas]").forEach(function(b){
+    b.addEventListener("click", function(){
+      buscaEl.value = "";
+      limparEl.hidden = true;
+      telaAntesBusca = null;
+      irParaAreas();
+    });
+  });
+}
+
+function renderArea(id){
+  telaAtual = {tipo:"area", areaId:id, subId:null};
+  var area = areaPorId(id);
+  var itens = itensDaArea(id);
+  var html = voltarHTML(null) +
+    trilhaHTML([T.crumbAreas, svgIcone(area.icone, "icone-inline") + area.nome]) +
+    '<div class="panel-head"><h2>' + svgIcone(area.icone, "icone-inline") + area.nome +
+    '</h2><span class="panel-count">' + contagemTexto(itens.length) + '</span></div>' +
+    '<p class="panel-sub">' + area.sub + T.tapSub + '</p>' +
+    '<div class="subs" role="group" aria-label="' +
+    T.subsAria.replace("{area}", area.nome) + '">';
+  subsDaArea(id).forEach(function(sub){
+    var n = itensDoSub(id, sub.id).length;
+    html += '<button type="button" class="sub-btn sub-' + id + (n===0 ? ' vazio' : '') + '"' +
+      ' data-area="' + id + '" data-sub="' + sub.id + '"' +
+      ' aria-label="' + sub.nome + ', ' + contagemSub(n) + '">' +
+      '<span class="sub-chevron" aria-hidden="true">›</span>' +
+      '<span class="sub-icon" aria-hidden="true">' + svgIcone(sub.icone) + '</span>' +
+      '<span class="sub-name">' + sub.nome + '</span>' +
+      '<span class="sub-hint">' + sub.dica + '</span>' +
+      '<span class="sub-count">' + contagemSub(n) + '</span>' +
+      '</button>';
+  });
+  html += '</div>';
+  painelEl.innerHTML = html;
+  mostrarTela("area");
+  marcarHash("#area-" + id);
+  painelEl.querySelectorAll(".sub-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      renderSub(b.getAttribute("data-area"), b.getAttribute("data-sub"));
+    });
+  });
+  ligarVoltar();
+}
+
+function renderSub(areaId, subId){
+  telaAtual = {tipo:"sub", areaId:areaId, subId:subId};
+  var area = areaPorId(areaId);
+  var sub = subPorId(areaId, subId);
+  var itens = itensDoSub(areaId, subId);
+  var html = voltarHTML(areaId) +
+    trilhaHTML([T.crumbAreas, svgIcone(area.icone, "icone-inline") + area.nome,
+                svgIcone(sub.icone, "icone-inline") + sub.nome]) +
+    '<div class="panel-head"><h2>' + svgIcone(sub.icone, "icone-inline") + sub.nome +
+    '</h2><span class="panel-count">' + contagemSub(itens.length) + '</span></div>' +
+    '<p class="panel-sub">' + T.subHint.replace("{dica}", sub.dica) + '</p>';
+  if (itens.length === 0){
+    html += '<div class="empty">' +
+      '<div class="empty-icon" aria-hidden="true">🏗️</div>' +
+      '<h3>' + T.emptyTitle + '</h3>' +
+      '<p>' + T.emptyP1 + '</p><p>' + T.emptyP2 + '</p></div>';
+  } else {
+    html += '<div class="grid">' + itens.map(cardHTML).join("") + '</div>';
+  }
+  painelEl.innerHTML = html;
+  mostrarTela("sub");
+  marcarHash("#sub-" + areaId + "-" + subId);
+  ligarVoltar();
+}
+
+function renderTodas(){
+  telaAtual = {tipo:"todas", areaId:null, subId:null};
+  var guias = ITENS.filter(function(it){ return it.guia; }).length;
+  var html = voltarHTML(null) +
+    '<div class="panel-head"><h2>' + T.allTitle + '</h2>' +
+    '<span class="panel-count">' + contagemTexto(ITENS.length) + '</span></div>' +
+    '<p class="panel-sub">' + T.allSub.replace("{calc}", ITENS.length - guias)
+      .replace("{guides}", guias) + '</p>';
+  AREAS.forEach(function(area){
+    var itensArea = itensDaArea(area.id);
+    html += '<h3 class="group-title">' + svgIcone(area.icone, "icone-inline") + area.nome +
+      ' <span class="panel-count">' + contagemTexto(itensArea.length) + '</span></h3>';
+    subsDaArea(area.id).forEach(function(sub){
+      var itens = itensDoSub(area.id, sub.id);
+      html += '<h4 class="group-title" style="font-size:1.05rem;margin-top:1rem">' +
+        svgIcone(sub.icone, "icone-inline") + sub.nome +
+        ' <span class="panel-count">' + contagemSub(itens.length) + '</span></h4>';
+      if (itens.length === 0){
+        html += '<p class="panel-sub" style="margin:0 0 .6rem">' + T.emptySoon + '</p>';
+      } else {
+        html += '<div class="grid">' + itens.map(cardHTML).join("") + '</div>';
+      }
+    });
+  });
+  painelEl.innerHTML = html;
+  mostrarTela("todas");
+  marcarHash("#todas");
+  ligarVoltar();
+}
+verTodasEl.addEventListener("click", function(){
+  buscaEl.value = "";
+  limparEl.hidden = true;
+  renderTodas();
+});
+
+function buscar(){
+  var termo = normalizar(buscaEl.value.trim());
+  limparEl.hidden = buscaEl.value.length === 0;
+  if (!termo){
+    var anterior = telaAntesBusca;
+    telaAntesBusca = null;
+    if (anterior && anterior.tipo === "sub") renderSub(anterior.areaId, anterior.subId);
+    else if (anterior && anterior.tipo === "area") renderArea(anterior.areaId);
+    else if (anterior && anterior.tipo === "todas") renderTodas();
+    else irParaAreas();
+    return;
+  }
+  if (telaAtual.tipo !== "busca") telaAntesBusca = telaAtual;
+  telaAtual = {tipo:"busca", areaId:null, subId:null};
+  var achados = ITENS.filter(function(it){
+    var area = areaPorId(it.area);
+    var sub = subPorId(it.area, it.sub);
+    var texto = normalizar(it.titulo + " " + it.desc + " " + (it.busca||"") + " " +
+      it.slug.replace(/-/g," ") + " " + area.nome + " " + (sub ? sub.nome : ""));
+    return termo.split(/\s+/).every(function(p){ return texto.indexOf(p) !== -1; });
+  });
+  var html = voltarHTML(null) +
+    '<div class="panel-head"><h2>' + T.results + '</h2>' +
+    '<span class="panel-count">' + contagemTexto(achados.length) + '</span></div>' +
+    '<p class="panel-sub">' + T.searching.replace("{term}",
+      escaparHTML(buscaEl.value.trim())) + '</p>';
+  if (achados.length === 0){
+    html += '<div class="empty">' +
+      '<div class="empty-icon" aria-hidden="true">🤔</div>' +
+      '<h3>' + T.nothing + '</h3><p>' + T.nothingHint + '</p>' +
+      '<div class="suggest">' +
+      T.suggest.map(function(s){
+        return '<button type="button" data-termo="' + s + '">' + s + '</button>';
+      }).join("") + '</div></div>';
+  } else {
+    html += '<div class="grid">' + achados.map(cardHTML).join("") + '</div>';
+  }
+  painelEl.innerHTML = html;
+  mostrarTela("busca");
+  ligarVoltar();
+  painelEl.querySelectorAll("[data-termo]").forEach(function(b){
+    b.addEventListener("click", function(){
+      buscaEl.value = b.getAttribute("data-termo");
+      buscar();
+      buscaEl.focus();
+    });
+  });
+}
+buscaEl.addEventListener("input", buscar);
+limparEl.addEventListener("click", function(){
+  buscaEl.value = "";
+  buscar();
+  buscaEl.focus();
+});
+
+/* Abertura direta por endereço: #area-solar, #sub-solar-baterias, #todas */
+(function(){
+  var h = window.location.hash || "";
+  var mSub = h.match(/^#sub-([a-z]+)-([a-z-]+)$/);
+  var mArea = h.match(/^#area-([a-z]+)$/);
+  if (mSub && subPorId(mSub[1], mSub[2])) renderSub(mSub[1], mSub[2]);
+  else if (mArea && areaPorId(mArea[1])) renderArea(mArea[1]);
+  else if (h === "#todas") renderTodas();
+  else irParaAreas();
+})();
+</script>
 <script src="../app.js" defer></script>
 </body>
 </html>
