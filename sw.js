@@ -2,7 +2,7 @@
 /* Service worker do jediel.com — uso offline após o primeiro acesso.
    GitHub Pages: caminhos relativos ao escopo (raiz do site). */
 
-const CACHE = 'jediel-v19';
+const CACHE = 'jediel-v20';
 
 const PRECACHE = [
   './',
@@ -51,6 +51,15 @@ const PRECACHE = [
   'contato.html',
   'queda-de-tensao/',
   'consumo-energia/',
+  'btu-ar-condicionado/',
+  'en/btu-ar-condicionado/',
+  'es/btu-ar-condicionado/',
+  'fr/btu-ar-condicionado/',
+  'de/btu-ar-condicionado/',
+  'it/btu-ar-condicionado/',
+  'nl/btu-ar-condicionado/',
+  'pl/btu-ar-condicionado/',
+  'sv/btu-ar-condicionado/',
   'corrente-potencia/',
   'escala-4-20ma/',
   'pt100/',
