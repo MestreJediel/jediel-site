@@ -60,7 +60,7 @@
           "name": "Hoeveel kvar om 50 kW van 0,75 naar 0,95 te corrigeren?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ongeveer 27,6 kvar."
+            "text": "Ongeveer 27,6 kvar, volgens kvar = kW × (tan φ begin − tan φ einde). Dat is het blindvermogen dat de condensatorbank moet leveren zodat de netbeheerder de arbeidsfactor van 0,75 naar 0,95 ziet stijgen. In de praktijk stellen wij de bank samen uit handelsstappen dicht bij die waarde, zonder zo ver te gaan dat de installatie capacitief wordt."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Op welke arbeidsfactor moet ik mikken?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Meestal in de buurt van 0,95 inductief, met inachtneming van de lokale grenzen van het energiebedrijf."
+            "text": "Mik in het algemeen op ongeveer 0,95 inductief, de grens die veel netbeheerders hanteren voordat ze overtollig blindvermogen in rekening brengen. Corrigeren tot precies 1,00 kost meestal meer en kan capacitief worden als de belasting daalt. Controleer altijd de grens en meetmethode van je lokale netbeheerder voordat je de bank vastlegt."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Verlagen condensatoren de energierekening?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ze verlagen stroom, verliezen en blindvermogensboetes; het kWh-verbruik verandert weinig."
+            "text": "Het verlaagt het verbruik in kWh nauwelijks, omdat de condensator het werk van de motoren niet vermindert. De echte winst zit elders: de stroom daalt in dit voorbeeld met ongeveer 21%, wat kabels en transformator ontlast, verliezen verlaagt en de blindvermogensboete wegneemt. Daar gaat de rekening meestal omlaag."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Vaste of automatische bank?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Automatisch wanneer de belasting gedurende de dag varieert; vast alleen bij constante belasting."
+            "text": "Automatisch als de belasting gedurende de dag varieert, omdat de regelaar trappen schakelt naar de behoefte van het moment. Een vaste bank past alleen bij praktisch constante belasting, zoals een grote motor die altijd hetzelfde draait. Bij wisselende belasting corrigeert hij te weinig in de piek en te veel in leegloop, met kans op capacitief worden."
           }
         }
       ]
@@ -169,7 +169,7 @@
       <h2>Veelgemaakte fouten</h2>
       <ul class="check-list errors"><li>Dimensioneren op schijnbaar kVA in plaats van actief kW.</li><li>Een grote vaste bank installeren op een sterk wisselende belasting.</li><li>Harmonischen van frequentieregelaars en gelijkrichters negeren.</li><li>Condensatoren met een ongeschikte nominale spanning gebruiken.</li></ul>
       <h2>Veelgestelde vragen</h2>
-      <div class="faq"><details><summary>Hoeveel kvar om 50 kW van 0,75 naar 0,95 te corrigeren?</summary><p>Ongeveer 27,6 kvar.</p></details><details><summary>Op welke arbeidsfactor moet ik mikken?</summary><p>Meestal in de buurt van 0,95 inductief, met inachtneming van de lokale grenzen van het energiebedrijf.</p></details><details><summary>Verlagen condensatoren de energierekening?</summary><p>Ze verlagen stroom, verliezen en blindvermogensboetes; het kWh-verbruik verandert weinig.</p></details><details><summary>Vaste of automatische bank?</summary><p>Automatisch wanneer de belasting gedurende de dag varieert; vast alleen bij constante belasting.</p></details></div>
+      <div class="faq"><details><summary>Hoeveel kvar om 50 kW van 0,75 naar 0,95 te corrigeren?</summary><p>Ongeveer 27,6 kvar, volgens kvar = kW × (tan φ begin − tan φ einde). Dat is het blindvermogen dat de condensatorbank moet leveren zodat de netbeheerder de arbeidsfactor van 0,75 naar 0,95 ziet stijgen. In de praktijk stellen wij de bank samen uit handelsstappen dicht bij die waarde, zonder zo ver te gaan dat de installatie capacitief wordt.</p></details><details><summary>Op welke arbeidsfactor moet ik mikken?</summary><p>Mik in het algemeen op ongeveer 0,95 inductief, de grens die veel netbeheerders hanteren voordat ze overtollig blindvermogen in rekening brengen. Corrigeren tot precies 1,00 kost meestal meer en kan capacitief worden als de belasting daalt. Controleer altijd de grens en meetmethode van je lokale netbeheerder voordat je de bank vastlegt.</p></details><details><summary>Verlagen condensatoren de energierekening?</summary><p>Het verlaagt het verbruik in kWh nauwelijks, omdat de condensator het werk van de motoren niet vermindert. De echte winst zit elders: de stroom daalt in dit voorbeeld met ongeveer 21%, wat kabels en transformator ontlast, verliezen verlaagt en de blindvermogensboete wegneemt. Daar gaat de rekening meestal omlaag.</p></details><details><summary>Vaste of automatische bank?</summary><p>Automatisch als de belasting gedurende de dag varieert, omdat de regelaar trappen schakelt naar de behoefte van het moment. Een vaste bank past alleen bij praktisch constante belasting, zoals een grote motor die altijd hetzelfde draait. Bij wisselende belasting corrigeert hij te weinig in de piek en te veel in leegloop, met kans op capacitief worden.</p></details></div>
       <h2>Gerelateerde calculators</h2>
       <ul class="related-links"><li><a href="../corrente-motor/">Driefasige motorstroom</a></li><li><a href="../corrente-potencia/">Stroom × vermogen</a></li><li><a href="../consumo-energia/">Energieverbruik</a></li></ul>
     </section>

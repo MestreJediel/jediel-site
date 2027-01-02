@@ -60,7 +60,7 @@
           "name": "Verhoogt serie de spanning of de stroom?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Serie verhoogt de spanning; de stroom blijft dicht bij die van één paneel."
+            "text": "Serie verhoogt de spanning, omdat wij de panelen achter elkaar optellen, en de stroom blijft dicht bij die van één paneel. Tien panelen met Voc van 40 V in serie halen 400 V, terwijl de kortsluitstroom dicht bij dezelfde 13 A van elk paneel blijft."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Verhoogt parallel de spanning of de stroom?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Parallel verhoogt de stroom; de spanning blijft op stringspanning."
+            "text": "Parallel verhoogt de stroom, omdat wij de strings naast elkaar optellen, en de spanning blijft die van één string. Twee strings van 13 A parallel leveren ongeveer 26 A, dus kabel, zekering en omvormeringang moeten die opgetelde stroom met marge aankunnen."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Kan ik verschillende panelen mengen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vermijd het: het zwakste paneel begrenst de string en kan hotspots veroorzaken."
+            "text": "Wij vermijden mengen: in serie begrenst het paneel met de laagste stroom de hele string en kan het een hotspot worden; parallel geven verschillende spanningen verliezen. Zonder alternatief: stroom in serie en spanning parallel matchen, datasheets controleren en enig verlies accepteren."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Verandert Voc met de temperatuur?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja: bij koud weer stijgt Voc en kan die de omvormerlimiet overschrijden."
+            "text": "Ja, en in de gevaarlijke richting: in de kou stijgt Voc, met een typische coëfficiënt rond −0,27 %/°C. Een string van 400 V bij 25 °C kan op een ochtend van 0 °C boven 425 V komen; daarom controleren wij Voc bij de laagste verwachte temperatuur tegen de omvormergrens."
           }
         }
       ]
@@ -172,7 +172,7 @@
       <h2>Veelgemaakte fouten</h2>
       <ul class="check-list errors"><li>De stroom van panelen in serie optellen.</li><li>Vmp als omvormermaximum gebruiken in plaats van Voc.</li><li>Zeer verschillende panelen in één string mengen.</li><li>Vergeten dat parallelle strings Isc optellen voor kabels en beveiliging.</li></ul>
       <h2>Veelgestelde vragen</h2>
-      <div class="faq"><details><summary>Verhoogt serie de spanning of de stroom?</summary><p>Serie verhoogt de spanning; de stroom blijft dicht bij die van één paneel.</p></details><details><summary>Verhoogt parallel de spanning of de stroom?</summary><p>Parallel verhoogt de stroom; de spanning blijft op stringspanning.</p></details><details><summary>Kan ik verschillende panelen mengen?</summary><p>Vermijd het: het zwakste paneel begrenst de string en kan hotspots veroorzaken.</p></details><details><summary>Verandert Voc met de temperatuur?</summary><p>Ja: bij koud weer stijgt Voc en kan die de omvormerlimiet overschrijden.</p></details></div>
+      <div class="faq"><details><summary>Verhoogt serie de spanning of de stroom?</summary><p>Serie verhoogt de spanning, omdat wij de panelen achter elkaar optellen, en de stroom blijft dicht bij die van één paneel. Tien panelen met Voc van 40 V in serie halen 400 V, terwijl de kortsluitstroom dicht bij dezelfde 13 A van elk paneel blijft.</p></details><details><summary>Verhoogt parallel de spanning of de stroom?</summary><p>Parallel verhoogt de stroom, omdat wij de strings naast elkaar optellen, en de spanning blijft die van één string. Twee strings van 13 A parallel leveren ongeveer 26 A, dus kabel, zekering en omvormeringang moeten die opgetelde stroom met marge aankunnen.</p></details><details><summary>Kan ik verschillende panelen mengen?</summary><p>Wij vermijden mengen: in serie begrenst het paneel met de laagste stroom de hele string en kan het een hotspot worden; parallel geven verschillende spanningen verliezen. Zonder alternatief: stroom in serie en spanning parallel matchen, datasheets controleren en enig verlies accepteren.</p></details><details><summary>Verandert Voc met de temperatuur?</summary><p>Ja, en in de gevaarlijke richting: in de kou stijgt Voc, met een typische coëfficiënt rond −0,27 %/°C. Een string van 400 V bij 25 °C kan op een ochtend van 0 °C boven 425 V komen; daarom controleren wij Voc bij de laagste verwachte temperatuur tegen de omvormergrens.</p></details></div>
       <h2>Gerelateerde calculators</h2>
       <ul class="related-links"><li><a href="../faixa-mppt-inversor/">MPPT-bereik en panelen per string</a></li><li><a href="../fusivel-string-solar/">Stringzekering voor zonne-energie</a></li><li><a href="../dimensionamento-solar/">Basisdimensionering zonne-energie</a></li></ul>
     </section>

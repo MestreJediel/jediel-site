@@ -61,7 +61,7 @@
           "name": "Wat is de weerstand van een Pt100 bij 0 °C?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Een Pt100 is 100 Ω bij 0 °C. Een Pt1000 is 1000 Ω bij diezelfde temperatuur."
+            "text": "Een Pt100 is 100 Ω bij 0 °C, en daar komt de naam vandaan; een Pt1000 is 1.000 Ω bij dezelfde temperatuur. De weerstand stijgt met warmte op goed bekende wijze: rond 138,5 Ω bij 100 °C, zodat het instrument ohm in temperatuur kan omzetten."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Wat is het verschil tussen Pt100 en Pt1000?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "De nominale weerstand bij 0 °C: 100 Ω voor de Pt100 en 1000 Ω voor de Pt1000. De keuze hangt af van de instrumentingang en de toepassing."
+            "text": "Het verschil is de nominale weerstand bij 0 °C: 100 Ω bij de Pt100 en 1.000 Ω bij de Pt1000, met verandering van ongeveer 0,385 Ω/°C bij de ene en 3,85 Ω/°C bij de andere. Wij kiezen op instrumentingang, kabel en toepassing, niet alleen op beloofde nauwkeurigheid."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Waarom verandert kabelweerstand de uitlezing?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Bij een tweedraads aansluiting meet het instrument de sensor plus de geleiders. Drie- en vierdraads aansluitingen verminderen of compenseren dit effect afhankelijk van het instrument."
+            "text": "Bij tweedraads aansluiting meet het instrument de sensor plus de weerstand van beide geleiders, en leest het hoger dan de echte temperatuur: 2 Ω kabel wordt ongeveer 5 °C fout bij een Pt100. Drie- en vierdraads aansluitingen compenseren dat, vierdraads het strengst."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Kan ik een Pt100 met een multimeter testen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja, met de sensor losgekoppeld en het circuit spanningsloos. Vergelijk de gemeten weerstand met de bekende sensortemperatuur en houd rekening met kabels en contacten."
+            "text": "Ja, met de sensor losgekoppeld van het instrument en het circuit spanningsloos, door de weerstand aan de elementklemmen te meten. Bij 25 °C verwachten wij rond 109,7 Ω; een waarde ver daarvan, open of kortgesloten, wijst op sensor-, kabel- of contactprobleem, geen vreemde temperatuur."
           }
         }
       ]
@@ -196,7 +196,7 @@
       <h2>Veelgemaakte fouten</h2>
       <ul class="check-list errors"><li>Pt100 in het instrument selecteren terwijl de geïnstalleerde sensor een Pt1000 is, of omgekeerd.</li><li>De sensor meten terwijl hij nog op een ander circuit is aangesloten en de equivalente weerstand interpreteren alsof het alleen het element was.</li><li>Snoerweerstand negeren in een tweedraads aansluiting, vooral bij lange kabels.</li><li>De compensatiedraden in een driedraads aansluiting door elkaar halen of de paren in een vierdraads aansluiting verwisselen.</li><li>Een ohmmeter gebruiken op een circuit onder spanning.</li></ul>
       <h2>Veelgestelde vragen</h2>
-      <div class="faq"><details><summary>Wat is de weerstand van een Pt100 bij 0 °C?</summary><p>Een Pt100 is 100 Ω bij 0 °C. Een Pt1000 is 1000 Ω bij diezelfde temperatuur.</p></details><details><summary>Wat is het verschil tussen Pt100 en Pt1000?</summary><p>De nominale weerstand bij 0 °C: 100 Ω voor de Pt100 en 1000 Ω voor de Pt1000. De keuze hangt af van de instrumentingang en de toepassing.</p></details><details><summary>Waarom verandert kabelweerstand de uitlezing?</summary><p>Bij een tweedraads aansluiting meet het instrument de sensor plus de geleiders. Drie- en vierdraads aansluitingen verminderen of compenseren dit effect afhankelijk van het instrument.</p></details><details><summary>Kan ik een Pt100 met een multimeter testen?</summary><p>Ja, met de sensor losgekoppeld en het circuit spanningsloos. Vergelijk de gemeten weerstand met de bekende sensortemperatuur en houd rekening met kabels en contacten.</p></details></div>
+      <div class="faq"><details><summary>Wat is de weerstand van een Pt100 bij 0 °C?</summary><p>Een Pt100 is 100 Ω bij 0 °C, en daar komt de naam vandaan; een Pt1000 is 1.000 Ω bij dezelfde temperatuur. De weerstand stijgt met warmte op goed bekende wijze: rond 138,5 Ω bij 100 °C, zodat het instrument ohm in temperatuur kan omzetten.</p></details><details><summary>Wat is het verschil tussen Pt100 en Pt1000?</summary><p>Het verschil is de nominale weerstand bij 0 °C: 100 Ω bij de Pt100 en 1.000 Ω bij de Pt1000, met verandering van ongeveer 0,385 Ω/°C bij de ene en 3,85 Ω/°C bij de andere. Wij kiezen op instrumentingang, kabel en toepassing, niet alleen op beloofde nauwkeurigheid.</p></details><details><summary>Waarom verandert kabelweerstand de uitlezing?</summary><p>Bij tweedraads aansluiting meet het instrument de sensor plus de weerstand van beide geleiders, en leest het hoger dan de echte temperatuur: 2 Ω kabel wordt ongeveer 5 °C fout bij een Pt100. Drie- en vierdraads aansluitingen compenseren dat, vierdraads het strengst.</p></details><details><summary>Kan ik een Pt100 met een multimeter testen?</summary><p>Ja, met de sensor losgekoppeld van het instrument en het circuit spanningsloos, door de weerstand aan de elementklemmen te meten. Bij 25 °C verwachten wij rond 109,7 Ω; een waarde ver daarvan, open of kortgesloten, wijst op sensor-, kabel- of contactprobleem, geen vreemde temperatuur.</p></details></div>
       <h2>Gerelateerde calculators</h2>
       <ul class="related-links"><li><a href="../termopar/">Reken thermokoppels type K en J om</a></li><li><a href="../escala-4-20ma/">Reken een 4–20 mA-signaal om naar proceswaarde</a></li><li><a href="../divisor-tensao-led/">Bereken spanningsdeler en led</a></li></ul>
     </section>

@@ -60,7 +60,7 @@
           "name": "Hoe lees ik een Modbus-FLOAT32?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Lees 2 opeenvolgende registers en stel IEEE 754 samen in de woordvolgorde van de handleiding."
+            "text": "Lees twee opeenvolgende registers van 16 bits en voeg de 32 bits samen in IEEE 754-formaat, in de woordvolgorde die de handleiding van het apparaat aangeeft. Die volgorde bepaalt welk register het hoge deel van het getal bevat. Komt er een absurde waarde uit, dan is vrijwel altijd de volgorde omgewisseld, niet het apparaat defect."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Wat is woordverwisseling?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "De twee 16-bits registers omkeren voordat de float wordt geïnterpreteerd."
+            "text": "Het betekent de positie van de twee 16-bits registers omkeren voordat je de float interpreteert, omdat fabrikanten het niet eens zijn over welk woord eerst komt. Sommige sturen eerst het hoge deel, andere het lage. Lijkt het getal enorm of bijna nul, dan is de omwisseling proberen de eerste stap voordat je de bedrading verdenkt."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Kan 65535 gelijk zijn aan −1?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja, als INT16 met teken; als UINT16 is het 65535."
+            "text": "Ja. Bij INT16 met teken lopen de waarden van −32768 tot 32767, en het bitpatroon 65535 stelt −1 voor. Bij UINT16 zonder teken is hetzelfde patroon echt 65535. Daarom hebben wij het type uit de handleiding nodig: het register bevat alleen bits, pas de interpretatie geeft ze betekenis."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Waarom is de waarde vermenigvuldigd?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Veel apparaten gebruiken geschaalde gehele getallen om float te vermijden."
+            "text": "Omdat veel apparaten een geheel getal met schaalfactor versturen in plaats van een float, wat firmware en communicatie eenvoudiger maakt. Een gelezen waarde van 253 kan 25,3 °C betekenen, met schaal 10. Controleer factor en eenheid in de handleiding voordat je het getal in de PLC of het supervisiesysteem gebruikt."
           }
         }
       ]
@@ -173,7 +173,7 @@
       <h2>Veelgemaakte fouten</h2>
       <ul class="check-list errors"><li>FLOAT32 met de verkeerde woordvolgorde interpreteren.</li><li>De schaalfactor en decimalen uit de handleiding vergeten.</li><li>Adres 40001 verwarren met register 0 zonder de conventie te controleren.</li><li>Het verkeerde register lezen door een verschuiving van één adres.</li></ul>
       <h2>Veelgestelde vragen</h2>
-      <div class="faq"><details><summary>Hoe lees ik een Modbus-FLOAT32?</summary><p>Lees 2 opeenvolgende registers en stel IEEE 754 samen in de woordvolgorde van de handleiding.</p></details><details><summary>Wat is woordverwisseling?</summary><p>De twee 16-bits registers omkeren voordat de float wordt geïnterpreteerd.</p></details><details><summary>Kan 65535 gelijk zijn aan −1?</summary><p>Ja, als INT16 met teken; als UINT16 is het 65535.</p></details><details><summary>Waarom is de waarde vermenigvuldigd?</summary><p>Veel apparaten gebruiken geschaalde gehele getallen om float te vermijden.</p></details></div>
+      <div class="faq"><details><summary>Hoe lees ik een Modbus-FLOAT32?</summary><p>Lees twee opeenvolgende registers van 16 bits en voeg de 32 bits samen in IEEE 754-formaat, in de woordvolgorde die de handleiding van het apparaat aangeeft. Die volgorde bepaalt welk register het hoge deel van het getal bevat. Komt er een absurde waarde uit, dan is vrijwel altijd de volgorde omgewisseld, niet het apparaat defect.</p></details><details><summary>Wat is woordverwisseling?</summary><p>Het betekent de positie van de twee 16-bits registers omkeren voordat je de float interpreteert, omdat fabrikanten het niet eens zijn over welk woord eerst komt. Sommige sturen eerst het hoge deel, andere het lage. Lijkt het getal enorm of bijna nul, dan is de omwisseling proberen de eerste stap voordat je de bedrading verdenkt.</p></details><details><summary>Kan 65535 gelijk zijn aan −1?</summary><p>Ja. Bij INT16 met teken lopen de waarden van −32768 tot 32767, en het bitpatroon 65535 stelt −1 voor. Bij UINT16 zonder teken is hetzelfde patroon echt 65535. Daarom hebben wij het type uit de handleiding nodig: het register bevat alleen bits, pas de interpretatie geeft ze betekenis.</p></details><details><summary>Waarom is de waarde vermenigvuldigd?</summary><p>Omdat veel apparaten een geheel getal met schaalfactor versturen in plaats van een float, wat firmware en communicatie eenvoudiger maakt. Een gelezen waarde van 253 kan 25,3 °C betekenen, met schaal 10. Controleer factor en eenheid in de handleiding voordat je het getal in de PLC of het supervisiesysteem gebruikt.</p></details></div>
       <h2>Gerelateerde calculators</h2>
       <ul class="related-links"><li><a href="../escala-sensores-clp/">Sensor- en PLC-schaling</a></li><li><a href="../escala-4-20ma/">4–20 mA-schaling</a></li><li><a href="../guia-ferramentas/">Koopgids gereedschap</a></li></ul>
     </section>

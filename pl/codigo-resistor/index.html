@@ -60,7 +60,7 @@
           "name": "Jak odczytać rezystor 4-paskowy?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Dwie cyfry, mnożnik i tolerancja. Żółty-fioletowy-czerwony-złoty to 4,7 kΩ ±5%."
+            "text": "Czytamy od końca przeciwnego do paska tolerancji: pierwsze dwa paski to cyfry, trzeci to mnożnik, a ostatni to tolerancja. Żółty-fioletowy-czerwony-złoty to na przykład 47 razy 100, czyli 4,7 kΩ z tolerancją ±5%."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "A 5 pasków?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Trzy cyfry, mnożnik i tolerancja, typowe w rezystorach precyzyjnych 1%."
+            "text": "W rezystorze 5-paskowym pierwsze trzy paski to cyfry, czwarty to mnożnik, a ostatni to tolerancja, typowy format w rezystorach precyzyjnych 1%. Brązowy-czarny-czarny-brązowy-brązowy to na przykład 100 razy 10, czyli 1 kΩ ±1%, z jedną cyfrą dokładności odczytu więcej."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Co oznacza złoty pasek?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Jako tolerancja ±5%. Jako mnożnik ×0,1."
+            "text": "Zależy od jego położenia na rezystorze: jako ostatni pasek złoty oznacza tolerancję ±5%, więc rzeczywista wartość może odbiegać o 5% w górę lub w dół. Jako pasek mnożnika złoty oznacza ×0,1, co występuje w rezystorach o małej wartości, poniżej 10 Ω."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Czy mogę zmierzyć go multimetrem?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tak, najlepiej poza obwodem lub z jedną nóżką uniesioną."
+            "text": "Tak, a pomiar potwierdza, czy kod kolorów odczytano z właściwej strony. Mierz najlepiej poza obwodem lub z jedną nóżką uniesioną, bo inne elementy połączone równolegle tworzą alternatywną drogę i sprawiają, że multimetr pokazuje wartość niższą niż sam rezystor."
           }
         }
       ]
@@ -170,7 +170,7 @@
       <h2>Typowe błędy</h2>
       <ul class="check-list errors"><li>Czytanie od złego końca, zaczynając od tolerancji.</li><li>Mylenie czerwonego z pomarańczowym lub brązowego z czerwonym przy słabym świetle.</li><li>Mierzenie w obwodzie i odczytywanie ścieżek równoległych.</li><li>Wymiana tylko według wartości, z pominięciem mocy i typu.</li></ul>
       <h2>Często zadawane pytania</h2>
-      <div class="faq"><details><summary>Jak odczytać rezystor 4-paskowy?</summary><p>Dwie cyfry, mnożnik i tolerancja. Żółty-fioletowy-czerwony-złoty to 4,7 kΩ ±5%.</p></details><details><summary>A 5 pasków?</summary><p>Trzy cyfry, mnożnik i tolerancja, typowe w rezystorach precyzyjnych 1%.</p></details><details><summary>Co oznacza złoty pasek?</summary><p>Jako tolerancja ±5%. Jako mnożnik ×0,1.</p></details><details><summary>Czy mogę zmierzyć go multimetrem?</summary><p>Tak, najlepiej poza obwodem lub z jedną nóżką uniesioną.</p></details></div>
+      <div class="faq"><details><summary>Jak odczytać rezystor 4-paskowy?</summary><p>Czytamy od końca przeciwnego do paska tolerancji: pierwsze dwa paski to cyfry, trzeci to mnożnik, a ostatni to tolerancja. Żółty-fioletowy-czerwony-złoty to na przykład 47 razy 100, czyli 4,7 kΩ z tolerancją ±5%.</p></details><details><summary>A 5 pasków?</summary><p>W rezystorze 5-paskowym pierwsze trzy paski to cyfry, czwarty to mnożnik, a ostatni to tolerancja, typowy format w rezystorach precyzyjnych 1%. Brązowy-czarny-czarny-brązowy-brązowy to na przykład 100 razy 10, czyli 1 kΩ ±1%, z jedną cyfrą dokładności odczytu więcej.</p></details><details><summary>Co oznacza złoty pasek?</summary><p>Zależy od jego położenia na rezystorze: jako ostatni pasek złoty oznacza tolerancję ±5%, więc rzeczywista wartość może odbiegać o 5% w górę lub w dół. Jako pasek mnożnika złoty oznacza ×0,1, co występuje w rezystorach o małej wartości, poniżej 10 Ω.</p></details><details><summary>Czy mogę zmierzyć go multimetrem?</summary><p>Tak, a pomiar potwierdza, czy kod kolorów odczytano z właściwej strony. Mierz najlepiej poza obwodem lub z jedną nóżką uniesioną, bo inne elementy połączone równolegle tworzą alternatywną drogę i sprawiają, że multimetr pokazuje wartość niższą niż sam rezystor.</p></details></div>
       <h2>Powiązane kalkulatory</h2>
       <ul class="related-links"><li><a href="../lei-de-ohm/">Kalkulator prawa Ohma i mocy</a></li><li><a href="../divisor-tensao-led/">Dzielnik i LED</a></li><li><a href="../guia-multimetro/">Poradnik zakupu multimetru</a></li></ul>
     </section>

@@ -61,7 +61,7 @@
           "name": "Wat is 12 mA in een 4–20 mA-schaal?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Het is 50% van het bereik, dat wil zeggen het middelpunt tussen LRV en URV. In een bereik van 0 tot 10 bar komt 12 mA overeen met 5 bar."
+            "text": "Dat is 50% van de span, precies in het midden tussen LRV en URV, omdat 12 mA halverwege tussen 4 en 20 mA ligt. In een bereik van 0 tot 10 bar is dat 5 bar. Wij gebruiken deze controle voortdurend in het veld: eerst het percentage van de span, daarna de technische waarde."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Waarom begint het signaal bij 4 mA en niet bij 0 mA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Het levende nulpunt laat je de minimale proceswaarde onderscheiden van een fout zoals een gebroken kabel of spanningsverlies, waarbij de stroom naar 0 mA neigt."
+            "text": "Omdat de levende nul het procesminimum van een storing scheidt. Bij het procesminimum loopt er nog 4 mA en houdt de transmitter genoeg energie om te werken, aangezien veel exemplaren uit de lus zelf worden gevoed. Breekt de kabel of valt de voeding weg, dan zakt de stroom naar bijna 0 mA en zien wij de storing meteen."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Waarvoor dient de weerstand van 250 Ω?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Hij zet 4–20 mA om naar 1–5 V voor ingangen die spanning lezen. De calculator toont de spanning die overeenkomt met de ingevoerde stroom."
+            "text": "Hij zet stroom om in spanning voor ingangen die volts lezen: 4 mA wordt 1 V en 20 mA wordt 5 V over de 250 Ω. Het is de klassieke standaard van analoge ingangen en helpt ook de HART-communicatie. Onthoud alleen dat die spanningsval van 5 V meetelt in het spanningsbudget van de lus."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Kan ik de calculator met een omgekeerd bereik gebruiken?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "De lineaire relatie wordt nog steeds door LRV en URV bepaald, maar controleer of transmitter, PLC en supervisiesysteem het omgekeerde bereik op dezelfde manier accepteren en interpreteren."
+            "text": "Ja, zolang alles het bereik op dezelfde manier interpreteert. De relatie blijft lineair: met LRV op 10 bar en URV op 0 bar betekent 4 mA 10 bar, 20 mA betekent 0 en 12 mA zit op 5 bar. Controleer of transmitter, PLC en supervisiesysteem de omkering accepteren zonder de alarmbetekenis om te draaien."
           }
         }
       ]
@@ -199,7 +199,7 @@
       <h2>Veelgemaakte fouten</h2>
       <ul class="check-list errors"><li>Verschillende LRV- en URV-waarden configureren in de transmitter en de PLC.</li><li>0 mA als minimale proceswaarde behandelen: in een 4–20 mA-lus wijst 0 mA normaal op een open circuit, spanningsverlies of een fout.</li><li>Stroom meten met de multimeter parallel in plaats van hem in serie te plaatsen of een voor de lus geschikte methode te gebruiken.</li><li>De spanningsval van barrières, isolatoren, indicatoren en de analoge ingang zelf vergeten.</li><li>Het transmitterbereik veranderen zonder de schaling in de controller en het supervisiesysteem bij te werken.</li></ul>
       <h2>Veelgestelde vragen</h2>
-      <div class="faq"><details><summary>Wat is 12 mA in een 4–20 mA-schaal?</summary><p>Het is 50% van het bereik, dat wil zeggen het middelpunt tussen LRV en URV. In een bereik van 0 tot 10 bar komt 12 mA overeen met 5 bar.</p></details><details><summary>Waarom begint het signaal bij 4 mA en niet bij 0 mA?</summary><p>Het levende nulpunt laat je de minimale proceswaarde onderscheiden van een fout zoals een gebroken kabel of spanningsverlies, waarbij de stroom naar 0 mA neigt.</p></details><details><summary>Waarvoor dient de weerstand van 250 Ω?</summary><p>Hij zet 4–20 mA om naar 1–5 V voor ingangen die spanning lezen. De calculator toont de spanning die overeenkomt met de ingevoerde stroom.</p></details><details><summary>Kan ik de calculator met een omgekeerd bereik gebruiken?</summary><p>De lineaire relatie wordt nog steeds door LRV en URV bepaald, maar controleer of transmitter, PLC en supervisiesysteem het omgekeerde bereik op dezelfde manier accepteren en interpreteren.</p></details></div>
+      <div class="faq"><details><summary>Wat is 12 mA in een 4–20 mA-schaal?</summary><p>Dat is 50% van de span, precies in het midden tussen LRV en URV, omdat 12 mA halverwege tussen 4 en 20 mA ligt. In een bereik van 0 tot 10 bar is dat 5 bar. Wij gebruiken deze controle voortdurend in het veld: eerst het percentage van de span, daarna de technische waarde.</p></details><details><summary>Waarom begint het signaal bij 4 mA en niet bij 0 mA?</summary><p>Omdat de levende nul het procesminimum van een storing scheidt. Bij het procesminimum loopt er nog 4 mA en houdt de transmitter genoeg energie om te werken, aangezien veel exemplaren uit de lus zelf worden gevoed. Breekt de kabel of valt de voeding weg, dan zakt de stroom naar bijna 0 mA en zien wij de storing meteen.</p></details><details><summary>Waarvoor dient de weerstand van 250 Ω?</summary><p>Hij zet stroom om in spanning voor ingangen die volts lezen: 4 mA wordt 1 V en 20 mA wordt 5 V over de 250 Ω. Het is de klassieke standaard van analoge ingangen en helpt ook de HART-communicatie. Onthoud alleen dat die spanningsval van 5 V meetelt in het spanningsbudget van de lus.</p></details><details><summary>Kan ik de calculator met een omgekeerd bereik gebruiken?</summary><p>Ja, zolang alles het bereik op dezelfde manier interpreteert. De relatie blijft lineair: met LRV op 10 bar en URV op 0 bar betekent 4 mA 10 bar, 20 mA betekent 0 en 12 mA zit op 5 bar. Controleer of transmitter, PLC en supervisiesysteem de omkering accepteren zonder de alarmbetekenis om te draaien.</p></details></div>
       <h2>Gerelateerde calculators</h2>
       <ul class="related-links"><li><a href="../pt100/">Reken Pt100/Pt1000-weerstand om naar temperatuur</a></li><li><a href="../termopar/">Reken thermokoppelmillivolts om naar temperatuur</a></li><li><a href="../divisor-tensao-led/">Bereken spanningsdeler en ledweerstand</a></li></ul>
     </section>

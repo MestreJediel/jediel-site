@@ -60,7 +60,7 @@
           "name": "Hoe lang houdt een batterij van 100 Ah het vol bij 100 W?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Bij 12 V, 50% ontlading en 85% omvormerrendement ongeveer 5,1 uur."
+            "text": "Bij 12 V slaat die batterij nominaal 1.200 Wh op, maar als u slechts 50% van de lading gebruikt, blijft er 600 Wh over. Met een omvormer met 85% rendement bereikt ongeveer 510 Wh de belasting, goed voor zo'n 5,1 uur bij 100 W."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Wat is ontladingsdiepte?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Het deel van de capaciteit dat wordt onttrokken vóór het opladen; een lagere DoD betekent een langere levensduur."
+            "text": "Het is het deel van de capaciteit dat we onttrekken vóór het opladen: bij een batterij van 100 Ah betekent 50% ontladen dat u 50 Ah gebruikt en de andere 50 Ah als reserve laat zitten. Hoe kleiner die dagelijkse onttrekking, hoe langer de batterij doorgaans meegaat."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Batterijen in serie of parallel?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Serie telt de spanning op, met dezelfde Ah; parallel telt de Ah op, met dezelfde spanning."
+            "text": "In serie tellen we de spanning op en blijven de Ah gelijk: twee batterijen van 12 V en 100 Ah worden een bank van 24 V en 100 Ah. Parallel blijft de spanning gelijk en tellen de Ah op, dus 12 V en 200 Ah, met in beide gevallen dezelfde totale energie."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Moet ik de omvormer meerekenen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja: een rendement onder 100% en het eigen verbruik verminderen de autonomie."
+            "text": "Ja, want geen enkele omvormer geeft alles door wat hij ontvangt: een deel wordt warmte tijdens de omzetting en een deel is zijn eigen verbruik in ingeschakelde toestand, ook zonder belasting. Een eigen verbruik van 10 W haalt bijvoorbeeld in 10 uur 100 Wh uit de batterij, dus neem beide mee in de berekening."
           }
         }
       ]
@@ -170,7 +170,7 @@
       <h2>Veelgemaakte fouten</h2>
       <ul class="check-list errors"><li>Ah delen door belastingswatts zonder om te rekenen naar Wh.</li><li>Een loodzuurbatterij routinematig 100% gebruiken.</li><li>Het omvormerrendement en het eigen verbruik vergeten.</li><li>Dimensioneren op de gemiddelde belasting en de aanloopstoot negeren.</li></ul>
       <h2>Veelgestelde vragen</h2>
-      <div class="faq"><details><summary>Hoe lang houdt een batterij van 100 Ah het vol bij 100 W?</summary><p>Bij 12 V, 50% ontlading en 85% omvormerrendement ongeveer 5,1 uur.</p></details><details><summary>Wat is ontladingsdiepte?</summary><p>Het deel van de capaciteit dat wordt onttrokken vóór het opladen; een lagere DoD betekent een langere levensduur.</p></details><details><summary>Batterijen in serie of parallel?</summary><p>Serie telt de spanning op, met dezelfde Ah; parallel telt de Ah op, met dezelfde spanning.</p></details><details><summary>Moet ik de omvormer meerekenen?</summary><p>Ja: een rendement onder 100% en het eigen verbruik verminderen de autonomie.</p></details></div>
+      <div class="faq"><details><summary>Hoe lang houdt een batterij van 100 Ah het vol bij 100 W?</summary><p>Bij 12 V slaat die batterij nominaal 1.200 Wh op, maar als u slechts 50% van de lading gebruikt, blijft er 600 Wh over. Met een omvormer met 85% rendement bereikt ongeveer 510 Wh de belasting, goed voor zo&#x27;n 5,1 uur bij 100 W.</p></details><details><summary>Wat is ontladingsdiepte?</summary><p>Het is het deel van de capaciteit dat we onttrekken vóór het opladen: bij een batterij van 100 Ah betekent 50% ontladen dat u 50 Ah gebruikt en de andere 50 Ah als reserve laat zitten. Hoe kleiner die dagelijkse onttrekking, hoe langer de batterij doorgaans meegaat.</p></details><details><summary>Batterijen in serie of parallel?</summary><p>In serie tellen we de spanning op en blijven de Ah gelijk: twee batterijen van 12 V en 100 Ah worden een bank van 24 V en 100 Ah. Parallel blijft de spanning gelijk en tellen de Ah op, dus 12 V en 200 Ah, met in beide gevallen dezelfde totale energie.</p></details><details><summary>Moet ik de omvormer meerekenen?</summary><p>Ja, want geen enkele omvormer geeft alles door wat hij ontvangt: een deel wordt warmte tijdens de omzetting en een deel is zijn eigen verbruik in ingeschakelde toestand, ook zonder belasting. Een eigen verbruik van 10 W haalt bijvoorbeeld in 10 uur 100 Wh uit de batterij, dus neem beide mee in de berekening.</p></details></div>
       <h2>Gerelateerde calculators</h2>
       <ul class="related-links"><li><a href="../dimensionamento-solar/">Basisdimensionering zonne-energie</a></li><li><a href="../consumo-energia/">Energieverbruik</a></li><li><a href="../lei-de-ohm/">Calculator wet van Ohm en vermogen</a></li></ul>
     </section>

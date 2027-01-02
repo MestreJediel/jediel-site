@@ -61,7 +61,7 @@
           "name": "Hoe bereken ik de stroom van een driefasige motor?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deel het actieve vermogen door √3 × fase-fasespanning × arbeidsfactor × rendement. Als het vermogen asvermogen is, zet het rendement die behoefte om in opgenomen elektrisch vermogen."
+            "text": "Deel het actief vermogen door √3 × spanning tussen de fasen × arbeidsfactor × rendement, omdat het vermogen bij driefase over drie fasen wordt verdeeld. Bijvoorbeeld: 15 kW op 380 V met arbeidsfactor 0,85 en rendement 100% geeft ongeveer 26,8 A. Is het asvermogen, dan zet het rendement het om in opgenomen elektrisch vermogen."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Wat gebeurt er als de arbeidsfactor daalt?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Bij hetzelfde actieve vermogen en dezelfde spanning neemt de stroom toe. Daarom stellen belastingen met een lage arbeidsfactor hogere eisen aan kabels en de voeding."
+            "text": "De stroom neemt toe, omdat het nuttige deel gelijk blijft terwijl een groter deel van de stroom alleen heen en weer gaat zonder werk te leveren. Daalt de arbeidsfactor van 0,95 naar 0,75, dan stijgt de stroom met ongeveer 27% bij hetzelfde vermogen en dezelfde spanning. Daarom belast een lage arbeidsfactor kabels, transformator en blindvermogensrekening."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Wanneer moet ik 100% rendement gebruiken?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Wanneer het ingevoerde vermogen al het verbruikte elektrische vermogen vertegenwoordigt. Gebruik een rendement onder 100% wanneer je uitgaat van nuttig mechanisch vermogen, zoals het asvermogen van een motor."
+            "text": "Gebruik 100% als het ingevoerde vermogen al het verbruikte elektrische vermogen is, zoals dat van een verwarming of een meterstand. Gebruik een lager rendement als je vertrekt van nuttig mechanisch vermogen, zoals het asvermogen op het typeplaatje van de motor. In dat geval komt de berekende stroom bij 90% rendement ongeveer 11% hoger uit en dekt die de interne verliezen."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Kan de typeplaatstroom van de motor afwijken van de berekening?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja. Het typeplaatje weerspiegelt de werkelijke eigenschappen van de motor en zijn nominale omstandigheden. Voor installatie en beveiliging moeten fabrikantgegevens voorrang hebben op een generieke schatting."
+            "text": "Ja, en enig verschil is normaal. Het typeplaatje draagt echte waarden van die motor, gemeten onder de nominale omstandigheden van de fabrikant, terwijl de berekening arbeidsfactor en rendement gebruikt die wij schatten. Voor kabel en beveiliging geldt het typeplaatje; de berekening controleert de orde van grootte en wijst op onverwachte zaken."
           }
         }
       ]
@@ -177,7 +177,7 @@
       <h2>Veelgemaakte fouten</h2>
       <ul class="check-list errors"><li>Fase-nulspanning gebruiken in een driefasige berekening die fase-fasespanning vereist.</li><li>De arbeidsfactor van motoren en inductieve belastingen negeren.</li><li>Rendement toepassen op een vermogenswaarde die al elektrisch opgenomen vermogen is.</li><li>Beveiliging dimensioneren alleen op de berekende stroom, zonder rekening te houden met aanloop, inschakelduur en fabrikantgegevens.</li><li>Actief vermogen in W of kW verwarren met schijnbaar vermogen in VA of kVA.</li></ul>
       <h2>Veelgestelde vragen</h2>
-      <div class="faq"><details><summary>Hoe bereken ik de stroom van een driefasige motor?</summary><p>Deel het actieve vermogen door √3 × fase-fasespanning × arbeidsfactor × rendement. Als het vermogen asvermogen is, zet het rendement die behoefte om in opgenomen elektrisch vermogen.</p></details><details><summary>Wat gebeurt er als de arbeidsfactor daalt?</summary><p>Bij hetzelfde actieve vermogen en dezelfde spanning neemt de stroom toe. Daarom stellen belastingen met een lage arbeidsfactor hogere eisen aan kabels en de voeding.</p></details><details><summary>Wanneer moet ik 100% rendement gebruiken?</summary><p>Wanneer het ingevoerde vermogen al het verbruikte elektrische vermogen vertegenwoordigt. Gebruik een rendement onder 100% wanneer je uitgaat van nuttig mechanisch vermogen, zoals het asvermogen van een motor.</p></details><details><summary>Kan de typeplaatstroom van de motor afwijken van de berekening?</summary><p>Ja. Het typeplaatje weerspiegelt de werkelijke eigenschappen van de motor en zijn nominale omstandigheden. Voor installatie en beveiliging moeten fabrikantgegevens voorrang hebben op een generieke schatting.</p></details></div>
+      <div class="faq"><details><summary>Hoe bereken ik de stroom van een driefasige motor?</summary><p>Deel het actief vermogen door √3 × spanning tussen de fasen × arbeidsfactor × rendement, omdat het vermogen bij driefase over drie fasen wordt verdeeld. Bijvoorbeeld: 15 kW op 380 V met arbeidsfactor 0,85 en rendement 100% geeft ongeveer 26,8 A. Is het asvermogen, dan zet het rendement het om in opgenomen elektrisch vermogen.</p></details><details><summary>Wat gebeurt er als de arbeidsfactor daalt?</summary><p>De stroom neemt toe, omdat het nuttige deel gelijk blijft terwijl een groter deel van de stroom alleen heen en weer gaat zonder werk te leveren. Daalt de arbeidsfactor van 0,95 naar 0,75, dan stijgt de stroom met ongeveer 27% bij hetzelfde vermogen en dezelfde spanning. Daarom belast een lage arbeidsfactor kabels, transformator en blindvermogensrekening.</p></details><details><summary>Wanneer moet ik 100% rendement gebruiken?</summary><p>Gebruik 100% als het ingevoerde vermogen al het verbruikte elektrische vermogen is, zoals dat van een verwarming of een meterstand. Gebruik een lager rendement als je vertrekt van nuttig mechanisch vermogen, zoals het asvermogen op het typeplaatje van de motor. In dat geval komt de berekende stroom bij 90% rendement ongeveer 11% hoger uit en dekt die de interne verliezen.</p></details><details><summary>Kan de typeplaatstroom van de motor afwijken van de berekening?</summary><p>Ja, en enig verschil is normaal. Het typeplaatje draagt echte waarden van die motor, gemeten onder de nominale omstandigheden van de fabrikant, terwijl de berekening arbeidsfactor en rendement gebruikt die wij schatten. Voor kabel en beveiliging geldt het typeplaatje; de berekening controleert de orde van grootte en wijst op onverwachte zaken.</p></details></div>
       <h2>Gerelateerde calculators</h2>
       <ul class="related-links"><li><a href="../queda-de-tensao/">Bereken spanningsval en kabeldoorsnede</a></li><li><a href="../consumo-energia/">Schat energieverbruik in kWh en maandkosten</a></li><li><a href="../awg-mm2/">Reken AWG-maat om naar mm²</a></li></ul>
     </section>

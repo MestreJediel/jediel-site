@@ -61,7 +61,7 @@
           "name": "Kan een spanningsdeler een circuit voeden?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Hij is vooral geschikt voor signalen en referenties met een lichte, bekende belasting. Gebruik om een belasting met aanzienlijke of wisselende stroom te voeden een regelaar of een geschikte voeding."
+            "text": "Niet om een echte belasting te voeden. Een deler werkt goed voor signaal en referentie, met een lichte, bekende belasting zoals de ingang van een ADC. Trekt de belasting een aanzienlijke of wisselende stroom, dan zakt de spanning in en verspillen wij energie in de weerstanden. Gebruik in die gevallen een spanningsregelaar of een geschikte voeding."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Waarom verandert de delerspanning wanneer de belasting wordt aangesloten?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Omdat de belasting parallel aan R2 staat en de equivalente weerstand verandert, waardoor de delerverhouding wijzigt."
+            "text": "Omdat de belasting parallel aan R2 komt te staan en de equivalente weerstand van die tak verandert, waardoor de deelverhouding verschuift. Met R1 en R2 van elk 10 kΩ zou de uitgang de helft van de ingang zijn; een belasting van 10 kΩ brengt hem naar een derde. Daarom controleren wij de belastingsimpedantie voordat wij de berekende waarde vertrouwen."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Hoe kies ik de standaardweerstand voor de led?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Bereken R = (Vin − Vf) ÷ I en kies een nabije standaardwaarde. De eerstvolgende hogere waarde verlaagt de stroom; controleer daarna helderheid en gedissipeerd vermogen."
+            "text": "Bereken R = (Vin − Vf) ÷ I en kies de nabije handelswaarde, bij voorkeur de hogere, om de LED-stroom niet te overschrijden. Met 12 V, Vf van 3,2 V en 20 mA krijg je 440 Ω; wij gebruiken 470 Ω, stroom rond 18,7 mA. Het weerstandsvermogen is ongeveer 0,16 W: neem 1/4 W of meer."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Kan ik meerdere leds in serie aansluiten?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja, door de doorlaatspanningen van de leds in de berekening op te tellen, zolang de voeding voldoende spanning heeft en ze allemaal op dezelfde stroom draaien."
+            "text": "Ja, door de doorlaatspanningen van alle LEDs op te tellen in plaats van één Vf. Drie LEDs van 3,2 V tellen op tot 9,6 V; op een voeding van 12 V blijft 2,4 V over voor de weerstand, dus 120 Ω voor 20 mA. Ze werken met dezelfde stroom, en de voeding heeft genoeg spanningsreserve nodig."
           }
         }
       ]
@@ -197,7 +197,7 @@
       <h2>Veelgemaakte fouten</h2>
       <ul class="check-list errors"><li>Een resistieve deler als voeding gebruiken voor een belasting die wisselende stroom opneemt.</li><li>De ingangsimpedantie van de PLC, microcontroller of het instrument op de deler negeren.</li><li>Een generieke Vf gebruiken zonder het led-datasheet bij de gewenste stroom te controleren.</li><li>Leds parallel aansluiten met één weerstand en een gelijke stroomverdeling verwachten.</li><li>Vergeten het nominale vermogen en de opwarming van de weerstand te controleren.</li></ul>
       <h2>Veelgestelde vragen</h2>
-      <div class="faq"><details><summary>Kan een spanningsdeler een circuit voeden?</summary><p>Hij is vooral geschikt voor signalen en referenties met een lichte, bekende belasting. Gebruik om een belasting met aanzienlijke of wisselende stroom te voeden een regelaar of een geschikte voeding.</p></details><details><summary>Waarom verandert de delerspanning wanneer de belasting wordt aangesloten?</summary><p>Omdat de belasting parallel aan R2 staat en de equivalente weerstand verandert, waardoor de delerverhouding wijzigt.</p></details><details><summary>Hoe kies ik de standaardweerstand voor de led?</summary><p>Bereken R = (Vin − Vf) ÷ I en kies een nabije standaardwaarde. De eerstvolgende hogere waarde verlaagt de stroom; controleer daarna helderheid en gedissipeerd vermogen.</p></details><details><summary>Kan ik meerdere leds in serie aansluiten?</summary><p>Ja, door de doorlaatspanningen van de leds in de berekening op te tellen, zolang de voeding voldoende spanning heeft en ze allemaal op dezelfde stroom draaien.</p></details></div>
+      <div class="faq"><details><summary>Kan een spanningsdeler een circuit voeden?</summary><p>Niet om een echte belasting te voeden. Een deler werkt goed voor signaal en referentie, met een lichte, bekende belasting zoals de ingang van een ADC. Trekt de belasting een aanzienlijke of wisselende stroom, dan zakt de spanning in en verspillen wij energie in de weerstanden. Gebruik in die gevallen een spanningsregelaar of een geschikte voeding.</p></details><details><summary>Waarom verandert de delerspanning wanneer de belasting wordt aangesloten?</summary><p>Omdat de belasting parallel aan R2 komt te staan en de equivalente weerstand van die tak verandert, waardoor de deelverhouding verschuift. Met R1 en R2 van elk 10 kΩ zou de uitgang de helft van de ingang zijn; een belasting van 10 kΩ brengt hem naar een derde. Daarom controleren wij de belastingsimpedantie voordat wij de berekende waarde vertrouwen.</p></details><details><summary>Hoe kies ik de standaardweerstand voor de led?</summary><p>Bereken R = (Vin − Vf) ÷ I en kies de nabije handelswaarde, bij voorkeur de hogere, om de LED-stroom niet te overschrijden. Met 12 V, Vf van 3,2 V en 20 mA krijg je 440 Ω; wij gebruiken 470 Ω, stroom rond 18,7 mA. Het weerstandsvermogen is ongeveer 0,16 W: neem 1/4 W of meer.</p></details><details><summary>Kan ik meerdere leds in serie aansluiten?</summary><p>Ja, door de doorlaatspanningen van alle LEDs op te tellen in plaats van één Vf. Drie LEDs van 3,2 V tellen op tot 9,6 V; op een voeding van 12 V blijft 2,4 V over voor de weerstand, dus 120 Ω voor 20 mA. Ze werken met dezelfde stroom, en de voeding heeft genoeg spanningsreserve nodig.</p></details></div>
       <h2>Gerelateerde calculators</h2>
       <ul class="related-links"><li><a href="../escala-4-20ma/">Reken 4–20 mA en spanning over 250 Ω om</a></li><li><a href="../corrente-potencia/">Bereken stroom uit vermogen</a></li><li><a href="../pt100/">Reken Pt100-weerstand om naar temperatuur</a></li></ul>
     </section>

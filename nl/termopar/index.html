@@ -61,7 +61,7 @@
           "name": "Waarom meet het thermokoppel niet de tabelspanning bij 0 °C?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Omdat de gegenereerde spanning afhangt van het verschil tussen de hete las en de koude las. Als de klemmen op 25 °C zijn, ontvangt het instrument de spanning die bij dat verschil hoort en compenseert het de rest."
+            "text": "Omdat het thermokoppel spanning opwekt uit het verschil tussen de warme las in het proces en de koude las aan de instrumentklemmen, en de tabel 0 °C als referentie gebruikt. Bij klemmen van 25 °C komt het signaal overeen met het verschil en compenseert het instrument de rest."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Wat betekent 0 mV meten op het thermokoppel?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Het betekent dat de meetlas en de koude las dezelfde temperatuur hebben. Als de klemmen op 25 °C zijn, zal het proces ook dicht bij 25 °C zijn."
+            "text": "Het betekent dat de meetlas en de koude las dezelfde temperatuur hebben, niet noodzakelijk 0 °C. Zijn de klemmen 25 °C en leest het instrument 0 mV, dan is het proces ook rond 25 °C, omdat er geen verschil is om spanning op te wekken."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Kan ik een thermokoppel type K vervangen door type J?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Niet zonder het instrument opnieuw te configureren en bereik, verlengkabel en toepassing te controleren. Elk type heeft een eigen relatie tussen temperatuur en millivolt."
+            "text": "Niet zonder het instrument opnieuw in te stellen en bereik, verlengkabel en toepassing te controleren, want elk type heeft een eigen verband tussen temperatuur en millivolt. K door J vervangen met de oude instelling geeft een fout die met de temperatuur groeit en bij lage aflezing verborgen kan blijven."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Wat geeft een uitlezing aan die daalt naarmate de oven opwarmt?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Een veelvoorkomende oorzaak is omgekeerde polariteit. Controleer ook het in de controller geconfigureerde type en de geleideridentificatie."
+            "text": "Een veelvoorkomende oorzaak is omgekeerde polariteit: als de oven opwarmt, gaat het signaal de andere kant op en daalt de aflezing in plaats van te stijgen. Controleer geleideridentificatie, het in de regelaar ingestelde type en of de verlengkabel bij het thermokoppeltype past."
           }
         }
       ]
@@ -200,7 +200,7 @@
       <h2>Veelgemaakte fouten</h2>
       <ul class="check-list errors"><li>De gemeten spanning rechtstreeks vergelijken met de tabel met referentie 0 °C zonder rekening te houden met de koude las.</li><li>Verlengkabel of een connector van een ander type dan het thermokoppel gebruiken.</li><li>De geleiderpolariteit omkeren.</li><li>De controller configureren voor type J met een geïnstalleerde type K-sensor, of omgekeerd.</li><li>Millivolt meten met meetsnoeren en verbindingen op zeer verschillende temperaturen zonder het effect van de extra lassen op te merken.</li></ul>
       <h2>Veelgestelde vragen</h2>
-      <div class="faq"><details><summary>Waarom meet het thermokoppel niet de tabelspanning bij 0 °C?</summary><p>Omdat de gegenereerde spanning afhangt van het verschil tussen de hete las en de koude las. Als de klemmen op 25 °C zijn, ontvangt het instrument de spanning die bij dat verschil hoort en compenseert het de rest.</p></details><details><summary>Wat betekent 0 mV meten op het thermokoppel?</summary><p>Het betekent dat de meetlas en de koude las dezelfde temperatuur hebben. Als de klemmen op 25 °C zijn, zal het proces ook dicht bij 25 °C zijn.</p></details><details><summary>Kan ik een thermokoppel type K vervangen door type J?</summary><p>Niet zonder het instrument opnieuw te configureren en bereik, verlengkabel en toepassing te controleren. Elk type heeft een eigen relatie tussen temperatuur en millivolt.</p></details><details><summary>Wat geeft een uitlezing aan die daalt naarmate de oven opwarmt?</summary><p>Een veelvoorkomende oorzaak is omgekeerde polariteit. Controleer ook het in de controller geconfigureerde type en de geleideridentificatie.</p></details></div>
+      <div class="faq"><details><summary>Waarom meet het thermokoppel niet de tabelspanning bij 0 °C?</summary><p>Omdat het thermokoppel spanning opwekt uit het verschil tussen de warme las in het proces en de koude las aan de instrumentklemmen, en de tabel 0 °C als referentie gebruikt. Bij klemmen van 25 °C komt het signaal overeen met het verschil en compenseert het instrument de rest.</p></details><details><summary>Wat betekent 0 mV meten op het thermokoppel?</summary><p>Het betekent dat de meetlas en de koude las dezelfde temperatuur hebben, niet noodzakelijk 0 °C. Zijn de klemmen 25 °C en leest het instrument 0 mV, dan is het proces ook rond 25 °C, omdat er geen verschil is om spanning op te wekken.</p></details><details><summary>Kan ik een thermokoppel type K vervangen door type J?</summary><p>Niet zonder het instrument opnieuw in te stellen en bereik, verlengkabel en toepassing te controleren, want elk type heeft een eigen verband tussen temperatuur en millivolt. K door J vervangen met de oude instelling geeft een fout die met de temperatuur groeit en bij lage aflezing verborgen kan blijven.</p></details><details><summary>Wat geeft een uitlezing aan die daalt naarmate de oven opwarmt?</summary><p>Een veelvoorkomende oorzaak is omgekeerde polariteit: als de oven opwarmt, gaat het signaal de andere kant op en daalt de aflezing in plaats van te stijgen. Controleer geleideridentificatie, het in de regelaar ingestelde type en of de verlengkabel bij het thermokoppeltype past.</p></details></div>
       <h2>Gerelateerde calculators</h2>
       <ul class="related-links"><li><a href="../pt100/">Reken Pt100/Pt1000 om naar temperatuur</a></li><li><a href="../escala-4-20ma/">Schaal een 4–20 mA-transmitter</a></li><li><a href="../divisor-tensao-led/">Bereken spanningsdeler en ledweerstand</a></li></ul>
     </section>

@@ -60,7 +60,7 @@
           "name": "Wat is 12 mA op 0–10 bar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "5 bar, de helft van het bereik."
+            "text": "Dat is 5 bar, omdat 12 mA precies in het midden van het bereik van 4 tot 20 mA ligt: 8 mA boven het begin, de helft van de bruikbare 16 mA. Op een lineaire schaal van 0 tot 10 bar komt het halve signaal overeen met de halve druk."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Waarom 27648?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nominale count van veel analoge Siemens-modules bij het nominale maximum."
+            "text": "Omdat 27648 de count is die veel analoge Siemens-modules leveren bij de nominale maximumwaarde, bijvoorbeeld bij 20 mA of 10 V. Daarboven blijft er nog ruimte om overbereik te zien vóór verzadiging, en de schaling in het programma moet datzelfde getal gebruiken."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Werkt het voor 0–10 V?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja: voer als signaalminimum 0 en als maximum 10 in."
+            "text": "Ja, dat werkt: voer gewoon als signaalminimum 0 en als maximum 10 in en behoud het gewenste weergavebereik, zoals 0 tot 10 bar. Bij 5 V ligt het resultaat dan bijvoorbeeld op halve schaal, mits de sensor lineair is."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Is 3,6 mA een fout?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Bij veel transmitters betekent onder 4 mA een fout of onderbereik; controleer de handleiding."
+            "text": "Bij de meeste transmitters wel: onder 4 mA verlaat het signaal het bruikbare bereik en betekent het meestal een fout, draadbreuk of onderbereik, en 3,6 mA is een klassieke grens voor die waarschuwing. Controleer vóór het vervangen van de sensor de voeding, de bedrading en wat de handleiding voor die waarde voorschrijft."
           }
         }
       ]
@@ -195,7 +195,7 @@
       <h2>Veelgemaakte fouten</h2>
       <ul class="check-list errors"><li>4–20 mA schalen alsof het 0–20 mA was.</li><li>Engineering-min/max onbedoeld verwisselen bij geïnverteerde sensoren.</li><li>Het countbereik van een andere PLC-fabrikant gebruiken.</li><li>De voeding van de transmitter en de belastingsweerstand vergeten wanneer van toepassing.</li></ul>
       <h2>Veelgestelde vragen</h2>
-      <div class="faq"><details><summary>Wat is 12 mA op 0–10 bar?</summary><p>5 bar, de helft van het bereik.</p></details><details><summary>Waarom 27648?</summary><p>Nominale count van veel analoge Siemens-modules bij het nominale maximum.</p></details><details><summary>Werkt het voor 0–10 V?</summary><p>Ja: voer als signaalminimum 0 en als maximum 10 in.</p></details><details><summary>Is 3,6 mA een fout?</summary><p>Bij veel transmitters betekent onder 4 mA een fout of onderbereik; controleer de handleiding.</p></details></div>
+      <div class="faq"><details><summary>Wat is 12 mA op 0–10 bar?</summary><p>Dat is 5 bar, omdat 12 mA precies in het midden van het bereik van 4 tot 20 mA ligt: 8 mA boven het begin, de helft van de bruikbare 16 mA. Op een lineaire schaal van 0 tot 10 bar komt het halve signaal overeen met de halve druk.</p></details><details><summary>Waarom 27648?</summary><p>Omdat 27648 de count is die veel analoge Siemens-modules leveren bij de nominale maximumwaarde, bijvoorbeeld bij 20 mA of 10 V. Daarboven blijft er nog ruimte om overbereik te zien vóór verzadiging, en de schaling in het programma moet datzelfde getal gebruiken.</p></details><details><summary>Werkt het voor 0–10 V?</summary><p>Ja, dat werkt: voer gewoon als signaalminimum 0 en als maximum 10 in en behoud het gewenste weergavebereik, zoals 0 tot 10 bar. Bij 5 V ligt het resultaat dan bijvoorbeeld op halve schaal, mits de sensor lineair is.</p></details><details><summary>Is 3,6 mA een fout?</summary><p>Bij de meeste transmitters wel: onder 4 mA verlaat het signaal het bruikbare bereik en betekent het meestal een fout, draadbreuk of onderbereik, en 3,6 mA is een klassieke grens voor die waarschuwing. Controleer vóór het vervangen van de sensor de voeding, de bedrading en wat de handleiding voor die waarde voorschrijft.</p></details></div>
       <h2>Gerelateerde calculators</h2>
       <ul class="related-links"><li><a href="../escala-4-20ma/">4–20 mA-schaling</a></li><li><a href="../conversor-modbus/">Modbus- en registeromzetter</a></li><li><a href="../pt100/">Pt100/Pt1000</a></li></ul>
     </section>

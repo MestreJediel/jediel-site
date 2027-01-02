@@ -60,7 +60,7 @@
           "name": "Waarom corrigeren voor kou?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Voc stijgt naarmate de temperatuur daalt en kan de ingang beschadigen."
+            "text": "Omdat de openklemspanning Voc stijgt als de cel kouder wordt, en juist op een koude zonnige ochtend kan de string de maximale ingangsspanning overschrijden. Met een coëfficiënt van -0,30 %/°C verhoogt een daling van 25 °C naar 0 °C de Voc al met ongeveer 7,5 %, en dat kan de omvormer beschadigen."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Waarom corrigeren voor hitte?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vmp daalt en de string kan het MPPT-bereik verlaten."
+            "text": "Omdat Vmp, de spanning in het punt van maximaal vermogen, daalt met de hitte en de cel op het dak op een sterke dag gemakkelijk boven 60 °C komt. Zakt de hete string onder het minimum van het MPPT-bereik, dan verliest de omvormer opbrengst of kan hij het beste punt helemaal niet volgen."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Welke coëfficiënt moet ik gebruiken?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "De spanningscoëfficiënt van Voc/Vmp uit het datasheet, in %/°C."
+            "text": "Gebruik de spanningscoëfficiënt uit het datasheet van het paneel, in %/°C, die van Voc voor kou en die van Vmp als hij vermeld staat, altijd met het minteken. Hij geldt vanaf de 25 °C van de standaardcondities, dus corrigeren we met het verschil tot de verwachte extreme temperatuur."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Garandeert het bereik het ontwerp?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nee: controleer stroom, vermogen, ingangen en de omvormerhandleiding."
+            "text": "Nee, want het MPPT-bereik dekt alleen de werkspanning van de string. We moeten nog de maximale stroom per ingang, het totale vermogen, de absolute spanning, het aantal ingangen en connectoren controleren, plus de omvormerhandleiding en schaduw en oriëntatie van het dak."
           }
         }
       ]
@@ -173,7 +173,7 @@
       <h2>Veelgemaakte fouten</h2>
       <ul class="check-list errors"><li>Alleen Voc bij 25 °C gebruiken.</li><li>Lage Vmp op een heet dak negeren.</li><li>Absolute maximumspanning met het MPPT-bereik verwarren.</li><li>De vermogenscoëfficiënt gebruiken in plaats van de spanningscoëfficiënt.</li></ul>
       <h2>Veelgestelde vragen</h2>
-      <div class="faq"><details><summary>Waarom corrigeren voor kou?</summary><p>Voc stijgt naarmate de temperatuur daalt en kan de ingang beschadigen.</p></details><details><summary>Waarom corrigeren voor hitte?</summary><p>Vmp daalt en de string kan het MPPT-bereik verlaten.</p></details><details><summary>Welke coëfficiënt moet ik gebruiken?</summary><p>De spanningscoëfficiënt van Voc/Vmp uit het datasheet, in %/°C.</p></details><details><summary>Garandeert het bereik het ontwerp?</summary><p>Nee: controleer stroom, vermogen, ingangen en de omvormerhandleiding.</p></details></div>
+      <div class="faq"><details><summary>Waarom corrigeren voor kou?</summary><p>Omdat de openklemspanning Voc stijgt als de cel kouder wordt, en juist op een koude zonnige ochtend kan de string de maximale ingangsspanning overschrijden. Met een coëfficiënt van -0,30 %/°C verhoogt een daling van 25 °C naar 0 °C de Voc al met ongeveer 7,5 %, en dat kan de omvormer beschadigen.</p></details><details><summary>Waarom corrigeren voor hitte?</summary><p>Omdat Vmp, de spanning in het punt van maximaal vermogen, daalt met de hitte en de cel op het dak op een sterke dag gemakkelijk boven 60 °C komt. Zakt de hete string onder het minimum van het MPPT-bereik, dan verliest de omvormer opbrengst of kan hij het beste punt helemaal niet volgen.</p></details><details><summary>Welke coëfficiënt moet ik gebruiken?</summary><p>Gebruik de spanningscoëfficiënt uit het datasheet van het paneel, in %/°C, die van Voc voor kou en die van Vmp als hij vermeld staat, altijd met het minteken. Hij geldt vanaf de 25 °C van de standaardcondities, dus corrigeren we met het verschil tot de verwachte extreme temperatuur.</p></details><details><summary>Garandeert het bereik het ontwerp?</summary><p>Nee, want het MPPT-bereik dekt alleen de werkspanning van de string. We moeten nog de maximale stroom per ingang, het totale vermogen, de absolute spanning, het aantal ingangen en connectoren controleren, plus de omvormerhandleiding en schaduw en oriëntatie van het dak.</p></details></div>
       <h2>Gerelateerde calculators</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Panelen in serie en parallel</a></li><li><a href="../potencia-inversor-solar/">PV-omvormer en overdimensionering</a></li><li><a href="../cabo-solar/">PV-kabel: spanningsval en doorsnede</a></li></ul>
     </section>

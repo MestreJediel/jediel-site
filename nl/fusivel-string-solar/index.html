@@ -60,7 +60,7 @@
           "name": "Wanneer is een zekering per string nodig?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Wanneer terugvoeding van andere strings de limiet van paneel/kabel kan overschrijden."
+            "text": "Wanneer meerdere strings parallel staan en één daarvan een fout krijgt, kunnen de andere terugvoedingsstroom in die string sturen. Als die som de paneellimiet, gegeven door de maximale seriezekering, of de kabelcapaciteit overschrijdt, heeft elke string een eigen zekering nodig om dat pad te onderbreken."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Waarom 1,56 × Isc?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Gebruikelijke praktijk: 1,25 × 1,25 voor instraling en continue belasting."
+            "text": "Omdat we twee marges van 1,25 toepassen op de kortsluitstroom Isc: één voor instraling boven de standaard en één voor continue belasting, wat 1,56 geeft. Bij een paneel met 10 A Isc vraagt de berekening bijvoorbeeld 15,6 A, altijd met respect voor de maximale paneelzekering."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Kan ik een DC-automaat gebruiken?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Alleen een PV-model met geschikte spanning en curve."
+            "text": "Dat kan, maar alleen een automaat die voor fotovoltaïek is gemaakt, geschikt voor de DC-spanning van de string, met passende curve en afschakelvermogen. Een gewone AC-automaat volstaat niet, omdat een DC-vlamboog nooit door nul gaat en mogelijk niet dooft, tot het apparaat smelt."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "En twee strings?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vaak vereist terugvoeding dan geen zekering, maar controleer paneel, kabel en voorschriften."
+            "text": "Bij twee strings komt de terugvoeding in de defecte string van één enkele string, dus blijft ze vaak onder de paneellimiet en is geen zekering vereist. Controleer toch de maximale seriezekering, de kabel, de omvormer en de voorschriften, zeker als later uitbreiden gepland is."
           }
         }
       ]
@@ -169,7 +169,7 @@
       <h2>Veelgemaakte fouten</h2>
       <ul class="check-list errors"><li>Een gewone AC-zekering gebruiken in een PV-DC-circuit.</li><li>De maximale zekeringwaarde van het paneel overschrijden.</li><li>Terugvoeding negeren bij drie of meer strings.</li><li>Alleen de kabel beveiligen en de modulelimiet vergeten.</li></ul>
       <h2>Veelgestelde vragen</h2>
-      <div class="faq"><details><summary>Wanneer is een zekering per string nodig?</summary><p>Wanneer terugvoeding van andere strings de limiet van paneel/kabel kan overschrijden.</p></details><details><summary>Waarom 1,56 × Isc?</summary><p>Gebruikelijke praktijk: 1,25 × 1,25 voor instraling en continue belasting.</p></details><details><summary>Kan ik een DC-automaat gebruiken?</summary><p>Alleen een PV-model met geschikte spanning en curve.</p></details><details><summary>En twee strings?</summary><p>Vaak vereist terugvoeding dan geen zekering, maar controleer paneel, kabel en voorschriften.</p></details></div>
+      <div class="faq"><details><summary>Wanneer is een zekering per string nodig?</summary><p>Wanneer meerdere strings parallel staan en één daarvan een fout krijgt, kunnen de andere terugvoedingsstroom in die string sturen. Als die som de paneellimiet, gegeven door de maximale seriezekering, of de kabelcapaciteit overschrijdt, heeft elke string een eigen zekering nodig om dat pad te onderbreken.</p></details><details><summary>Waarom 1,56 × Isc?</summary><p>Omdat we twee marges van 1,25 toepassen op de kortsluitstroom Isc: één voor instraling boven de standaard en één voor continue belasting, wat 1,56 geeft. Bij een paneel met 10 A Isc vraagt de berekening bijvoorbeeld 15,6 A, altijd met respect voor de maximale paneelzekering.</p></details><details><summary>Kan ik een DC-automaat gebruiken?</summary><p>Dat kan, maar alleen een automaat die voor fotovoltaïek is gemaakt, geschikt voor de DC-spanning van de string, met passende curve en afschakelvermogen. Een gewone AC-automaat volstaat niet, omdat een DC-vlamboog nooit door nul gaat en mogelijk niet dooft, tot het apparaat smelt.</p></details><details><summary>En twee strings?</summary><p>Bij twee strings komt de terugvoeding in de defecte string van één enkele string, dus blijft ze vaak onder de paneellimiet en is geen zekering vereist. Controleer toch de maximale seriezekering, de kabel, de omvormer en de voorschriften, zeker als later uitbreiden gepland is.</p></details></div>
       <h2>Gerelateerde calculators</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Panelen in serie en parallel</a></li><li><a href="../cabo-solar/">PV-kabel: spanningsval en doorsnede</a></li><li><a href="../faixa-mppt-inversor/">MPPT-bereik en panelen per string</a></li></ul>
     </section>

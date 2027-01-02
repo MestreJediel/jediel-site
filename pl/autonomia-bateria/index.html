@@ -60,7 +60,7 @@
           "name": "Jak długo akumulator 100 Ah wytrzyma przy 100 W?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Przy 12 V, 50% rozładowania i 85% sprawności falownika około 5,1 godziny."
+            "text": "Przy 12 V taki akumulator przechowuje nominalnie 1 200 Wh, ale przy wykorzystaniu tylko 50% ładunku zostaje 600 Wh. Przy falowniku o sprawności 85% do obciążenia dociera około 510 Wh, co przy 100 W daje mniej więcej 5,1 godziny pracy."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Czym jest głębokość rozładowania?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ułamek pojemności pobranej przed ponownym ładowaniem; mniejsza głębokość rozładowania oznacza dłuższą żywotność."
+            "text": "To część pojemności, którą pobieramy przed ponownym ładowaniem: w akumulatorze 100 Ah rozładowanie o 50% oznacza wykorzystanie 50 Ah i pozostawienie pozostałych 50 Ah w rezerwie. Im mniejszy ten codzienny pobór, tym dłuższa zwykle żywotność akumulatora."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Akumulatory szeregowo czy równolegle?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Połączenie szeregowe sumuje napięcie przy tych samych Ah; równoległe sumuje Ah przy tym samym napięciu."
+            "text": "Szeregowo sumujemy napięcie, a Ah pozostają bez zmian: dwa akumulatory 12 V i 100 Ah tworzą bank 24 V i 100 Ah. Równolegle napięcie zostaje to samo, a Ah się sumują, czyli 12 V i 200 Ah, przy tej samej energii całkowitej w obu przypadkach."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Czy uwzględnić falownik?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tak: sprawność poniżej 100% i pobór w stanie czuwania skracają czas pracy."
+            "text": "Tak, bo żaden falownik nie oddaje wszystkiego, co pobiera: część zamienia się w ciepło podczas przetwarzania, a część to jego własny pobór w stanie włączonym, nawet bez obciążenia. Pobór własny 10 W zabiera na przykład 100 Wh z akumulatora w ciągu 10 godzin, więc warto uwzględnić obie wartości."
           }
         }
       ]
@@ -170,7 +170,7 @@
       <h2>Typowe błędy</h2>
       <ul class="check-list errors"><li>Dzielenie Ah przez waty obciążenia bez przeliczenia na Wh.</li><li>Rutynowe wykorzystywanie 100% akumulatora kwasowo-ołowiowego.</li><li>Pomijanie sprawności falownika i zużycia w stanie czuwania.</li><li>Dobór według średniego obciążenia z pominięciem udaru rozruchowego.</li></ul>
       <h2>Często zadawane pytania</h2>
-      <div class="faq"><details><summary>Jak długo akumulator 100 Ah wytrzyma przy 100 W?</summary><p>Przy 12 V, 50% rozładowania i 85% sprawności falownika około 5,1 godziny.</p></details><details><summary>Czym jest głębokość rozładowania?</summary><p>Ułamek pojemności pobranej przed ponownym ładowaniem; mniejsza głębokość rozładowania oznacza dłuższą żywotność.</p></details><details><summary>Akumulatory szeregowo czy równolegle?</summary><p>Połączenie szeregowe sumuje napięcie przy tych samych Ah; równoległe sumuje Ah przy tym samym napięciu.</p></details><details><summary>Czy uwzględnić falownik?</summary><p>Tak: sprawność poniżej 100% i pobór w stanie czuwania skracają czas pracy.</p></details></div>
+      <div class="faq"><details><summary>Jak długo akumulator 100 Ah wytrzyma przy 100 W?</summary><p>Przy 12 V taki akumulator przechowuje nominalnie 1 200 Wh, ale przy wykorzystaniu tylko 50% ładunku zostaje 600 Wh. Przy falowniku o sprawności 85% do obciążenia dociera około 510 Wh, co przy 100 W daje mniej więcej 5,1 godziny pracy.</p></details><details><summary>Czym jest głębokość rozładowania?</summary><p>To część pojemności, którą pobieramy przed ponownym ładowaniem: w akumulatorze 100 Ah rozładowanie o 50% oznacza wykorzystanie 50 Ah i pozostawienie pozostałych 50 Ah w rezerwie. Im mniejszy ten codzienny pobór, tym dłuższa zwykle żywotność akumulatora.</p></details><details><summary>Akumulatory szeregowo czy równolegle?</summary><p>Szeregowo sumujemy napięcie, a Ah pozostają bez zmian: dwa akumulatory 12 V i 100 Ah tworzą bank 24 V i 100 Ah. Równolegle napięcie zostaje to samo, a Ah się sumują, czyli 12 V i 200 Ah, przy tej samej energii całkowitej w obu przypadkach.</p></details><details><summary>Czy uwzględnić falownik?</summary><p>Tak, bo żaden falownik nie oddaje wszystkiego, co pobiera: część zamienia się w ciepło podczas przetwarzania, a część to jego własny pobór w stanie włączonym, nawet bez obciążenia. Pobór własny 10 W zabiera na przykład 100 Wh z akumulatora w ciągu 10 godzin, więc warto uwzględnić obie wartości.</p></details></div>
       <h2>Powiązane kalkulatory</h2>
       <ul class="related-links"><li><a href="../dimensionamento-solar/">Podstawowy dobór instalacji fotowoltaicznej</a></li><li><a href="../consumo-energia/">Zużycie energii</a></li><li><a href="../lei-de-ohm/">Kalkulator prawa Ohma i mocy</a></li></ul>
     </section>
