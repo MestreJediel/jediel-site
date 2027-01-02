@@ -906,3 +906,19 @@ if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
   else iniciar();
 }
+
+/* FAQ em acordeão exclusivo: abrir uma pergunta fecha a anterior. */
+(function () {
+  function iniciarFaq() {
+    document.querySelectorAll('details').forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (!d.open) return;
+        document.querySelectorAll('details[open]').forEach(function (o) {
+          if (o !== d) o.open = false;
+        });
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciarFaq);
+  else iniciarFaq();
+})();
