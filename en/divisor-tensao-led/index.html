@@ -61,7 +61,7 @@
           "name": "Can a voltage divider power a circuit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It is mainly suitable for signals and references with a light, known load. To power a load with significant or variable current, use a regulator or a suitable power supply."
+            "text": "Not for powering a real load. A divider works well for signals and references, with a light, known load such as an ADC input. If the load draws significant or varying current, the voltage collapses and we waste energy in the resistors. In those cases, use a voltage regulator or a proper power supply."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Why does the divider voltage change when the load is connected?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because the load sits in parallel with R2 and changes the equivalent resistance, altering the divider ratio."
+            "text": "Because the load sits in parallel with R2 and changes the equivalent resistance of that leg, altering the divider ratio. With R1 and R2 both 10 kΩ, the output would be half the input; connecting a 10 kΩ load drops it to one third. That is why we check the load impedance before trusting the calculated value."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "How do I choose the standard resistor for the LED?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Calculate R = (Vin − Vf) ÷ I and choose a nearby standard value. The next value up reduces the current; then check brightness and power dissipated."
+            "text": "Calculate R = (Vin − Vf) ÷ I and pick the nearest standard value, preferring the next one up to stay under the LED current. With 12 V, Vf of 3.2 V and 20 mA, you get 440 Ω; with 470 Ω current is near 18.7 mA and the resistor dissipates about 0.16 W, so use 1/4 W or more."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Can I connect several LEDs in series?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, by adding the forward voltages of the LEDs in the calculation, as long as the supply has enough voltage and all of them run at the same current."
+            "text": "Yes, adding the forward voltages of all the LEDs in place of a single Vf. Three 3.2 V LEDs add up to 9.6 V; on a 12 V supply that leaves 2.4 V for the resistor, 120 Ω for 20 mA. They all run at the same current, and the supply needs enough voltage headroom."
           }
         }
       ]
@@ -197,7 +197,7 @@
       <h2>Common mistakes</h2>
       <ul class="check-list errors"><li>Using a resistive divider as a power supply for a load that draws variable current.</li><li>Ignoring the input impedance of the PLC, microcontroller or instrument connected to the divider.</li><li>Using a generic Vf without checking the LED datasheet at the desired current.</li><li>Connecting LEDs in parallel with a single resistor and expecting equal current sharing.</li><li>Forgetting to check resistor power rating and heating.</li></ul>
       <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>Can a voltage divider power a circuit?</summary><p>It is mainly suitable for signals and references with a light, known load. To power a load with significant or variable current, use a regulator or a suitable power supply.</p></details><details><summary>Why does the divider voltage change when the load is connected?</summary><p>Because the load sits in parallel with R2 and changes the equivalent resistance, altering the divider ratio.</p></details><details><summary>How do I choose the standard resistor for the LED?</summary><p>Calculate R = (Vin − Vf) ÷ I and choose a nearby standard value. The next value up reduces the current; then check brightness and power dissipated.</p></details><details><summary>Can I connect several LEDs in series?</summary><p>Yes, by adding the forward voltages of the LEDs in the calculation, as long as the supply has enough voltage and all of them run at the same current.</p></details></div>
+      <div class="faq"><details><summary>Can a voltage divider power a circuit?</summary><p>Not for powering a real load. A divider works well for signals and references, with a light, known load such as an ADC input. If the load draws significant or varying current, the voltage collapses and we waste energy in the resistors. In those cases, use a voltage regulator or a proper power supply.</p></details><details><summary>Why does the divider voltage change when the load is connected?</summary><p>Because the load sits in parallel with R2 and changes the equivalent resistance of that leg, altering the divider ratio. With R1 and R2 both 10 kΩ, the output would be half the input; connecting a 10 kΩ load drops it to one third. That is why we check the load impedance before trusting the calculated value.</p></details><details><summary>How do I choose the standard resistor for the LED?</summary><p>Calculate R = (Vin − Vf) ÷ I and pick the nearest standard value, preferring the next one up to stay under the LED current. With 12 V, Vf of 3.2 V and 20 mA, you get 440 Ω; with 470 Ω current is near 18.7 mA and the resistor dissipates about 0.16 W, so use 1/4 W or more.</p></details><details><summary>Can I connect several LEDs in series?</summary><p>Yes, adding the forward voltages of all the LEDs in place of a single Vf. Three 3.2 V LEDs add up to 9.6 V; on a 12 V supply that leaves 2.4 V for the resistor, 120 Ω for 20 mA. They all run at the same current, and the supply needs enough voltage headroom.</p></details></div>
       <h2>Related calculators</h2>
       <ul class="related-links"><li><a href="../escala-4-20ma/">Convert 4–20 mA and voltage across 250 Ω</a></li><li><a href="../corrente-potencia/">Calculate current from power</a></li><li><a href="../pt100/">Convert Pt100 resistance to temperature</a></li></ul>
     </section>

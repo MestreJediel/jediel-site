@@ -60,7 +60,7 @@
           "name": "¿Cómo leo una resistencia de 4 bandas?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Dos dígitos, multiplicador y tolerancia. Amarillo-violeta-rojo-dorado es 4,7 kΩ ±5%."
+            "text": "Leemos desde el extremo opuesto a la banda de tolerancia: las dos primeras bandas son los dígitos, la tercera es el multiplicador y la última es la tolerancia. Amarillo-violeta-rojo-dorado, por ejemplo, es 47 por 100, es decir, 4,7 kΩ con tolerancia de ±5%."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "¿Y la de 5 bandas?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tres dígitos, multiplicador y tolerancia, común en precisión de 1%."
+            "text": "En el resistor de 5 bandas, las tres primeras son dígitos, la cuarta es el multiplicador y la última es la tolerancia, formato común en resistores de precisión de 1%. Marrón-negro-negro-marrón-marrón, por ejemplo, es 100 por 10, es decir, 1 kΩ ±1%, con un dígito más de precisión en la lectura."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "¿Qué significa la banda dorada?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Como tolerancia, ±5%. Como multiplicador, ×0,1."
+            "text": "Depende de su posición en el resistor: como última banda, dorado indica tolerancia de ±5%, o sea, el valor real puede variar 5% hacia arriba o hacia abajo. Como banda multiplicadora, dorado vale ×0,1, lo que aparece en resistores de valor bajo, por debajo de 10 Ω."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "¿Puedo medir con multímetro?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí, preferiblemente fuera del circuito o con un terminal levantado."
+            "text": "Sí, y la lectura confirma si el código de colores se interpretó desde el lado correcto. Mide preferiblemente fuera del circuito o con un terminal levantado, porque otros componentes en paralelo crean un camino alternativo y hacen que el multímetro muestre un valor menor que el del resistor solo."
           }
         }
       ]
@@ -170,7 +170,7 @@
       <h2>Errores comunes</h2>
       <ul class="check-list errors"><li>Leer desde el lado equivocado, empezando por la tolerancia.</li><li>Confundir rojo con naranja o marrón con rojo con poca luz.</li><li>Medir en la placa e interpretar caminos en paralelo.</li><li>Sustituir solo por el valor, sin potencia ni tipo.</li></ul>
       <h2>Preguntas frecuentes</h2>
-      <div class="faq"><details><summary>¿Cómo leo una resistencia de 4 bandas?</summary><p>Dos dígitos, multiplicador y tolerancia. Amarillo-violeta-rojo-dorado es 4,7 kΩ ±5%.</p></details><details><summary>¿Y la de 5 bandas?</summary><p>Tres dígitos, multiplicador y tolerancia, común en precisión de 1%.</p></details><details><summary>¿Qué significa la banda dorada?</summary><p>Como tolerancia, ±5%. Como multiplicador, ×0,1.</p></details><details><summary>¿Puedo medir con multímetro?</summary><p>Sí, preferiblemente fuera del circuito o con un terminal levantado.</p></details></div>
+      <div class="faq"><details><summary>¿Cómo leo una resistencia de 4 bandas?</summary><p>Leemos desde el extremo opuesto a la banda de tolerancia: las dos primeras bandas son los dígitos, la tercera es el multiplicador y la última es la tolerancia. Amarillo-violeta-rojo-dorado, por ejemplo, es 47 por 100, es decir, 4,7 kΩ con tolerancia de ±5%.</p></details><details><summary>¿Y la de 5 bandas?</summary><p>En el resistor de 5 bandas, las tres primeras son dígitos, la cuarta es el multiplicador y la última es la tolerancia, formato común en resistores de precisión de 1%. Marrón-negro-negro-marrón-marrón, por ejemplo, es 100 por 10, es decir, 1 kΩ ±1%, con un dígito más de precisión en la lectura.</p></details><details><summary>¿Qué significa la banda dorada?</summary><p>Depende de su posición en el resistor: como última banda, dorado indica tolerancia de ±5%, o sea, el valor real puede variar 5% hacia arriba o hacia abajo. Como banda multiplicadora, dorado vale ×0,1, lo que aparece en resistores de valor bajo, por debajo de 10 Ω.</p></details><details><summary>¿Puedo medir con multímetro?</summary><p>Sí, y la lectura confirma si el código de colores se interpretó desde el lado correcto. Mide preferiblemente fuera del circuito o con un terminal levantado, porque otros componentes en paralelo crean un camino alternativo y hacen que el multímetro muestre un valor menor que el del resistor solo.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../lei-de-ohm/">Calculadora de la ley de Ohm y potencia</a></li><li><a href="../divisor-tensao-led/">Divisor y LED</a></li><li><a href="../guia-multimetro/">Guía de compra de multímetro</a></li></ul>
     </section>

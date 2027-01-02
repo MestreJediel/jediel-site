@@ -60,7 +60,7 @@
           "name": "How long does a 100 Ah battery last at 100 W?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "At 12 V, 50% discharge and 85% inverter efficiency, about 5.1 hours."
+            "text": "At 12 V, that battery stores 1,200 Wh nominally, but using only 50% of the charge leaves 600 Wh. With an 85% efficient inverter, about 510 Wh reach the load, which works out to roughly 5.1 hours at 100 W."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "What is depth of discharge?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The fraction of capacity withdrawn before recharging; lower DoD means longer life."
+            "text": "It is the share of capacity we take out before recharging: on a 100 Ah battery, discharging 50% means using 50 Ah and leaving the other 50 Ah in reserve. The smaller that daily withdrawal is, the longer the battery generally lasts."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Series or parallel batteries?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Series adds voltage, same Ah; parallel adds Ah, same voltage."
+            "text": "In series, we add the voltage and keep the Ah: two 12 V, 100 Ah batteries become a 24 V, 100 Ah bank. In parallel, we keep the voltage and add the Ah, giving 12 V and 200 Ah, with the same total energy either way."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Should I include the inverter?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes: efficiency below 100% and idle draw reduce runtime."
+            "text": "Yes, because no inverter delivers everything it receives: part becomes heat during conversion and part is its own idle consumption, even with no load connected. An idle draw of 10 W, for example, takes 100 Wh from the battery in 10 hours, so include both in the calculation."
           }
         }
       ]
@@ -170,7 +170,7 @@
       <h2>Common mistakes</h2>
       <ul class="check-list errors"><li>Dividing Ah by load watts without converting to Wh.</li><li>Routinely using 100% of a lead-acid battery.</li><li>Forgetting inverter efficiency and idle consumption.</li><li>Sizing by average load and ignoring starting surge.</li></ul>
       <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>How long does a 100 Ah battery last at 100 W?</summary><p>At 12 V, 50% discharge and 85% inverter efficiency, about 5.1 hours.</p></details><details><summary>What is depth of discharge?</summary><p>The fraction of capacity withdrawn before recharging; lower DoD means longer life.</p></details><details><summary>Series or parallel batteries?</summary><p>Series adds voltage, same Ah; parallel adds Ah, same voltage.</p></details><details><summary>Should I include the inverter?</summary><p>Yes: efficiency below 100% and idle draw reduce runtime.</p></details></div>
+      <div class="faq"><details><summary>How long does a 100 Ah battery last at 100 W?</summary><p>At 12 V, that battery stores 1,200 Wh nominally, but using only 50% of the charge leaves 600 Wh. With an 85% efficient inverter, about 510 Wh reach the load, which works out to roughly 5.1 hours at 100 W.</p></details><details><summary>What is depth of discharge?</summary><p>It is the share of capacity we take out before recharging: on a 100 Ah battery, discharging 50% means using 50 Ah and leaving the other 50 Ah in reserve. The smaller that daily withdrawal is, the longer the battery generally lasts.</p></details><details><summary>Series or parallel batteries?</summary><p>In series, we add the voltage and keep the Ah: two 12 V, 100 Ah batteries become a 24 V, 100 Ah bank. In parallel, we keep the voltage and add the Ah, giving 12 V and 200 Ah, with the same total energy either way.</p></details><details><summary>Should I include the inverter?</summary><p>Yes, because no inverter delivers everything it receives: part becomes heat during conversion and part is its own idle consumption, even with no load connected. An idle draw of 10 W, for example, takes 100 Wh from the battery in 10 hours, so include both in the calculation.</p></details></div>
       <h2>Related calculators</h2>
       <ul class="related-links"><li><a href="../dimensionamento-solar/">Basic solar sizing</a></li><li><a href="../consumo-energia/">Energy use</a></li><li><a href="../lei-de-ohm/">Ohm&#x27;s law and power calculator</a></li></ul>
     </section>

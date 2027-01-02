@@ -61,7 +61,7 @@
           "name": "How do I calculate the current of a three-phase motor?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Divide the active power by √3 × phase-to-phase voltage × power factor × efficiency. If the power is shaft power, efficiency converts that requirement into absorbed electrical power."
+            "text": "Divide the active power by √3 × phase-to-phase voltage × power factor × efficiency, because in three-phase the power is shared across the three phases. For example, 15 kW of electrical power at 380 V with PF 0.85 and 100% efficiency gives about 26.8 A. If the power is motor shaft power, efficiency converts it into absorbed electrical power."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "What happens if the power factor decreases?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For the same active power and voltage, the current increases. That is why loads with a low power factor place greater demands on cables and the supply."
+            "text": "The current increases, because the useful part stays the same while a larger share of the current just goes back and forth without doing work. If PF falls from 0.95 to 0.75, current rises by about 27% for the same power and voltage. That is why low PF strains cables, the transformer and the reactive bill."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "When should I use 100% efficiency?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "When the power entered already represents the electrical power consumed. Use efficiency below 100% when starting from useful mechanical power, such as a motor shaft power."
+            "text": "Use 100% when the power entered is already the electrical power consumed, such as a heater rating or a meter reading. Use lower efficiency when starting from useful mechanical power, such as shaft power on a motor nameplate. In that case, at 90% efficiency, the calculated current comes out about 11% higher, covering internal losses."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Can the motor nameplate current differ from the calculation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The nameplate reflects the real characteristics of the motor and its rated conditions. For installation and protection, manufacturer data should take precedence over a generic estimate."
+            "text": "Yes, and some difference is normal. The nameplate carries real values for that motor, measured under the manufacturer's rated conditions, while the calculation uses PF and efficiency values we estimate. For cable and protection, the nameplate prevails; the calculation checks the order of magnitude and flags anything unexpected."
           }
         }
       ]
@@ -177,7 +177,7 @@
       <h2>Common mistakes</h2>
       <ul class="check-list errors"><li>Using phase-to-neutral voltage in a three-phase calculation that requires phase-to-phase voltage.</li><li>Ignoring the power factor of motors and inductive loads.</li><li>Applying efficiency to a power value that is already electrical input power.</li><li>Sizing protection from the calculated current alone, without considering starting, duty cycle and manufacturer data.</li><li>Confusing active power in W or kW with apparent power in VA or kVA.</li></ul>
       <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>How do I calculate the current of a three-phase motor?</summary><p>Divide the active power by √3 × phase-to-phase voltage × power factor × efficiency. If the power is shaft power, efficiency converts that requirement into absorbed electrical power.</p></details><details><summary>What happens if the power factor decreases?</summary><p>For the same active power and voltage, the current increases. That is why loads with a low power factor place greater demands on cables and the supply.</p></details><details><summary>When should I use 100% efficiency?</summary><p>When the power entered already represents the electrical power consumed. Use efficiency below 100% when starting from useful mechanical power, such as a motor shaft power.</p></details><details><summary>Can the motor nameplate current differ from the calculation?</summary><p>Yes. The nameplate reflects the real characteristics of the motor and its rated conditions. For installation and protection, manufacturer data should take precedence over a generic estimate.</p></details></div>
+      <div class="faq"><details><summary>How do I calculate the current of a three-phase motor?</summary><p>Divide the active power by √3 × phase-to-phase voltage × power factor × efficiency, because in three-phase the power is shared across the three phases. For example, 15 kW of electrical power at 380 V with PF 0.85 and 100% efficiency gives about 26.8 A. If the power is motor shaft power, efficiency converts it into absorbed electrical power.</p></details><details><summary>What happens if the power factor decreases?</summary><p>The current increases, because the useful part stays the same while a larger share of the current just goes back and forth without doing work. If PF falls from 0.95 to 0.75, current rises by about 27% for the same power and voltage. That is why low PF strains cables, the transformer and the reactive bill.</p></details><details><summary>When should I use 100% efficiency?</summary><p>Use 100% when the power entered is already the electrical power consumed, such as a heater rating or a meter reading. Use lower efficiency when starting from useful mechanical power, such as shaft power on a motor nameplate. In that case, at 90% efficiency, the calculated current comes out about 11% higher, covering internal losses.</p></details><details><summary>Can the motor nameplate current differ from the calculation?</summary><p>Yes, and some difference is normal. The nameplate carries real values for that motor, measured under the manufacturer&#x27;s rated conditions, while the calculation uses PF and efficiency values we estimate. For cable and protection, the nameplate prevails; the calculation checks the order of magnitude and flags anything unexpected.</p></details></div>
       <h2>Related calculators</h2>
       <ul class="related-links"><li><a href="../queda-de-tensao/">Calculate voltage drop and cable cross-section</a></li><li><a href="../consumo-energia/">Estimate energy use in kWh and monthly cost</a></li><li><a href="../awg-mm2/">Convert AWG gauge to mm²</a></li></ul>
     </section>

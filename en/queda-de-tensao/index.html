@@ -61,7 +61,7 @@
           "name": "Is the distance one way or round trip?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Enter only the one-way distance, from the panel or source to the load. In the single-phase, two-phase or DC calculation, the factor 2 already represents the outgoing and return conductors."
+            "text": "Enter only the one-way distance, from the panel or source to the load: if the load is 30 m away, we type 30 m, even though there are 60 m of conductor in the full path. In single-phase, two-phase or DC calculations, the factor 2 already covers go and return."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Does the 4% limit apply to any circuit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On this page, 4% is the reference used to indicate the minimum cross-section. The applicable limit depends on the circuit type, the design and the local codes and standards in force; check before installing."
+            "text": "On this page, 4% is the reference used to indicate the minimum size, not a rule for every circuit. At 220 V, 4% means 8.8 V lost along the way; the applicable limit depends on circuit type, point of origin, design and current standards."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Does increasing the cable cross-section reduce voltage drop?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. With voltage, current, distance and material unchanged, the drop is inversely proportional to the cross-section: a larger cross-section has lower resistance per meter."
+            "text": "Yes, and directly: with voltage, current, distance and material unchanged, voltage drop is inversely proportional to cross-section, because a thicker cable has less resistance per metre. Doubling the size cuts the drop roughly in half, at the cost of larger cable, conduit and terminals."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Why does aluminum usually require a larger cross-section than copper?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because its resistivity is higher. For the same drop, an aluminum conductor needs a larger cross-section, as well as compatible terminals and accessories."
+            "text": "Because aluminium resistivity is higher, about 1.6 times that of copper, so it needs a larger cross-section for the same drop: a circuit calling for 10 mm² in copper may need near 16 mm² in aluminium. Terminals and accessories must also be compatible with the material."
           }
         }
       ]
@@ -172,7 +172,7 @@
       <h2>Common mistakes</h2>
       <ul class="check-list errors"><li>Entering the round-trip distance: here the distance is one way only, because the formula factor already accounts for the return conductor in single-phase, two-phase or DC circuits.</li><li>Using the circuit breaker current instead of the actual or design load current.</li><li>Confusing phase-to-neutral voltage with phase-to-phase voltage in a three-phase system.</li><li>Choosing the cable by voltage drop alone and forgetting ampacity, protection, heating and voltage drop at connections.</li><li>Applying the result to aluminum cable without checking terminals and material compatibility.</li></ul>
       <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>Is the distance one way or round trip?</summary><p>Enter only the one-way distance, from the panel or source to the load. In the single-phase, two-phase or DC calculation, the factor 2 already represents the outgoing and return conductors.</p></details><details><summary>Does the 4% limit apply to any circuit?</summary><p>On this page, 4% is the reference used to indicate the minimum cross-section. The applicable limit depends on the circuit type, the design and the local codes and standards in force; check before installing.</p></details><details><summary>Does increasing the cable cross-section reduce voltage drop?</summary><p>Yes. With voltage, current, distance and material unchanged, the drop is inversely proportional to the cross-section: a larger cross-section has lower resistance per meter.</p></details><details><summary>Why does aluminum usually require a larger cross-section than copper?</summary><p>Because its resistivity is higher. For the same drop, an aluminum conductor needs a larger cross-section, as well as compatible terminals and accessories.</p></details></div>
+      <div class="faq"><details><summary>Is the distance one way or round trip?</summary><p>Enter only the one-way distance, from the panel or source to the load: if the load is 30 m away, we type 30 m, even though there are 60 m of conductor in the full path. In single-phase, two-phase or DC calculations, the factor 2 already covers go and return.</p></details><details><summary>Does the 4% limit apply to any circuit?</summary><p>On this page, 4% is the reference used to indicate the minimum size, not a rule for every circuit. At 220 V, 4% means 8.8 V lost along the way; the applicable limit depends on circuit type, point of origin, design and current standards.</p></details><details><summary>Does increasing the cable cross-section reduce voltage drop?</summary><p>Yes, and directly: with voltage, current, distance and material unchanged, voltage drop is inversely proportional to cross-section, because a thicker cable has less resistance per metre. Doubling the size cuts the drop roughly in half, at the cost of larger cable, conduit and terminals.</p></details><details><summary>Why does aluminum usually require a larger cross-section than copper?</summary><p>Because aluminium resistivity is higher, about 1.6 times that of copper, so it needs a larger cross-section for the same drop: a circuit calling for 10 mm² in copper may need near 16 mm² in aluminium. Terminals and accessories must also be compatible with the material.</p></details></div>
       <h2>Related calculators</h2>
       <ul class="related-links"><li><a href="../corrente-potencia/">Calculate current from power</a></li><li><a href="../awg-mm2/">Convert AWG gauge to mm²</a></li><li><a href="../consumo-energia/">Estimate energy use and cost</a></li></ul>
     </section>

@@ -61,7 +61,7 @@
           "name": "¿Cómo calcular la corriente de un motor trifásico?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Divide la potencia activa entre √3 × tensión entre fases × factor de potencia × rendimiento. Si la potencia es la del eje, el rendimiento convierte esa exigencia en potencia eléctrica absorbida."
+            "text": "Divide la potencia activa entre √3 × tensión entre fases × factor de potencia × rendimiento, porque en trifásico la potencia se reparte entre las tres fases. Por ejemplo, 15 kW eléctricos en 380 V con FP 0,85 y rendimiento del 100% dan cerca de 26,8 A. Si es potencia del eje, el rendimiento la convierte en potencia eléctrica absorbida."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "¿Qué ocurre si disminuye el factor de potencia?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Para la misma potencia activa y tensión, la corriente aumenta. Por eso, las cargas con bajo factor de potencia exigen más de los cables y de la alimentación."
+            "text": "La corriente aumenta, porque la parte útil sigue igual, pero una parte mayor de la corriente solo va y viene sin producir trabajo. Si el FP cae de 0,95 a 0,75, la corriente sube cerca de un 27% para la misma potencia y tensión. Por eso un FP bajo pesa en cables, transformador y factura de reactiva."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "¿Cuándo debo usar un rendimiento del 100%?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cuando la potencia introducida ya representa la potencia eléctrica consumida. Usa un rendimiento menor que el 100% cuando partas de la potencia mecánica útil, como la potencia en el eje de un motor."
+            "text": "Usa 100% cuando la potencia ya es la eléctrica consumida, como la de un calentador o la leída en un medidor. Usa un rendimiento menor al partir de la potencia mecánica útil, como la del eje en la placa del motor. Con rendimiento del 90%, la corriente calculada sale cerca de un 11% mayor, cubriendo las pérdidas internas."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "¿La corriente de la placa del motor puede ser diferente del cálculo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. La placa considera las características reales del motor y sus condiciones nominales. Para la instalación y la protección, los datos del fabricante deben prevalecer sobre una estimación genérica."
+            "text": "Sí, y es normal que haya alguna diferencia. La placa trae valores reales de ese motor, medidos en las condiciones nominales del fabricante, mientras el cálculo usa FP y rendimiento estimados por nosotros. Para cable y protección manda la placa; el cálculo sirve para comprobar el orden de magnitud y detectar algo fuera de lo esperado."
           }
         }
       ]
@@ -177,7 +177,7 @@
       <h2>Errores comunes</h2>
       <ul class="check-list errors"><li>Usar la tensión fase-neutro en un cálculo trifásico que pide la tensión entre fases.</li><li>Ignorar el factor de potencia de motores y cargas inductivas.</li><li>Aplicar el rendimiento sobre una potencia que ya es eléctrica de entrada.</li><li>Dimensionar la protección solo por la corriente calculada, sin considerar el arranque, el régimen de servicio y los datos del fabricante.</li><li>Confundir la potencia activa en W o kW con la potencia aparente en VA o kVA.</li></ul>
       <h2>Preguntas frecuentes</h2>
-      <div class="faq"><details><summary>¿Cómo calcular la corriente de un motor trifásico?</summary><p>Divide la potencia activa entre √3 × tensión entre fases × factor de potencia × rendimiento. Si la potencia es la del eje, el rendimiento convierte esa exigencia en potencia eléctrica absorbida.</p></details><details><summary>¿Qué ocurre si disminuye el factor de potencia?</summary><p>Para la misma potencia activa y tensión, la corriente aumenta. Por eso, las cargas con bajo factor de potencia exigen más de los cables y de la alimentación.</p></details><details><summary>¿Cuándo debo usar un rendimiento del 100%?</summary><p>Cuando la potencia introducida ya representa la potencia eléctrica consumida. Usa un rendimiento menor que el 100% cuando partas de la potencia mecánica útil, como la potencia en el eje de un motor.</p></details><details><summary>¿La corriente de la placa del motor puede ser diferente del cálculo?</summary><p>Sí. La placa considera las características reales del motor y sus condiciones nominales. Para la instalación y la protección, los datos del fabricante deben prevalecer sobre una estimación genérica.</p></details></div>
+      <div class="faq"><details><summary>¿Cómo calcular la corriente de un motor trifásico?</summary><p>Divide la potencia activa entre √3 × tensión entre fases × factor de potencia × rendimiento, porque en trifásico la potencia se reparte entre las tres fases. Por ejemplo, 15 kW eléctricos en 380 V con FP 0,85 y rendimiento del 100% dan cerca de 26,8 A. Si es potencia del eje, el rendimiento la convierte en potencia eléctrica absorbida.</p></details><details><summary>¿Qué ocurre si disminuye el factor de potencia?</summary><p>La corriente aumenta, porque la parte útil sigue igual, pero una parte mayor de la corriente solo va y viene sin producir trabajo. Si el FP cae de 0,95 a 0,75, la corriente sube cerca de un 27% para la misma potencia y tensión. Por eso un FP bajo pesa en cables, transformador y factura de reactiva.</p></details><details><summary>¿Cuándo debo usar un rendimiento del 100%?</summary><p>Usa 100% cuando la potencia ya es la eléctrica consumida, como la de un calentador o la leída en un medidor. Usa un rendimiento menor al partir de la potencia mecánica útil, como la del eje en la placa del motor. Con rendimiento del 90%, la corriente calculada sale cerca de un 11% mayor, cubriendo las pérdidas internas.</p></details><details><summary>¿La corriente de la placa del motor puede ser diferente del cálculo?</summary><p>Sí, y es normal que haya alguna diferencia. La placa trae valores reales de ese motor, medidos en las condiciones nominales del fabricante, mientras el cálculo usa FP y rendimiento estimados por nosotros. Para cable y protección manda la placa; el cálculo sirve para comprobar el orden de magnitud y detectar algo fuera de lo esperado.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../queda-de-tensao/">Calcular caída de tensión y sección del cable</a></li><li><a href="../consumo-energia/">Estimar consumo en kWh y costo mensual</a></li><li><a href="../awg-mm2/">Convertir calibre AWG a mm²</a></li></ul>
     </section>

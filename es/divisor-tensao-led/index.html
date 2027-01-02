@@ -61,7 +61,7 @@
           "name": "¿Un divisor de tensión puede alimentar un circuito?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Es adecuado principalmente para señal y referencia con carga ligera y conocida. Para alimentar una carga con corriente relevante o variable, usa un regulador o una fuente apropiada."
+            "text": "Para alimentar una carga de verdad, no es el camino. El divisor sirve bien para señal y referencia, con carga ligera y conocida, como la entrada de un ADC. Si la carga consume una corriente importante o variable, la tensión se desploma y desperdiciamos energía en las resistencias. En esos casos usa un regulador de tensión o una fuente adecuada."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "¿Por qué cambia la tensión del divisor al conectar la carga?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Porque la carga queda en paralelo con R2 y altera la resistencia equivalente, cambiando la proporción del divisor."
+            "text": "Porque la carga queda en paralelo con R2 y cambia la resistencia equivalente de ese tramo, alterando la proporción del divisor. Con R1 y R2 de 10 kΩ, la salida sería la mitad de la entrada; una carga de 10 kΩ la baja a un tercio. Por eso comprobamos la impedancia de la carga antes de fiarnos del cálculo."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "¿Cómo elegir la resistencia comercial para el LED?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Calcula R = (Vin − Vf) ÷ I y elige un valor normalizado cercano. El siguiente valor por encima reduce la corriente; después comprueba el brillo y la potencia disipada."
+            "text": "Calcula R = (Vin − Vf) ÷ I y elige el valor comercial cercano, prefiriendo el superior para no pasar de la corriente del LED. Con 12 V, Vf de 3,2 V y 20 mA salen 440 Ω; con 470 Ω la corriente queda cerca de 18,7 mA y la resistencia disipa unos 0,16 W: usa 1/4 W o más."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "¿Puedo conectar varios LED en serie?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí, sumando las tensiones directas de los LED en el cálculo, siempre que la alimentación tenga tensión suficiente y todos trabajen con la misma corriente."
+            "text": "Sí, sumando las tensiones directas de todos los LED en lugar de un único Vf. Tres LED de 3,2 V suman 9,6 V; en una fuente de 12 V quedan 2,4 V para la resistencia, que sale de 120 Ω para 20 mA. Todos trabajan con la misma corriente, y la fuente necesita tensión de sobra para el conjunto."
           }
         }
       ]
@@ -197,7 +197,7 @@
       <h2>Errores comunes</h2>
       <ul class="check-list errors"><li>Usar un divisor resistivo como fuente de alimentación para una carga que consume corriente variable.</li><li>Ignorar la impedancia de entrada del PLC, microcontrolador o instrumento conectado al divisor.</li><li>Usar un Vf genérico sin consultar la hoja de datos del LED a la corriente deseada.</li><li>Conectar LED en paralelo con una única resistencia y esperar una división igual de corriente.</li><li>Olvidar verificar la potencia y el calentamiento de la resistencia.</li></ul>
       <h2>Preguntas frecuentes</h2>
-      <div class="faq"><details><summary>¿Un divisor de tensión puede alimentar un circuito?</summary><p>Es adecuado principalmente para señal y referencia con carga ligera y conocida. Para alimentar una carga con corriente relevante o variable, usa un regulador o una fuente apropiada.</p></details><details><summary>¿Por qué cambia la tensión del divisor al conectar la carga?</summary><p>Porque la carga queda en paralelo con R2 y altera la resistencia equivalente, cambiando la proporción del divisor.</p></details><details><summary>¿Cómo elegir la resistencia comercial para el LED?</summary><p>Calcula R = (Vin − Vf) ÷ I y elige un valor normalizado cercano. El siguiente valor por encima reduce la corriente; después comprueba el brillo y la potencia disipada.</p></details><details><summary>¿Puedo conectar varios LED en serie?</summary><p>Sí, sumando las tensiones directas de los LED en el cálculo, siempre que la alimentación tenga tensión suficiente y todos trabajen con la misma corriente.</p></details></div>
+      <div class="faq"><details><summary>¿Un divisor de tensión puede alimentar un circuito?</summary><p>Para alimentar una carga de verdad, no es el camino. El divisor sirve bien para señal y referencia, con carga ligera y conocida, como la entrada de un ADC. Si la carga consume una corriente importante o variable, la tensión se desploma y desperdiciamos energía en las resistencias. En esos casos usa un regulador de tensión o una fuente adecuada.</p></details><details><summary>¿Por qué cambia la tensión del divisor al conectar la carga?</summary><p>Porque la carga queda en paralelo con R2 y cambia la resistencia equivalente de ese tramo, alterando la proporción del divisor. Con R1 y R2 de 10 kΩ, la salida sería la mitad de la entrada; una carga de 10 kΩ la baja a un tercio. Por eso comprobamos la impedancia de la carga antes de fiarnos del cálculo.</p></details><details><summary>¿Cómo elegir la resistencia comercial para el LED?</summary><p>Calcula R = (Vin − Vf) ÷ I y elige el valor comercial cercano, prefiriendo el superior para no pasar de la corriente del LED. Con 12 V, Vf de 3,2 V y 20 mA salen 440 Ω; con 470 Ω la corriente queda cerca de 18,7 mA y la resistencia disipa unos 0,16 W: usa 1/4 W o más.</p></details><details><summary>¿Puedo conectar varios LED en serie?</summary><p>Sí, sumando las tensiones directas de todos los LED en lugar de un único Vf. Tres LED de 3,2 V suman 9,6 V; en una fuente de 12 V quedan 2,4 V para la resistencia, que sale de 120 Ω para 20 mA. Todos trabajan con la misma corriente, y la fuente necesita tensión de sobra para el conjunto.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../escala-4-20ma/">Convertir 4–20 mA y tensión en 250 Ω</a></li><li><a href="../corrente-potencia/">Calcular la corriente a partir de la potencia</a></li><li><a href="../pt100/">Convertir resistencia Pt100 en temperatura</a></li></ul>
     </section>

@@ -60,7 +60,7 @@
           "name": "What DC drop should I target?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Many designs aim around 1% to 2% on the run, depending on cost and code."
+            "text": "Many designs target around 1% to 2% voltage drop on the DC run, balancing energy loss against cable cost. On a 400 V string, 2% means 8 V lost along the way; beyond that, it is worth pricing a larger size before accepting that loss every day."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Does bigger cable generate more?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It reduces run loss, with diminishing return as size grows."
+            "text": "A bigger cable does not make the panel generate more, but it reduces loss along the run, because resistance falls and less energy becomes heat in the copper. The gain shrinks with each step up in size, so eventually the pricier cable returns little extra energy over the years."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Does it work for three-phase AC?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, select three-phase AC to use the √3 factor."
+            "text": "Yes, select three-phase AC and the calculator uses the √3 factor, which appears because line-to-line voltage is higher than phase voltage. That applies to a balanced three-phase run, such as from a three-phase inverter output to the panel, using the line voltage you entered."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Does it replace ampacity sizing?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No: check installation method, temperature and protection."
+            "text": "No, because voltage drop and ampacity are different checks: a cable can pass the drop test and still run too hot inside conduit. Also check installation method, ambient temperature, grouping and protection, so the chosen size carries the current safely in roof heat."
           }
         }
       ]
@@ -172,7 +172,7 @@
       <h2>Common mistakes</h2>
       <ul class="check-list errors"><li>Measuring round trip and doubling again in the formula.</li><li>Using ordinary cable without UV/DC insulation.</li><li>Checking drop only and forgetting ampacity.</li><li>Using one panel current on a cable joining several strings.</li></ul>
       <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>What DC drop should I target?</summary><p>Many designs aim around 1% to 2% on the run, depending on cost and code.</p></details><details><summary>Does bigger cable generate more?</summary><p>It reduces run loss, with diminishing return as size grows.</p></details><details><summary>Does it work for three-phase AC?</summary><p>Yes, select three-phase AC to use the √3 factor.</p></details><details><summary>Does it replace ampacity sizing?</summary><p>No: check installation method, temperature and protection.</p></details></div>
+      <div class="faq"><details><summary>What DC drop should I target?</summary><p>Many designs target around 1% to 2% voltage drop on the DC run, balancing energy loss against cable cost. On a 400 V string, 2% means 8 V lost along the way; beyond that, it is worth pricing a larger size before accepting that loss every day.</p></details><details><summary>Does bigger cable generate more?</summary><p>A bigger cable does not make the panel generate more, but it reduces loss along the run, because resistance falls and less energy becomes heat in the copper. The gain shrinks with each step up in size, so eventually the pricier cable returns little extra energy over the years.</p></details><details><summary>Does it work for three-phase AC?</summary><p>Yes, select three-phase AC and the calculator uses the √3 factor, which appears because line-to-line voltage is higher than phase voltage. That applies to a balanced three-phase run, such as from a three-phase inverter output to the panel, using the line voltage you entered.</p></details><details><summary>Does it replace ampacity sizing?</summary><p>No, because voltage drop and ampacity are different checks: a cable can pass the drop test and still run too hot inside conduit. Also check installation method, ambient temperature, grouping and protection, so the chosen size carries the current safely in roof heat.</p></details></div>
       <h2>Related calculators</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Panels in series and parallel</a></li><li><a href="../fusivel-string-solar/">Solar string fuse</a></li><li><a href="../queda-de-tensao/">Voltage drop and cable size</a></li></ul>
     </section>

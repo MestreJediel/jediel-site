@@ -60,7 +60,7 @@
           "name": "What is 12 mA on 0–10 bar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "5 bar, half of range."
+            "text": "It is 5 bar, because 12 mA sits right in the middle of the 4 to 20 mA range: 8 mA above the start, half of the useful 16 mA span. On a linear 0 to 10 bar scale, half the signal means half the pressure."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Why 27648?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nominal count of many Siemens analog modules at nominal maximum."
+            "text": "Because 27648 is the count many Siemens analog modules deliver at the nominal maximum value, for example at 20 mA or 10 V. Above that there is still headroom to show overrange before saturation, and the scaling in the program must use that same number."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Does it work for 0–10 V?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes: enter signal minimum 0 and maximum 10."
+            "text": "Yes, it does: just enter a signal minimum of 0 and a maximum of 10, keeping the engineering range you want to display, such as 0 to 10 bar. At 5 V, for example, the result sits at half scale, provided the sensor is linear."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Is 3.6 mA a fault?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On many transmitters, below 4 mA means fault or underrange; check the manual."
+            "text": "On most transmitters, yes: below 4 mA the signal leaves the useful range and usually indicates a fault, a broken wire or underrange, and 3.6 mA is a classic limit for that warning. Before replacing the sensor, check the power supply, the wiring and what the manual defines for that value."
           }
         }
       ]
@@ -195,7 +195,7 @@
       <h2>Common mistakes</h2>
       <ul class="check-list errors"><li>Scaling 4–20 mA as if it were 0–20 mA.</li><li>Swapping engineering min/max unintentionally on inverted sensors.</li><li>Using another PLC maker count range.</li><li>Forgetting transmitter supply and load resistor when applicable.</li></ul>
       <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>What is 12 mA on 0–10 bar?</summary><p>5 bar, half of range.</p></details><details><summary>Why 27648?</summary><p>Nominal count of many Siemens analog modules at nominal maximum.</p></details><details><summary>Does it work for 0–10 V?</summary><p>Yes: enter signal minimum 0 and maximum 10.</p></details><details><summary>Is 3.6 mA a fault?</summary><p>On many transmitters, below 4 mA means fault or underrange; check the manual.</p></details></div>
+      <div class="faq"><details><summary>What is 12 mA on 0–10 bar?</summary><p>It is 5 bar, because 12 mA sits right in the middle of the 4 to 20 mA range: 8 mA above the start, half of the useful 16 mA span. On a linear 0 to 10 bar scale, half the signal means half the pressure.</p></details><details><summary>Why 27648?</summary><p>Because 27648 is the count many Siemens analog modules deliver at the nominal maximum value, for example at 20 mA or 10 V. Above that there is still headroom to show overrange before saturation, and the scaling in the program must use that same number.</p></details><details><summary>Does it work for 0–10 V?</summary><p>Yes, it does: just enter a signal minimum of 0 and a maximum of 10, keeping the engineering range you want to display, such as 0 to 10 bar. At 5 V, for example, the result sits at half scale, provided the sensor is linear.</p></details><details><summary>Is 3.6 mA a fault?</summary><p>On most transmitters, yes: below 4 mA the signal leaves the useful range and usually indicates a fault, a broken wire or underrange, and 3.6 mA is a classic limit for that warning. Before replacing the sensor, check the power supply, the wiring and what the manual defines for that value.</p></details></div>
       <h2>Related calculators</h2>
       <ul class="related-links"><li><a href="../escala-4-20ma/">4–20 mA scaling</a></li><li><a href="../conversor-modbus/">Modbus and register converter</a></li><li><a href="../pt100/">Pt100/Pt1000</a></li></ul>
     </section>

@@ -52,7 +52,7 @@
           "name": "Does a clamp measure DC current?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Only AC/DC models with Hall sensor; check clamp specification."
+            "text": "Only AC/DC models with a Hall sensor in the jaw, because an ordinary transformer clamp only sees varying current and cannot measure DC. Before buying, check that the specification says DC current on the clamp, and remember that on these models we zero the reading before measuring."
           }
         },
         {
@@ -60,7 +60,7 @@
           "name": "What range should I choose?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Above the highest working current, with margin for inrush if measuring it."
+            "text": "Choose a range above the highest working current, with headroom so it does not saturate, but without overdoing it: too large a range loses resolution on small currents. If the idea is measuring motor starting current, the inrush, look for a model with a dedicated function to capture that fast peak."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Do I need True RMS?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For drives and electronic loads, yes."
+            "text": "For variable-speed drives, switch-mode supplies and electronic loads in general, yes, because current in those cases is distorted and an ordinary meter errs quite a bit. On a simple resistive load with a clean sine wave both types read almost the same, so True RMS matters most when working with electronics."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Can it measure voltage too?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Many models measure voltage and resistance through test leads."
+            "text": "Many models do, through the test leads: AC and DC voltage, resistance, continuity and sometimes capacitance and temperature. The jaw handles current without opening the circuit and the leads do the rest, always respecting the CAT rating and the instrument's maximum voltage."
           }
         }
       ]
@@ -113,7 +113,7 @@
       <h2>Common mistakes</h2>
       <ul class="check-list errors"><li>Buying AC-only clamp to measure battery and solar DC.</li><li>Jaw too small for feeder cable.</li><li>Clamping two conductors together and cancelling magnetic field.</li><li>Ignoring accuracy at low control current.</li></ul>
       <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>Does a clamp measure DC current?</summary><p>Only AC/DC models with Hall sensor; check clamp specification.</p></details><details><summary>What range should I choose?</summary><p>Above the highest working current, with margin for inrush if measuring it.</p></details><details><summary>Do I need True RMS?</summary><p>For drives and electronic loads, yes.</p></details><details><summary>Can it measure voltage too?</summary><p>Many models measure voltage and resistance through test leads.</p></details></div>
+      <div class="faq"><details><summary>Does a clamp measure DC current?</summary><p>Only AC/DC models with a Hall sensor in the jaw, because an ordinary transformer clamp only sees varying current and cannot measure DC. Before buying, check that the specification says DC current on the clamp, and remember that on these models we zero the reading before measuring.</p></details><details><summary>What range should I choose?</summary><p>Choose a range above the highest working current, with headroom so it does not saturate, but without overdoing it: too large a range loses resolution on small currents. If the idea is measuring motor starting current, the inrush, look for a model with a dedicated function to capture that fast peak.</p></details><details><summary>Do I need True RMS?</summary><p>For variable-speed drives, switch-mode supplies and electronic loads in general, yes, because current in those cases is distorted and an ordinary meter errs quite a bit. On a simple resistive load with a clean sine wave both types read almost the same, so True RMS matters most when working with electronics.</p></details><details><summary>Can it measure voltage too?</summary><p>Many models do, through the test leads: AC and DC voltage, resistance, continuity and sometimes capacitance and temperature. The jaw handles current without opening the circuit and the leads do the rest, always respecting the CAT rating and the instrument&#x27;s maximum voltage.</p></details></div>
       <h2>Related calculators</h2>
       <ul class="related-links"><li><a href="../corrente-motor/">Three-phase motor current</a></li><li><a href="../guia-multimetro/">Multimeter buying guide</a></li><li><a href="../correcao-fator-potencia/">Power factor correction</a></li></ul>
     </section>

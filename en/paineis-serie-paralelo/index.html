@@ -60,7 +60,7 @@
           "name": "Does series raise voltage or current?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Series raises voltage; current stays close to one panel."
+            "text": "Series raises the voltage, because we add the panels one after another, while the current stays close to that of a single panel. Ten panels with 40 V Voc in series reach 400 V, while the short-circuit current stays near the same 13 A from each one."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Does parallel raise voltage or current?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Parallel raises current; voltage stays at string voltage."
+            "text": "Parallel raises the current, because we add the strings side by side, while the voltage stays that of one string. Two 13 A strings in parallel deliver about 26 A, so cable, fuse and inverter input must handle that summed current with margin."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Can I mix different panels?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Avoid it: the weakest panel limits the string and may create hot spots."
+            "text": "We avoid mixing: in series, the panel with the lowest current limits the whole string and can become a hot spot; in parallel, different voltages cause losses. If there is no alternative, match current in series and voltage in parallel, check the datasheets and accept some loss."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Does Voc change with temperature?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes: in cold weather Voc rises and can exceed the inverter limit."
+            "text": "Yes, and in the dangerous direction: in the cold, Voc rises, with a typical coefficient near −0.27%/°C. A 400 V string at 25 °C can pass 425 V on a 0 °C morning, so we check Voc at the lowest expected temperature against the inverter limit."
           }
         }
       ]
@@ -172,7 +172,7 @@
       <h2>Common mistakes</h2>
       <ul class="check-list errors"><li>Adding current of series panels.</li><li>Using Vmp as inverter maximum instead of Voc.</li><li>Mixing very different panels in one string.</li><li>Forgetting parallel strings add Isc for cables and protection.</li></ul>
       <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>Does series raise voltage or current?</summary><p>Series raises voltage; current stays close to one panel.</p></details><details><summary>Does parallel raise voltage or current?</summary><p>Parallel raises current; voltage stays at string voltage.</p></details><details><summary>Can I mix different panels?</summary><p>Avoid it: the weakest panel limits the string and may create hot spots.</p></details><details><summary>Does Voc change with temperature?</summary><p>Yes: in cold weather Voc rises and can exceed the inverter limit.</p></details></div>
+      <div class="faq"><details><summary>Does series raise voltage or current?</summary><p>Series raises the voltage, because we add the panels one after another, while the current stays close to that of a single panel. Ten panels with 40 V Voc in series reach 400 V, while the short-circuit current stays near the same 13 A from each one.</p></details><details><summary>Does parallel raise voltage or current?</summary><p>Parallel raises the current, because we add the strings side by side, while the voltage stays that of one string. Two 13 A strings in parallel deliver about 26 A, so cable, fuse and inverter input must handle that summed current with margin.</p></details><details><summary>Can I mix different panels?</summary><p>We avoid mixing: in series, the panel with the lowest current limits the whole string and can become a hot spot; in parallel, different voltages cause losses. If there is no alternative, match current in series and voltage in parallel, check the datasheets and accept some loss.</p></details><details><summary>Does Voc change with temperature?</summary><p>Yes, and in the dangerous direction: in the cold, Voc rises, with a typical coefficient near −0.27%/°C. A 400 V string at 25 °C can pass 425 V on a 0 °C morning, so we check Voc at the lowest expected temperature against the inverter limit.</p></details></div>
       <h2>Related calculators</h2>
       <ul class="related-links"><li><a href="../faixa-mppt-inversor/">MPPT range and panels per string</a></li><li><a href="../fusivel-string-solar/">Solar string fuse</a></li><li><a href="../dimensionamento-solar/">Basic solar sizing</a></li></ul>
     </section>

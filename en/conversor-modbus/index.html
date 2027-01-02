@@ -60,7 +60,7 @@
           "name": "How do I read a Modbus FLOAT32?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Read 2 consecutive registers and assemble IEEE 754 in the manual word order."
+            "text": "Read two consecutive 16-bit registers and join the 32 bits in IEEE 754 format, following the word order given in the device manual. That order decides which register holds the high part of the number. If the value comes out absurd, the cause is almost always swapped order, not the device itself."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "What is word swap?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Reversing the two 16-bit registers before interpreting the float."
+            "text": "It means reversing the position of the two 16-bit registers before interpreting the float, because manufacturers do not agree on which word comes first. Some send the high part first, others the low part. When the number looks huge or nearly zero, trying the swap is the first step before suspecting the wiring."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Can 65535 be −1?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, as signed INT16; as UINT16 it is 65535."
+            "text": "Yes. In signed INT16, values run from −32768 to 32767, and the bit pattern 65535 represents −1. In unsigned UINT16, the same pattern really is 65535. That is why we need the type declared in the manual: the register only holds bits, and the interpretation gives them meaning."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Why is the value multiplied?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Many devices use scaled integers to avoid float."
+            "text": "Because many devices transmit a scaled integer instead of a float, which simplifies the firmware and the communication. A reading of 253 may represent 25.3 °C, with a scale factor of 10. Check the factor and the unit in the manual before using the number in the PLC or the supervisory system."
           }
         }
       ]
@@ -173,7 +173,7 @@
       <h2>Common mistakes</h2>
       <ul class="check-list errors"><li>Interpreting FLOAT32 with wrong word order.</li><li>Forgetting scale factor and decimals from the manual.</li><li>Confusing address 40001 with register 0 without checking convention.</li><li>Reading the wrong register due to one-address offset.</li></ul>
       <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>How do I read a Modbus FLOAT32?</summary><p>Read 2 consecutive registers and assemble IEEE 754 in the manual word order.</p></details><details><summary>What is word swap?</summary><p>Reversing the two 16-bit registers before interpreting the float.</p></details><details><summary>Can 65535 be −1?</summary><p>Yes, as signed INT16; as UINT16 it is 65535.</p></details><details><summary>Why is the value multiplied?</summary><p>Many devices use scaled integers to avoid float.</p></details></div>
+      <div class="faq"><details><summary>How do I read a Modbus FLOAT32?</summary><p>Read two consecutive 16-bit registers and join the 32 bits in IEEE 754 format, following the word order given in the device manual. That order decides which register holds the high part of the number. If the value comes out absurd, the cause is almost always swapped order, not the device itself.</p></details><details><summary>What is word swap?</summary><p>It means reversing the position of the two 16-bit registers before interpreting the float, because manufacturers do not agree on which word comes first. Some send the high part first, others the low part. When the number looks huge or nearly zero, trying the swap is the first step before suspecting the wiring.</p></details><details><summary>Can 65535 be −1?</summary><p>Yes. In signed INT16, values run from −32768 to 32767, and the bit pattern 65535 represents −1. In unsigned UINT16, the same pattern really is 65535. That is why we need the type declared in the manual: the register only holds bits, and the interpretation gives them meaning.</p></details><details><summary>Why is the value multiplied?</summary><p>Because many devices transmit a scaled integer instead of a float, which simplifies the firmware and the communication. A reading of 253 may represent 25.3 °C, with a scale factor of 10. Check the factor and the unit in the manual before using the number in the PLC or the supervisory system.</p></details></div>
       <h2>Related calculators</h2>
       <ul class="related-links"><li><a href="../escala-sensores-clp/">Sensor and PLC scaling</a></li><li><a href="../escala-4-20ma/">4–20 mA scaling</a></li><li><a href="../guia-ferramentas/">Tool buying guide</a></li></ul>
     </section>

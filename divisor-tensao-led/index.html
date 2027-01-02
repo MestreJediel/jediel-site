@@ -61,7 +61,7 @@
           "name": "Divisor de tensão pode alimentar um circuito?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ele é adequado principalmente para sinal e referência com carga leve e conhecida. Para alimentar carga com corrente relevante ou variável, use regulador ou fonte apropriada."
+            "text": "Para alimentar carga de verdade, não é o caminho. O divisor serve bem para sinal e referência, com carga leve e conhecida, como a entrada de um ADC. Se a carga puxa corrente relevante ou varia, a tensão desaba e nós desperdiçamos energia nos resistores. Nesses casos, use regulador de tensão ou fonte apropriada."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Por que a tensão do divisor muda ao ligar a carga?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Porque a carga fica em paralelo com R2 e altera a resistência equivalente, mudando a proporção do divisor."
+            "text": "Porque a carga entra em paralelo com R2 e muda a resistência equivalente daquele trecho, alterando a proporção do divisor. Com R1 e R2 de 10 kΩ, a saída seria metade da entrada; ligando uma carga de 10 kΩ, ela cai para um terço. Por isso nós conferimos a impedância da carga antes de confiar no valor calculado."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Como escolher o resistor comercial para o LED?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Calcule R = (Vin − Vf) ÷ I e escolha um valor padronizado próximo. O próximo valor acima reduz a corrente; depois confira brilho e potência dissipada."
+            "text": "Calcule R = (Vin − Vf) ÷ I e escolha o valor comercial próximo, preferindo o acima para não passar da corrente do LED. Com 12 V, Vf de 3,2 V e 20 mA, dá 440 Ω; com 470 Ω a corrente fica perto de 18,7 mA e o resistor dissipa uns 0,16 W, então use 1/4 W ou mais."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Posso ligar vários LEDs em série?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sim, somando as tensões diretas dos LEDs no cálculo, desde que a alimentação tenha tensão suficiente e todos trabalhem com a mesma corrente."
+            "text": "Pode, somando as tensões diretas de todos os LEDs no lugar de um único Vf. Três LEDs de 3,2 V somam 9,6 V; numa fonte de 12 V sobram 2,4 V para o resistor, que fica em 120 Ω para 20 mA. Todos trabalham com a mesma corrente, e a fonte precisa ter tensão de sobra para o conjunto."
           }
         }
       ]
@@ -224,7 +224,7 @@
       <h2>Erros comuns</h2>
       <ul class="check-list errors"><li>Usar divisor resistivo como fonte de alimentação para carga que consome corrente variável.</li><li>Ignorar a impedância de entrada do CLP, microcontrolador ou instrumento ligado ao divisor.</li><li>Usar Vf genérico sem consultar a folha de dados do LED na corrente desejada.</li><li>Ligar LEDs em paralelo com um único resistor e esperar divisão igual de corrente.</li><li>Esquecer de verificar a potência e o aquecimento do resistor.</li></ul>
       <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>Divisor de tensão pode alimentar um circuito?</summary><p>Ele é adequado principalmente para sinal e referência com carga leve e conhecida. Para alimentar carga com corrente relevante ou variável, use regulador ou fonte apropriada.</p></details><details><summary>Por que a tensão do divisor muda ao ligar a carga?</summary><p>Porque a carga fica em paralelo com R2 e altera a resistência equivalente, mudando a proporção do divisor.</p></details><details><summary>Como escolher o resistor comercial para o LED?</summary><p>Calcule R = (Vin − Vf) ÷ I e escolha um valor padronizado próximo. O próximo valor acima reduz a corrente; depois confira brilho e potência dissipada.</p></details><details><summary>Posso ligar vários LEDs em série?</summary><p>Sim, somando as tensões diretas dos LEDs no cálculo, desde que a alimentação tenha tensão suficiente e todos trabalhem com a mesma corrente.</p></details></div>
+      <div class="faq"><details><summary>Divisor de tensão pode alimentar um circuito?</summary><p>Para alimentar carga de verdade, não é o caminho. O divisor serve bem para sinal e referência, com carga leve e conhecida, como a entrada de um ADC. Se a carga puxa corrente relevante ou varia, a tensão desaba e nós desperdiçamos energia nos resistores. Nesses casos, use regulador de tensão ou fonte apropriada.</p></details><details><summary>Por que a tensão do divisor muda ao ligar a carga?</summary><p>Porque a carga entra em paralelo com R2 e muda a resistência equivalente daquele trecho, alterando a proporção do divisor. Com R1 e R2 de 10 kΩ, a saída seria metade da entrada; ligando uma carga de 10 kΩ, ela cai para um terço. Por isso nós conferimos a impedância da carga antes de confiar no valor calculado.</p></details><details><summary>Como escolher o resistor comercial para o LED?</summary><p>Calcule R = (Vin − Vf) ÷ I e escolha o valor comercial próximo, preferindo o acima para não passar da corrente do LED. Com 12 V, Vf de 3,2 V e 20 mA, dá 440 Ω; com 470 Ω a corrente fica perto de 18,7 mA e o resistor dissipa uns 0,16 W, então use 1/4 W ou mais.</p></details><details><summary>Posso ligar vários LEDs em série?</summary><p>Pode, somando as tensões diretas de todos os LEDs no lugar de um único Vf. Três LEDs de 3,2 V somam 9,6 V; numa fonte de 12 V sobram 2,4 V para o resistor, que fica em 120 Ω para 20 mA. Todos trabalham com a mesma corrente, e a fonte precisa ter tensão de sobra para o conjunto.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../escala-4-20ma/">Converter 4–20 mA e tensão em 250 Ω</a></li><li><a href="../corrente-potencia/">Calcular corrente a partir da potência</a></li><li><a href="../pt100/">Converter resistência Pt100 em temperatura</a></li></ul>
     </section>

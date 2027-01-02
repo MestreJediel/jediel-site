@@ -60,7 +60,7 @@
           "name": "How many kvar to correct 50 kW from 0.75 to 0.95?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "About 27.6 kvar."
+            "text": "About 27.6 kvar, from kvar = kW × (tan φ initial − tan φ final). That is the reactive power the capacitor bank must supply for the utility to see the power factor rise from 0.75 to 0.95. In practice we build the bank in standard steps close to that value, without overshooting into a capacitive installation."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "What PF should I target?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usually near 0.95 inductive, respecting local utility limits."
+            "text": "In general, aim near 0.95 inductive, which is the limit many utilities use before charging for excess reactive power. Correcting all the way to exactly 1.00 usually costs more and can turn capacitive when the load drops. Always check your local utility limit and metering method before finalising the bank."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Do capacitors cut the energy bill?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "They cut current, losses and reactive penalties; kWh use changes little."
+            "text": "It barely reduces kWh consumption, because the capacitor does not lessen the work the motors do. The real gain is elsewhere: current falls by about 21% in this example, which relieves cables and the transformer, cuts losses and removes the reactive penalty. That is where the bill usually goes down."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Fixed or automatic bank?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Automatic when load varies during the day; fixed only for constant load."
+            "text": "Automatic when the load varies during the day, because the controller switches steps in and out as needed at each moment. A fixed bank only suits a practically constant load, such as a large motor that always runs the same way. With a varying load, a fixed bank under-corrects at peak and over-corrects when empty, possibly going capacitive."
           }
         }
       ]
@@ -169,7 +169,7 @@
       <h2>Common mistakes</h2>
       <ul class="check-list errors"><li>Sizing from apparent kVA instead of active kW.</li><li>Installing a large fixed bank on a highly variable load.</li><li>Ignoring harmonics from drives and rectifiers.</li><li>Using capacitors with unsuitable voltage rating.</li></ul>
       <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>How many kvar to correct 50 kW from 0.75 to 0.95?</summary><p>About 27.6 kvar.</p></details><details><summary>What PF should I target?</summary><p>Usually near 0.95 inductive, respecting local utility limits.</p></details><details><summary>Do capacitors cut the energy bill?</summary><p>They cut current, losses and reactive penalties; kWh use changes little.</p></details><details><summary>Fixed or automatic bank?</summary><p>Automatic when load varies during the day; fixed only for constant load.</p></details></div>
+      <div class="faq"><details><summary>How many kvar to correct 50 kW from 0.75 to 0.95?</summary><p>About 27.6 kvar, from kvar = kW × (tan φ initial − tan φ final). That is the reactive power the capacitor bank must supply for the utility to see the power factor rise from 0.75 to 0.95. In practice we build the bank in standard steps close to that value, without overshooting into a capacitive installation.</p></details><details><summary>What PF should I target?</summary><p>In general, aim near 0.95 inductive, which is the limit many utilities use before charging for excess reactive power. Correcting all the way to exactly 1.00 usually costs more and can turn capacitive when the load drops. Always check your local utility limit and metering method before finalising the bank.</p></details><details><summary>Do capacitors cut the energy bill?</summary><p>It barely reduces kWh consumption, because the capacitor does not lessen the work the motors do. The real gain is elsewhere: current falls by about 21% in this example, which relieves cables and the transformer, cuts losses and removes the reactive penalty. That is where the bill usually goes down.</p></details><details><summary>Fixed or automatic bank?</summary><p>Automatic when the load varies during the day, because the controller switches steps in and out as needed at each moment. A fixed bank only suits a practically constant load, such as a large motor that always runs the same way. With a varying load, a fixed bank under-corrects at peak and over-corrects when empty, possibly going capacitive.</p></details></div>
       <h2>Related calculators</h2>
       <ul class="related-links"><li><a href="../corrente-motor/">Three-phase motor current</a></li><li><a href="../corrente-potencia/">Current × power</a></li><li><a href="../consumo-energia/">Energy use</a></li></ul>
     </section>

@@ -60,7 +60,7 @@
           "name": "Can small shade drop everything?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It can drop a string without bypass/optimization, but diodes and MPPT help."
+            "text": "It can bring down far more than its size suggests, because panels in a string work in series and the shaded cell limits the current of the whole set. Bypass diodes isolate the affected section and MPPT or optimizers help, but shade at a good hour still costs generation."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "What factor should I use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Near 1 with module electronics; 1.3 to 2 as string estimate."
+            "text": "Near 1 when there is module-level electronics, such as an optimizer or microinverter, because the loss stays close to the shaded area. In a plain string we estimate 1.3 to 2: shade over 10% of the area can become 13% to 20% loss, depending on position and time."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Do optimizers solve any shade?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "They reduce mismatch but do not create sun under strong blocking."
+            "text": "It reduces mismatch, because each module works at its own best point without dragging its neighbours down, but it does not create sun where blockage is strong. A fully shaded module only uses diffuse light; if shade is large and daily, rearranging usually pays more than electronics."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "How to measure better?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Record times, roof photos and generation by string/inverter."
+            "text": "Record the times shade arrives and leaves, photograph the roof at those moments and follow generation per string or inverter input on clear days. Comparing with an unshaded day and repeating in another season shows whether the problem is occasional or structural."
           }
         }
       ]
@@ -169,7 +169,7 @@
       <h2>Common mistakes</h2>
       <ul class="check-list errors"><li>Counting shade area only and ignoring string effects.</li><li>Using one hour of shade as the whole month.</li><li>Promising optimizer gain without comparing cost.</li><li>Installing under avoidable shade instead of small layout change.</li></ul>
       <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>Can small shade drop everything?</summary><p>It can drop a string without bypass/optimization, but diodes and MPPT help.</p></details><details><summary>What factor should I use?</summary><p>Near 1 with module electronics; 1.3 to 2 as string estimate.</p></details><details><summary>Do optimizers solve any shade?</summary><p>They reduce mismatch but do not create sun under strong blocking.</p></details><details><summary>How to measure better?</summary><p>Record times, roof photos and generation by string/inverter.</p></details></div>
+      <div class="faq"><details><summary>Can small shade drop everything?</summary><p>It can bring down far more than its size suggests, because panels in a string work in series and the shaded cell limits the current of the whole set. Bypass diodes isolate the affected section and MPPT or optimizers help, but shade at a good hour still costs generation.</p></details><details><summary>What factor should I use?</summary><p>Near 1 when there is module-level electronics, such as an optimizer or microinverter, because the loss stays close to the shaded area. In a plain string we estimate 1.3 to 2: shade over 10% of the area can become 13% to 20% loss, depending on position and time.</p></details><details><summary>Do optimizers solve any shade?</summary><p>It reduces mismatch, because each module works at its own best point without dragging its neighbours down, but it does not create sun where blockage is strong. A fully shaded module only uses diffuse light; if shade is large and daily, rearranging usually pays more than electronics.</p></details><details><summary>How to measure better?</summary><p>Record the times shade arrives and leaves, photograph the roof at those moments and follow generation per string or inverter input on clear days. Comparing with an unshaded day and repeating in another season shows whether the problem is occasional or structural.</p></details></div>
       <h2>Related calculators</h2>
       <ul class="related-links"><li><a href="../geracao-solar-economia/">Solar generation, savings and payback</a></li><li><a href="../inclinacao-painel-solar/">Solar tilt and orientation</a></li><li><a href="../dimensionamento-solar/">Basic solar sizing</a></li></ul>
     </section>

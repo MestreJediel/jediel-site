@@ -60,7 +60,7 @@
           "name": "What is the current of a 10 cv motor at 380 V?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "About 14.6 A at PF 0.85 and 90% efficiency. Always check the nameplate."
+            "text": "About 14.6 A, assuming a power factor of 0.85 and 90% efficiency, typical values for this size. The calculation starts from shaft power and divides by √3 × 380 V × PF × efficiency. Since every manufacturer has its own figures, always check the current stamped on the motor nameplate before sizing cable and protection."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Do I need efficiency?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, if power is shaft power from the nameplate in cv or kW."
+            "text": "Yes, when the power entered is shaft power, in cv or kW, as shown on the nameplate. Efficiency tells how much of the electrical energy becomes mechanical work; the rest becomes heat. At 90% efficiency we divide by 0.90, and the current rises by about 11% compared with the uncorrected calculation."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "What about single-phase motors?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use the current × power calculator, without the √3 factor."
+            "text": "For a single-phase motor, use the current × power calculator, which works without the √3 factor that belongs to three-phase. The formula becomes I = P ÷ (V × PF × efficiency). A 1 cv motor at 220 V, with PF 0.85 and 80% efficiency, comes to about 4.9 A, always checking the nameplate."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Does this replace the nameplate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. It is a checking estimate; protection and cable follow nameplate and codes."
+            "text": "No, it does not. The calculation is a quick checking estimate, useful to see whether a measured value makes sense. Cable, breaker and thermal relay follow the nameplate rated current and the installation codes, because the manufacturer is the one who truly knows the motor, with its losses and rated conditions."
           }
         }
       ]
@@ -170,7 +170,7 @@
       <h2>Common mistakes</h2>
       <ul class="check-list errors"><li>Using electrical input power as shaft power, counting efficiency twice.</li><li>Ignoring power factor and undersizing cable and protection.</li><li>Confusing cv with kW: 1 cv = 0.7355 kW.</li><li>Setting the overload relay by starting current.</li></ul>
       <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>What is the current of a 10 cv motor at 380 V?</summary><p>About 14.6 A at PF 0.85 and 90% efficiency. Always check the nameplate.</p></details><details><summary>Do I need efficiency?</summary><p>Yes, if power is shaft power from the nameplate in cv or kW.</p></details><details><summary>What about single-phase motors?</summary><p>Use the current × power calculator, without the √3 factor.</p></details><details><summary>Does this replace the nameplate?</summary><p>No. It is a checking estimate; protection and cable follow nameplate and codes.</p></details></div>
+      <div class="faq"><details><summary>What is the current of a 10 cv motor at 380 V?</summary><p>About 14.6 A, assuming a power factor of 0.85 and 90% efficiency, typical values for this size. The calculation starts from shaft power and divides by √3 × 380 V × PF × efficiency. Since every manufacturer has its own figures, always check the current stamped on the motor nameplate before sizing cable and protection.</p></details><details><summary>Do I need efficiency?</summary><p>Yes, when the power entered is shaft power, in cv or kW, as shown on the nameplate. Efficiency tells how much of the electrical energy becomes mechanical work; the rest becomes heat. At 90% efficiency we divide by 0.90, and the current rises by about 11% compared with the uncorrected calculation.</p></details><details><summary>What about single-phase motors?</summary><p>For a single-phase motor, use the current × power calculator, which works without the √3 factor that belongs to three-phase. The formula becomes I = P ÷ (V × PF × efficiency). A 1 cv motor at 220 V, with PF 0.85 and 80% efficiency, comes to about 4.9 A, always checking the nameplate.</p></details><details><summary>Does this replace the nameplate?</summary><p>No, it does not. The calculation is a quick checking estimate, useful to see whether a measured value makes sense. Cable, breaker and thermal relay follow the nameplate rated current and the installation codes, because the manufacturer is the one who truly knows the motor, with its losses and rated conditions.</p></details></div>
       <h2>Related calculators</h2>
       <ul class="related-links"><li><a href="../corrente-potencia/">Current × power</a></li><li><a href="../correcao-fator-potencia/">Power factor correction</a></li><li><a href="../bitola-cabo-disjuntor/">Cable size and breaker</a></li></ul>
     </section>

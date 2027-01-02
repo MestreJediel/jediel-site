@@ -60,7 +60,7 @@
           "name": "When is a fuse per string needed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "When backfeed from other strings can exceed panel/cable limit."
+            "text": "When several strings are in parallel and one of them faults, the others can drive backfeed current into it. If that sum exceeds the panel limit, given by the maximum series fuse, or the cable capacity, each string needs its own fuse to interrupt that path."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Why 1.56 × Isc?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Common practice: 1.25 × 1.25 for irradiance and continuous duty."
+            "text": "Because we apply two 1.25 margins on the short-circuit current Isc: one for irradiance above standard and one for continuous duty, which gives 1.56. On a panel with 10 A Isc, for example, the calculation calls for 15.6 A, always respecting the panel's maximum fuse rating."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Can I use a DC breaker?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Only a PV-rated model with suitable voltage and curve."
+            "text": "You can, but only a breaker made for photovoltaics, rated for the string's DC voltage with a suitable curve and breaking capacity. An ordinary AC breaker will not do, because a DC arc never crosses zero and may not extinguish, melting the device."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "What about two strings?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Often backfeed does not require a fuse, but check panel, cable and code."
+            "text": "With two strings, the backfeed into the faulted one comes from a single string, so it often stays below the panel limit and no fuse is required. Even so, check the maximum series fuse, the cable, the inverter and the code, especially if expansion is planned later."
           }
         }
       ]
@@ -169,7 +169,7 @@
       <h2>Common mistakes</h2>
       <ul class="check-list errors"><li>Using an ordinary AC fuse in a PV DC circuit.</li><li>Exceeding the panel maximum fuse rating.</li><li>Ignoring backfeed with three or more strings.</li><li>Protecting only cable and forgetting module limit.</li></ul>
       <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>When is a fuse per string needed?</summary><p>When backfeed from other strings can exceed panel/cable limit.</p></details><details><summary>Why 1.56 × Isc?</summary><p>Common practice: 1.25 × 1.25 for irradiance and continuous duty.</p></details><details><summary>Can I use a DC breaker?</summary><p>Only a PV-rated model with suitable voltage and curve.</p></details><details><summary>What about two strings?</summary><p>Often backfeed does not require a fuse, but check panel, cable and code.</p></details></div>
+      <div class="faq"><details><summary>When is a fuse per string needed?</summary><p>When several strings are in parallel and one of them faults, the others can drive backfeed current into it. If that sum exceeds the panel limit, given by the maximum series fuse, or the cable capacity, each string needs its own fuse to interrupt that path.</p></details><details><summary>Why 1.56 × Isc?</summary><p>Because we apply two 1.25 margins on the short-circuit current Isc: one for irradiance above standard and one for continuous duty, which gives 1.56. On a panel with 10 A Isc, for example, the calculation calls for 15.6 A, always respecting the panel&#x27;s maximum fuse rating.</p></details><details><summary>Can I use a DC breaker?</summary><p>You can, but only a breaker made for photovoltaics, rated for the string&#x27;s DC voltage with a suitable curve and breaking capacity. An ordinary AC breaker will not do, because a DC arc never crosses zero and may not extinguish, melting the device.</p></details><details><summary>What about two strings?</summary><p>With two strings, the backfeed into the faulted one comes from a single string, so it often stays below the panel limit and no fuse is required. Even so, check the maximum series fuse, the cable, the inverter and the code, especially if expansion is planned later.</p></details></div>
       <h2>Related calculators</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Panels in series and parallel</a></li><li><a href="../cabo-solar/">Solar cable: drop and size</a></li><li><a href="../faixa-mppt-inversor/">MPPT range and panels per string</a></li></ul>
     </section>

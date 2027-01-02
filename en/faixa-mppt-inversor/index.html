@@ -60,7 +60,7 @@
           "name": "Why correct for cold?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Voc rises as temperature falls and can damage the input."
+            "text": "Because open-circuit voltage, Voc, rises as the cell gets colder, and a cold sunny morning is exactly when the string can exceed the input's maximum voltage. With a coefficient of -0.30 %/°C, dropping from 25 °C to 0 °C already raises Voc by about 7.5%, and that can damage the inverter."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Why correct for heat?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vmp falls and the string can leave the MPPT range."
+            "text": "Because Vmp, the voltage at the maximum power point, falls with heat, and cells on a roof easily pass 60 °C on a strong day. If the hot string drops below the MPPT range minimum, the inverter loses yield or cannot track the best point at all."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Which coefficient should I use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Voc/Vmp voltage coefficient from the datasheet, in %/°C."
+            "text": "Use the voltage coefficient from the panel datasheet, in %/°C, the Voc one for cold and the Vmp one when it is listed, always keeping the negative sign. It applies from the 25 °C of standard conditions, so we correct by the difference to the expected extreme temperature."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Does the range guarantee the design?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No: check current, power, inputs and inverter manual."
+            "text": "No, it does not, because the MPPT range only covers the string's working voltage. We still need to check maximum current per input, total power, absolute voltage, number of inputs and connectors, plus the inverter manual and the roof's shading and orientation."
           }
         }
       ]
@@ -173,7 +173,7 @@
       <h2>Common mistakes</h2>
       <ul class="check-list errors"><li>Using only Voc at 25 °C.</li><li>Ignoring low Vmp on a hot roof.</li><li>Confusing absolute maximum voltage with MPPT range.</li><li>Using power coefficient instead of voltage coefficient.</li></ul>
       <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>Why correct for cold?</summary><p>Voc rises as temperature falls and can damage the input.</p></details><details><summary>Why correct for heat?</summary><p>Vmp falls and the string can leave the MPPT range.</p></details><details><summary>Which coefficient should I use?</summary><p>The Voc/Vmp voltage coefficient from the datasheet, in %/°C.</p></details><details><summary>Does the range guarantee the design?</summary><p>No: check current, power, inputs and inverter manual.</p></details></div>
+      <div class="faq"><details><summary>Why correct for cold?</summary><p>Because open-circuit voltage, Voc, rises as the cell gets colder, and a cold sunny morning is exactly when the string can exceed the input&#x27;s maximum voltage. With a coefficient of -0.30 %/°C, dropping from 25 °C to 0 °C already raises Voc by about 7.5%, and that can damage the inverter.</p></details><details><summary>Why correct for heat?</summary><p>Because Vmp, the voltage at the maximum power point, falls with heat, and cells on a roof easily pass 60 °C on a strong day. If the hot string drops below the MPPT range minimum, the inverter loses yield or cannot track the best point at all.</p></details><details><summary>Which coefficient should I use?</summary><p>Use the voltage coefficient from the panel datasheet, in %/°C, the Voc one for cold and the Vmp one when it is listed, always keeping the negative sign. It applies from the 25 °C of standard conditions, so we correct by the difference to the expected extreme temperature.</p></details><details><summary>Does the range guarantee the design?</summary><p>No, it does not, because the MPPT range only covers the string&#x27;s working voltage. We still need to check maximum current per input, total power, absolute voltage, number of inputs and connectors, plus the inverter manual and the roof&#x27;s shading and orientation.</p></details></div>
       <h2>Related calculators</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Panels in series and parallel</a></li><li><a href="../potencia-inversor-solar/">Solar inverter and oversizing</a></li><li><a href="../cabo-solar/">Solar cable: drop and size</a></li></ul>
     </section>

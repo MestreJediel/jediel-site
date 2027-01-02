@@ -61,7 +61,7 @@
           "name": "¿Cuánto vale 12 mA en una escala de 4–20 mA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vale el 50% del span, es decir, el punto medio entre LRV y URV. En un rango de 0 a 10 bar, 12 mA corresponden a 5 bar."
+            "text": "Vale el 50% del span, justo en el medio entre LRV y URV, porque 12 mA está a mitad de camino entre 4 y 20 mA. En un rango de 0 a 10 bar son 5 bar. Usamos esta cuenta todo el tiempo en campo: primero el porcentaje del span, después el valor de ingeniería."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "¿Por qué la señal empieza en 4 mA y no en 0 mA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "El cero vivo permite distinguir el valor mínimo del proceso de un fallo como un cable roto o falta de alimentación, situación en la que la corriente tiende a 0 mA."
+            "text": "Porque el cero vivo separa el mínimo del proceso de una falla. Con el proceso en el mínimo circulan 4 mA y el transmisor conserva energía para trabajar, ya que muchos se alimentan del propio lazo. Si el cable se rompe o falta alimentación, la corriente cae cerca de 0 mA y vemos el defecto al instante."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "¿Para qué sirve la resistencia de 250 Ω?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Convierte 4–20 mA en 1–5 V para entradas que leen tensión. La calculadora muestra la tensión correspondiente a la corriente introducida."
+            "text": "Convierte la corriente en tensión para entradas que leen voltios: 4 mA se vuelven 1 V y 20 mA se vuelven 5 V sobre los 250 Ω. Es el patrón clásico de las entradas analógicas y también ayuda a que la comunicación HART funcione. Solo recuerda que esos 5 V de caída cuentan en el presupuesto de tensión del lazo."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "¿Puedo usar la calculadora con rango invertido?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La relación lineal sigue definida por LRV y URV, pero comprueba si el transmisor, el PLC y el sistema de supervisión aceptan e interpretan el rango invertido de la misma forma."
+            "text": "Sí, siempre que todo el mundo entienda el rango igual. La relación sigue lineal: con LRV en 10 bar y URV en 0 bar, 4 mA valen 10 bar, 20 mA valen 0 y 12 mA quedan en 5 bar. Comprueba que transmisor, PLC y supervisión acepten la inversión sin cambiar el sentido de la alarma."
           }
         }
       ]
@@ -199,7 +199,7 @@
       <h2>Errores comunes</h2>
       <ul class="check-list errors"><li>Configurar LRV y URV diferentes en el transmisor y en el PLC.</li><li>Tratar 0 mA como valor mínimo del proceso: en un lazo de 4–20 mA, 0 mA normalmente indica circuito abierto, falta de alimentación o fallo.</li><li>Medir la corriente con el multímetro en paralelo, en vez de insertarlo en serie o usar un método adecuado para el lazo.</li><li>Olvidar la caída de tensión de barreras, aisladores, indicadores y de la propia entrada analógica.</li><li>Cambiar el rango del transmisor sin actualizar la escala en el controlador y en el sistema de supervisión.</li></ul>
       <h2>Preguntas frecuentes</h2>
-      <div class="faq"><details><summary>¿Cuánto vale 12 mA en una escala de 4–20 mA?</summary><p>Vale el 50% del span, es decir, el punto medio entre LRV y URV. En un rango de 0 a 10 bar, 12 mA corresponden a 5 bar.</p></details><details><summary>¿Por qué la señal empieza en 4 mA y no en 0 mA?</summary><p>El cero vivo permite distinguir el valor mínimo del proceso de un fallo como un cable roto o falta de alimentación, situación en la que la corriente tiende a 0 mA.</p></details><details><summary>¿Para qué sirve la resistencia de 250 Ω?</summary><p>Convierte 4–20 mA en 1–5 V para entradas que leen tensión. La calculadora muestra la tensión correspondiente a la corriente introducida.</p></details><details><summary>¿Puedo usar la calculadora con rango invertido?</summary><p>La relación lineal sigue definida por LRV y URV, pero comprueba si el transmisor, el PLC y el sistema de supervisión aceptan e interpretan el rango invertido de la misma forma.</p></details></div>
+      <div class="faq"><details><summary>¿Cuánto vale 12 mA en una escala de 4–20 mA?</summary><p>Vale el 50% del span, justo en el medio entre LRV y URV, porque 12 mA está a mitad de camino entre 4 y 20 mA. En un rango de 0 a 10 bar son 5 bar. Usamos esta cuenta todo el tiempo en campo: primero el porcentaje del span, después el valor de ingeniería.</p></details><details><summary>¿Por qué la señal empieza en 4 mA y no en 0 mA?</summary><p>Porque el cero vivo separa el mínimo del proceso de una falla. Con el proceso en el mínimo circulan 4 mA y el transmisor conserva energía para trabajar, ya que muchos se alimentan del propio lazo. Si el cable se rompe o falta alimentación, la corriente cae cerca de 0 mA y vemos el defecto al instante.</p></details><details><summary>¿Para qué sirve la resistencia de 250 Ω?</summary><p>Convierte la corriente en tensión para entradas que leen voltios: 4 mA se vuelven 1 V y 20 mA se vuelven 5 V sobre los 250 Ω. Es el patrón clásico de las entradas analógicas y también ayuda a que la comunicación HART funcione. Solo recuerda que esos 5 V de caída cuentan en el presupuesto de tensión del lazo.</p></details><details><summary>¿Puedo usar la calculadora con rango invertido?</summary><p>Sí, siempre que todo el mundo entienda el rango igual. La relación sigue lineal: con LRV en 10 bar y URV en 0 bar, 4 mA valen 10 bar, 20 mA valen 0 y 12 mA quedan en 5 bar. Comprueba que transmisor, PLC y supervisión acepten la inversión sin cambiar el sentido de la alarma.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../pt100/">Convertir resistencia Pt100/Pt1000 en temperatura</a></li><li><a href="../termopar/">Convertir milivoltios de termopar en temperatura</a></li><li><a href="../divisor-tensao-led/">Calcular divisor de tensión y resistencia para LED</a></li></ul>
     </section>

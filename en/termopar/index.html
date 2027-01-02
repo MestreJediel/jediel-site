@@ -61,7 +61,7 @@
           "name": "Why doesn't the thermocouple measure the table voltage at 0 °C?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because the generated voltage depends on the difference between the hot junction and the cold junction. If the terminals are at 25 °C, the instrument receives the voltage corresponding to that difference and compensates for the rest."
+            "text": "Because a thermocouple generates voltage from the difference between the hot junction, in the process, and the cold junction, at the instrument terminals, and the table uses a 0 °C reference. With terminals at 25 °C, the signal matches the difference and the instrument compensates the rest."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "What does measuring 0 mV on the thermocouple mean?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It means the measuring junction and the cold junction are at the same temperature. If the terminals are at 25 °C, the process will also be close to 25 °C."
+            "text": "It means the measuring junction and the cold junction are at the same temperature, not necessarily 0 °C. If the terminals are at 25 °C and the instrument reads 0 mV, the process is also near 25 °C, since there is no difference to generate voltage."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Can I replace a type K thermocouple with type J?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not without reconfiguring the instrument and checking range, extension cable and application. Each type has its own relationship between temperature and millivolts."
+            "text": "Not without reconfiguring the instrument and checking range, extension cable and application, because each type has its own relation between temperature and millivolts. Swapping K for J while keeping the old setup creates an error that grows with temperature and can hide at low readings."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "What does a reading that falls as the furnace heats up indicate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A common cause is reversed polarity. Also check the type configured in the controller and the conductor identification."
+            "text": "A common cause is reversed polarity: as the oven heats, the signal goes the opposite way and the reading falls instead of rising. Check conductor identification, the type configured in the controller, and whether the extension cable matches the thermocouple type."
           }
         }
       ]
@@ -200,7 +200,7 @@
       <h2>Common mistakes</h2>
       <ul class="check-list errors"><li>Comparing the measured voltage directly with the table referenced to 0 °C without considering the cold junction.</li><li>Using extension cable or a connector of a different type from the thermocouple.</li><li>Reversing the conductor polarity.</li><li>Configuring the controller for type J with a type K sensor installed, or vice versa.</li><li>Measuring millivolts with test leads and connections at very different temperatures without noticing the effect of the additional junctions.</li></ul>
       <h2>Frequently asked questions</h2>
-      <div class="faq"><details><summary>Why doesn't the thermocouple measure the table voltage at 0 °C?</summary><p>Because the generated voltage depends on the difference between the hot junction and the cold junction. If the terminals are at 25 °C, the instrument receives the voltage corresponding to that difference and compensates for the rest.</p></details><details><summary>What does measuring 0 mV on the thermocouple mean?</summary><p>It means the measuring junction and the cold junction are at the same temperature. If the terminals are at 25 °C, the process will also be close to 25 °C.</p></details><details><summary>Can I replace a type K thermocouple with type J?</summary><p>Not without reconfiguring the instrument and checking range, extension cable and application. Each type has its own relationship between temperature and millivolts.</p></details><details><summary>What does a reading that falls as the furnace heats up indicate?</summary><p>A common cause is reversed polarity. Also check the type configured in the controller and the conductor identification.</p></details></div>
+      <div class="faq"><details><summary>Why doesn't the thermocouple measure the table voltage at 0 °C?</summary><p>Because a thermocouple generates voltage from the difference between the hot junction, in the process, and the cold junction, at the instrument terminals, and the table uses a 0 °C reference. With terminals at 25 °C, the signal matches the difference and the instrument compensates the rest.</p></details><details><summary>What does measuring 0 mV on the thermocouple mean?</summary><p>It means the measuring junction and the cold junction are at the same temperature, not necessarily 0 °C. If the terminals are at 25 °C and the instrument reads 0 mV, the process is also near 25 °C, since there is no difference to generate voltage.</p></details><details><summary>Can I replace a type K thermocouple with type J?</summary><p>Not without reconfiguring the instrument and checking range, extension cable and application, because each type has its own relation between temperature and millivolts. Swapping K for J while keeping the old setup creates an error that grows with temperature and can hide at low readings.</p></details><details><summary>What does a reading that falls as the furnace heats up indicate?</summary><p>A common cause is reversed polarity: as the oven heats, the signal goes the opposite way and the reading falls instead of rising. Check conductor identification, the type configured in the controller, and whether the extension cable matches the thermocouple type.</p></details></div>
       <h2>Related calculators</h2>
       <ul class="related-links"><li><a href="../pt100/">Convert Pt100/Pt1000 to temperature</a></li><li><a href="../escala-4-20ma/">Scale a 4–20 mA transmitter</a></li><li><a href="../divisor-tensao-led/">Calculate voltage divider and LED resistor</a></li></ul>
     </section>

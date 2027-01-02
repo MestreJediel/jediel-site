@@ -60,7 +60,7 @@
           "name": "¿Cuánto dura una batería de 100 Ah con 100 W?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En 12 V, 50% de descarga e inversor de 85%, unas 5,1 horas."
+            "text": "En 12 V, esa batería guarda 1.200 Wh nominales, pero usando solo el 50% de la carga quedan 600 Wh. Con un inversor del 85% de eficiencia, llegan unos 510 Wh a la carga, lo que da unas 5,1 horas a 100 W."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "¿Qué es la profundidad de descarga?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La fracción de capacidad retirada antes de recargar; menor DoD, mayor vida útil."
+            "text": "Es la parte de la capacidad que retiramos antes de recargar: en una batería de 100 Ah, descargar el 50% significa usar 50 Ah y dejar los otros 50 Ah guardados. Cuanto menor sea esa retirada diaria, en general mayor será la vida útil de la batería."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "¿Serie o paralelo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Serie suma tensión, mismo Ah; paralelo suma Ah, misma tensión."
+            "text": "En serie sumamos la tensión y mantenemos los Ah: dos baterías de 12 V y 100 Ah forman un banco de 24 V y 100 Ah. En paralelo mantenemos la tensión y sumamos los Ah, es decir, 12 V y 200 Ah, con la misma energía total en ambos casos."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "¿Debo incluir el inversor?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí: eficiencia menor que 100% y consumo propio reducen la autonomía."
+            "text": "Sí, porque ningún inversor entrega todo lo que recibe: una parte se convierte en calor en la conversión y otra es su propio consumo estando encendido, incluso sin carga. Un consumo propio de 10 W, por ejemplo, retira 100 Wh de la batería en 10 horas, así que conviene incluir ambos en la cuenta."
           }
         }
       ]
@@ -170,7 +170,7 @@
       <h2>Errores comunes</h2>
       <ul class="check-list errors"><li>Dividir Ah por vatios sin convertir a Wh.</li><li>Usar rutinariamente el 100% de una batería de plomo.</li><li>Olvidar la eficiencia del inversor y su consumo en vacío.</li><li>Dimensionar por carga media e ignorar el pico de arranque.</li></ul>
       <h2>Preguntas frecuentes</h2>
-      <div class="faq"><details><summary>¿Cuánto dura una batería de 100 Ah con 100 W?</summary><p>En 12 V, 50% de descarga e inversor de 85%, unas 5,1 horas.</p></details><details><summary>¿Qué es la profundidad de descarga?</summary><p>La fracción de capacidad retirada antes de recargar; menor DoD, mayor vida útil.</p></details><details><summary>¿Serie o paralelo?</summary><p>Serie suma tensión, mismo Ah; paralelo suma Ah, misma tensión.</p></details><details><summary>¿Debo incluir el inversor?</summary><p>Sí: eficiencia menor que 100% y consumo propio reducen la autonomía.</p></details></div>
+      <div class="faq"><details><summary>¿Cuánto dura una batería de 100 Ah con 100 W?</summary><p>En 12 V, esa batería guarda 1.200 Wh nominales, pero usando solo el 50% de la carga quedan 600 Wh. Con un inversor del 85% de eficiencia, llegan unos 510 Wh a la carga, lo que da unas 5,1 horas a 100 W.</p></details><details><summary>¿Qué es la profundidad de descarga?</summary><p>Es la parte de la capacidad que retiramos antes de recargar: en una batería de 100 Ah, descargar el 50% significa usar 50 Ah y dejar los otros 50 Ah guardados. Cuanto menor sea esa retirada diaria, en general mayor será la vida útil de la batería.</p></details><details><summary>¿Serie o paralelo?</summary><p>En serie sumamos la tensión y mantenemos los Ah: dos baterías de 12 V y 100 Ah forman un banco de 24 V y 100 Ah. En paralelo mantenemos la tensión y sumamos los Ah, es decir, 12 V y 200 Ah, con la misma energía total en ambos casos.</p></details><details><summary>¿Debo incluir el inversor?</summary><p>Sí, porque ningún inversor entrega todo lo que recibe: una parte se convierte en calor en la conversión y otra es su propio consumo estando encendido, incluso sin carga. Un consumo propio de 10 W, por ejemplo, retira 100 Wh de la batería en 10 horas, así que conviene incluir ambos en la cuenta.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../dimensionamento-solar/">Dimensionamiento solar básico</a></li><li><a href="../consumo-energia/">Consumo de energía</a></li><li><a href="../lei-de-ohm/">Calculadora de la ley de Ohm y potencia</a></li></ul>
     </section>
