@@ -61,7 +61,7 @@
           "name": "Un partitore di tensione può alimentare un circuito?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "È adatto principalmente a segnali e riferimenti con carico leggero e noto. Per alimentare un carico con corrente significativa o variabile, usa un regolatore o un alimentatore adatto."
+            "text": "Per alimentare un carico vero, non è la strada. Il partitore va bene per segnale e riferimento, con carico leggero e noto, come l'ingresso di un ADC. Se il carico assorbe una corrente rilevante o variabile, la tensione crolla e sprechiamo energia nei resistori. In quei casi usa un regolatore di tensione o un alimentatore adatto."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Perché la tensione del partitore cambia quando si collega il carico?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Perché il carico si trova in parallelo con R2 e cambia la resistenza equivalente, alterando il rapporto del partitore."
+            "text": "Perché il carico si mette in parallelo a R2 e cambia la resistenza equivalente di quel ramo, alterando il rapporto del partitore. Con R1 e R2 da 10 kΩ, l'uscita sarebbe metà dell'ingresso; collegando un carico da 10 kΩ scende a un terzo. Ecco perché verifichiamo l'impedenza del carico prima di fidarci del valore calcolato."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Come scelgo il resistore standard per il LED?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Calcola R = (Vin − Vf) ÷ I e scegli un valore standard vicino. Il valore successivo più alto riduce la corrente; poi verifica luminosità e potenza dissipata."
+            "text": "Calcola R = (Vin − Vf) ÷ I e scegli il valore commerciale vicino, preferendo quello sopra per restare sotto la corrente del LED. Con 12 V, Vf di 3,2 V e 20 mA si ottengono 440 Ω; con 470 Ω la corrente resta vicino a 18,7 mA e il resistore dissipa circa 0,16 W: usane uno da 1/4 W o più."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Posso collegare più LED in serie?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sì, sommando le tensioni dirette dei LED nel calcolo, purché l'alimentazione abbia tensione sufficiente e tutti funzionino alla stessa corrente."
+            "text": "Sì, sommando le tensioni dirette di tutti i LED al posto di un singolo Vf. Tre LED da 3,2 V sommano 9,6 V; con un alimentatore da 12 V restano 2,4 V per il resistore, che viene da 120 Ω per 20 mA. Tutti lavorano con la stessa corrente, e l'alimentatore deve avere tensione in più per l'insieme."
           }
         }
       ]
@@ -197,7 +197,7 @@
       <h2>Errori comuni</h2>
       <ul class="check-list errors"><li>Usare un partitore resistivo come alimentatore per un carico che assorbe corrente variabile.</li><li>Ignorare l'impedenza di ingresso di PLC, microcontrollore o strumento collegato al partitore.</li><li>Usare una Vf generica senza verificare la scheda tecnica del LED alla corrente desiderata.</li><li>Collegare LED in parallelo con un unico resistore e aspettarsi una ripartizione uguale della corrente.</li><li>Dimenticare di verificare potenza nominale e riscaldamento del resistore.</li></ul>
       <h2>Domande frequenti</h2>
-      <div class="faq"><details><summary>Un partitore di tensione può alimentare un circuito?</summary><p>È adatto principalmente a segnali e riferimenti con carico leggero e noto. Per alimentare un carico con corrente significativa o variabile, usa un regolatore o un alimentatore adatto.</p></details><details><summary>Perché la tensione del partitore cambia quando si collega il carico?</summary><p>Perché il carico si trova in parallelo con R2 e cambia la resistenza equivalente, alterando il rapporto del partitore.</p></details><details><summary>Come scelgo il resistore standard per il LED?</summary><p>Calcola R = (Vin − Vf) ÷ I e scegli un valore standard vicino. Il valore successivo più alto riduce la corrente; poi verifica luminosità e potenza dissipata.</p></details><details><summary>Posso collegare più LED in serie?</summary><p>Sì, sommando le tensioni dirette dei LED nel calcolo, purché l'alimentazione abbia tensione sufficiente e tutti funzionino alla stessa corrente.</p></details></div>
+      <div class="faq"><details><summary>Un partitore di tensione può alimentare un circuito?</summary><p>Per alimentare un carico vero, non è la strada. Il partitore va bene per segnale e riferimento, con carico leggero e noto, come l&#x27;ingresso di un ADC. Se il carico assorbe una corrente rilevante o variabile, la tensione crolla e sprechiamo energia nei resistori. In quei casi usa un regolatore di tensione o un alimentatore adatto.</p></details><details><summary>Perché la tensione del partitore cambia quando si collega il carico?</summary><p>Perché il carico si mette in parallelo a R2 e cambia la resistenza equivalente di quel ramo, alterando il rapporto del partitore. Con R1 e R2 da 10 kΩ, l&#x27;uscita sarebbe metà dell&#x27;ingresso; collegando un carico da 10 kΩ scende a un terzo. Ecco perché verifichiamo l&#x27;impedenza del carico prima di fidarci del valore calcolato.</p></details><details><summary>Come scelgo il resistore standard per il LED?</summary><p>Calcola R = (Vin − Vf) ÷ I e scegli il valore commerciale vicino, preferendo quello sopra per restare sotto la corrente del LED. Con 12 V, Vf di 3,2 V e 20 mA si ottengono 440 Ω; con 470 Ω la corrente resta vicino a 18,7 mA e il resistore dissipa circa 0,16 W: usane uno da 1/4 W o più.</p></details><details><summary>Posso collegare più LED in serie?</summary><p>Sì, sommando le tensioni dirette di tutti i LED al posto di un singolo Vf. Tre LED da 3,2 V sommano 9,6 V; con un alimentatore da 12 V restano 2,4 V per il resistore, che viene da 120 Ω per 20 mA. Tutti lavorano con la stessa corrente, e l&#x27;alimentatore deve avere tensione in più per l&#x27;insieme.</p></details></div>
       <h2>Calcolatrici correlate</h2>
       <ul class="related-links"><li><a href="../escala-4-20ma/">Converti 4–20 mA e tensione su 250 Ω</a></li><li><a href="../corrente-potencia/">Calcola la corrente dalla potenza</a></li><li><a href="../pt100/">Converti la resistenza Pt100 in temperatura</a></li></ul>
     </section>

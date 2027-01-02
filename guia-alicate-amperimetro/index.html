@@ -52,7 +52,7 @@
           "name": "Alicate mede corrente DC?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Só modelos AC/DC com sensor Hall; confira a especificação da garra."
+            "text": "Só os modelos AC/DC com sensor Hall na garra, porque o alicate comum de transformador só enxerga corrente que varia e não mede CC. Antes de comprar, confira na especificação se está escrito corrente CC na garra, e lembre que nesses modelos nós zeramos a leitura antes de medir."
           }
         },
         {
@@ -60,7 +60,7 @@
           "name": "Que faixa devo escolher?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Acima da maior corrente de trabalho, com margem para partida se for medir inrush."
+            "text": "Escolha uma faixa acima da maior corrente de trabalho, com folga para não saturar, mas sem exagerar: faixa grande demais perde resolução nas correntes pequenas. Se a ideia é medir a partida de motor, o inrush, procure modelo com função própria para capturar esse pico rápido."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Preciso de True RMS?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Para inversor e carga eletrônica, sim."
+            "text": "Para inversor de frequência, fonte chaveada e carga eletrônica em geral, sim, porque a corrente nesses casos vem deformada e o medidor comum erra bastante. Numa carga resistiva simples, com onda senoidal limpa, os dois tipos leem quase igual, então o True RMS pesa mais no trabalho com eletrônica."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Posso medir tensão também?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Muitos modelos medem tensão e resistência pelas pontas de prova."
+            "text": "Muitos modelos medem, sim, pelas pontas de prova: tensão CA e CC, resistência, continuidade e às vezes capacitância e temperatura. A garra cuida da corrente sem abrir o circuito, e as pontas fazem o resto, sempre respeitando a categoria CAT e a tensão máxima do aparelho."
           }
         }
       ]
@@ -113,7 +113,7 @@
       <h2>Erros comuns</h2>
       <ul class="check-list errors"><li>Comprar alicate só AC para medir bateria e solar DC.</li><li>Garra pequena demais para o cabo do alimentador.</li><li>Medir dois condutores juntos e cancelar o campo magnético.</li><li>Ignorar precisão em corrente baixa de comando.</li></ul>
       <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>Alicate mede corrente DC?</summary><p>Só modelos AC/DC com sensor Hall; confira a especificação da garra.</p></details><details><summary>Que faixa devo escolher?</summary><p>Acima da maior corrente de trabalho, com margem para partida se for medir inrush.</p></details><details><summary>Preciso de True RMS?</summary><p>Para inversor e carga eletrônica, sim.</p></details><details><summary>Posso medir tensão também?</summary><p>Muitos modelos medem tensão e resistência pelas pontas de prova.</p></details></div>
+      <div class="faq"><details><summary>Alicate mede corrente DC?</summary><p>Só os modelos AC/DC com sensor Hall na garra, porque o alicate comum de transformador só enxerga corrente que varia e não mede CC. Antes de comprar, confira na especificação se está escrito corrente CC na garra, e lembre que nesses modelos nós zeramos a leitura antes de medir.</p></details><details><summary>Que faixa devo escolher?</summary><p>Escolha uma faixa acima da maior corrente de trabalho, com folga para não saturar, mas sem exagerar: faixa grande demais perde resolução nas correntes pequenas. Se a ideia é medir a partida de motor, o inrush, procure modelo com função própria para capturar esse pico rápido.</p></details><details><summary>Preciso de True RMS?</summary><p>Para inversor de frequência, fonte chaveada e carga eletrônica em geral, sim, porque a corrente nesses casos vem deformada e o medidor comum erra bastante. Numa carga resistiva simples, com onda senoidal limpa, os dois tipos leem quase igual, então o True RMS pesa mais no trabalho com eletrônica.</p></details><details><summary>Posso medir tensão também?</summary><p>Muitos modelos medem, sim, pelas pontas de prova: tensão CA e CC, resistência, continuidade e às vezes capacitância e temperatura. A garra cuida da corrente sem abrir o circuito, e as pontas fazem o resto, sempre respeitando a categoria CAT e a tensão máxima do aparelho.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../corrente-motor/">Corrente de motor trifásico</a></li><li><a href="../guia-multimetro/">Guia de compra de multímetro</a></li><li><a href="../correcao-fator-potencia/">Correção do fator de potência</a></li></ul>
     </section>

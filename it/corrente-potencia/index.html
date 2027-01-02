@@ -61,7 +61,7 @@
           "name": "Come calcolo la corrente di un motore trifase?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Dividi la potenza attiva per √3 × tensione fase-fase × fattore di potenza × rendimento. Se la potenza è all'albero, il rendimento converte quel fabbisogno in potenza elettrica assorbita."
+            "text": "Dividi la potenza attiva per √3 × tensione tra le fasi × fattore di potenza × rendimento, perché nel trifase la potenza si ripartisce sulle tre fasi. Per esempio, 15 kW elettrici a 380 V con FP 0,85 e rendimento del 100% danno circa 26,8 A. Se è potenza all'albero, il rendimento la converte in potenza elettrica assorbita."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Cosa succede se il fattore di potenza diminuisce?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A parità di potenza attiva e tensione, la corrente aumenta. Per questo i carichi con basso fattore di potenza richiedono di più a cavi e alimentazione."
+            "text": "La corrente aumenta, perché la parte utile resta la stessa mentre una quota maggiore di corrente va e viene senza produrre lavoro. Se il FP scende da 0,95 a 0,75, la corrente sale di circa il 27% a parità di potenza e tensione. Ecco perché un FP basso pesa su cavi, trasformatore e bolletta della reattiva."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Quando devo usare rendimento 100%?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Quando la potenza inserita rappresenta già la potenza elettrica consumata. Usa un rendimento inferiore al 100% partendo dalla potenza meccanica utile, come la potenza all'albero di un motore."
+            "text": "Usa il 100% quando la potenza inserita è già quella elettrica consumata, come quella di un riscaldatore o una lettura di contatore. Usa un rendimento inferiore partendo dalla potenza meccanica utile, come quella all'albero sulla targa del motore. In quel caso, con rendimento del 90%, la corrente calcolata risulta circa l'11% più alta, coprendo le perdite interne."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "La corrente di targa del motore può differire dal calcolo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sì. La targa riflette le caratteristiche reali del motore e le sue condizioni nominali. Per installazione e protezione, i dati del produttore devono prevalere su una stima generica."
+            "text": "Sì, e una certa differenza è normale. La targa riporta valori reali di quel motore, misurati nelle condizioni nominali del produttore, mentre il calcolo usa FP e rendimento stimati da noi. Per cavo e protezione prevale la targa; il calcolo serve a verificare l'ordine di grandezza e segnalare ciò che esce dall'atteso."
           }
         }
       ]
@@ -177,7 +177,7 @@
       <h2>Errori comuni</h2>
       <ul class="check-list errors"><li>Usare la tensione fase-neutro in un calcolo trifase che richiede la tensione fase-fase.</li><li>Ignorare il fattore di potenza di motori e carichi induttivi.</li><li>Applicare il rendimento a un valore di potenza che è già potenza elettrica assorbita.</li><li>Dimensionare la protezione solo dalla corrente calcolata, senza considerare avviamento, ciclo di lavoro e dati del produttore.</li><li>Confondere potenza attiva in W o kW con potenza apparente in VA o kVA.</li></ul>
       <h2>Domande frequenti</h2>
-      <div class="faq"><details><summary>Come calcolo la corrente di un motore trifase?</summary><p>Dividi la potenza attiva per √3 × tensione fase-fase × fattore di potenza × rendimento. Se la potenza è all'albero, il rendimento converte quel fabbisogno in potenza elettrica assorbita.</p></details><details><summary>Cosa succede se il fattore di potenza diminuisce?</summary><p>A parità di potenza attiva e tensione, la corrente aumenta. Per questo i carichi con basso fattore di potenza richiedono di più a cavi e alimentazione.</p></details><details><summary>Quando devo usare rendimento 100%?</summary><p>Quando la potenza inserita rappresenta già la potenza elettrica consumata. Usa un rendimento inferiore al 100% partendo dalla potenza meccanica utile, come la potenza all'albero di un motore.</p></details><details><summary>La corrente di targa del motore può differire dal calcolo?</summary><p>Sì. La targa riflette le caratteristiche reali del motore e le sue condizioni nominali. Per installazione e protezione, i dati del produttore devono prevalere su una stima generica.</p></details></div>
+      <div class="faq"><details><summary>Come calcolo la corrente di un motore trifase?</summary><p>Dividi la potenza attiva per √3 × tensione tra le fasi × fattore di potenza × rendimento, perché nel trifase la potenza si ripartisce sulle tre fasi. Per esempio, 15 kW elettrici a 380 V con FP 0,85 e rendimento del 100% danno circa 26,8 A. Se è potenza all&#x27;albero, il rendimento la converte in potenza elettrica assorbita.</p></details><details><summary>Cosa succede se il fattore di potenza diminuisce?</summary><p>La corrente aumenta, perché la parte utile resta la stessa mentre una quota maggiore di corrente va e viene senza produrre lavoro. Se il FP scende da 0,95 a 0,75, la corrente sale di circa il 27% a parità di potenza e tensione. Ecco perché un FP basso pesa su cavi, trasformatore e bolletta della reattiva.</p></details><details><summary>Quando devo usare rendimento 100%?</summary><p>Usa il 100% quando la potenza inserita è già quella elettrica consumata, come quella di un riscaldatore o una lettura di contatore. Usa un rendimento inferiore partendo dalla potenza meccanica utile, come quella all&#x27;albero sulla targa del motore. In quel caso, con rendimento del 90%, la corrente calcolata risulta circa l&#x27;11% più alta, coprendo le perdite interne.</p></details><details><summary>La corrente di targa del motore può differire dal calcolo?</summary><p>Sì, e una certa differenza è normale. La targa riporta valori reali di quel motore, misurati nelle condizioni nominali del produttore, mentre il calcolo usa FP e rendimento stimati da noi. Per cavo e protezione prevale la targa; il calcolo serve a verificare l&#x27;ordine di grandezza e segnalare ciò che esce dall&#x27;atteso.</p></details></div>
       <h2>Calcolatrici correlate</h2>
       <ul class="related-links"><li><a href="../queda-de-tensao/">Calcola caduta di tensione e sezione del cavo</a></li><li><a href="../consumo-energia/">Stima consumo di energia in kWh e costo mensile</a></li><li><a href="../awg-mm2/">Converti calibro AWG in mm²</a></li></ul>
     </section>

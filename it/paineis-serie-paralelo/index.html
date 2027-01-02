@@ -60,7 +60,7 @@
           "name": "La serie aumenta tensione o corrente?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La serie aumenta la tensione; la corrente resta vicina a quella di un pannello."
+            "text": "La serie aumenta la tensione, perché sommiamo i pannelli uno dopo l'altro, e la corrente resta vicina a quella di un solo pannello. Dieci pannelli con Voc di 40 V in serie arrivano a 400 V, mentre la corrente di cortocircuito resta vicino agli stessi 13 A."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Il parallelo aumenta tensione o corrente?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Il parallelo aumenta la corrente; la tensione resta quella della stringa."
+            "text": "Il parallelo aumenta la corrente, perché sommiamo le stringhe fianco a fianco, e la tensione resta quella di una stringa. Due stringhe da 13 A in parallelo danno circa 26 A: cavo, fusibile e ingresso dell'inverter devono sopportare quella corrente sommata con margine."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Posso mescolare pannelli diversi?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Evitale: il pannello più debole limita la stringa e può creare punti caldi."
+            "text": "Evitiamo di mescolare: in serie, il pannello con corrente minore limita tutta la stringa e può diventare punto caldo; in parallelo, tensioni diverse creano perdite. Senza alternativa, abbini corrente in serie e tensione in parallelo, controlli le schede tecniche e accetti qualche perdita."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "La Voc cambia con la temperatura?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sì: con il freddo la Voc sale e può superare il limite dell'inverter."
+            "text": "Sì, e nella direzione pericolosa: al freddo il Voc sale, con coefficiente tipico vicino a −0,27 %/°C. Una stringa da 400 V a 25 °C può superare 425 V in una mattina a 0 °C; per questo controlliamo il Voc alla temperatura minima attesa contro il limite dell'inverter."
           }
         }
       ]
@@ -172,7 +172,7 @@
       <h2>Errori comuni</h2>
       <ul class="check-list errors"><li>Sommare la corrente dei pannelli in serie.</li><li>Usare Vmp come massimo dell'inverter invece di Voc.</li><li>Mescolare pannelli molto diversi in una stringa.</li><li>Dimenticare che le stringhe in parallelo sommano la Isc per cavi e protezione.</li></ul>
       <h2>Domande frequenti</h2>
-      <div class="faq"><details><summary>La serie aumenta tensione o corrente?</summary><p>La serie aumenta la tensione; la corrente resta vicina a quella di un pannello.</p></details><details><summary>Il parallelo aumenta tensione o corrente?</summary><p>Il parallelo aumenta la corrente; la tensione resta quella della stringa.</p></details><details><summary>Posso mescolare pannelli diversi?</summary><p>Evitale: il pannello più debole limita la stringa e può creare punti caldi.</p></details><details><summary>La Voc cambia con la temperatura?</summary><p>Sì: con il freddo la Voc sale e può superare il limite dell'inverter.</p></details></div>
+      <div class="faq"><details><summary>La serie aumenta tensione o corrente?</summary><p>La serie aumenta la tensione, perché sommiamo i pannelli uno dopo l&#x27;altro, e la corrente resta vicina a quella di un solo pannello. Dieci pannelli con Voc di 40 V in serie arrivano a 400 V, mentre la corrente di cortocircuito resta vicino agli stessi 13 A.</p></details><details><summary>Il parallelo aumenta tensione o corrente?</summary><p>Il parallelo aumenta la corrente, perché sommiamo le stringhe fianco a fianco, e la tensione resta quella di una stringa. Due stringhe da 13 A in parallelo danno circa 26 A: cavo, fusibile e ingresso dell&#x27;inverter devono sopportare quella corrente sommata con margine.</p></details><details><summary>Posso mescolare pannelli diversi?</summary><p>Evitiamo di mescolare: in serie, il pannello con corrente minore limita tutta la stringa e può diventare punto caldo; in parallelo, tensioni diverse creano perdite. Senza alternativa, abbini corrente in serie e tensione in parallelo, controlli le schede tecniche e accetti qualche perdita.</p></details><details><summary>La Voc cambia con la temperatura?</summary><p>Sì, e nella direzione pericolosa: al freddo il Voc sale, con coefficiente tipico vicino a −0,27 %/°C. Una stringa da 400 V a 25 °C può superare 425 V in una mattina a 0 °C; per questo controlliamo il Voc alla temperatura minima attesa contro il limite dell&#x27;inverter.</p></details></div>
       <h2>Calcolatrici correlate</h2>
       <ul class="related-links"><li><a href="../faixa-mppt-inversor/">Intervallo MPPT e pannelli per stringa</a></li><li><a href="../fusivel-string-solar/">Fusibile per stringa solare</a></li><li><a href="../dimensionamento-solar/">Dimensionamento solare di base</a></li></ul>
     </section>

@@ -60,7 +60,7 @@
           "name": "Quando precisa fusível por string?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Quando o retorno das outras strings pode passar do limite do painel/cabo."
+            "text": "Quando várias strings ficam em paralelo e uma delas entra em falha, as outras podem injetar corrente de retorno nela. Se essa soma passar do limite do painel, dado pelo fusível série máximo, ou da capacidade do cabo, cada string precisa do seu fusível para interromper esse caminho."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Por que 1,56 × Isc?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "É uma prática usual: 1,25 × 1,25 para irradiância e regime contínuo."
+            "text": "Porque nós aplicamos duas margens de 1,25 sobre a corrente de curto-circuito Isc: uma para a irradiância acima do padrão e outra para o trabalho em regime, o que dá 1,56. Num painel de Isc de 10 A, por exemplo, a conta pede 15,6 A, respeitando sempre o fusível máximo do painel."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Posso usar disjuntor CC?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Somente modelo próprio para fotovoltaico, tensão e curva adequadas."
+            "text": "Pode, mas só disjuntor próprio para fotovoltaico, dimensionado para a tensão CC da string e com curva e capacidade de interrupção adequadas. Disjuntor comum de corrente alternada não serve, porque o arco em CC não passa pelo zero e pode não apagar, derretendo o aparelho."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "E com duas strings?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Muitas vezes o retorno não exige fusível, mas confira painel, cabo e norma."
+            "text": "Com duas strings, o retorno sobre a que falhou vem de uma string só, então muitas vezes ele fica abaixo do limite do painel e o fusível não é exigido. Mesmo assim, confira o fusível série máximo, o cabo, o inversor e a norma, principalmente se houver ideia de ampliar depois."
           }
         }
       ]
@@ -182,7 +182,7 @@
       <h2>Erros comuns</h2>
       <ul class="check-list errors"><li>Usar fusível CA comum em circuito CC fotovoltaico.</li><li>Passar do fusível máximo indicado no painel.</li><li>Ignorar retorno com três ou mais strings.</li><li>Proteger só o cabo e esquecer o limite do módulo.</li></ul>
       <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>Quando precisa fusível por string?</summary><p>Quando o retorno das outras strings pode passar do limite do painel/cabo.</p></details><details><summary>Por que 1,56 × Isc?</summary><p>É uma prática usual: 1,25 × 1,25 para irradiância e regime contínuo.</p></details><details><summary>Posso usar disjuntor CC?</summary><p>Somente modelo próprio para fotovoltaico, tensão e curva adequadas.</p></details><details><summary>E com duas strings?</summary><p>Muitas vezes o retorno não exige fusível, mas confira painel, cabo e norma.</p></details></div>
+      <div class="faq"><details><summary>Quando precisa fusível por string?</summary><p>Quando várias strings ficam em paralelo e uma delas entra em falha, as outras podem injetar corrente de retorno nela. Se essa soma passar do limite do painel, dado pelo fusível série máximo, ou da capacidade do cabo, cada string precisa do seu fusível para interromper esse caminho.</p></details><details><summary>Por que 1,56 × Isc?</summary><p>Porque nós aplicamos duas margens de 1,25 sobre a corrente de curto-circuito Isc: uma para a irradiância acima do padrão e outra para o trabalho em regime, o que dá 1,56. Num painel de Isc de 10 A, por exemplo, a conta pede 15,6 A, respeitando sempre o fusível máximo do painel.</p></details><details><summary>Posso usar disjuntor CC?</summary><p>Pode, mas só disjuntor próprio para fotovoltaico, dimensionado para a tensão CC da string e com curva e capacidade de interrupção adequadas. Disjuntor comum de corrente alternada não serve, porque o arco em CC não passa pelo zero e pode não apagar, derretendo o aparelho.</p></details><details><summary>E com duas strings?</summary><p>Com duas strings, o retorno sobre a que falhou vem de uma string só, então muitas vezes ele fica abaixo do limite do painel e o fusível não é exigido. Mesmo assim, confira o fusível série máximo, o cabo, o inversor e a norma, principalmente se houver ideia de ampliar depois.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Painéis em série e paralelo</a></li><li><a href="../cabo-solar/">Cabo solar: queda e bitola</a></li><li><a href="../faixa-mppt-inversor/">Faixa MPPT e painéis por string</a></li></ul>
     </section>

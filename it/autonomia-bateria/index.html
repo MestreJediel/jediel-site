@@ -60,7 +60,7 @@
           "name": "Quanto dura una batteria da 100 Ah con carico da 100 W?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A 12 V, con scarica al 50% e rendimento dell'inverter dell'85%, circa 5,1 ore."
+            "text": "A 12 V, questa batteria immagazzina 1.200 Wh nominali, ma usando solo il 50% della carica restano 600 Wh. Con un inverter con rendimento dell'85%, al carico arrivano circa 510 Wh, cioè più o meno 5,1 ore a 100 W."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Che cos'è la profondità di scarica?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La frazione di capacità prelevata prima della ricarica; una DoD minore significa vita più lunga."
+            "text": "È la parte di capacità che preleviamo prima di ricaricare: su una batteria da 100 Ah, scaricare il 50% significa usare 50 Ah e lasciare gli altri 50 Ah di riserva. Più piccolo è questo prelievo quotidiano, in genere più a lungo dura la batteria."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Batterie in serie o in parallelo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In serie si somma la tensione, con gli stessi Ah; in parallelo si sommano gli Ah, con la stessa tensione."
+            "text": "In serie sommiamo la tensione e manteniamo gli Ah: due batterie da 12 V e 100 Ah diventano un banco da 24 V e 100 Ah. In parallelo manteniamo la tensione e sommiamo gli Ah, cioè 12 V e 200 Ah, con la stessa energia totale in entrambi i casi."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Devo includere l'inverter?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sì: un rendimento inferiore al 100% e il consumo a vuoto riducono l'autonomia."
+            "text": "Sì, perché nessun inverter restituisce tutto ciò che riceve: una parte diventa calore nella conversione e un'altra è il suo consumo da acceso, anche senza carico. Un consumo a vuoto di 10 W, per esempio, preleva 100 Wh dalla batteria in 10 ore, quindi conviene includere entrambi nel calcolo."
           }
         }
       ]
@@ -170,7 +170,7 @@
       <h2>Errori comuni</h2>
       <ul class="check-list errors"><li>Dividere gli Ah per i watt del carico senza convertire in Wh.</li><li>Usare abitualmente il 100% di una batteria al piombo.</li><li>Dimenticare rendimento e consumo a vuoto dell'inverter.</li><li>Dimensionare in base al carico medio e ignorare lo spunto di avviamento.</li></ul>
       <h2>Domande frequenti</h2>
-      <div class="faq"><details><summary>Quanto dura una batteria da 100 Ah con carico da 100 W?</summary><p>A 12 V, con scarica al 50% e rendimento dell'inverter dell'85%, circa 5,1 ore.</p></details><details><summary>Che cos'è la profondità di scarica?</summary><p>La frazione di capacità prelevata prima della ricarica; una DoD minore significa vita più lunga.</p></details><details><summary>Batterie in serie o in parallelo?</summary><p>In serie si somma la tensione, con gli stessi Ah; in parallelo si sommano gli Ah, con la stessa tensione.</p></details><details><summary>Devo includere l'inverter?</summary><p>Sì: un rendimento inferiore al 100% e il consumo a vuoto riducono l'autonomia.</p></details></div>
+      <div class="faq"><details><summary>Quanto dura una batteria da 100 Ah con carico da 100 W?</summary><p>A 12 V, questa batteria immagazzina 1.200 Wh nominali, ma usando solo il 50% della carica restano 600 Wh. Con un inverter con rendimento dell&#x27;85%, al carico arrivano circa 510 Wh, cioè più o meno 5,1 ore a 100 W.</p></details><details><summary>Che cos'è la profondità di scarica?</summary><p>È la parte di capacità che preleviamo prima di ricaricare: su una batteria da 100 Ah, scaricare il 50% significa usare 50 Ah e lasciare gli altri 50 Ah di riserva. Più piccolo è questo prelievo quotidiano, in genere più a lungo dura la batteria.</p></details><details><summary>Batterie in serie o in parallelo?</summary><p>In serie sommiamo la tensione e manteniamo gli Ah: due batterie da 12 V e 100 Ah diventano un banco da 24 V e 100 Ah. In parallelo manteniamo la tensione e sommiamo gli Ah, cioè 12 V e 200 Ah, con la stessa energia totale in entrambi i casi.</p></details><details><summary>Devo includere l'inverter?</summary><p>Sì, perché nessun inverter restituisce tutto ciò che riceve: una parte diventa calore nella conversione e un&#x27;altra è il suo consumo da acceso, anche senza carico. Un consumo a vuoto di 10 W, per esempio, preleva 100 Wh dalla batteria in 10 ore, quindi conviene includere entrambi nel calcolo.</p></details></div>
       <h2>Calcolatrici correlate</h2>
       <ul class="related-links"><li><a href="../dimensionamento-solar/">Dimensionamento solare di base</a></li><li><a href="../consumo-energia/">Consumo di energia</a></li><li><a href="../lei-de-ohm/">Calcolatrice legge di Ohm e potenza</a></li></ul>
     </section>

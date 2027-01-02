@@ -60,7 +60,7 @@
           "name": "Come leggo un FLOAT32 Modbus?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Leggi 2 registri consecutivi e componi IEEE 754 nell'ordine delle word del manuale."
+            "text": "Leggi due registri consecutivi da 16 bit e unisci i 32 bit nel formato IEEE 754, rispettando l'ordine delle parole indicato nel manuale dell'apparecchio. È quell'ordine a decidere quale registro contiene la parte alta del numero. Se il valore risulta assurdo, quasi sempre il problema è l'ordine invertito, non l'apparecchio."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Che cos'è lo scambio delle word?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Invertire i due registri a 16 bit prima di interpretare il float."
+            "text": "Significa invertire la posizione dei due registri da 16 bit prima di interpretare il float, perché i produttori non concordano su quale parola venga prima. Alcuni inviano prima la parte alta, altri la bassa. Quando il numero sembra enorme o quasi zero, provare lo scambio è il primo passo prima di sospettare del cablaggio."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "65535 può essere −1?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sì, come INT16 con segno; come UINT16 è 65535."
+            "text": "Sì. In INT16 con segno i valori vanno da −32768 a 32767, e la configurazione di bit 65535 rappresenta −1. In UINT16 senza segno, la stessa configurazione vale davvero 65535. Ecco perché ci serve il tipo dichiarato nel manuale: il registro contiene solo bit, è l'interpretazione a dare loro senso."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Perché il valore è moltiplicato?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Molti dispositivi usano interi scalati per evitare i float."
+            "text": "Perché molti apparecchi trasmettono un intero con fattore di scala invece di un float, cosa che semplifica firmware e comunicazione. Un valore letto di 253 può rappresentare 25,3 °C, con scala 10. Verifica nel manuale fattore e unità prima di usare il numero nel PLC o nel sistema di supervisione."
           }
         }
       ]
@@ -173,7 +173,7 @@
       <h2>Errori comuni</h2>
       <ul class="check-list errors"><li>Interpretare FLOAT32 con ordine delle word errato.</li><li>Dimenticare fattore di scala e decimali del manuale.</li><li>Confondere l'indirizzo 40001 con il registro 0 senza verificare la convenzione.</li><li>Leggere il registro sbagliato per un offset di un indirizzo.</li></ul>
       <h2>Domande frequenti</h2>
-      <div class="faq"><details><summary>Come leggo un FLOAT32 Modbus?</summary><p>Leggi 2 registri consecutivi e componi IEEE 754 nell'ordine delle word del manuale.</p></details><details><summary>Che cos'è lo scambio delle word?</summary><p>Invertire i due registri a 16 bit prima di interpretare il float.</p></details><details><summary>65535 può essere −1?</summary><p>Sì, come INT16 con segno; come UINT16 è 65535.</p></details><details><summary>Perché il valore è moltiplicato?</summary><p>Molti dispositivi usano interi scalati per evitare i float.</p></details></div>
+      <div class="faq"><details><summary>Come leggo un FLOAT32 Modbus?</summary><p>Leggi due registri consecutivi da 16 bit e unisci i 32 bit nel formato IEEE 754, rispettando l&#x27;ordine delle parole indicato nel manuale dell&#x27;apparecchio. È quell&#x27;ordine a decidere quale registro contiene la parte alta del numero. Se il valore risulta assurdo, quasi sempre il problema è l&#x27;ordine invertito, non l&#x27;apparecchio.</p></details><details><summary>Che cos'è lo scambio delle word?</summary><p>Significa invertire la posizione dei due registri da 16 bit prima di interpretare il float, perché i produttori non concordano su quale parola venga prima. Alcuni inviano prima la parte alta, altri la bassa. Quando il numero sembra enorme o quasi zero, provare lo scambio è il primo passo prima di sospettare del cablaggio.</p></details><details><summary>65535 può essere −1?</summary><p>Sì. In INT16 con segno i valori vanno da −32768 a 32767, e la configurazione di bit 65535 rappresenta −1. In UINT16 senza segno, la stessa configurazione vale davvero 65535. Ecco perché ci serve il tipo dichiarato nel manuale: il registro contiene solo bit, è l&#x27;interpretazione a dare loro senso.</p></details><details><summary>Perché il valore è moltiplicato?</summary><p>Perché molti apparecchi trasmettono un intero con fattore di scala invece di un float, cosa che semplifica firmware e comunicazione. Un valore letto di 253 può rappresentare 25,3 °C, con scala 10. Verifica nel manuale fattore e unità prima di usare il numero nel PLC o nel sistema di supervisione.</p></details></div>
       <h2>Calcolatrici correlate</h2>
       <ul class="related-links"><li><a href="../escala-sensores-clp/">Scala sensori e PLC</a></li><li><a href="../escala-4-20ma/">Scala 4–20 mA</a></li><li><a href="../guia-ferramentas/">Guida all'acquisto degli utensili</a></li></ul>
     </section>

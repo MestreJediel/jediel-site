@@ -60,7 +60,7 @@
           "name": "Quanti kvar per rifasare 50 kW da 0,75 a 0,95?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Circa 27,6 kvar."
+            "text": "Circa 27,6 kvar, con la formula kvar = kW × (tan φ iniziale − tan φ finale). È la potenza reattiva che il banco di condensatori deve fornire perché il distributore veda il fattore di potenza salire da 0,75 a 0,95. In pratica componiamo il banco con gradini commerciali vicini a quel valore, senza esagerare fino a rendere l'impianto capacitivo."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Quale cosφ devo puntare?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Di solito vicino a 0,95 induttivo, rispettando i limiti locali del distributore."
+            "text": "In generale punta vicino a 0,95 induttivo, che è il limite usato da molti distributori prima di addebitare la reattiva in eccesso. Correggere fino a 1,00 esatto di solito costa di più e può diventare capacitivo quando il carico cala. Verifica sempre limite e metodo di misura del tuo distributore locale prima di definire il banco."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "I condensatori riducono la bolletta energetica?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Riducono corrente, perdite e penali reattive; il consumo in kWh cambia poco."
+            "text": "Riduce poco il consumo in kWh, perché il condensatore non diminuisce il lavoro che fanno i motori. Il guadagno vero è altrove: la corrente scende di circa il 21% in questo esempio, alleggerendo cavi e trasformatore, tagliando le perdite ed eliminando la penale per la reattiva. È lì che la bolletta di solito scende."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Banco fisso o automatico?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Automatico quando il carico varia durante il giorno; fisso solo per carico costante."
+            "text": "Automatico quando il carico varia durante la giornata, perché il regolatore inserisce e disinserisce i gradini secondo il bisogno del momento. Il banco fisso serve solo per un carico praticamente costante, come un motore grande che gira sempre allo stesso modo. Con carico variabile, il banco fisso corregge troppo poco al picco e troppo a vuoto, rischiando di diventare capacitivo."
           }
         }
       ]
@@ -169,7 +169,7 @@
       <h2>Errori comuni</h2>
       <ul class="check-list errors"><li>Dimensionare dai kVA apparenti invece che dai kW attivi.</li><li>Installare un grande banco fisso su un carico molto variabile.</li><li>Ignorare le armoniche di azionamenti e raddrizzatori.</li><li>Usare condensatori con tensione nominale inadeguata.</li></ul>
       <h2>Domande frequenti</h2>
-      <div class="faq"><details><summary>Quanti kvar per rifasare 50 kW da 0,75 a 0,95?</summary><p>Circa 27,6 kvar.</p></details><details><summary>Quale cosφ devo puntare?</summary><p>Di solito vicino a 0,95 induttivo, rispettando i limiti locali del distributore.</p></details><details><summary>I condensatori riducono la bolletta energetica?</summary><p>Riducono corrente, perdite e penali reattive; il consumo in kWh cambia poco.</p></details><details><summary>Banco fisso o automatico?</summary><p>Automatico quando il carico varia durante il giorno; fisso solo per carico costante.</p></details></div>
+      <div class="faq"><details><summary>Quanti kvar per rifasare 50 kW da 0,75 a 0,95?</summary><p>Circa 27,6 kvar, con la formula kvar = kW × (tan φ iniziale − tan φ finale). È la potenza reattiva che il banco di condensatori deve fornire perché il distributore veda il fattore di potenza salire da 0,75 a 0,95. In pratica componiamo il banco con gradini commerciali vicini a quel valore, senza esagerare fino a rendere l&#x27;impianto capacitivo.</p></details><details><summary>Quale cosφ devo puntare?</summary><p>In generale punta vicino a 0,95 induttivo, che è il limite usato da molti distributori prima di addebitare la reattiva in eccesso. Correggere fino a 1,00 esatto di solito costa di più e può diventare capacitivo quando il carico cala. Verifica sempre limite e metodo di misura del tuo distributore locale prima di definire il banco.</p></details><details><summary>I condensatori riducono la bolletta energetica?</summary><p>Riduce poco il consumo in kWh, perché il condensatore non diminuisce il lavoro che fanno i motori. Il guadagno vero è altrove: la corrente scende di circa il 21% in questo esempio, alleggerendo cavi e trasformatore, tagliando le perdite ed eliminando la penale per la reattiva. È lì che la bolletta di solito scende.</p></details><details><summary>Banco fisso o automatico?</summary><p>Automatico quando il carico varia durante la giornata, perché il regolatore inserisce e disinserisce i gradini secondo il bisogno del momento. Il banco fisso serve solo per un carico praticamente costante, come un motore grande che gira sempre allo stesso modo. Con carico variabile, il banco fisso corregge troppo poco al picco e troppo a vuoto, rischiando di diventare capacitivo.</p></details></div>
       <h2>Calcolatrici correlate</h2>
       <ul class="related-links"><li><a href="../corrente-motor/">Corrente del motore trifase</a></li><li><a href="../corrente-potencia/">Corrente × potenza</a></li><li><a href="../consumo-energia/">Consumo di energia</a></li></ul>
     </section>

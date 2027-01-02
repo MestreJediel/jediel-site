@@ -61,7 +61,7 @@
           "name": "Che cos'è 12 mA in una scala 4–20 mA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "È il 50% del campo, cioè il punto medio tra LRV e URV. In un campo da 0 a 10 bar, 12 mA corrispondono a 5 bar."
+            "text": "Vale il 50% dello span, proprio a metà tra LRV e URV, perché 12 mA sta a metà strada tra 4 e 20 mA. In un campo da 0 a 10 bar sono 5 bar. Usiamo questo controllo in continuazione sul campo: prima la percentuale dello span, poi il valore ingegneristico."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Perché il segnale inizia a 4 mA e non a 0 mA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Lo zero vivo permette di distinguere il valore minimo di processo da un guasto come cavo interrotto o mancanza di alimentazione, dove la corrente tende a 0 mA."
+            "text": "Perché lo zero vivo separa il minimo di processo da un guasto. Al minimo di processo circolano ancora 4 mA e il trasmettitore conserva energia per lavorare, visto che molti sono alimentati dal loop stesso. Se il cavo si rompe o manca l'alimentazione, la corrente scende verso 0 mA e vediamo subito il guasto."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "A cosa serve il resistore da 250 Ω?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Converte 4–20 mA in 1–5 V per ingressi che leggono tensione. La calcolatrice mostra la tensione corrispondente alla corrente inserita."
+            "text": "Converte la corrente in tensione per ingressi che leggono volt: 4 mA diventano 1 V e 20 mA diventano 5 V sui 250 Ω. È lo standard classico degli ingressi analogici e aiuta anche la comunicazione HART. Ricorda solo che quei 5 V di caduta contano nel bilancio di tensione del loop."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Posso usare la calcolatrice con un campo invertito?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La relazione lineare è sempre definita da LRV e URV, ma verifica che trasmettitore, PLC e sistema di supervisione accettino e interpretino il campo invertito allo stesso modo."
+            "text": "Sì, purché tutti interpretino il campo allo stesso modo. La relazione resta lineare: con LRV a 10 bar e URV a 0 bar, 4 mA valgono 10 bar, 20 mA valgono 0 e 12 mA stanno a 5 bar. Verifica che trasmettitore, PLC e sistema di supervisione accettino l'inversione senza ribaltare il senso dell'allarme."
           }
         }
       ]
@@ -199,7 +199,7 @@
       <h2>Errori comuni</h2>
       <ul class="check-list errors"><li>Configurare valori LRV e URV diversi nel trasmettitore e nel PLC.</li><li>Trattare 0 mA come valore minimo di processo: in un loop 4–20 mA, 0 mA indica normalmente circuito aperto, mancanza di alimentazione o guasto.</li><li>Misurare la corrente con il multimetro in parallelo invece di inserirlo in serie o usare un metodo adatto al loop.</li><li>Dimenticare la caduta di tensione di barriere, isolatori, indicatori e dello stesso ingresso analogico.</li><li>Cambiare il campo del trasmettitore senza aggiornare la scala nel controllore e nel sistema di supervisione.</li></ul>
       <h2>Domande frequenti</h2>
-      <div class="faq"><details><summary>Che cos'è 12 mA in una scala 4–20 mA?</summary><p>È il 50% del campo, cioè il punto medio tra LRV e URV. In un campo da 0 a 10 bar, 12 mA corrispondono a 5 bar.</p></details><details><summary>Perché il segnale inizia a 4 mA e non a 0 mA?</summary><p>Lo zero vivo permette di distinguere il valore minimo di processo da un guasto come cavo interrotto o mancanza di alimentazione, dove la corrente tende a 0 mA.</p></details><details><summary>A cosa serve il resistore da 250 Ω?</summary><p>Converte 4–20 mA in 1–5 V per ingressi che leggono tensione. La calcolatrice mostra la tensione corrispondente alla corrente inserita.</p></details><details><summary>Posso usare la calcolatrice con un campo invertito?</summary><p>La relazione lineare è sempre definita da LRV e URV, ma verifica che trasmettitore, PLC e sistema di supervisione accettino e interpretino il campo invertito allo stesso modo.</p></details></div>
+      <div class="faq"><details><summary>Che cos'è 12 mA in una scala 4–20 mA?</summary><p>Vale il 50% dello span, proprio a metà tra LRV e URV, perché 12 mA sta a metà strada tra 4 e 20 mA. In un campo da 0 a 10 bar sono 5 bar. Usiamo questo controllo in continuazione sul campo: prima la percentuale dello span, poi il valore ingegneristico.</p></details><details><summary>Perché il segnale inizia a 4 mA e non a 0 mA?</summary><p>Perché lo zero vivo separa il minimo di processo da un guasto. Al minimo di processo circolano ancora 4 mA e il trasmettitore conserva energia per lavorare, visto che molti sono alimentati dal loop stesso. Se il cavo si rompe o manca l&#x27;alimentazione, la corrente scende verso 0 mA e vediamo subito il guasto.</p></details><details><summary>A cosa serve il resistore da 250 Ω?</summary><p>Converte la corrente in tensione per ingressi che leggono volt: 4 mA diventano 1 V e 20 mA diventano 5 V sui 250 Ω. È lo standard classico degli ingressi analogici e aiuta anche la comunicazione HART. Ricorda solo che quei 5 V di caduta contano nel bilancio di tensione del loop.</p></details><details><summary>Posso usare la calcolatrice con un campo invertito?</summary><p>Sì, purché tutti interpretino il campo allo stesso modo. La relazione resta lineare: con LRV a 10 bar e URV a 0 bar, 4 mA valgono 10 bar, 20 mA valgono 0 e 12 mA stanno a 5 bar. Verifica che trasmettitore, PLC e sistema di supervisione accettino l&#x27;inversione senza ribaltare il senso dell&#x27;allarme.</p></details></div>
       <h2>Calcolatrici correlate</h2>
       <ul class="related-links"><li><a href="../pt100/">Converti la resistenza Pt100/Pt1000 in temperatura</a></li><li><a href="../termopar/">Converti i millivolt della termocoppia in temperatura</a></li><li><a href="../divisor-tensao-led/">Calcola partitore di tensione e resistore per LED</a></li></ul>
     </section>

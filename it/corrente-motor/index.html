@@ -60,7 +60,7 @@
           "name": "Qual è la corrente di un motore da 10 cv a 380 V?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Circa 14,6 A con cosφ 0,85 e rendimento 90%. Verifica sempre la targa."
+            "text": "Circa 14,6 A, considerando fattore di potenza 0,85 e rendimento del 90%, valori tipici per questa taglia. Il calcolo parte dalla potenza all'albero e divide per √3 × 380 V × FP × rendimento. Poiché ogni produttore ha i suoi numeri, verifica sempre la corrente incisa sulla targa del motore prima di dimensionare cavo e protezione."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Mi serve il rendimento?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sì, se la potenza è la potenza all'albero di targa in cv o kW."
+            "text": "Sì, quando la potenza inserita è quella all'albero, in cv o kW, come riportato in targa. Il rendimento mostra quanta energia elettrica diventa lavoro meccanico; il resto diventa calore. Con rendimento del 90% dividiamo per 0,90 e la corrente sale di circa l'11% rispetto al calcolo senza questa correzione."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "E per i motori monofase?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usa la calcolatrice corrente × potenza, senza il fattore √3."
+            "text": "Per un motore monofase usa la calcolatrice corrente × potenza, che lavora senza il fattore √3, proprio del trifase. La formula diventa I = P ÷ (V × FP × rendimento). Un motore da 1 cv a 220 V, con FP 0,85 e rendimento dell'80%, sta vicino a 4,9 A, verificando sempre la targa."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Sostituisce la targa?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. È una stima di verifica; protezione e cavo seguono targa e norme."
+            "text": "Non la sostituisce. Il calcolo è una stima per un controllo rapido, utile per capire se un valore misurato ha senso. Cavo, interruttore e relè termico seguono la corrente nominale di targa e le norme di installazione, perché è il produttore a conoscere davvero il motore, con le sue perdite e condizioni nominali."
           }
         }
       ]
@@ -170,7 +170,7 @@
       <h2>Errori comuni</h2>
       <ul class="check-list errors"><li>Usare la potenza elettrica assorbita come potenza all'albero, contando il rendimento due volte.</li><li>Ignorare il fattore di potenza e sottodimensionare cavo e protezione.</li><li>Confondere cv con kW: 1 cv = 0,7355 kW.</li><li>Impostare il relè termico in base alla corrente di avviamento.</li></ul>
       <h2>Domande frequenti</h2>
-      <div class="faq"><details><summary>Qual è la corrente di un motore da 10 cv a 380 V?</summary><p>Circa 14,6 A con cosφ 0,85 e rendimento 90%. Verifica sempre la targa.</p></details><details><summary>Mi serve il rendimento?</summary><p>Sì, se la potenza è la potenza all'albero di targa in cv o kW.</p></details><details><summary>E per i motori monofase?</summary><p>Usa la calcolatrice corrente × potenza, senza il fattore √3.</p></details><details><summary>Sostituisce la targa?</summary><p>No. È una stima di verifica; protezione e cavo seguono targa e norme.</p></details></div>
+      <div class="faq"><details><summary>Qual è la corrente di un motore da 10 cv a 380 V?</summary><p>Circa 14,6 A, considerando fattore di potenza 0,85 e rendimento del 90%, valori tipici per questa taglia. Il calcolo parte dalla potenza all&#x27;albero e divide per √3 × 380 V × FP × rendimento. Poiché ogni produttore ha i suoi numeri, verifica sempre la corrente incisa sulla targa del motore prima di dimensionare cavo e protezione.</p></details><details><summary>Mi serve il rendimento?</summary><p>Sì, quando la potenza inserita è quella all&#x27;albero, in cv o kW, come riportato in targa. Il rendimento mostra quanta energia elettrica diventa lavoro meccanico; il resto diventa calore. Con rendimento del 90% dividiamo per 0,90 e la corrente sale di circa l&#x27;11% rispetto al calcolo senza questa correzione.</p></details><details><summary>E per i motori monofase?</summary><p>Per un motore monofase usa la calcolatrice corrente × potenza, che lavora senza il fattore √3, proprio del trifase. La formula diventa I = P ÷ (V × FP × rendimento). Un motore da 1 cv a 220 V, con FP 0,85 e rendimento dell&#x27;80%, sta vicino a 4,9 A, verificando sempre la targa.</p></details><details><summary>Sostituisce la targa?</summary><p>Non la sostituisce. Il calcolo è una stima per un controllo rapido, utile per capire se un valore misurato ha senso. Cavo, interruttore e relè termico seguono la corrente nominale di targa e le norme di installazione, perché è il produttore a conoscere davvero il motore, con le sue perdite e condizioni nominali.</p></details></div>
       <h2>Calcolatrici correlate</h2>
       <ul class="related-links"><li><a href="../corrente-potencia/">Corrente × potenza</a></li><li><a href="../correcao-fator-potencia/">Rifasamento</a></li><li><a href="../bitola-cabo-disjuntor/">Sezione del cavo e interruttore</a></li></ul>
     </section>

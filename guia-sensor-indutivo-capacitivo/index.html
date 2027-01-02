@@ -39,9 +39,10 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "Sensor indutivo detecta plástico?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O indutivo só detecta metal; para plástico, vidro, madeira, líquido ou pó, use o capacitivo ou outra tecnologia."}},
-        {"@type": "Question", "name": "PNP ou NPN, qual compro?", "acceptedAnswer": {"@type": "Answer", "text": "O que casar com a entrada do CLP: PNP entrega positivo no sinal, NPN puxa o sinal para o negativo. Confira o cartão de entrada antes de comprar."}},
-        {"@type": "Question", "name": "Por que o sensor detecta de mais perto no alumínio?", "acceptedAnswer": {"@type": "Answer", "text": "A distância nominal vale para aço. Alumínio, latão e cobre têm fator de redução e disparam mais perto; confira a tabela do fabricante."}}
+        {"@type": "Question", "name": "Sensor indutivo detecta plástico?", "acceptedAnswer": {"@type": "Answer", "text": "Não detecta, porque o indutivo só enxerga metal: ele cria um campo magnético e percebe a alteração causada pela peça metálica que se aproxima. Para plástico, vidro, madeira, líquido ou pó, o caminho é o sensor capacitivo ou outra tecnologia, como o fotoelétrico, conforme distância e ambiente."}},
+        {"@type": "Question", "name": "PNP ou NPN, qual compro?", "acceptedAnswer": {"@type": "Answer", "text": "Compre o que casa com a entrada do CLP: o PNP entrega positivo no fio de sinal quando detecta, e o NPN puxa esse sinal para o negativo. Na dúvida, nós medimos um sensor que já funciona na mesma máquina ou conferimos o manual do cartão de entrada antes de ligar."}},
+        {"@type": "Question", "name": "Por que o sensor detecta de mais perto no alumínio?", "acceptedAnswer": {"@type": "Answer", "text": "Porque a distância nominal do catálogo vale para aço, e cada metal responde de um jeito ao campo do sensor. Alumínio, latão e cobre têm fator de redução e só disparam bem mais perto, às vezes perto da metade da distância, então confira a tabela do fabricante para o seu modelo."}},
+        {"@type": "Question", "name": "Capacitivo enxerga líquido dentro do tanque?", "acceptedAnswer": {"@type": "Answer", "text": "Através de parede fina e não metálica, enxerga sim, porque o capacitivo percebe a mudança que o líquido causa atrás da parede, com ajuste de sensibilidade entre vazio e cheio. Parede metálica bloqueia a detecção; nesse caso o sensor vai num visor não metálico ou nós mudamos de tecnologia."}}
       ]
     }
   ]
@@ -183,10 +184,10 @@ table.loop th{background:var(--page-soft)}
       </ul>
       <h2>Perguntas frequentes</h2>
       <div class="faq">
-        <details><summary>Sensor indutivo detecta plástico?</summary><p>Não. O indutivo só enxerga metal. Para plástico, vidro, madeira, líquido ou pó, o caminho é o capacitivo ou outra tecnologia, como fotoelétrico.</p></details>
-        <details><summary>PNP ou NPN, qual compro?</summary><p>O que casar com a entrada do CLP: PNP entrega positivo no sinal, NPN puxa o sinal para o negativo. Na dúvida, medir um sensor que já funciona na mesma máquina ou conferir o manual do cartão de entrada.</p></details>
-        <details><summary>Por que detecta de mais perto no alumínio?</summary><p>Porque a distância nominal vale para aço. Alumínio, latão e cobre têm fator de redução e disparam mais perto; a tabela do fabricante mostra quanto para cada modelo.</p></details>
-        <details><summary>Capacitivo enxerga líquido dentro do tanque?</summary><p>Através de parede fina e não metálica, sim, com ajuste de sensibilidade. Parede metálica bloqueia; aí o sensor vai por fora só em visor não metálico, ou muda a tecnologia.</p></details>
+        <details><summary>Sensor indutivo detecta plástico?</summary><p>Não detecta, porque o indutivo só enxerga metal: ele cria um campo magnético e percebe a alteração causada pela peça metálica que se aproxima. Para plástico, vidro, madeira, líquido ou pó, o caminho é o sensor capacitivo ou outra tecnologia, como o fotoelétrico, conforme distância e ambiente.</p></details>
+        <details><summary>PNP ou NPN, qual compro?</summary><p>Compre o que casa com a entrada do CLP: o PNP entrega positivo no fio de sinal quando detecta, e o NPN puxa esse sinal para o negativo. Na dúvida, nós medimos um sensor que já funciona na mesma máquina ou conferimos o manual do cartão de entrada antes de ligar.</p></details>
+        <details><summary>Por que detecta de mais perto no alumínio?</summary><p>Porque a distância nominal do catálogo vale para aço, e cada metal responde de um jeito ao campo do sensor. Alumínio, latão e cobre têm fator de redução e só disparam bem mais perto, às vezes perto da metade da distância, então confira a tabela do fabricante para o seu modelo.</p></details>
+        <details><summary>Capacitivo enxerga líquido dentro do tanque?</summary><p>Através de parede fina e não metálica, enxerga sim, porque o capacitivo percebe a mudança que o líquido causa atrás da parede, com ajuste de sensibilidade entre vazio e cheio. Parede metálica bloqueia a detecção; nesse caso o sensor vai num visor não metálico ou nós mudamos de tecnologia.</p></details>
       </div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links">

@@ -410,7 +410,7 @@
   /* Painel da área / resultados */
   [hidden]{display:none !important}
   .panel{margin-top:.2rem}
-  .search-box{position:sticky;top:.5rem;z-index:20}
+  .search-box{position:relative}
   .voltar-linha{margin:0 0 1rem}
   .voltar-btn{min-height:56px;font-size:1.08rem;padding:.8rem 1.4rem}
   @keyframes trocaTela{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
@@ -430,11 +430,6 @@
   .panel h2:focus{outline:none}
   .panel-head{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;margin-bottom:.2rem}
   .panel-head h2{font-size:clamp(1.45rem,4.5vw,1.9rem);margin:0;letter-spacing:-.01em}
-  .panel-count{
-    font-weight:900;font-size:.95rem;padding:.28rem .8rem;border-radius:999px;
-    background:var(--sun);color:#4a3500;
-  }
-  .panel-sub{color:var(--muted);margin:.1rem 0 1rem;font-size:1.02rem}
   .group-title{font-size:1.2rem;margin:1.5rem 0 .7rem;display:flex;align-items:center;gap:.5rem}
   .group-title:first-of-type{margin-top:.4rem}
 
@@ -479,7 +474,8 @@
   #palco .card h3{position:relative;z-index:1;margin:0 0 .4rem;font-size:1.22rem;line-height:1.3;
     text-shadow:0 1px 5px rgba(0,0,0,.5)}
   #palco .card h3 a{color:#fff;text-decoration:none}
-  #palco .card h3 a::after{content:"";position:absolute;inset:0;z-index:2}
+  #palco .card h3 a::after{content:"";position:absolute;inset:0;z-index:5}
+  #palco .card .icon,#palco .card p,#palco .card .cta{pointer-events:none}
   #palco .card p{position:relative;z-index:1;color:rgba(255,255,255,.97);font-weight:550;
     font-size:1rem;margin:0;text-shadow:0 1px 4px rgba(0,0,0,.45)}
   #palco .card .cta{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.35rem;
@@ -540,6 +536,18 @@
   #palco .card .cta{display:inline-flex}
   #palco .area-name,#palco .sub-name{overflow-wrap:anywhere;hyphens:auto}
   #palco .area-hint,#palco .sub-hint{overflow-wrap:break-word;hyphens:auto}
+
+  /* Lista 02/01/2027: trilha curta clicável, um toque abre */
+  .trilha{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .trilha{gap:.3rem}.trilha .passo{white-space:nowrap;font-size:.85rem;padding:.3rem .55rem}
+  .trilha .passo.atual{max-width:44vw;overflow:hidden;text-overflow:ellipsis}
+  .trilha button.passo{font:inherit;cursor:pointer;color:inherit}
+  .trilha .passo.atual{background:var(--accent);color:#fff;border-color:var(--accent)}
+  #palco .card{cursor:pointer}
+  #palco .card h3{position:static}
+  #palco .card h3 a::after{content:"";position:absolute;inset:0;z-index:5}
+  #palco .card .icon,#palco .card p,#palco .card .cta{pointer-events:none}
+  @media (hover:none){#palco .card:hover,.area-btn:hover,.sub-btn:hover{transform:none}}
 </style>
 </head>
 <body class="home">
@@ -571,9 +579,8 @@
     <div id="palco">
     <div class="mini-brand" id="miniBrand" hidden><strong>jediel.com</strong><span>AUTOMAÇÃO</span></div>
     <h2 class="section-title" id="tituloAreas">Escolha a área</h2>
-    <p class="section-sub" id="subAreas">São <strong>33 ferramentas</strong> hoje: 29 calculadoras e 4 guias. Toque numa área e a tela troca para os <strong>subbotões</strong> dela, sem descer a página. Toque num subbotão e a tela troca para as calculadoras daquele grupo. Ou busque direto pelo nome.</p>
 
-    <div class="search-box">
+    <div class="search-box" id="searchBox">
       <label for="busca">Buscar calculadora ou guia</label>
       <span class="search-icon" aria-hidden="true">🔎</span>
       <input type="search" id="busca" placeholder="Buscar: bateria, motor, BTU, multímetro…" autocomplete="off">
@@ -716,7 +723,7 @@ var ICONES = {
    (prévia aprovada por Jediel em 01/01/2027): tocar numa área troca a tela
    pelos subbotões dela; tocar num subbotão troca pelas calculadoras;
    tocar numa calculadora abre a calculadora. Fechar, só pelo botão Voltar. */
-var T = {"soon": "0 · em breve", "toolsSoon": "0 ferramentas · em breve", "tool1": "1 ferramenta", "tools": "{n} ferramentas", "tapArea": "Toque para abrir os subbotões.", "tapSub": " Toque num subbotão para ver as calculadoras daquele grupo.", "subsAria": "Subcategorias de {area}", "subHint": "{dica}. Toque numa calculadora para abrir direto.", "emptyTitle": "Este grupo está chegando", "emptyP1": "Hoje ainda não tem calculadora aqui — por isso a contagem é <strong>0 · em breve</strong>, sem inventar item.", "emptyP2": "Com a fila de <strong>1 calculadora nova por dia</strong>, este subbotão vai enchendo.", "allTitle": "🧰 Todas as ferramentas", "allSub": "{calc} calculadoras e {guides} guias, agrupados nas 6 áreas e nos subbotões de cada uma. Toque numa calculadora para abrir direto.", "emptySoon": "Em breve — entra na fila de 1 calculadora por dia.", "results": "🔎 Resultado da busca", "searching": "Buscando em todas as áreas por “{term}”.", "nothing": "Nada encontrado", "nothingHint": "Confira a escrita ou tente uma palavra mais curta. Alguns exemplos:", "suggest": ["bateria", "motor", "solar", "multímetro"], "backAreas": "← Voltar às áreas", "backSubs": "← Voltar aos subbotões", "crumbAreas": "Áreas", "crumbAria": "Onde você está", "newBadge": "NOVO", "ctaCalc": "Abrir calculadora", "ctaGuide": "Ler guia"};
+var T = {"soon": "0 · em breve", "toolsSoon": "0 ferramentas · em breve", "tool1": "1 ferramenta", "tools": "{n} ferramentas", "tapArea": "Toque para abrir os subbotões.", "subsAria": "Subcategorias de {area}", "emptyTitle": "Este grupo está chegando", "allTitle": "🧰 Todas as ferramentas", "emptySoon": "Em breve — entra na fila de 1 calculadora por dia.", "results": "🔎 Resultado da busca", "nothing": "Nada encontrado", "nothingHint": "Confira a escrita ou tente uma palavra mais curta. Alguns exemplos:", "suggest": ["bateria", "motor", "solar", "multímetro"], "crumbAreas": "Áreas", "crumbAria": "Onde você está", "newBadge": "NOVO", "ctaCalc": "Abrir calculadora", "ctaGuide": "Ler guia"};
 var AREAS = [{"id": "eletrica", "nome": "Elétrica", "icone": "raio", "classe": "area-eletrica", "dica": "Cabo, disjuntor, motor e instalação", "sub": "Confira cabo, corrente e proteção antes de montar ou corrigir um circuito."}, {"id": "automacao", "nome": "Automação Industrial", "icone": "clp-painel", "classe": "area-automacao", "dica": "4–20 mA, sensores, CLP e Modbus", "sub": "Escale transmissores, confira sensores de temperatura e registradores em campo."}, {"id": "solar", "nome": "Solar e Baterias", "icone": "painel-sol", "classe": "area-solar", "dica": "Painéis, inversor, bateria e payback", "sub": "Strings, inversor, cabos, bateria, inclinação e sombra para projetar e conferir."}, {"id": "consumo", "nome": "Consumo e Conta de Luz", "icone": "medidor", "classe": "area-consumo", "dica": "BTU, kWh e quanto custa usar", "sub": "Quanto consome, quanto custa por mês e qual tamanho comprar."}, {"id": "casa", "nome": "Casa e Obra", "icone": "casa", "classe": "area-casa", "dica": "Chegando na fila de produção diária", "sub": "Calculadoras de casa e obra, entrando uma por dia na fila."}, {"id": "guias", "nome": "Guias", "icone": "livro", "classe": "area-guias", "dica": "Escolher o instrumento certo", "sub": "Guias de compra e de escolha, pelo serviço que você faz — não só pelo preço."}];
 var SUBS = {"eletrica": [{"id": "cabos", "nome": "Cabos e disjuntores", "icone": "bobina-cabo", "dica": "Bitola, queda de tensão, eletroduto"}, {"id": "motores", "nome": "Motores", "icone": "motor", "dica": "Corrente, partida, capacitor"}, {"id": "geradores", "nome": "Geradores e transformadores", "icone": "gerador", "dica": "kVA, consumo e autonomia"}, {"id": "protecao", "nome": "Proteção e aterramento", "icone": "terra", "dica": "DR, DPS, haste e curto-circuito"}, {"id": "potencia", "nome": "Potência e demanda", "icone": "velocimetro", "dica": "kW, fator de potência, demanda"}, {"id": "eletronica", "nome": "Eletrônica básica", "icone": "resistor-zig", "dica": "Lei de Ohm, resistor, LED"}], "automacao": [{"id": "sinais", "nome": "Sinais 4–20 mA e 0–10 V", "icone": "sinais-grafico", "dica": "Escala, malha e transmissor"}, {"id": "temperatura", "nome": "Temperatura", "icone": "termometro", "dica": "Pt100, termopar e sensores"}, {"id": "sensores", "nome": "Sensores e controle", "icone": "sensor", "dica": "Encoder, PID, fotoelétrico"}, {"id": "clp-redes", "nome": "CLP e redes industriais", "icone": "rede-clp", "dica": "Modbus, RS-485, PoE, câmeras"}, {"id": "acionamento", "nome": "Fontes e acionamento", "icone": "fonte-din", "dica": "Fonte 24 Vcc, relé térmico, inversor"}], "solar": [{"id": "projeto", "nome": "Projeto e economia", "icone": "projeto-prancheta", "dica": "Quantas placas, payback, off-grid"}, {"id": "paineis", "nome": "Painéis e strings", "icone": "painel-grade", "dica": "Série, paralelo, MPPT, fusível"}, {"id": "inversor", "nome": "Inversor e controlador", "icone": "inversor", "dica": "Oversizing, MPPT × PWM"}, {"id": "baterias", "nome": "Baterias e nobreak", "icone": "bateria", "dica": "Banco, autonomia, lítio e chumbo"}, {"id": "instalacao", "nome": "Instalação e telhado", "icone": "telhado-painel", "dica": "Cabo, inclinação, sombra"}], "consumo": [{"id": "clima", "nome": "Ar-condicionado e clima", "icone": "split-ac", "dica": "BTU, gasto por mês, ventilador"}, {"id": "cozinha", "nome": "Cozinha e lavanderia", "icone": "geladeira", "dica": "Geladeira, forno, máquina de lavar"}, {"id": "banho", "nome": "Banho e aquecimento", "icone": "chuveiro", "dica": "Chuveiro, aquecedor, boiler"}, {"id": "iluminacao", "nome": "Iluminação", "icone": "lampada", "dica": "Lúmens por m², troca por LED"}, {"id": "conta", "nome": "Conta de luz e tarifas", "icone": "fatura", "dica": "kWh, bandeira, tarifa branca"}], "casa": [{"id": "agua", "nome": "Água e bombas", "icone": "caixa-agua", "dica": "Caixa d’água, poço, pressurizador"}, {"id": "aquecimento", "nome": "Aquecimento de água", "icone": "boiler-sol", "dica": "Aquecedor solar e boiler"}, {"id": "construcao", "nome": "Construção", "icone": "tijolos", "dica": "Concreto, tijolo e material"}, {"id": "piscina", "nome": "Piscina e quintal", "icone": "piscina", "dica": "Bomba e tempo de filtragem"}], "guias": [{"id": "instrumentos", "nome": "Instrumentos de medição", "icone": "multimetro", "dica": "Multímetro e alicate amperímetro"}, {"id": "ferramentas", "nome": "Ferramentas", "icone": "maleta-ferramentas", "dica": "Kit pelo serviço que você faz"}, {"id": "sensores-guia", "nome": "Sensores", "icone": "sensor", "dica": "Indutivo ou capacitivo"}]};
 var ITENS = [{"area": "eletrica", "icone": "queda-tensao", "cor": "#0b6fd6", "ink": "#075fb8", "soft": "#e3f0ff", "slug": "queda-de-tensao", "sub": "cabos", "novo": false, "guia": false, "busca": "cabo bitola secao queda volts distancia", "titulo": "Queda de tensão e bitola do cabo", "desc": "Queda em volts e %, tensão na carga e seção mínima para o limite de 4%."}, {"area": "eletrica", "icone": "velocimetro", "cor": "#7c3aed", "ink": "#6525c4", "soft": "#f0e6ff", "slug": "corrente-potencia", "sub": "potencia", "novo": false, "guia": false, "busca": "amper watts kw trifasico monofasico", "titulo": "Corrente × potência", "desc": "Corrente a partir da potência, com fator de potência, mono ou trifásico."}, {"area": "eletrica", "icone": "motor", "cor": "#2563eb", "ink": "#1d4ed8", "soft": "#dbeafe", "slug": "corrente-motor", "sub": "motores", "novo": false, "guia": false, "busca": "motor cv hp amper trifasico", "titulo": "Corrente de motor trifásico", "desc": "Estime a corrente de linha do motor a partir da potência no eixo, tensão, fator de potência e rendimento."}, {"area": "eletrica", "icone": "disjuntor", "cor": "#dc2626", "ink": "#b91c1c", "soft": "#fee2e2", "slug": "bitola-cabo-disjuntor", "sub": "cabos", "novo": false, "guia": false, "busca": "disjuntor cabo cobre protecao chuveiro", "titulo": "Bitola do cabo e disjuntor", "desc": "Pré-dimensione cabo de cobre e disjuntor considerando capacidade de corrente aproximada e queda de tensão até 4%."}, {"area": "eletrica", "icone": "eletroduto", "cor": "#0e7490", "ink": "#155e75", "soft": "#e0f2fe", "slug": "ocupacao-eletroduto", "sub": "cabos", "novo": false, "guia": false, "busca": "eletroduto conduíte nbr 5410 ocupacao", "titulo": "Quantos cabos cabem no eletroduto?", "desc": "Ocupação do eletroduto pela NBR 5410: limites de 53%, 31% e 40% e o menor tamanho que atende."}, {"area": "eletrica", "icone": "capacitor", "cor": "#9333ea", "ink": "#7e22ce", "soft": "#f3e8ff", "slug": "correcao-fator-potencia", "sub": "potencia", "novo": false, "guia": false, "busca": "capacitor kvar fp reativo multa", "titulo": "Correção do fator de potência", "desc": "Descubra quantos kvar de capacitor são necessários para sair do FP atual e chegar ao FP desejado."}, {"area": "eletrica", "icone": "resistor-zig", "cor": "#d97706", "ink": "#92400e", "soft": "#fef3c7", "slug": "lei-de-ohm", "sub": "eletronica", "novo": false, "guia": false, "busca": "ohm volts amper resistencia watts", "titulo": "Calculadora da Lei de Ohm e potência", "desc": "Informe dois valores conhecidos e obtenha tensão, corrente, resistência e potência do circuito."}, {"area": "eletrica", "icone": "resistor-cores", "cor": "#b45309", "ink": "#92400e", "soft": "#ffedd5", "slug": "codigo-resistor", "sub": "eletronica", "novo": false, "guia": false, "busca": "resistor cores faixas tolerancia ohms", "titulo": "Código de cores de resistor", "desc": "Selecione as cores das faixas e veja a resistência nominal e a faixa de tolerância."}, {"area": "eletrica", "icone": "led", "cor": "#1da35f", "ink": "#14703f", "soft": "#dcf5e5", "slug": "divisor-tensao-led", "sub": "eletronica", "novo": false, "guia": false, "busca": "led divisor resistor e12", "titulo": "Divisor de tensão e resistor para LED", "desc": "Tensão de saída do divisor e resistor comercial E12 para LED."}, {"area": "eletrica", "icone": "paquimetro", "cor": "#0891b2", "ink": "#006b8f", "soft": "#dff4fb", "slug": "awg-mm2", "sub": "cabos", "novo": false, "guia": false, "busca": "awg mm2 bitola conversao fio", "titulo": "Conversão AWG × mm²", "desc": "Bitola AWG, diâmetro e seção em mm², nos dois sentidos."}, {"area": "automacao", "icone": "sinais-grafico", "cor": "#009b84", "ink": "#006e5e", "soft": "#d9f4ee", "slug": "escala-4-20ma", "sub": "sinais", "novo": false, "guia": false, "busca": "4-20 ma escala transmissor sinal analogico", "titulo": "Escala 4–20 mA", "desc": "Converte mA em valor de processo e valor de processo em mA."}, {"area": "automacao", "icone": "malha-loop", "cor": "#0d9488", "ink": "#0f766e", "soft": "#ccfbf1", "slug": "carga-maxima-4-20ma", "sub": "sinais", "novo": false, "guia": false, "busca": "malha carga ohms loop transmissor clp", "titulo": "Carga máxima da malha 4–20 mA", "desc": "Quantos ohms a malha aguenta: fonte, tensão mínima do transmissor, entrada do CLP, cabo e folga."}, {"area": "automacao", "icone": "termometro", "cor": "#e0445e", "ink": "#b4233a", "soft": "#ffe4e8", "slug": "pt100", "sub": "temperatura", "novo": false, "guia": false, "busca": "pt100 pt1000 temperatura resistencia rtd", "titulo": "Pt100 / Pt1000", "desc": "Resistência × temperatura pela IEC 60751, nos dois sentidos."}, {"area": "automacao", "icone": "termopar", "cor": "#f26d1d", "ink": "#a84600", "soft": "#ffe8d6", "slug": "termopar", "sub": "temperatura", "novo": false, "guia": false, "busca": "termopar tipo k tipo j milivolts temperatura", "titulo": "Termopar tipo K e J", "desc": "Temperatura × milivolts com compensação de junta fria (ITS-90)."}, {"area": "automacao", "icone": "clp-painel", "cor": "#0d9488", "ink": "#0f766e", "soft": "#ccfbf1", "slug": "escala-sensores-clp", "sub": "clp-redes", "novo": false, "guia": false, "busca": "clp sensor escala contagem analogica plc", "titulo": "Escala de sensores e CLP", "desc": "Converta o sinal do sensor em valor de engenharia e contagem analógica para configurar a entrada do CLP."}, {"area": "automacao", "icone": "modbus", "cor": "#4f46e5", "ink": "#4338ca", "soft": "#e0e7ff", "slug": "conversor-modbus", "sub": "clp-redes", "novo": false, "guia": false, "busca": "modbus registrador hexadecimal float rs485", "titulo": "Conversor Modbus e registradores", "desc": "Informe dois registradores de 16 bits e veja hexadecimal, inteiros e ponto flutuante nas duas ordens de palavra."}, {"area": "solar", "icone": "painel-sol", "cor": "#ea580c", "ink": "#c2410c", "soft": "#ffedd5", "slug": "dimensionamento-solar", "sub": "projeto", "novo": false, "guia": false, "busca": "solar dimensionamento paineis placa kwp off grid", "titulo": "Dimensionamento solar básico", "desc": "Estime a potência dos painéis e o banco de baterias a partir do consumo diário e das horas de sol pico."}, {"area": "solar", "icone": "serie-paralelo", "cor": "#f59e0b", "ink": "#b45309", "soft": "#fff7ed", "slug": "paineis-serie-paralelo", "sub": "paineis", "novo": false, "guia": false, "busca": "serie paralelo string voc vmp painel", "titulo": "Painéis em série e paralelo", "desc": "Some painéis em série para subir a tensão e strings em paralelo para subir a corrente, sem confundir Vmp com Voc."}, {"area": "solar", "icone": "mppt-curva", "cor": "#0ea5e9", "ink": "#0369a1", "soft": "#e0f2fe", "slug": "faixa-mppt-inversor", "sub": "paineis", "novo": false, "guia": false, "busca": "mppt string inversor tensao maxima paineis", "titulo": "Faixa MPPT e painéis por string", "desc": "Descubra quantos painéis em série cabem entre o MPPT mínimo, o MPPT máximo e a tensão máxima do inversor."}, {"area": "solar", "icone": "inversor", "cor": "#2563eb", "ink": "#1d4ed8", "soft": "#dbeafe", "slug": "potencia-inversor-solar", "sub": "inversor", "novo": false, "guia": false, "busca": "inversor oversizing clipping corte kwp", "titulo": "Inversor solar e oversizing", "desc": "Veja se os painéis estão bem casados com o inversor ou se haverá corte excessivo ao meio-dia."}, {"area": "solar", "icone": "payback", "cor": "#16a34a", "ink": "#15803d", "soft": "#dcfce7", "slug": "geracao-solar-economia", "sub": "projeto", "novo": false, "guia": false, "busca": "payback economia geracao kwh retorno investimento", "titulo": "Geração solar, economia e payback", "desc": "Transforme kWp instalado em kWh por mês, economia estimada e prazo simples de retorno."}, {"area": "solar", "icone": "bateria-sol", "cor": "#059669", "ink": "#047857", "soft": "#d1fae5", "slug": "bateria-solar", "sub": "baterias", "novo": false, "guia": false, "busca": "bateria banco recarga ah solar estacionaria", "titulo": "Bateria solar e recarga", "desc": "Dimensione o banco para a carga diária e veja se os painéis repõem a energia em tempo razoável."}, {"area": "solar", "icone": "bateria-relogio", "cor": "#059669", "ink": "#047857", "soft": "#d1fae5", "slug": "autonomia-bateria", "sub": "baterias", "novo": false, "guia": false, "busca": "autonomia bateria backup nobreak ups ah horas", "titulo": "Autonomia de bateria", "desc": "Estime o tempo de backup a partir da capacidade em Ah, tensão, carga e profundidade de descarga."}, {"area": "solar", "icone": "cabo-sol", "cor": "#dc2626", "ink": "#b91c1c", "soft": "#fee2e2", "slug": "cabo-solar", "sub": "instalacao", "novo": false, "guia": false, "busca": "cabo solar queda bitola string cc", "titulo": "Cabo solar: queda e bitola", "desc": "Confira se o cabo da string ou do inversor perde pouca tensão no trajeto até o equipamento."}, {"area": "solar", "icone": "fusivel", "cor": "#7c3aed", "ink": "#6d28d9", "soft": "#ede9fe", "slug": "fusivel-string-solar", "sub": "paineis", "novo": false, "guia": false, "busca": "fusivel string protecao paralelo reversa", "titulo": "Fusível de string solar", "desc": "Confira quando strings em paralelo podem empurrar corrente de volta para uma string com falha."}, {"area": "solar", "icone": "inclinacao", "cor": "#0891b2", "ink": "#0e7490", "soft": "#cffafe", "slug": "inclinacao-painel-solar", "sub": "instalacao", "novo": false, "guia": false, "busca": "inclinacao orientacao latitude norte painel telhado", "titulo": "Inclinação e orientação solar", "desc": "Use a latitude para achar um ponto de partida de inclinação e para onde o painel deve apontar."}, {"area": "solar", "icone": "sombra-nuvem", "cor": "#64748b", "ink": "#475569", "soft": "#e2e8f0", "slug": "sombreamento-solar", "sub": "instalacao", "novo": false, "guia": false, "busca": "sombra sombreamento perda otimizador geracao", "titulo": "Sombreamento e perda solar", "desc": "Veja quanto uma sombra parcial pode tirar da geração mensal antes de decidir mudar layout ou usar otimizadores."}, {"area": "consumo", "icone": "split-ac", "cor": "#0284c7", "ink": "#0369a1", "soft": "#e0f2fe", "slug": "btu-ar-condicionado", "sub": "clima", "novo": true, "guia": false, "busca": "btu ar condicionado split quarto m2 tamanho", "titulo": "BTU do ar-condicionado", "desc": "Quantos BTUs por m² pelo tamanho do ambiente, pessoas e sol."}, {"area": "consumo", "icone": "medidor", "cor": "#f2a007", "ink": "#8a5600", "soft": "#fff0cf", "slug": "consumo-energia", "sub": "conta", "novo": false, "guia": false, "busca": "consumo kwh conta de luz custo tarifa mes", "titulo": "Consumo e custo de energia", "desc": "kWh por dia e por mês e custo estimado pela tarifa informada."}, {"area": "guias", "icone": "multimetro", "cor": "#be185d", "ink": "#9d174d", "soft": "#fce7f3", "slug": "guia-multimetro", "sub": "instrumentos", "novo": false, "guia": true, "busca": "multimetro compra cat true rms instrumento", "titulo": "Guia de compra de multímetro", "desc": "Escolha pelo tipo de medição e segurança, não só pelo preço: categoria CAT, True RMS e precisão fazem diferença em campo."}, {"area": "guias", "icone": "alicate-amperimetro", "cor": "#be185d", "ink": "#9d174d", "soft": "#fce7f3", "slug": "guia-alicate-amperimetro", "sub": "instrumentos", "novo": false, "guia": true, "busca": "alicate amperimetro garra compra inrush", "titulo": "Guia de compra de alicate amperímetro", "desc": "Escolha pela corrente que você mede, abertura da garra e segurança; True RMS e inrush ajudam em motor e inversor."}, {"area": "guias", "icone": "maleta-ferramentas", "cor": "#be185d", "ink": "#9d174d", "soft": "#fce7f3", "slug": "guia-ferramentas", "sub": "ferramentas", "novo": false, "guia": true, "busca": "ferramentas kit alicate chave compra", "titulo": "Guia de compra de ferramentas", "desc": "Monte o kit pelo serviço que você faz: isolamento, qualidade da ponta e ergonomia valem mais que quantidade de peças."}, {"area": "guias", "icone": "sensor", "cor": "#be185d", "ink": "#9d174d", "soft": "#fce7f3", "slug": "guia-sensor-indutivo-capacitivo", "sub": "sensores-guia", "novo": false, "guia": true, "busca": "sensor indutivo capacitivo pnp npn distancia", "titulo": "Sensor indutivo ou capacitivo?", "desc": "Escolha pelo material do alvo e confira distância sensora, PNP ou NPN, NA ou NF e montagem."}];
@@ -766,7 +773,7 @@ var buscaEl = document.getElementById("busca");
 var limparEl = document.getElementById("buscaLimpar");
 var heroEl = document.querySelector("main .hero");
 var tituloAreasEl = document.getElementById("tituloAreas");
-var subAreasEl = document.getElementById("subAreas");
+var searchBoxEl = document.getElementById("searchBox");
 var verTodasEl = document.getElementById("verTodas");
 var palcoEl = document.getElementById("palco");
 var miniBrandEl = document.getElementById("miniBrand");
@@ -778,25 +785,33 @@ var posicaoInicio = 0;
 
 function mostrarTela(tipo){
   var inicio = tipo === "areas";
-  if (!inicio && !document.body.classList.contains("tela-interna"))
+  var busca = tipo === "busca";
+  if (!inicio && !busca && !document.body.classList.contains("tela-interna"))
     posicaoInicio = window.scrollY;
   heroEl.hidden = !inicio;
   tituloAreasEl.hidden = !inicio;
-  subAreasEl.hidden = !inicio;
+  searchBoxEl.hidden = !(inicio || busca);
   areasEl.hidden = !inicio;
   verTodasEl.hidden = !inicio;
   abaixoEl.forEach(function(el){ el.hidden = !inicio; });
   painelEl.hidden = inicio;
-  miniBrandEl.hidden = inicio;
-  document.body.classList.toggle("tela-interna", !inicio);
+  miniBrandEl.hidden = inicio || busca;
+  document.body.classList.toggle("tela-interna", !inicio && !busca);
   if (!inicio){
     palcoEl.scrollTop = 0;
     painelEl.classList.remove("trocou");
     void painelEl.offsetWidth;
     painelEl.classList.add("trocou");
-    var cab = painelEl.querySelector("h2");
-    if (cab){ cab.setAttribute("tabindex","-1"); cab.focus({preventScroll:true}); }
+    if (!busca){
+      var cab = painelEl.querySelector("h2");
+      if (cab){ cab.setAttribute("tabindex","-1"); cab.focus({preventScroll:true}); }
+    }
   }
+}
+var navegandoHistorico = false;
+function registrarTela(hash, estado){
+  if (navegandoHistorico) return;
+  if (window.history && history.pushState) history.pushState(estado, "", hash);
 }
 function marcarHash(hash){
   if (window.history && history.replaceState)
@@ -804,8 +819,11 @@ function marcarHash(hash){
 }
 function irParaAreas(){
   telaAtual = {tipo:"areas", areaId:null, subId:null};
+  buscaEl.value = "";
+  limparEl.hidden = true;
+  telaAntesBusca = null;
   mostrarTela("areas");
-  marcarHash("#areas");
+  registrarTela("#areas", telaAtual);
   window.scrollTo(0, posicaoInicio);
 }
 
@@ -844,44 +862,30 @@ function cardHTML(it){
 function trilhaHTML(passos){
   return '<nav class="trilha" aria-label="' + T.crumbAria + '">' +
     passos.map(function(passo,i){
-      return (i>0 ? '<span class="seta" aria-hidden="true">›</span>' : '') +
-        '<span class="passo">' + passo + '</span>';
+      var seta = i>0 ? '<span class="seta" aria-hidden="true">›</span>' : '';
+      if (passo.nav)
+        return seta + '<button type="button" class="passo" data-nav="' + passo.nav + '">' + passo.t + '</button>';
+      return seta + '<span class="passo atual" aria-current="page">' + passo.t + '</span>';
     }).join("") + '</nav>';
 }
-function voltarHTML(areaId){
-  return '<div class="voltar-linha">' +
-    (areaId
-      ? '<button type="button" class="voltar-btn principal" data-voltar-subs="' +
-        areaId + '">' + T.backSubs + '</button>'
-      : '<button type="button" class="voltar-btn principal" data-voltar-areas="1">' +
-        T.backAreas + '</button>') +
-    '</div>';
-}
-function ligarVoltar(){
-  painelEl.querySelectorAll("[data-voltar-subs]").forEach(function(b){
+function ligarTrilha(){
+  painelEl.querySelectorAll("[data-nav]").forEach(function(b){
     b.addEventListener("click", function(){
-      renderArea(b.getAttribute("data-voltar-subs"));
-    });
-  });
-  painelEl.querySelectorAll("[data-voltar-areas]").forEach(function(b){
-    b.addEventListener("click", function(){
-      buscaEl.value = "";
-      limparEl.hidden = true;
-      telaAntesBusca = null;
-      irParaAreas();
+      var nav = b.getAttribute("data-nav");
+      if (nav === "areas") irParaAreas();
+      else if (nav.indexOf("area:") === 0) renderArea(nav.slice(5));
     });
   });
 }
-
 function renderArea(id){
   telaAtual = {tipo:"area", areaId:id, subId:null};
   var area = areaPorId(id);
   var itens = itensDaArea(id);
-  var html = voltarHTML(null) +
-    trilhaHTML([T.crumbAreas, svgIcone(area.icone, "icone-inline") + area.nome]) +
+  var html =
+    trilhaHTML([{t:T.crumbAreas, nav:"areas"},
+                {t:svgIcone(area.icone, "icone-inline") + area.nome}]) +
     '<div class="panel-head"><h2>' + svgIcone(area.icone, "icone-inline") + area.nome +
-    '</h2><span class="panel-count">' + contagemTexto(itens.length) + '</span></div>' +
-    '<p class="panel-sub">' + area.sub + T.tapSub + '</p>' +
+    '</h2></div>' +
     '<div class="subs" role="group" aria-label="' +
     T.subsAria.replace("{area}", area.nome) + '">';
   subsDaArea(id).forEach(function(sub){
@@ -899,13 +903,13 @@ function renderArea(id){
   html += '</div>';
   painelEl.innerHTML = html;
   mostrarTela("area");
-  marcarHash("#area-" + id);
+  registrarTela("#area-" + id, telaAtual);
   painelEl.querySelectorAll(".sub-btn").forEach(function(b){
     b.addEventListener("click", function(){
       renderSub(b.getAttribute("data-area"), b.getAttribute("data-sub"));
     });
   });
-  ligarVoltar();
+  ligarTrilha();
 }
 
 function renderSub(areaId, subId){
@@ -913,45 +917,40 @@ function renderSub(areaId, subId){
   var area = areaPorId(areaId);
   var sub = subPorId(areaId, subId);
   var itens = itensDoSub(areaId, subId);
-  var html = voltarHTML(areaId) +
-    trilhaHTML([T.crumbAreas, svgIcone(area.icone, "icone-inline") + area.nome,
-                svgIcone(sub.icone, "icone-inline") + sub.nome]) +
+  var html =
+    trilhaHTML([{t:T.crumbAreas, nav:"areas"},
+                {t:svgIcone(area.icone, "icone-inline") + area.nome, nav:"area:" + areaId},
+                {t:svgIcone(sub.icone, "icone-inline") + sub.nome}]) +
     '<div class="panel-head"><h2>' + svgIcone(sub.icone, "icone-inline") + sub.nome +
-    '</h2><span class="panel-count">' + contagemSub(itens.length) + '</span></div>' +
-    '<p class="panel-sub">' + T.subHint.replace("{dica}", sub.dica) + '</p>';
+    '</h2></div>';
   if (itens.length === 0){
     html += '<div class="empty">' +
       '<div class="empty-icon" aria-hidden="true">🏗️</div>' +
       '<h3>' + T.emptyTitle + '</h3>' +
-      '<p>' + T.emptyP1 + '</p><p>' + T.emptyP2 + '</p></div>';
+      '<p>' + T.emptySoon + '</p></div>';
   } else {
     html += '<div class="grid">' + itens.map(cardHTML).join("") + '</div>';
   }
   painelEl.innerHTML = html;
   mostrarTela("sub");
-  marcarHash("#sub-" + areaId + "-" + subId);
-  ligarVoltar();
+  registrarTela("#sub-" + areaId + "-" + subId, telaAtual);
+  ligarTrilha();
 }
 
 function renderTodas(){
   telaAtual = {tipo:"todas", areaId:null, subId:null};
-  var guias = ITENS.filter(function(it){ return it.guia; }).length;
-  var html = voltarHTML(null) +
-    '<div class="panel-head"><h2>' + T.allTitle + '</h2>' +
-    '<span class="panel-count">' + contagemTexto(ITENS.length) + '</span></div>' +
-    '<p class="panel-sub">' + T.allSub.replace("{calc}", ITENS.length - guias)
-      .replace("{guides}", guias) + '</p>';
+  var html =
+    trilhaHTML([{t:T.crumbAreas, nav:"areas"}, {t:T.allTitle}]) +
+    '<div class="panel-head"><h2>' + T.allTitle + '</h2></div>';
   AREAS.forEach(function(area){
     var itensArea = itensDaArea(area.id);
-    html += '<h3 class="group-title">' + svgIcone(area.icone, "icone-inline") + area.nome +
-      ' <span class="panel-count">' + contagemTexto(itensArea.length) + '</span></h3>';
+    html += '<h3 class="group-title">' + svgIcone(area.icone, "icone-inline") + area.nome + '</h3>';
     subsDaArea(area.id).forEach(function(sub){
       var itens = itensDoSub(area.id, sub.id);
       html += '<h4 class="group-title" style="font-size:1.05rem;margin-top:1rem">' +
-        svgIcone(sub.icone, "icone-inline") + sub.nome +
-        ' <span class="panel-count">' + contagemSub(itens.length) + '</span></h4>';
+        svgIcone(sub.icone, "icone-inline") + sub.nome + '</h4>';
       if (itens.length === 0){
-        html += '<p class="panel-sub" style="margin:0 0 .6rem">' + T.emptySoon + '</p>';
+        /* grupo vazio: só o título, sem texto */
       } else {
         html += '<div class="grid">' + itens.map(cardHTML).join("") + '</div>';
       }
@@ -959,8 +958,8 @@ function renderTodas(){
   });
   painelEl.innerHTML = html;
   mostrarTela("todas");
-  marcarHash("#todas");
-  ligarVoltar();
+  registrarTela("#todas", telaAtual);
+  ligarTrilha();
 }
 verTodasEl.addEventListener("click", function(){
   buscaEl.value = "";
@@ -980,7 +979,10 @@ function buscar(){
     else irParaAreas();
     return;
   }
-  if (telaAtual.tipo !== "busca") telaAntesBusca = telaAtual;
+  if (telaAtual.tipo !== "busca"){
+    telaAntesBusca = telaAtual;
+    registrarTela("#busca", {tipo:"busca", areaId:null, subId:null});
+  }
   telaAtual = {tipo:"busca", areaId:null, subId:null};
   var achados = ITENS.filter(function(it){
     var area = areaPorId(it.area);
@@ -989,11 +991,9 @@ function buscar(){
       it.slug.replace(/-/g," ") + " " + area.nome + " " + (sub ? sub.nome : ""));
     return termo.split(/\s+/).every(function(p){ return texto.indexOf(p) !== -1; });
   });
-  var html = voltarHTML(null) +
-    '<div class="panel-head"><h2>' + T.results + '</h2>' +
-    '<span class="panel-count">' + contagemTexto(achados.length) + '</span></div>' +
-    '<p class="panel-sub">' + T.searching.replace("{term}",
-      escaparHTML(buscaEl.value.trim())) + '</p>';
+  var html =
+    trilhaHTML([{t:T.crumbAreas, nav:"areas"}, {t:T.results}]) +
+    '<div class="panel-head"><h2>' + T.results + '</h2></div>';
   if (achados.length === 0){
     html += '<div class="empty">' +
       '<div class="empty-icon" aria-hidden="true">🤔</div>' +
@@ -1007,7 +1007,7 @@ function buscar(){
   }
   painelEl.innerHTML = html;
   mostrarTela("busca");
-  ligarVoltar();
+  ligarTrilha();
   painelEl.querySelectorAll("[data-termo]").forEach(function(b){
     b.addEventListener("click", function(){
       buscaEl.value = b.getAttribute("data-termo");
@@ -1023,15 +1023,29 @@ limparEl.addEventListener("click", function(){
   buscaEl.focus();
 });
 
+/* Voltar do aparelho: uma tela por vez, só sai na home. */
+window.addEventListener("popstate", function(e){
+  var estado = e.state;
+  navegandoHistorico = true;
+  if (estado && estado.tipo === "sub") renderSub(estado.areaId, estado.subId);
+  else if (estado && estado.tipo === "area") renderArea(estado.areaId);
+  else if (estado && estado.tipo === "todas") renderTodas();
+  else irParaAreas();
+  navegandoHistorico = false;
+});
 /* Abertura direta por endereço: #area-solar, #sub-solar-baterias, #todas */
 (function(){
   var h = window.location.hash || "";
   var mSub = h.match(/^#sub-([a-z]+)-([a-z-]+)$/);
   var mArea = h.match(/^#area-([a-z]+)$/);
+  navegandoHistorico = true;
   if (mSub && subPorId(mSub[1], mSub[2])) renderSub(mSub[1], mSub[2]);
   else if (mArea && areaPorId(mArea[1])) renderArea(mArea[1]);
   else if (h === "#todas") renderTodas();
   else irParaAreas();
+  navegandoHistorico = false;
+  if (window.history && history.replaceState)
+    history.replaceState(telaAtual, "", window.location.hash || "#areas");
 })();
 </script>
 <script src="app.js" defer></script>

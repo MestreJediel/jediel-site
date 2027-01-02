@@ -60,7 +60,7 @@
           "name": "Quando serve un fusibile per stringa?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Quando la corrente di ritorno dalle altre stringhe può superare il limite di pannello/cavo."
+            "text": "Quando più stringhe sono in parallelo e una di loro va in guasto, le altre possono iniettarvi corrente di ritorno. Se quella somma supera il limite del pannello, dato dal fusibile serie massimo, o la capacità del cavo, ogni stringa ha bisogno del suo fusibile per interrompere quel percorso."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Perché 1,56 × Isc?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pratica comune: 1,25 × 1,25 per irradianza e servizio continuo."
+            "text": "Perché applichiamo due margini da 1,25 sulla corrente di cortocircuito Isc: uno per l’irradianza sopra lo standard e uno per il servizio continuo, il che dà 1,56. Su un pannello con Isc di 10 A, per esempio, il conto chiede 15,6 A, rispettando sempre il fusibile massimo del pannello."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Posso usare un interruttore CC?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Solo un modello adatto al FV con tensione e curva adeguate."
+            "text": "Si può, ma solo un interruttore adatto al fotovoltaico, dimensionato per la tensione CC della stringa e con curva e potere di interruzione adeguati. Un normale interruttore CA non va bene, perché l’arco in CC non passa per lo zero e può non spegnersi, fino a fondere l’apparecchio."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "E con due stringhe?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Spesso la corrente di ritorno non richiede un fusibile, ma verifica pannello, cavo e norme."
+            "text": "Con due stringhe, il ritorno su quella guasta viene da una sola stringa, quindi spesso resta sotto il limite del pannello e il fusibile non è richiesto. Verifica comunque fusibile serie massimo, cavo, inverter e norme, soprattutto se è prevista un’espansione in seguito."
           }
         }
       ]
@@ -169,7 +169,7 @@
       <h2>Errori comuni</h2>
       <ul class="check-list errors"><li>Usare un fusibile CA comune in un circuito FV in CC.</li><li>Superare la corrente nominale massima del fusibile del pannello.</li><li>Ignorare la corrente di ritorno con tre o più stringhe.</li><li>Proteggere solo il cavo e dimenticare il limite del modulo.</li></ul>
       <h2>Domande frequenti</h2>
-      <div class="faq"><details><summary>Quando serve un fusibile per stringa?</summary><p>Quando la corrente di ritorno dalle altre stringhe può superare il limite di pannello/cavo.</p></details><details><summary>Perché 1,56 × Isc?</summary><p>Pratica comune: 1,25 × 1,25 per irradianza e servizio continuo.</p></details><details><summary>Posso usare un interruttore CC?</summary><p>Solo un modello adatto al FV con tensione e curva adeguate.</p></details><details><summary>E con due stringhe?</summary><p>Spesso la corrente di ritorno non richiede un fusibile, ma verifica pannello, cavo e norme.</p></details></div>
+      <div class="faq"><details><summary>Quando serve un fusibile per stringa?</summary><p>Quando più stringhe sono in parallelo e una di loro va in guasto, le altre possono iniettarvi corrente di ritorno. Se quella somma supera il limite del pannello, dato dal fusibile serie massimo, o la capacità del cavo, ogni stringa ha bisogno del suo fusibile per interrompere quel percorso.</p></details><details><summary>Perché 1,56 × Isc?</summary><p>Perché applichiamo due margini da 1,25 sulla corrente di cortocircuito Isc: uno per l’irradianza sopra lo standard e uno per il servizio continuo, il che dà 1,56. Su un pannello con Isc di 10 A, per esempio, il conto chiede 15,6 A, rispettando sempre il fusibile massimo del pannello.</p></details><details><summary>Posso usare un interruttore CC?</summary><p>Si può, ma solo un interruttore adatto al fotovoltaico, dimensionato per la tensione CC della stringa e con curva e potere di interruzione adeguati. Un normale interruttore CA non va bene, perché l’arco in CC non passa per lo zero e può non spegnersi, fino a fondere l’apparecchio.</p></details><details><summary>E con due stringhe?</summary><p>Con due stringhe, il ritorno su quella guasta viene da una sola stringa, quindi spesso resta sotto il limite del pannello e il fusibile non è richiesto. Verifica comunque fusibile serie massimo, cavo, inverter e norme, soprattutto se è prevista un’espansione in seguito.</p></details></div>
       <h2>Calcolatrici correlate</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Pannelli in serie e in parallelo</a></li><li><a href="../cabo-solar/">Cavo solare: caduta e sezione</a></li><li><a href="../faixa-mppt-inversor/">Intervallo MPPT e pannelli per stringa</a></li></ul>
     </section>

@@ -60,7 +60,7 @@
           "name": "Perché correggere per il freddo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La Voc sale quando la temperatura scende e può danneggiare l'ingresso."
+            "text": "Perché la Voc, la tensione a circuito aperto, sale quando la cella si raffredda, e in una mattina fredda e soleggiata la stringa può superare la tensione massima dell’ingresso. Con coefficiente di -0,30 %/°C, scendere da 25 °C a 0 °C alza la Voc di circa il 7,5 %, e questo può danneggiare l’inverter."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Perché correggere per il caldo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La Vmp scende e la stringa può uscire dall'intervallo MPPT."
+            "text": "Perché la Vmp, la tensione nel punto di massima potenza, scende con il caldo, e la cella sul tetto supera facilmente i 60 °C in una giornata forte. Se la stringa calda scende sotto il minimo dell’intervallo MPPT, l’inverter perde rendimento o non riesce nemmeno a inseguire il punto migliore."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Quale coefficiente devo usare?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Il coefficiente di tensione Voc/Vmp della scheda tecnica, in %/°C."
+            "text": "Usa il coefficiente di tensione della scheda tecnica del pannello, in %/°C, quello della Voc per il freddo e quello della Vmp quando è indicato, sempre con il segno negativo. Vale dai 25 °C delle condizioni standard, quindi correggiamo in base alla differenza fino alla temperatura estrema attesa."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "L'intervallo garantisce il progetto?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No: verifica corrente, potenza, ingressi e manuale dell'inverter."
+            "text": "No, perché l’intervallo MPPT riguarda solo la tensione di lavoro della stringa. Restano da verificare corrente massima per ingresso, potenza totale, tensione assoluta, numero di ingressi e connettori, oltre al manuale dell’inverter e a ombra e orientamento del tetto."
           }
         }
       ]
@@ -173,7 +173,7 @@
       <h2>Errori comuni</h2>
       <ul class="check-list errors"><li>Usare solo la Voc a 25 °C.</li><li>Ignorare la Vmp bassa su un tetto caldo.</li><li>Confondere la tensione massima assoluta con l'intervallo MPPT.</li><li>Usare il coefficiente di potenza invece del coefficiente di tensione.</li></ul>
       <h2>Domande frequenti</h2>
-      <div class="faq"><details><summary>Perché correggere per il freddo?</summary><p>La Voc sale quando la temperatura scende e può danneggiare l'ingresso.</p></details><details><summary>Perché correggere per il caldo?</summary><p>La Vmp scende e la stringa può uscire dall'intervallo MPPT.</p></details><details><summary>Quale coefficiente devo usare?</summary><p>Il coefficiente di tensione Voc/Vmp della scheda tecnica, in %/°C.</p></details><details><summary>L'intervallo garantisce il progetto?</summary><p>No: verifica corrente, potenza, ingressi e manuale dell'inverter.</p></details></div>
+      <div class="faq"><details><summary>Perché correggere per il freddo?</summary><p>Perché la Voc, la tensione a circuito aperto, sale quando la cella si raffredda, e in una mattina fredda e soleggiata la stringa può superare la tensione massima dell’ingresso. Con coefficiente di -0,30 %/°C, scendere da 25 °C a 0 °C alza la Voc di circa il 7,5 %, e questo può danneggiare l’inverter.</p></details><details><summary>Perché correggere per il caldo?</summary><p>Perché la Vmp, la tensione nel punto di massima potenza, scende con il caldo, e la cella sul tetto supera facilmente i 60 °C in una giornata forte. Se la stringa calda scende sotto il minimo dell’intervallo MPPT, l’inverter perde rendimento o non riesce nemmeno a inseguire il punto migliore.</p></details><details><summary>Quale coefficiente devo usare?</summary><p>Usa il coefficiente di tensione della scheda tecnica del pannello, in %/°C, quello della Voc per il freddo e quello della Vmp quando è indicato, sempre con il segno negativo. Vale dai 25 °C delle condizioni standard, quindi correggiamo in base alla differenza fino alla temperatura estrema attesa.</p></details><details><summary>L'intervallo garantisce il progetto?</summary><p>No, perché l’intervallo MPPT riguarda solo la tensione di lavoro della stringa. Restano da verificare corrente massima per ingresso, potenza totale, tensione assoluta, numero di ingressi e connettori, oltre al manuale dell’inverter e a ombra e orientamento del tetto.</p></details></div>
       <h2>Calcolatrici correlate</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Pannelli in serie e in parallelo</a></li><li><a href="../potencia-inversor-solar/">Inverter solare e sovradimensionamento</a></li><li><a href="../cabo-solar/">Cavo solare: caduta e sezione</a></li></ul>
     </section>

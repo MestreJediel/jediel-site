@@ -60,7 +60,7 @@
           "name": "Che cos'è 12 mA su 0–10 bar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "5 bar, metà del campo."
+            "text": "Vale 5 bar, perché 12 mA sta esattamente a metà del campo da 4 a 20 mA: sono 8 mA sopra l’inizio, metà dei 16 mA utili. Su una scala lineare da 0 a 10 bar, metà del segnale corrisponde a metà della pressione."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Perché 27648?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Conteggio nominale di molti moduli analogici Siemens al massimo nominale."
+            "text": "Perché 27648 è il conteggio che molti moduli analogici Siemens forniscono al valore nominale massimo, per esempio a 20 mA o 10 V. Oltre quel valore resta ancora margine per vedere il fuori campo prima della saturazione, e la scalatura nel programma deve usare lo stesso numero."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Funziona per 0–10 V?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sì: inserisci minimo del segnale 0 e massimo 10."
+            "text": "Sì, funziona: basta inserire segnale minimo 0 e massimo 10, mantenendo il campo ingegneristico da visualizzare, come 0 a 10 bar. Con 5 V, per esempio, il risultato sta a metà scala, purché il sensore sia lineare."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "3,6 mA è un guasto?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Su molti trasmettitori, sotto 4 mA significa guasto o sotto campo; verifica il manuale."
+            "text": "Nella maggior parte dei trasmettitori sì: sotto 4 mA il segnale esce dal campo utile e di solito indica guasto, filo interrotto o sotto campo, e 3,6 mA è un limite classico di questo avviso. Prima di sostituire il sensore, verifica alimentazione, cablaggio e quanto il manuale definisce per quel valore."
           }
         }
       ]
@@ -195,7 +195,7 @@
       <h2>Errori comuni</h2>
       <ul class="check-list errors"><li>Scalare 4–20 mA come se fosse 0–20 mA.</li><li>Scambiare minimo/massimo ingegneristico senza volerlo su sensori invertiti.</li><li>Usare il campo di conteggio di un altro produttore di PLC.</li><li>Dimenticare alimentazione del trasmettitore e resistore di carico quando applicabile.</li></ul>
       <h2>Domande frequenti</h2>
-      <div class="faq"><details><summary>Che cos'è 12 mA su 0–10 bar?</summary><p>5 bar, metà del campo.</p></details><details><summary>Perché 27648?</summary><p>Conteggio nominale di molti moduli analogici Siemens al massimo nominale.</p></details><details><summary>Funziona per 0–10 V?</summary><p>Sì: inserisci minimo del segnale 0 e massimo 10.</p></details><details><summary>3,6 mA è un guasto?</summary><p>Su molti trasmettitori, sotto 4 mA significa guasto o sotto campo; verifica il manuale.</p></details></div>
+      <div class="faq"><details><summary>Che cos'è 12 mA su 0–10 bar?</summary><p>Vale 5 bar, perché 12 mA sta esattamente a metà del campo da 4 a 20 mA: sono 8 mA sopra l’inizio, metà dei 16 mA utili. Su una scala lineare da 0 a 10 bar, metà del segnale corrisponde a metà della pressione.</p></details><details><summary>Perché 27648?</summary><p>Perché 27648 è il conteggio che molti moduli analogici Siemens forniscono al valore nominale massimo, per esempio a 20 mA o 10 V. Oltre quel valore resta ancora margine per vedere il fuori campo prima della saturazione, e la scalatura nel programma deve usare lo stesso numero.</p></details><details><summary>Funziona per 0–10 V?</summary><p>Sì, funziona: basta inserire segnale minimo 0 e massimo 10, mantenendo il campo ingegneristico da visualizzare, come 0 a 10 bar. Con 5 V, per esempio, il risultato sta a metà scala, purché il sensore sia lineare.</p></details><details><summary>3,6 mA è un guasto?</summary><p>Nella maggior parte dei trasmettitori sì: sotto 4 mA il segnale esce dal campo utile e di solito indica guasto, filo interrotto o sotto campo, e 3,6 mA è un limite classico di questo avviso. Prima di sostituire il sensore, verifica alimentazione, cablaggio e quanto il manuale definisce per quel valore.</p></details></div>
       <h2>Calcolatrici correlate</h2>
       <ul class="related-links"><li><a href="../escala-4-20ma/">Scala 4–20 mA</a></li><li><a href="../conversor-modbus/">Convertitore Modbus e registri</a></li><li><a href="../pt100/">Pt100/Pt1000</a></li></ul>
     </section>
