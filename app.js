@@ -627,3 +627,282 @@ if (typeof document !== 'undefined') {
     } catch (_) { /* idem */ }
   }
 }
+
+/* ---------- Divulgação gratuita: compartilhar resultado, cartão e amostra (02/01/2027) ----------
+   Tudo no navegador, custo zero: Web Share API / wa.me, imagem via canvas,
+   amostra com teto fechado guardado em localStorage. */
+if (typeof document !== 'undefined') {
+  const obra = location.hostname.startsWith('obra.');
+  const siteNome = obra ? 'obra.jediel.com' : 'jediel.com';
+  const langShare = (document.documentElement.lang || 'pt-BR').toLowerCase();
+  const LS = ['en','es','fr','de','it','nl','pl','sv'].find(c => langShare.startsWith(c)) || 'pt';
+  const prefixo = LS === 'pt' ? '' : '/' + LS;
+  const TSHARE = {
+    pt:{wa:'Enviar esse resultado no WhatsApp',card:'Cartão do resultado',calc:'Calculei aqui',free:'Grátis · funciona offline',
+      sampleTitle:'Amostra grátis do Manual',sampleFree:'Baixar a amostra grátis (PDF)',
+      sampleShare:'Compartilhar com um amigo e liberar 1 ficha extra',
+      sampleDone:'Ficha extra liberada — obrigado por compartilhar!',
+      sampleGet:'Abrir a ficha extra (imprimível)',
+      sampleNote:'Compartilhou uma vez, liberou a ficha. O restante só no pacote completo.',
+      sampleMsg:'Olha esse material gratuito que eu uso: calculadoras e amostra do manual em',
+      sampleCall:'Amostra grátis do Manual — compartilhe e libere uma ficha extra'},
+    en:{wa:'Send this result on WhatsApp',card:'Result card',calc:'I calculated it here',free:'Free · works offline',
+      sampleTitle:'Free sample of the Manual',sampleFree:'Download the free sample (PDF)',
+      sampleShare:'Share with a friend and unlock 1 extra sheet',
+      sampleDone:'Extra sheet unlocked — thanks for sharing!',
+      sampleGet:'Download the extra sheet (PDF)',
+      sampleNote:'Share once, unlock the sheet. The rest is in the complete package.',
+      sampleMsg:'Look at this free material I use: calculators and a manual sample at',
+      sampleCall:'Free Manual sample — share and unlock an extra sheet'},
+    es:{wa:'Enviar este resultado por WhatsApp',card:'Tarjeta del resultado',calc:'Lo calculé aquí',free:'Gratis · funciona sin conexión',
+      sampleTitle:'Muestra gratis del Manual',sampleFree:'Descargar la muestra gratis (PDF)',
+      sampleShare:'Compartir con un amigo y liberar 1 ficha extra',
+      sampleDone:'Ficha extra liberada — ¡gracias por compartir!',
+      sampleGet:'Descargar la ficha extra (PDF)',
+      sampleNote:'Compartes una vez y liberas la ficha. El resto está en el paquete completo.',
+      sampleMsg:'Mira este material gratuito que uso: calculadoras y muestra del manual en',
+      sampleCall:'Muestra gratis del Manual — comparte y libera una ficha extra'},
+    fr:{wa:'Envoyer ce résultat sur WhatsApp',card:'Carte du résultat',calc:'Je l’ai calculé ici',free:'Gratuit · fonctionne hors ligne',
+      sampleTitle:'Échantillon gratuit du Manuel',sampleFree:'Télécharger l’échantillon gratuit (PDF)',
+      sampleShare:'Partager avec un ami et débloquer 1 fiche extra',
+      sampleDone:'Fiche extra débloquée — merci pour le partage !',
+      sampleGet:'Télécharger la fiche extra (PDF)',
+      sampleNote:'Un partage débloque la fiche. Le reste est dans le pack complet.',
+      sampleMsg:'Regarde ce matériel gratuit que j’utilise : calculatrices et échantillon du manuel sur',
+      sampleCall:'Échantillon gratuit du Manuel — partagez et débloquez une fiche extra'},
+    de:{wa:'Dieses Ergebnis per WhatsApp senden',card:'Ergebniskarte',calc:'Hier habe ich es berechnet',free:'Kostenlos · funktioniert offline',
+      sampleTitle:'Kostenlose Probe des Handbuchs',sampleFree:'Kostenlose Probe herunterladen (PDF)',
+      sampleShare:'Mit einem Freund teilen und 1 Extra-Blatt freischalten',
+      sampleDone:'Extra-Blatt freigeschaltet — danke fürs Teilen!',
+      sampleGet:'Extra-Blatt herunterladen (PDF)',
+      sampleNote:'Einmal teilen schaltet das Blatt frei. Der Rest ist im Komplettpaket.',
+      sampleMsg:'Schau dir dieses kostenlose Material an, das ich nutze: Rechner und Handbuchprobe auf',
+      sampleCall:'Kostenlose Handbuchprobe — teilen und Extra-Blatt freischalten'},
+    it:{wa:'Invia questo risultato su WhatsApp',card:'Scheda del risultato',calc:'L’ho calcolato qui',free:'Gratuita · funziona offline',
+      sampleTitle:'Campione gratuito del Manuale',sampleFree:'Scarica il campione gratuito (PDF)',
+      sampleShare:'Condividi con un amico e sblocca 1 scheda extra',
+      sampleDone:'Scheda extra sbloccata — grazie per la condivisione!',
+      sampleGet:'Scarica la scheda extra (PDF)',
+      sampleNote:'Condividi una volta e sblocchi la scheda. Il resto è nel pacchetto completo.',
+      sampleMsg:'Guarda questo materiale gratuito che uso: calcolatrici e campione del manuale su',
+      sampleCall:'Campione gratuito del Manuale — condividi e sblocca una scheda extra'},
+    nl:{wa:'Stuur dit resultaat via WhatsApp',card:'Resultaatkaart',calc:'Ik heb het hier berekend',free:'Gratis · werkt offline',
+      sampleTitle:'Gratis voorbeeld van de Handleiding',sampleFree:'Gratis voorbeeld downloaden (PDF)',
+      sampleShare:'Deel met een vriend en ontgrendel 1 extra blad',
+      sampleDone:'Extra blad ontgrendeld — bedankt voor het delen!',
+      sampleGet:'Extra blad downloaden (PDF)',
+      sampleNote:'Eén keer delen ontgrendelt het blad. De rest zit in het complete pakket.',
+      sampleMsg:'Kijk naar dit gratis materiaal dat ik gebruik: rekenmachines en een voorbeeld van de handleiding op',
+      sampleCall:'Gratis voorbeeld van de Handleiding — deel en ontgrendel een extra blad'},
+    pl:{wa:'Wyślij ten wynik przez WhatsApp',card:'Karta wyniku',calc:'Obliczyłem to tutaj',free:'Darmowa · działa offline',
+      sampleTitle:'Darmowa próbka Podręcznika',sampleFree:'Pobierz darmową próbkę (PDF)',
+      sampleShare:'Udostępnij znajomemu i odblokuj 1 dodatkową kartę',
+      sampleDone:'Dodatkowa karta odblokowana — dziękujemy za udostępnienie!',
+      sampleGet:'Pobierz dodatkową kartę (PDF)',
+      sampleNote:'Jedno udostępnienie odblokowuje kartę. Reszta jest w pełnym pakiecie.',
+      sampleMsg:'Zobacz ten darmowy materiał, którego używam: kalkulatory i próbka podręcznika na',
+      sampleCall:'Darmowa próbka Podręcznika — udostępnij i odblokuj dodatkową kartę'},
+    sv:{wa:'Skicka resultatet på WhatsApp',card:'Resultatkort',calc:'Jag räknade ut det här',free:'Gratis · fungerar offline',
+      sampleTitle:'Gratis prov av Manualen',sampleFree:'Ladda ner gratisprovet (PDF)',
+      sampleShare:'Dela med en vän och lås upp 1 extra blad',
+      sampleDone:'Extra blad upplåst — tack för att du delade!',
+      sampleGet:'Ladda ner extrabladet (PDF)',
+      sampleNote:'Dela en gång så låses bladet upp. Resten finns i det kompletta paketet.',
+      sampleMsg:'Kolla detta gratismaterial som jag använder: kalkylatorer och prov av manualen på',
+      sampleCall:'Gratis prov av Manualen — dela och lås upp ett extra blad'}
+  }[LS];
+
+  const urlComRef = ref => {
+    const u = new URL(location.pathname, location.origin);
+    u.searchParams.set('ref', ref);
+    return u.href;
+  };
+  const tituloPagina = () => (document.querySelector('h1')?.textContent || document.title).trim().replace(/\s+/g, ' ');
+
+  async function compartilharTexto(texto) {
+    if (navigator.share) {
+      try { await navigator.share({text: texto}); return true; }
+      catch (e) { if (e && e.name === 'AbortError') return false; }
+    }
+    window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+    return true;
+  }
+
+  /* --- Cartão do resultado (canvas, sem servidor) --- */
+  function quebrar(ctx, texto, larguraMax) {
+    const palavras = texto.split(/\s+/); const linhas = []; let atual = '';
+    for (const p of palavras) {
+      const teste = atual ? atual + ' ' + p : p;
+      if (ctx.measureText(teste).width > larguraMax && atual) { linhas.push(atual); atual = p; }
+      else atual = teste;
+    }
+    if (atual) linhas.push(atual);
+    return linhas;
+  }
+  function gerarCartao(titulo, resultado) {
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+    const ctx = c.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
+    if (obra) { grad.addColorStop(0, '#b45309'); grad.addColorStop(1, '#78350f'); }
+    else { grad.addColorStop(0, '#1d4ed8'); grad.addColorStop(0.6, '#0e7490'); grad.addColorStop(1, '#0f766e'); }
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1350);
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    ctx.beginPath(); ctx.arc(950, 120, 260, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(80, 1250, 220, 0, Math.PI * 2); ctx.fill();
+    ctx.textAlign = 'center'; ctx.fillStyle = '#fde68a';
+    ctx.font = 'bold 54px system-ui, sans-serif';
+    ctx.fillText(siteNome, 540, 130);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 62px system-ui, sans-serif';
+    let y = 260;
+    for (const linha of quebrar(ctx, titulo, 900).slice(0, 4)) { ctx.fillText(linha, 540, y); y += 78; }
+    y += 50;
+    ctx.fillStyle = 'rgba(255,255,255,0.95)';
+    const caixaY = y - 70;
+    ctx.font = '52px system-ui, sans-serif';
+    const linhasRes = quebrar(ctx, resultado, 860).slice(0, 8);
+    const caixaH = linhasRes.length * 72 + 90;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(70, caixaY, 940, caixaH, 36); else ctx.rect(70, caixaY, 940, caixaH);
+    ctx.fill();
+    ctx.fillStyle = '#111827';
+    y = caixaY + 95;
+    for (const linha of linhasRes) { ctx.fillText(linha, 540, y); y += 72; }
+    ctx.fillStyle = '#fde68a'; ctx.font = 'bold 46px system-ui, sans-serif';
+    ctx.fillText(TSHARE.free, 540, 1230);
+    ctx.fillStyle = '#ffffff'; ctx.font = '42px system-ui, sans-serif';
+    ctx.fillText(siteNome + location.pathname, 540, 1300);
+    return c;
+  }
+  async function compartilharCartao(titulo, resultado) {
+    const canvas = gerarCartao(titulo, resultado);
+    const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+    if (!blob) return;
+    const arquivo = new File([blob], 'resultado-' + siteNome + '.png', {type: 'image/png'});
+    if (navigator.canShare && navigator.canShare({files: [arquivo]})) {
+      try {
+        await navigator.share({files: [arquivo],
+          text: titulo + '\n' + resultado + '\n' + TSHARE.calc + ': ' + urlComRef('cartao')});
+        return;
+      } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = arquivo.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+
+  /* --- Botões sob o resultado de cada calculadora --- */
+  const manualPath = prefixo + (obra ? '/manual-de-campo-obra/' : '/manual-de-campo/');
+  function montarBarra(grupo) {
+    const barra = document.createElement('div');
+    barra.className = 'share-result';
+    barra.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px';
+    const estilo = 'flex:1 1 220px;min-height:52px;border:0;border-radius:14px;padding:12px 16px;' +
+      'font:inherit;font-weight:700;font-size:1rem;cursor:pointer;color:#fff;touch-action:manipulation';
+    const bWa = document.createElement('button');
+    bWa.type = 'button'; bWa.textContent = '💬 ' + TSHARE.wa;
+    bWa.style.cssText = estilo + ';background:#128c4a';
+    bWa.addEventListener('click', () => {
+      const texto = tituloPagina() + '\n' + grupo.texto() + '\n' + TSHARE.calc + ': ' + urlComRef('resultado');
+      compartilharTexto(texto);
+    });
+    const bCard = document.createElement('button');
+    bCard.type = 'button'; bCard.textContent = '🖼️ ' + TSHARE.card;
+    bCard.style.cssText = estilo + ';background:' + (obra ? '#b45309' : '#1d4ed8');
+    bCard.addEventListener('click', () => compartilharCartao(tituloPagina(), grupo.texto()));
+    barra.appendChild(bWa); barra.appendChild(bCard);
+    const chamada = document.createElement('p');
+    chamada.style.cssText = 'margin:6px 0 14px;font-size:.95rem';
+    const link = document.createElement('a');
+    link.href = manualPath + '#amostra-compartilhar';
+    link.textContent = '📘 ' + TSHARE.sampleCall + ' →';
+    chamada.appendChild(link);
+    grupo.ancora.after(chamada);
+    grupo.ancora.after(barra);
+  }
+  function iniciarBarras() {
+    const resultados = [...document.querySelectorAll('.result, [id$="-resultado"]')]
+      .filter(el => !el.closest('.share-result'));
+    const grupos = new Map();
+    for (const el of resultados) {
+      const pai = el.parentElement || el;
+      if (!grupos.has(pai)) grupos.set(pai, []);
+      grupos.get(pai).push(el);
+    }
+    for (const els of grupos.values()) {
+      const texto = () => els.map(e => e.textContent.trim().replace(/\s+/g, ' '))
+        .filter(t => t && t !== '—').join(' · ');
+      if (!texto()) continue;
+      montarBarra({ancora: els[els.length - 1], texto});
+    }
+  }
+
+  /* --- Amostra do Manual com teto fechado (páginas de venda) --- */
+  function iniciarAmostra() {
+    const caminho = location.pathname;
+    const ehVenda = /\/(manual-de-campo|pacote-completo|manual-de-campo-obra|pacote-completo-obra|manual-da-obra)\/$/.test(caminho);
+    if (!ehVenda) return;
+    const amostraPdf = obra ? '/amostra-manual-obra.pdf' : '/amostra-manual.pdf';
+    const fichaPdf = (obra ? '/amostra-ficha-extra-obra' : '/amostra-ficha-extra') +
+      (LS === 'pt' ? '' : LS === 'es' ? '-es' : '-en') + '/';
+    const chave = 'amostra-ficha-' + (obra ? 'obra' : 'jediel');
+    const bloco = document.createElement('section');
+    bloco.id = 'amostra-compartilhar';
+    bloco.style.cssText = 'margin:22px 0;padding:20px;border-radius:18px;color:#fff;background:' +
+      (obra ? 'linear-gradient(135deg,#b45309,#78350f)' : 'linear-gradient(135deg,#1d4ed8,#0f766e)');
+    const h = document.createElement('h2');
+    h.textContent = '📘 ' + TSHARE.sampleTitle;
+    h.style.cssText = 'margin:0 0 14px;color:#fff';
+    bloco.appendChild(h);
+    const estiloBtn = 'display:block;text-align:center;min-height:52px;line-height:52px;border-radius:14px;' +
+      'padding:0 16px;margin:10px 0;font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;' +
+      'border:0;width:100%;box-sizing:border-box;touch-action:manipulation';
+    const bFree = document.createElement('a');
+    bFree.href = amostraPdf; bFree.textContent = '⬇️ ' + TSHARE.sampleFree;
+    bFree.style.cssText = estiloBtn + ';background:#fbbf24;color:#111827';
+    bloco.appendChild(bFree);
+    const area = document.createElement('div');
+    bloco.appendChild(area);
+    const nota = document.createElement('p');
+    nota.textContent = TSHARE.sampleNote;
+    nota.style.cssText = 'margin:10px 0 0;opacity:.92';
+    bloco.appendChild(nota);
+    function render() {
+      area.innerHTML = '';
+      let liberada = false;
+      try { liberada = localStorage.getItem(chave) === '1'; } catch (_) {}
+      if (liberada) {
+        const p = document.createElement('p');
+        p.textContent = '✅ ' + TSHARE.sampleDone;
+        p.style.cssText = 'margin:12px 0 0;font-weight:700';
+        area.appendChild(p);
+        const bGet = document.createElement('a');
+        bGet.href = fichaPdf; bGet.textContent = '⬇️ ' + TSHARE.sampleGet;
+        bGet.style.cssText = estiloBtn + ';background:#fff;color:#111827';
+        area.appendChild(bGet);
+      } else {
+        const bShare = document.createElement('button');
+        bShare.type = 'button';
+        bShare.textContent = '💬 ' + TSHARE.sampleShare;
+        bShare.style.cssText = estiloBtn + ';background:#128c4a;color:#fff;font:inherit;font-weight:700';
+        bShare.addEventListener('click', async () => {
+          const ok = await compartilharTexto(TSHARE.sampleMsg + ' ' + urlComRef('amostra'));
+          if (ok) {
+            try { localStorage.setItem(chave, '1'); } catch (_) {}
+            render();
+          }
+        });
+        area.appendChild(bShare);
+      }
+    }
+    render();
+    const main = document.querySelector('main') || document.body;
+    const faq = [...main.querySelectorAll('h2')].find(e => /perguntas|frequent|preguntas|questions|fragen|domande|vragen|pytania|frågor/i.test(e.textContent));
+    if (faq) faq.before(bloco); else main.appendChild(bloco);
+    if (location.hash === '#amostra-compartilhar') bloco.scrollIntoView();
+  }
+
+  function iniciar() { iniciarBarras(); iniciarAmostra(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
+  else iniciar();
+}

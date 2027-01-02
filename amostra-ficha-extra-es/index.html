@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01/10 — jediel.com</title>
+<meta name="robots" content="noindex">
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#fff7ed;color:#111827}
+main{max-width:760px;margin:0 auto;padding:24px 18px 48px}
+.folha{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 24px rgba(0,0,0,.12);white-space:pre-wrap;line-height:1.55;font-size:1.05rem}
+button{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#128c4a;color:#fff;font:inherit;font-weight:700;margin:18px 0;cursor:pointer}
+a{color:#1d4ed8}</style></head><body><main>
+<button onclick="window.print()">🖨️ Imprimir / salvar em PDF</button>
+<div class="folha">FICHA RÁPIDA DE DIAGNÓSTICO
+
+01/10
+
+Motor no arranca
+
+Síntoma. Al comandar el arranque, el motor no gira. El comportamiento en el intento ya
+separa la falla:
+silencio total apunta al comando;
+clic del contactor sin giro apunta a la potencia;
+zumbido fuerte sin girar es emergencia — apagar rápido.
+CAUSA PROBABLE, EN
+ORDEN
+
+PRUEBA
+
+CORRECCIÓN
+
+Sin comando: tensión de
+comando ausente, botonera,
+enclavamiento abierto, relé
+térmico disparado o salida del
+PLC sin actuar
+
+Escuchar el contactor y verificar
+el LED de comando/salida del
+PLC; medir la tensión en la
+bobina (A1/A2) durante el
+intento
+
+Seguir la cadena de comando
+en el diagrama, del fusible a la
+bobina; corregir el punto
+abierto. Rearmar el térmico
+solo después de medir la
+corriente
+
+Bobina del contactor abierta o
+mecanismo trabado
+
+Confirmar tensión presente en
+A1/A2 sin que el contactor
+cierre
+
+Cambiar la bobina o el
+contactor por un modelo de
+igual tensión y categoría
+
+Falta de fase en la entrada:
+interruptor termomagnético,
+fusible de potencia o fase de la
+red ausente
+
+Medir las tres tensiones fase–
+fase en la entrada del contactor
+
+Restablecer la fase; cambiar el
+fusible solo después de
+encontrar la causa de la
+apertura
+
+Contacto de fuerza dañado o
+borne flojo
+
+Medir las tres tensiones fase–
+fase en la salida del contactor:
+la falta solo en la salida
+condena el contacto o el borne
+
+Desenergizar, bloquear y
+reapretar o cambiar el
+contactor
+
+Rotor o carga trabados
+(zumbido sin girar)
+
+Apagar rápido; desenergizar,
+bloquear y girar el eje a mano,
+cuando el proceso lo permite
+
+Destrabar la carga; corregir el
+rodamiento, el acoplamiento o
+el equipo accionado
+
+Falla en el motor: bobinado
+abierto o aislamiento
+comprometido
+
+Medir la resistencia de los
+bobinados (valores iguales
+entre fases) y el aislamiento
+con megóhmetro,
+desenergizado
+
+Enviar el motor a evaluación;
+no insistir con arranques
+
+SEGURIDAD. Medición energizada solo con EPP e instrumento de categoría CAT adecuada al
+punto. Abrir el motor o el tablero solo desenergizado y bloqueado (LOTO), con ausencia de
+tensión comprobada. Un motor que zumba sin girar se quema en segundos: apagar primero,
+diagnosticar después.
+Manual de Campo · fichas rápidas · base: Manual de Campo, 8.2.1 y 2.4.6
+
+jediel.com</div>
+<p><a href="/">jediel.com</a></p>
+</main></body></html>

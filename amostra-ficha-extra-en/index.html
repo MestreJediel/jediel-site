@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01/10 — jediel.com</title>
+<meta name="robots" content="noindex">
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#fff7ed;color:#111827}
+main{max-width:760px;margin:0 auto;padding:24px 18px 48px}
+.folha{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 24px rgba(0,0,0,.12);white-space:pre-wrap;line-height:1.55;font-size:1.05rem}
+button{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#128c4a;color:#fff;font:inherit;font-weight:700;margin:18px 0;cursor:pointer}
+a{color:#1d4ed8}</style></head><body><main>
+<button onclick="window.print()">🖨️ Imprimir / salvar em PDF</button>
+<div class="folha">QUICK DIAGNOSTIC SHEET
+
+01/10
+
+Motor will not start
+
+Symptom. On a start command, the motor does not turn. What happens on the attempt
+already splits the fault:
+total silence points to the control circuit;
+contactor click with no rotation points to power;
+loud hum with no rotation is an emergency — switch off fast.
+LIKELY CAUSE, IN ORDER
+
+TEST
+
+FIX
+
+No control: control voltage
+missing, pushbutton, open
+interlock, tripped thermal
+overload relay, or PLC output
+not acting
+
+Listen for the contactor and
+check the control/PLC output
+LED; measure the coil voltage
+(A1/A2) during the attempt
+
+Follow the control chain on the
+diagram, from the fuse to the
+coil; fix the open point. Reset
+the overload only after
+measuring the current
+
+Open contactor coil or stuck
+mechanism
+
+Confirm voltage present at
+A1/A2 with the contactor not
+pulling in
+
+Replace the coil or the
+contactor with the same
+voltage and category
+
+Missing phase at the input:
+breaker, power fuse, or a
+supply phase missing
+
+Measure the three phase-tophase voltages at the contactor
+input
+
+Restore the phase; replace the
+fuse only after finding why it
+opened
+
+Damaged power contact or
+loose terminal
+
+Measure the three phase-tophase voltages at the contactor
+output: missing only at the
+output condemns the contact
+or terminal
+
+De-energize, lock out, and
+retighten or replace the
+contactor
+
+Locked rotor or load (hum with
+no rotation)
+
+Switch off fast; de-energize,
+lock out, and turn the shaft by
+hand when the process allows
+it
+
+Free the load; fix the bearing,
+coupling, or driven equipment
+
+Motor fault: open winding or
+damaged insulation
+
+Measure the winding resistance
+(equal values between phases)
+and the insulation with an
+insulation tester, de-energized
+
+Send the motor for evaluation;
+do not keep trying to start it
+
+SAFETY. Energized measurement only with PPE and an instrument with the right CAT rating for
+the point. Open a motor or panel only de-energized and locked out (LOTO), with absence of
+voltage verified. A motor humming without turning burns in seconds: switch off first, diagnose
+later.
+Field Manual · quick sheets · source: Field Manual, 8.2.1 and 2.4.6
+
+jediel.com</div>
+<p><a href="/">jediel.com</a></p>
+</main></body></html>
