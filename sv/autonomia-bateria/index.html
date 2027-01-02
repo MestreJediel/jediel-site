@@ -60,7 +60,7 @@
           "name": "Hur länge räcker ett batteri på 100 Ah vid 100 W?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vid 12 V, 50 % urladdning och 85 % verkningsgrad i växelriktaren, cirka 5.1 timmar."
+            "text": "Vid 12 V lagrar batteriet nominellt 1 200 Wh, men om bara 50 % av laddningen används återstår 600 Wh. Med en växelriktare med 85 % verkningsgrad når cirka 510 Wh lasten, vilket ger ungefär 5.1 timmar vid 100 W."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Vad är urladdningsdjup?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Andelen av kapaciteten som tas ut före återladdning; lägre DoD ger längre livslängd."
+            "text": "Det är den andel av kapaciteten som vi tar ut före återladdning: på ett batteri på 100 Ah betyder 50 % urladdning att 50 Ah används och de övriga 50 Ah lämnas kvar som reserv. Ju mindre det dagliga uttaget är, desto längre håller batteriet i regel."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Batterier i serie eller parallell?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Serie adderar spänning, samma Ah; parallell adderar Ah, samma spänning."
+            "text": "I serie adderar vi spänningen och behåller Ah: två batterier på 12 V och 100 Ah blir en bank på 24 V och 100 Ah. Parallellt behåller vi spänningen och adderar Ah, alltså 12 V och 200 Ah, med samma totala energi i båda fallen."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Ska jag ta med växelriktaren?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja: verkningsgrad under 100 % och tomgångsförbrukning minskar drifttiden."
+            "text": "Ja, för ingen växelriktare lämnar vidare allt den tar emot: en del blir värme vid omvandlingen och en del är dess egen förbrukning i påslaget läge, även utan last. En tomgångsförbrukning på 10 W tar till exempel 100 Wh från batteriet på 10 timmar, så ta med båda i beräkningen."
           }
         }
       ]
@@ -170,7 +170,7 @@
       <h2>Vanliga misstag</h2>
       <ul class="check-list errors"><li>Att dela Ah med lastens watt utan att omvandla till Wh.</li><li>Att rutinmässigt använda 100 % av ett blybatteri.</li><li>Att glömma växelriktarens verkningsgrad och tomgångsförbrukning.</li><li>Att dimensionera efter medellast och bortse från startströmmen.</li></ul>
       <h2>Vanliga frågor</h2>
-      <div class="faq"><details><summary>Hur länge räcker ett batteri på 100 Ah vid 100 W?</summary><p>Vid 12 V, 50 % urladdning och 85 % verkningsgrad i växelriktaren, cirka 5.1 timmar.</p></details><details><summary>Vad är urladdningsdjup?</summary><p>Andelen av kapaciteten som tas ut före återladdning; lägre DoD ger längre livslängd.</p></details><details><summary>Batterier i serie eller parallell?</summary><p>Serie adderar spänning, samma Ah; parallell adderar Ah, samma spänning.</p></details><details><summary>Ska jag ta med växelriktaren?</summary><p>Ja: verkningsgrad under 100 % och tomgångsförbrukning minskar drifttiden.</p></details></div>
+      <div class="faq"><details><summary>Hur länge räcker ett batteri på 100 Ah vid 100 W?</summary><p>Vid 12 V lagrar batteriet nominellt 1 200 Wh, men om bara 50 % av laddningen används återstår 600 Wh. Med en växelriktare med 85 % verkningsgrad når cirka 510 Wh lasten, vilket ger ungefär 5.1 timmar vid 100 W.</p></details><details><summary>Vad är urladdningsdjup?</summary><p>Det är den andel av kapaciteten som vi tar ut före återladdning: på ett batteri på 100 Ah betyder 50 % urladdning att 50 Ah används och de övriga 50 Ah lämnas kvar som reserv. Ju mindre det dagliga uttaget är, desto längre håller batteriet i regel.</p></details><details><summary>Batterier i serie eller parallell?</summary><p>I serie adderar vi spänningen och behåller Ah: två batterier på 12 V och 100 Ah blir en bank på 24 V och 100 Ah. Parallellt behåller vi spänningen och adderar Ah, alltså 12 V och 200 Ah, med samma totala energi i båda fallen.</p></details><details><summary>Ska jag ta med växelriktaren?</summary><p>Ja, för ingen växelriktare lämnar vidare allt den tar emot: en del blir värme vid omvandlingen och en del är dess egen förbrukning i påslaget läge, även utan last. En tomgångsförbrukning på 10 W tar till exempel 100 Wh från batteriet på 10 timmar, så ta med båda i beräkningen.</p></details></div>
       <h2>Relaterade kalkylatorer</h2>
       <ul class="related-links"><li><a href="../dimensionamento-solar/">Grundläggande solcellsdimensionering</a></li><li><a href="../consumo-energia/">Energiförbrukning</a></li><li><a href="../lei-de-ohm/">Kalkylator för Ohms lag och effekt</a></li></ul>
     </section>

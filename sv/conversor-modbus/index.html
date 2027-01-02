@@ -60,7 +60,7 @@
           "name": "Hur läser jag en Modbus FLOAT32?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Läs 2 på varandra följande register och sätt ihop IEEE 754 i manualens ordordning."
+            "text": "Läs två på varandra följande 16-bitarsregister och sätt ihop de 32 bitarna i IEEE 754-format, i den ordordning som enhetens manual anger. Det är ordningen som avgör vilket register som innehåller talets höga del. Blir värdet absurt är orsaken nästan alltid omvänd ordning, inte själva enheten."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Vad är ordbyte?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Att vända de två 16-bitarsregistren innan flyttalet tolkas."
+            "text": "Det innebär att byta plats på de två 16-bitarsregistren innan floaten tolkas, eftersom tillverkarna inte är överens om vilket ord som kommer först. Vissa skickar den höga delen först, andra den låga. Ser talet enormt eller nästan noll ut är bytet första steget innan du misstänker kabeldragningen."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Kan 65535 vara −1?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja, som INT16 med tecken; som UINT16 är det 65535."
+            "text": "Ja. I INT16 med tecken går värdena från −32768 till 32767, och bitmönstret 65535 representerar −1. I UINT16 utan tecken är samma mönster verkligen 65535. Därför behöver vi typen som anges i manualen: registret lagrar bara bitar, det är tolkningen som ger dem betydelse."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Varför är värdet multiplicerat?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Många enheter använder skalade heltal för att undvika flyttal."
+            "text": "Eftersom många enheter skickar ett heltal med skalfaktor i stället för en float, vilket förenklar firmware och kommunikation. Ett avläst värde på 253 kan betyda 25.3 °C, med skalan 10. Kontrollera faktorn och enheten i manualen innan du använder talet i PLC:n eller det överordnade systemet."
           }
         }
       ]
@@ -173,7 +173,7 @@
       <h2>Vanliga misstag</h2>
       <ul class="check-list errors"><li>Att tolka FLOAT32 med fel ordordning.</li><li>Att glömma skalfaktor och decimaler från manualen.</li><li>Att blanda ihop adress 40001 med register 0 utan att kontrollera konventionen.</li><li>Att läsa fel register på grund av en adressförskjutning.</li></ul>
       <h2>Vanliga frågor</h2>
-      <div class="faq"><details><summary>Hur läser jag en Modbus FLOAT32?</summary><p>Läs 2 på varandra följande register och sätt ihop IEEE 754 i manualens ordordning.</p></details><details><summary>Vad är ordbyte?</summary><p>Att vända de två 16-bitarsregistren innan flyttalet tolkas.</p></details><details><summary>Kan 65535 vara −1?</summary><p>Ja, som INT16 med tecken; som UINT16 är det 65535.</p></details><details><summary>Varför är värdet multiplicerat?</summary><p>Många enheter använder skalade heltal för att undvika flyttal.</p></details></div>
+      <div class="faq"><details><summary>Hur läser jag en Modbus FLOAT32?</summary><p>Läs två på varandra följande 16-bitarsregister och sätt ihop de 32 bitarna i IEEE 754-format, i den ordordning som enhetens manual anger. Det är ordningen som avgör vilket register som innehåller talets höga del. Blir värdet absurt är orsaken nästan alltid omvänd ordning, inte själva enheten.</p></details><details><summary>Vad är ordbyte?</summary><p>Det innebär att byta plats på de två 16-bitarsregistren innan floaten tolkas, eftersom tillverkarna inte är överens om vilket ord som kommer först. Vissa skickar den höga delen först, andra den låga. Ser talet enormt eller nästan noll ut är bytet första steget innan du misstänker kabeldragningen.</p></details><details><summary>Kan 65535 vara −1?</summary><p>Ja. I INT16 med tecken går värdena från −32768 till 32767, och bitmönstret 65535 representerar −1. I UINT16 utan tecken är samma mönster verkligen 65535. Därför behöver vi typen som anges i manualen: registret lagrar bara bitar, det är tolkningen som ger dem betydelse.</p></details><details><summary>Varför är värdet multiplicerat?</summary><p>Eftersom många enheter skickar ett heltal med skalfaktor i stället för en float, vilket förenklar firmware och kommunikation. Ett avläst värde på 253 kan betyda 25.3 °C, med skalan 10. Kontrollera faktorn och enheten i manualen innan du använder talet i PLC:n eller det överordnade systemet.</p></details></div>
       <h2>Relaterade kalkylatorer</h2>
       <ul class="related-links"><li><a href="../escala-sensores-clp/">Skalning av sensorer och PLC</a></li><li><a href="../escala-4-20ma/">4–20 mA-skalning</a></li><li><a href="../guia-ferramentas/">Köpguide för verktyg</a></li></ul>
     </section>

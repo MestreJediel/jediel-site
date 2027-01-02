@@ -61,7 +61,7 @@
           "name": "A distância é de ida ou de ida e volta?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Informe somente a distância de ida, do quadro ou da fonte até a carga. No cálculo monofásico, bifásico ou CC, o fator 2 já representa os condutores de ida e retorno."
+            "text": "Informe só a distância de ida, do quadro ou da fonte até a carga: se a carga está a 30 m, nós digitamos 30 m, mesmo havendo 60 m de condutor no caminho completo. No cálculo monofásico, bifásico ou CC, o fator 2 já representa ida e retorno."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "O limite de 4% vale para qualquer circuito?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nesta página, 4% é a referência usada para indicar a seção mínima. O limite aplicável depende do tipo de circuito, do projeto e das normas vigentes; confira antes de executar."
+            "text": "Nesta página, 4% é a referência usada para indicar a seção mínima, e não uma regra para todo circuito. Em 220 V, 4% são 8,8 V perdidos no caminho; o limite aplicável depende do tipo de circuito, do ponto de origem, do projeto e das normas vigentes."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Aumentar a seção do cabo reduz a queda de tensão?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sim. Mantidas tensão, corrente, distância e material, a queda é inversamente proporcional à seção: uma seção maior apresenta menor resistência por metro."
+            "text": "Sim, e de forma direta: mantidas tensão, corrente, distância e material, a queda é inversamente proporcional à seção, porque cabo mais grosso tem menos resistência por metro. Dobrar a seção corta a queda aproximadamente pela metade, ao custo de cabo, eletroduto e terminais maiores."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Por que o alumínio costuma pedir seção maior que o cobre?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Porque sua resistividade é maior. Para a mesma queda, o condutor de alumínio precisa de seção maior, além de terminais e acessórios compatíveis."
+            "text": "Porque a resistividade do alumínio é maior, cerca de 1,6 vez a do cobre, então ele precisa de seção maior para a mesma queda: um circuito que pede 10 mm² em cobre pode pedir perto de 16 mm² em alumínio. Terminais e acessórios também precisam ser compatíveis com o material."
           }
         }
       ]
@@ -185,7 +185,7 @@
       <h2>Erros comuns</h2>
       <ul class="check-list errors"><li>Informar a distância de ida e volta: aqui a distância é só de ida, pois o fator da fórmula já considera o retorno no circuito monofásico, bifásico ou CC.</li><li>Usar a corrente do disjuntor em vez da corrente real ou de projeto da carga.</li><li>Confundir tensão fase-neutro com tensão entre fases no sistema trifásico.</li><li>Escolher o cabo só pela queda de tensão e esquecer ampacidade, proteção, aquecimento e queda em conexões.</li><li>Aplicar o resultado a cabo de alumínio sem conferir terminais e compatibilidade dos materiais.</li></ul>
       <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>A distância é de ida ou de ida e volta?</summary><p>Informe somente a distância de ida, do quadro ou da fonte até a carga. No cálculo monofásico, bifásico ou CC, o fator 2 já representa os condutores de ida e retorno.</p></details><details><summary>O limite de 4% vale para qualquer circuito?</summary><p>Nesta página, 4% é a referência usada para indicar a seção mínima. O limite aplicável depende do tipo de circuito, do projeto e das normas vigentes; confira antes de executar.</p></details><details><summary>Aumentar a seção do cabo reduz a queda de tensão?</summary><p>Sim. Mantidas tensão, corrente, distância e material, a queda é inversamente proporcional à seção: uma seção maior apresenta menor resistência por metro.</p></details><details><summary>Por que o alumínio costuma pedir seção maior que o cobre?</summary><p>Porque sua resistividade é maior. Para a mesma queda, o condutor de alumínio precisa de seção maior, além de terminais e acessórios compatíveis.</p></details></div>
+      <div class="faq"><details><summary>A distância é de ida ou de ida e volta?</summary><p>Informe só a distância de ida, do quadro ou da fonte até a carga: se a carga está a 30 m, nós digitamos 30 m, mesmo havendo 60 m de condutor no caminho completo. No cálculo monofásico, bifásico ou CC, o fator 2 já representa ida e retorno.</p></details><details><summary>O limite de 4% vale para qualquer circuito?</summary><p>Nesta página, 4% é a referência usada para indicar a seção mínima, e não uma regra para todo circuito. Em 220 V, 4% são 8,8 V perdidos no caminho; o limite aplicável depende do tipo de circuito, do ponto de origem, do projeto e das normas vigentes.</p></details><details><summary>Aumentar a seção do cabo reduz a queda de tensão?</summary><p>Sim, e de forma direta: mantidas tensão, corrente, distância e material, a queda é inversamente proporcional à seção, porque cabo mais grosso tem menos resistência por metro. Dobrar a seção corta a queda aproximadamente pela metade, ao custo de cabo, eletroduto e terminais maiores.</p></details><details><summary>Por que o alumínio costuma pedir seção maior que o cobre?</summary><p>Porque a resistividade do alumínio é maior, cerca de 1,6 vez a do cobre, então ele precisa de seção maior para a mesma queda: um circuito que pede 10 mm² em cobre pode pedir perto de 16 mm² em alumínio. Terminais e acessórios também precisam ser compatíveis com o material.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../ocupacao-eletroduto/">Quantos cabos cabem no eletroduto (NBR 5410)</a></li><li><a href="../corrente-potencia/">Calcular a corrente a partir da potência</a></li><li><a href="../awg-mm2/">Converter bitola AWG para mm²</a></li><li><a href="../consumo-energia/">Estimar consumo e custo de energia</a></li></ul>
     </section>

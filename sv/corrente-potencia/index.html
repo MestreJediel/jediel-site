@@ -61,7 +61,7 @@
           "name": "Hur beräknar jag strömmen för en trefasmotor?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Dela den aktiva effekten med √3 × huvudspänning × effektfaktor × verkningsgrad. Om effekten är axeleffekt omvandlar verkningsgraden behovet till upptagen elektrisk effekt."
+            "text": "Dela den aktiva effekten med √3 × spänning mellan faserna × effektfaktor × verkningsgrad, eftersom effekten vid trefas fördelas på de tre faserna. Till exempel ger 15 kW elektrisk effekt vid 380 V med effektfaktor 0.85 och 100 % verkningsgrad cirka 26.8 A. Är effekten motorns axeleffekt omvandlar verkningsgraden den till upptagen elektrisk effekt."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Vad händer om effektfaktorn minskar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vid samma aktiva effekt och spänning ökar strömmen. Därför ställer laster med låg effektfaktor högre krav på kablar och matning."
+            "text": "Strömmen ökar, eftersom den nyttiga delen förblir densamma medan en större andel av strömmen bara går fram och tillbaka utan att utföra arbete. Faller effektfaktorn från 0.95 till 0.75 stiger strömmen med cirka 27 % vid samma effekt och spänning. Därför belastar låg effektfaktor kablar, transformator och räkningen för reaktiv effekt."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "När ska jag använda 100 % verkningsgrad?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "När den angivna effekten redan representerar den förbrukade elektriska effekten. Använd verkningsgrad under 100 % när du utgår från nyttig mekanisk effekt, till exempel en motors axeleffekt."
+            "text": "Använd 100 % när effekten du anger redan är den förbrukade elektriska effekten, som en värmares märkeffekt eller en mätaravläsning. Använd lägre verkningsgrad när du utgår från nyttig mekanisk effekt, som axeleffekten på motorns märkskylt. Då blir den beräknade strömmen vid 90 % verkningsgrad cirka 11 % högre och täcker de inre förlusterna."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Kan motorns märkström skilja sig från beräkningen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja. Märkskylten speglar motorns verkliga egenskaper och dess märkvillkor. För installation och skydd ska tillverkarens data gå före en allmän uppskattning."
+            "text": "Ja, och en viss skillnad är normal. Märkskylten bär verkliga värden för den motorn, uppmätta under tillverkarens märkvillkor, medan beräkningen använder effektfaktor och verkningsgrad som vi uppskattar. För kabel och skydd gäller märkskylten; beräkningen kontrollerar storleksordningen och flaggar det oväntade."
           }
         }
       ]
@@ -177,7 +177,7 @@
       <h2>Vanliga misstag</h2>
       <ul class="check-list errors"><li>Att använda fasspänning i en trefasberäkning som kräver huvudspänning.</li><li>Att bortse från effektfaktorn hos motorer och induktiva laster.</li><li>Att tillämpa verkningsgrad på ett effektvärde som redan är elektrisk ineffekt.</li><li>Att dimensionera skydd enbart utifrån den beräknade strömmen, utan hänsyn till start, driftcykel och tillverkarens data.</li><li>Att blanda ihop aktiv effekt i W eller kW med skenbar effekt i VA eller kVA.</li></ul>
       <h2>Vanliga frågor</h2>
-      <div class="faq"><details><summary>Hur beräknar jag strömmen för en trefasmotor?</summary><p>Dela den aktiva effekten med √3 × huvudspänning × effektfaktor × verkningsgrad. Om effekten är axeleffekt omvandlar verkningsgraden behovet till upptagen elektrisk effekt.</p></details><details><summary>Vad händer om effektfaktorn minskar?</summary><p>Vid samma aktiva effekt och spänning ökar strömmen. Därför ställer laster med låg effektfaktor högre krav på kablar och matning.</p></details><details><summary>När ska jag använda 100 % verkningsgrad?</summary><p>När den angivna effekten redan representerar den förbrukade elektriska effekten. Använd verkningsgrad under 100 % när du utgår från nyttig mekanisk effekt, till exempel en motors axeleffekt.</p></details><details><summary>Kan motorns märkström skilja sig från beräkningen?</summary><p>Ja. Märkskylten speglar motorns verkliga egenskaper och dess märkvillkor. För installation och skydd ska tillverkarens data gå före en allmän uppskattning.</p></details></div>
+      <div class="faq"><details><summary>Hur beräknar jag strömmen för en trefasmotor?</summary><p>Dela den aktiva effekten med √3 × spänning mellan faserna × effektfaktor × verkningsgrad, eftersom effekten vid trefas fördelas på de tre faserna. Till exempel ger 15 kW elektrisk effekt vid 380 V med effektfaktor 0.85 och 100 % verkningsgrad cirka 26.8 A. Är effekten motorns axeleffekt omvandlar verkningsgraden den till upptagen elektrisk effekt.</p></details><details><summary>Vad händer om effektfaktorn minskar?</summary><p>Strömmen ökar, eftersom den nyttiga delen förblir densamma medan en större andel av strömmen bara går fram och tillbaka utan att utföra arbete. Faller effektfaktorn från 0.95 till 0.75 stiger strömmen med cirka 27 % vid samma effekt och spänning. Därför belastar låg effektfaktor kablar, transformator och räkningen för reaktiv effekt.</p></details><details><summary>När ska jag använda 100 % verkningsgrad?</summary><p>Använd 100 % när effekten du anger redan är den förbrukade elektriska effekten, som en värmares märkeffekt eller en mätaravläsning. Använd lägre verkningsgrad när du utgår från nyttig mekanisk effekt, som axeleffekten på motorns märkskylt. Då blir den beräknade strömmen vid 90 % verkningsgrad cirka 11 % högre och täcker de inre förlusterna.</p></details><details><summary>Kan motorns märkström skilja sig från beräkningen?</summary><p>Ja, och en viss skillnad är normal. Märkskylten bär verkliga värden för den motorn, uppmätta under tillverkarens märkvillkor, medan beräkningen använder effektfaktor och verkningsgrad som vi uppskattar. För kabel och skydd gäller märkskylten; beräkningen kontrollerar storleksordningen och flaggar det oväntade.</p></details></div>
       <h2>Relaterade kalkylatorer</h2>
       <ul class="related-links"><li><a href="../queda-de-tensao/">Beräkna spänningsfall och kabelarea</a></li><li><a href="../consumo-energia/">Uppskatta energiförbrukning i kWh och månadskostnad</a></li><li><a href="../awg-mm2/">Omvandla AWG-storlek till mm²</a></li></ul>
     </section>

@@ -60,7 +60,7 @@
           "name": "Czy mały cień może obniżyć wszystko?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Może obniżyć string bez diod obejściowych/optymalizacji, ale diody i MPPT pomagają."
+            "text": "Może obniżyć znacznie więcej, niż sugeruje jej rozmiar, bo panele w stringu pracują szeregowo, a zacienione ogniwo ogranicza prąd całości. Diody bypass izolują dotknięty odcinek, a MPPT lub optymalizatory pomagają, lecz cień w dobrej godzinie nadal kosztuje produkcję."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Jakiego współczynnika użyć?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Blisko 1 przy elektronice modułowej; 1,3 do 2 jako szacunek dla stringu."
+            "text": "Blisko 1, gdy jest elektronika na moduł, jak optymalizator lub mikrofalownik, bo strata zostaje blisko zacienionej powierzchni. W zwykłym stringu szacujemy 1,3 do 2: cień na 10% powierzchni może stać się 13% do 20% straty, zależnie od położenia i godziny."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Czy optymalizatory rozwiązują każdy cień?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Zmniejszają niedopasowanie, ale nie tworzą słońca przy silnym blokowaniu."
+            "text": "Zmniejsza niedopasowanie, bo każdy moduł pracuje w swoim najlepszym punkcie, nie ciągnąc sąsiadów w dół, ale nie tworzy Słońca przy silnej blokadzie. Całkowicie zacieniony moduł wykorzystuje tylko światło rozproszone; przy dużym codziennym cieniu przestawienie zwykle daje więcej niż elektronika."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Jak mierzyć lepiej?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Zapisuj godziny, zdjęcia dachu i produkcję według stringu/falownika."
+            "text": "Zapisuj godziny, gdy cień wchodzi i schodzi, fotografuj dach w tych chwilach i śledź produkcję na string lub wejście falownika w pogodne dni. Porównanie z dniem bez cienia i powtórka w innej porze roku pokazuje, czy problem jest okazjonalny, czy strukturalny."
           }
         }
       ]
@@ -169,7 +169,7 @@
       <h2>Typowe błędy</h2>
       <ul class="check-list errors"><li>Liczenie tylko powierzchni cienia i pomijanie wpływu na string.</li><li>Używanie jednej godziny cienia jako całego miesiąca.</li><li>Obiecywanie zysku z optymalizatora bez porównania kosztu.</li><li>Instalowanie pod cieniem możliwym do uniknięcia zamiast małej zmiany układu.</li></ul>
       <h2>Często zadawane pytania</h2>
-      <div class="faq"><details><summary>Czy mały cień może obniżyć wszystko?</summary><p>Może obniżyć string bez diod obejściowych/optymalizacji, ale diody i MPPT pomagają.</p></details><details><summary>Jakiego współczynnika użyć?</summary><p>Blisko 1 przy elektronice modułowej; 1,3 do 2 jako szacunek dla stringu.</p></details><details><summary>Czy optymalizatory rozwiązują każdy cień?</summary><p>Zmniejszają niedopasowanie, ale nie tworzą słońca przy silnym blokowaniu.</p></details><details><summary>Jak mierzyć lepiej?</summary><p>Zapisuj godziny, zdjęcia dachu i produkcję według stringu/falownika.</p></details></div>
+      <div class="faq"><details><summary>Czy mały cień może obniżyć wszystko?</summary><p>Może obniżyć znacznie więcej, niż sugeruje jej rozmiar, bo panele w stringu pracują szeregowo, a zacienione ogniwo ogranicza prąd całości. Diody bypass izolują dotknięty odcinek, a MPPT lub optymalizatory pomagają, lecz cień w dobrej godzinie nadal kosztuje produkcję.</p></details><details><summary>Jakiego współczynnika użyć?</summary><p>Blisko 1, gdy jest elektronika na moduł, jak optymalizator lub mikrofalownik, bo strata zostaje blisko zacienionej powierzchni. W zwykłym stringu szacujemy 1,3 do 2: cień na 10% powierzchni może stać się 13% do 20% straty, zależnie od położenia i godziny.</p></details><details><summary>Czy optymalizatory rozwiązują każdy cień?</summary><p>Zmniejsza niedopasowanie, bo każdy moduł pracuje w swoim najlepszym punkcie, nie ciągnąc sąsiadów w dół, ale nie tworzy Słońca przy silnej blokadzie. Całkowicie zacieniony moduł wykorzystuje tylko światło rozproszone; przy dużym codziennym cieniu przestawienie zwykle daje więcej niż elektronika.</p></details><details><summary>Jak mierzyć lepiej?</summary><p>Zapisuj godziny, gdy cień wchodzi i schodzi, fotografuj dach w tych chwilach i śledź produkcję na string lub wejście falownika w pogodne dni. Porównanie z dniem bez cienia i powtórka w innej porze roku pokazuje, czy problem jest okazjonalny, czy strukturalny.</p></details></div>
       <h2>Powiązane kalkulatory</h2>
       <ul class="related-links"><li><a href="../geracao-solar-economia/">Produkcja energii słonecznej, oszczędności i zwrot</a></li><li><a href="../inclinacao-painel-solar/">Nachylenie i orientacja paneli fotowoltaicznych</a></li><li><a href="../dimensionamento-solar/">Podstawowy dobór instalacji fotowoltaicznej</a></li></ul>
     </section>

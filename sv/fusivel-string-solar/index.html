@@ -60,7 +60,7 @@
           "name": "När behövs en säkring per sträng?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "När bakmatning från andra strängar kan överstiga panelens/kabelns gräns."
+            "text": "När flera strängar ligger parallellt och en av dem får fel kan de andra mata bakström in i den. Om den summan överstiger panelens gräns, given av den maximala seriesäkringen, eller kabelns kapacitet behöver varje sträng en egen säkring för att bryta den vägen."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Varför 1.56 × Isc?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vanlig praxis: 1.25 × 1.25 för instrålning och kontinuerlig drift."
+            "text": "Eftersom vi lägger två marginaler på 1.25 på kortslutningsströmmen Isc: en för instrålning över standard och en för kontinuerlig drift, vilket ger 1.56. För en panel med 10 A Isc kräver beräkningen till exempel 15.6 A, alltid med respekt för panelens maximala säkring."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Kan jag använda en DC-dvärgbrytare?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Endast en modell godkänd för PV med lämplig spänning och kurva."
+            "text": "Det går, men bara en brytare byggd för solceller, dimensionerad för strängens DC-spänning med lämplig kurva och brytförmåga. En vanlig AC-brytare duger inte, eftersom en DC-ljusbåge aldrig passerar noll och kanske inte slocknar, tills apparaten smälter."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Och två strängar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ofta kräver bakmatningen ingen säkring, men kontrollera panel, kabel och regler."
+            "text": "Med två strängar kommer bakmatningen till den felaktiga från en enda sträng, så den stannar ofta under panelens gräns och ingen säkring krävs. Kontrollera ändå maximal seriesäkring, kabel, växelriktare och regler, särskilt om utbyggnad planeras senare."
           }
         }
       ]
@@ -169,7 +169,7 @@
       <h2>Vanliga misstag</h2>
       <ul class="check-list errors"><li>Att använda en vanlig AC-säkring i en PV DC-krets.</li><li>Att överskrida panelens största säkringsvärde.</li><li>Att bortse från bakmatning med tre eller fler strängar.</li><li>Att bara skydda kabeln och glömma modulens gräns.</li></ul>
       <h2>Vanliga frågor</h2>
-      <div class="faq"><details><summary>När behövs en säkring per sträng?</summary><p>När bakmatning från andra strängar kan överstiga panelens/kabelns gräns.</p></details><details><summary>Varför 1.56 × Isc?</summary><p>Vanlig praxis: 1.25 × 1.25 för instrålning och kontinuerlig drift.</p></details><details><summary>Kan jag använda en DC-dvärgbrytare?</summary><p>Endast en modell godkänd för PV med lämplig spänning och kurva.</p></details><details><summary>Och två strängar?</summary><p>Ofta kräver bakmatningen ingen säkring, men kontrollera panel, kabel och regler.</p></details></div>
+      <div class="faq"><details><summary>När behövs en säkring per sträng?</summary><p>När flera strängar ligger parallellt och en av dem får fel kan de andra mata bakström in i den. Om den summan överstiger panelens gräns, given av den maximala seriesäkringen, eller kabelns kapacitet behöver varje sträng en egen säkring för att bryta den vägen.</p></details><details><summary>Varför 1.56 × Isc?</summary><p>Eftersom vi lägger två marginaler på 1.25 på kortslutningsströmmen Isc: en för instrålning över standard och en för kontinuerlig drift, vilket ger 1.56. För en panel med 10 A Isc kräver beräkningen till exempel 15.6 A, alltid med respekt för panelens maximala säkring.</p></details><details><summary>Kan jag använda en DC-dvärgbrytare?</summary><p>Det går, men bara en brytare byggd för solceller, dimensionerad för strängens DC-spänning med lämplig kurva och brytförmåga. En vanlig AC-brytare duger inte, eftersom en DC-ljusbåge aldrig passerar noll och kanske inte slocknar, tills apparaten smälter.</p></details><details><summary>Och två strängar?</summary><p>Med två strängar kommer bakmatningen till den felaktiga från en enda sträng, så den stannar ofta under panelens gräns och ingen säkring krävs. Kontrollera ändå maximal seriesäkring, kabel, växelriktare och regler, särskilt om utbyggnad planeras senare.</p></details></div>
       <h2>Relaterade kalkylatorer</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Paneler i serie och parallell</a></li><li><a href="../cabo-solar/">Solcellskabel: spänningsfall och area</a></li><li><a href="../faixa-mppt-inversor/">MPPT-område och paneler per sträng</a></li></ul>
     </section>

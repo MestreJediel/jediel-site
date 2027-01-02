@@ -60,7 +60,7 @@
           "name": "Vad är strömmen för en motor på 10 cv vid 380 V?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cirka 14.6 A vid effektfaktor 0.85 och 90 % verkningsgrad. Kontrollera alltid märkskylten."
+            "text": "Cirka 14.6 A, med effektfaktor 0.85 och 90 % verkningsgrad, typiska värden för den här storleken. Beräkningen utgår från axeleffekten och delar med √3 × 380 V × effektfaktor × verkningsgrad. Eftersom varje tillverkare har sina egna siffror ska du alltid kontrollera strömmen på motorns märkskylt innan kabel och skydd dimensioneras."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Behöver jag verkningsgraden?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja, om effekten är axeleffekt från märkskylten i cv eller kW."
+            "text": "Ja, när effekten du anger är axeleffekt, i cv eller kW, som på märkskylten. Verkningsgraden visar hur mycket av den elektriska energin som blir mekaniskt arbete; resten blir värme. Vid 90 % verkningsgrad delar vi med 0.90, och strömmen stiger med cirka 11 % jämfört med beräkningen utan den korrigeringen."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Och enfasiga motorer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Använd kalkylatorn ström × effekt, utan faktorn √3."
+            "text": "För en enfasmotor använder du kalkylatorn ström × effekt, som arbetar utan √3-faktorn som hör till trefas. Formeln blir I = P ÷ (V × effektfaktor × verkningsgrad). En motor på 1 cv vid 220 V, med effektfaktor 0.85 och 80 % verkningsgrad, hamnar på cirka 4.9 A, alltid med kontroll av märkskylten."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Ersätter detta märkskylten?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nej. Det är en kontrolluppskattning; skydd och kabel följer märkskylt och regler."
+            "text": "Nej, den ersätter den inte. Beräkningen är en snabb kontrolluppskattning, användbar för att se om ett uppmätt värde är rimligt. Kabel, dvärgbrytare och termiskt relä följer märkskyltens märkström och installationsreglerna, eftersom det är tillverkaren som verkligen känner motorn, med dess förluster och märkvillkor."
           }
         }
       ]
@@ -170,7 +170,7 @@
       <h2>Vanliga misstag</h2>
       <ul class="check-list errors"><li>Att använda elektrisk ineffekt som axeleffekt och räkna verkningsgraden två gånger.</li><li>Att bortse från effektfaktorn och underdimensionera kabel och skydd.</li><li>Att blanda ihop cv med kW: 1 cv = 0.7355 kW.</li><li>Att ställa in överlastreläet efter startströmmen.</li></ul>
       <h2>Vanliga frågor</h2>
-      <div class="faq"><details><summary>Vad är strömmen för en motor på 10 cv vid 380 V?</summary><p>Cirka 14.6 A vid effektfaktor 0.85 och 90 % verkningsgrad. Kontrollera alltid märkskylten.</p></details><details><summary>Behöver jag verkningsgraden?</summary><p>Ja, om effekten är axeleffekt från märkskylten i cv eller kW.</p></details><details><summary>Och enfasiga motorer?</summary><p>Använd kalkylatorn ström × effekt, utan faktorn √3.</p></details><details><summary>Ersätter detta märkskylten?</summary><p>Nej. Det är en kontrolluppskattning; skydd och kabel följer märkskylt och regler.</p></details></div>
+      <div class="faq"><details><summary>Vad är strömmen för en motor på 10 cv vid 380 V?</summary><p>Cirka 14.6 A, med effektfaktor 0.85 och 90 % verkningsgrad, typiska värden för den här storleken. Beräkningen utgår från axeleffekten och delar med √3 × 380 V × effektfaktor × verkningsgrad. Eftersom varje tillverkare har sina egna siffror ska du alltid kontrollera strömmen på motorns märkskylt innan kabel och skydd dimensioneras.</p></details><details><summary>Behöver jag verkningsgraden?</summary><p>Ja, när effekten du anger är axeleffekt, i cv eller kW, som på märkskylten. Verkningsgraden visar hur mycket av den elektriska energin som blir mekaniskt arbete; resten blir värme. Vid 90 % verkningsgrad delar vi med 0.90, och strömmen stiger med cirka 11 % jämfört med beräkningen utan den korrigeringen.</p></details><details><summary>Och enfasiga motorer?</summary><p>För en enfasmotor använder du kalkylatorn ström × effekt, som arbetar utan √3-faktorn som hör till trefas. Formeln blir I = P ÷ (V × effektfaktor × verkningsgrad). En motor på 1 cv vid 220 V, med effektfaktor 0.85 och 80 % verkningsgrad, hamnar på cirka 4.9 A, alltid med kontroll av märkskylten.</p></details><details><summary>Ersätter detta märkskylten?</summary><p>Nej, den ersätter den inte. Beräkningen är en snabb kontrolluppskattning, användbar för att se om ett uppmätt värde är rimligt. Kabel, dvärgbrytare och termiskt relä följer märkskyltens märkström och installationsreglerna, eftersom det är tillverkaren som verkligen känner motorn, med dess förluster och märkvillkor.</p></details></div>
       <h2>Relaterade kalkylatorer</h2>
       <ul class="related-links"><li><a href="../corrente-potencia/">Ström × effekt</a></li><li><a href="../correcao-fator-potencia/">Effektfaktorkorrigering</a></li><li><a href="../bitola-cabo-disjuntor/">Kabelarea och dvärgbrytare</a></li></ul>
     </section>

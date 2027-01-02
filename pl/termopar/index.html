@@ -61,7 +61,7 @@
           "name": "Dlaczego termopara nie mierzy napięcia z tabeli przy 0 °C?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ponieważ generowane napięcie zależy od różnicy między gorącym a zimnym końcem. Jeśli zaciski mają 25 °C, przyrząd otrzymuje napięcie odpowiadające tej różnicy i kompensuje resztę."
+            "text": "Ponieważ termopara wytwarza napięcie z różnicy między gorącym końcem w procesie a zimnym końcem na zaciskach przyrządu, a tabela używa odniesienia 0 °C. Przy zaciskach 25 °C sygnał odpowiada różnicy, a przyrząd kompensuje resztę."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Co oznacza pomiar 0 mV na termoparze?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oznacza, że koniec pomiarowy i zimny koniec mają tę samą temperaturę. Jeśli zaciski mają 25 °C, proces też będzie bliski 25 °C."
+            "text": "Oznacza, że koniec pomiarowy i zimny koniec mają tę samą temperaturę, niekoniecznie 0 °C. Jeśli zaciski mają 25 °C, a przyrząd pokazuje 0 mV, proces też jest blisko 25 °C, bo nie ma różnicy wytwarzającej napięcie."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Czy mogę zastąpić termoparę typu K typem J?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nie bez rekonfiguracji przyrządu i sprawdzenia zakresu, kabla kompensacyjnego oraz zastosowania. Każdy typ ma własną zależność między temperaturą a miliwoltami."
+            "text": "Nie bez rekonfiguracji przyrządu i sprawdzenia zakresu, kabla kompensacyjnego oraz zastosowania, bo każdy typ ma własną zależność między temperaturą a miliwoltami. Zamiana K na J przy starej konfiguracji tworzy błąd rosnący z temperaturą, który przy niskim odczycie może pozostać ukryty."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Co wskazuje odczyt spadający, gdy piec się nagrzewa?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Typową przyczyną jest odwrócona polaryzacja. Sprawdź też typ skonfigurowany w sterowniku oraz identyfikację przewodów."
+            "text": "Typową przyczyną jest odwrócona polaryzacja: gdy piec się nagrzewa, sygnał idzie w przeciwną stronę i odczyt spada zamiast rosnąć. Sprawdź identyfikację przewodów, typ skonfigurowany w sterowniku oraz czy kabel kompensacyjny pasuje do typu termopary."
           }
         }
       ]
@@ -200,7 +200,7 @@
       <h2>Typowe błędy</h2>
       <ul class="check-list errors"><li>Bezpośrednie porównywanie zmierzonego napięcia z tabelą odniesioną do 0 °C bez uwzględnienia zimnego końca.</li><li>Używanie kabla kompensacyjnego lub złącza innego typu niż termopara.</li><li>Odwracanie polaryzacji przewodów.</li><li>Konfigurowanie sterownika na typ J przy zainstalowanym czujniku typu K lub odwrotnie.</li><li>Mierzenie miliwoltów przewodami pomiarowymi i połączeniami o bardzo różnych temperaturach bez zauważenia wpływu dodatkowych złączy.</li></ul>
       <h2>Często zadawane pytania</h2>
-      <div class="faq"><details><summary>Dlaczego termopara nie mierzy napięcia z tabeli przy 0 °C?</summary><p>Ponieważ generowane napięcie zależy od różnicy między gorącym a zimnym końcem. Jeśli zaciski mają 25 °C, przyrząd otrzymuje napięcie odpowiadające tej różnicy i kompensuje resztę.</p></details><details><summary>Co oznacza pomiar 0 mV na termoparze?</summary><p>Oznacza, że koniec pomiarowy i zimny koniec mają tę samą temperaturę. Jeśli zaciski mają 25 °C, proces też będzie bliski 25 °C.</p></details><details><summary>Czy mogę zastąpić termoparę typu K typem J?</summary><p>Nie bez rekonfiguracji przyrządu i sprawdzenia zakresu, kabla kompensacyjnego oraz zastosowania. Każdy typ ma własną zależność między temperaturą a miliwoltami.</p></details><details><summary>Co wskazuje odczyt spadający, gdy piec się nagrzewa?</summary><p>Typową przyczyną jest odwrócona polaryzacja. Sprawdź też typ skonfigurowany w sterowniku oraz identyfikację przewodów.</p></details></div>
+      <div class="faq"><details><summary>Dlaczego termopara nie mierzy napięcia z tabeli przy 0 °C?</summary><p>Ponieważ termopara wytwarza napięcie z różnicy między gorącym końcem w procesie a zimnym końcem na zaciskach przyrządu, a tabela używa odniesienia 0 °C. Przy zaciskach 25 °C sygnał odpowiada różnicy, a przyrząd kompensuje resztę.</p></details><details><summary>Co oznacza pomiar 0 mV na termoparze?</summary><p>Oznacza, że koniec pomiarowy i zimny koniec mają tę samą temperaturę, niekoniecznie 0 °C. Jeśli zaciski mają 25 °C, a przyrząd pokazuje 0 mV, proces też jest blisko 25 °C, bo nie ma różnicy wytwarzającej napięcie.</p></details><details><summary>Czy mogę zastąpić termoparę typu K typem J?</summary><p>Nie bez rekonfiguracji przyrządu i sprawdzenia zakresu, kabla kompensacyjnego oraz zastosowania, bo każdy typ ma własną zależność między temperaturą a miliwoltami. Zamiana K na J przy starej konfiguracji tworzy błąd rosnący z temperaturą, który przy niskim odczycie może pozostać ukryty.</p></details><details><summary>Co wskazuje odczyt spadający, gdy piec się nagrzewa?</summary><p>Typową przyczyną jest odwrócona polaryzacja: gdy piec się nagrzewa, sygnał idzie w przeciwną stronę i odczyt spada zamiast rosnąć. Sprawdź identyfikację przewodów, typ skonfigurowany w sterowniku oraz czy kabel kompensacyjny pasuje do typu termopary.</p></details></div>
       <h2>Powiązane kalkulatory</h2>
       <ul class="related-links"><li><a href="../pt100/">Przelicz Pt100/Pt1000 na temperaturę</a></li><li><a href="../escala-4-20ma/">Skaluj przetwornik 4–20 mA</a></li><li><a href="../divisor-tensao-led/">Oblicz dzielnik napięcia i rezystor diody LED</a></li></ul>
     </section>

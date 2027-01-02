@@ -61,7 +61,7 @@
           "name": "Vad är 12 mA i en 4–20 mA-skala?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Det är 50 % av spannet, alltså mittpunkten mellan LRV och URV. I ett område 0 till 10 bar motsvarar 12 mA 5 bar."
+            "text": "Det är 50 % av spannet, precis mitt emellan LRV och URV, eftersom 12 mA ligger halvvägs mellan 4 och 20 mA. I ett område från 0 till 10 bar blir det 5 bar. Vi använder den här kontrollen hela tiden i fält: först procent av spannet, sedan det tekniska värdet."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Varför börjar signalen på 4 mA och inte 0 mA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Den levande nollan gör att du kan skilja det minsta processvärdet från ett fel som kabelbrott eller strömavbrott, där strömmen går mot 0 mA."
+            "text": "Eftersom den levande nollan skiljer processens minimum från ett fel. Vid processminimum flyter fortfarande 4 mA, och transmittern behåller tillräckligt med energi för att arbeta, eftersom många matas från själva slingan. Går kabeln av eller försvinner matningen sjunker strömmen mot 0 mA, och vi ser felet genast."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Vad är resistorn på 250 Ω till för?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Den omvandlar 4–20 mA till 1–5 V för ingångar som läser spänning. Kalkylatorn visar spänningen som motsvarar den angivna strömmen."
+            "text": "Den omvandlar ström till spänning för ingångar som läser volt: 4 mA blir 1 V och 20 mA blir 5 V över 250 Ω. Det är den klassiska standarden för analoga ingångar och hjälper också HART-kommunikationen. Kom bara ihåg att spänningsfallet på 5 V räknas in i slingans spänningsbudget."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Kan jag använda kalkylatorn med omvänt område?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Det linjära sambandet definieras fortfarande av LRV och URV, men kontrollera att transmittern, PLC:n och det överordnade systemet accepterar och tolkar det omvända området på samma sätt."
+            "text": "Ja, så länge allt tolkar området på samma sätt. Sambandet förblir linjärt: med LRV på 10 bar och URV på 0 bar betyder 4 mA 10 bar, 20 mA betyder 0 och 12 mA hamnar på 5 bar. Kontrollera att transmitter, PLC och överordnat system accepterar omvändningen utan att vända alarmets betydelse."
           }
         }
       ]
@@ -199,7 +199,7 @@
       <h2>Vanliga misstag</h2>
       <ul class="check-list errors"><li>Att konfigurera olika LRV- och URV-värden i transmittern och PLC:n.</li><li>Att behandla 0 mA som minsta processvärde: i en 4–20 mA-slinga tyder 0 mA normalt på öppen krets, strömavbrott eller fel.</li><li>Att mäta ström med multimetern parallellt i stället för att koppla in den i serie eller använda en metod som passar slingan.</li><li>Att glömma spänningsfallet i barriärer, isolatorer, indikatorer och själva den analoga ingången.</li><li>Att ändra transmitterns område utan att uppdatera skalningen i styrenheten och det överordnade systemet.</li></ul>
       <h2>Vanliga frågor</h2>
-      <div class="faq"><details><summary>Vad är 12 mA i en 4–20 mA-skala?</summary><p>Det är 50 % av spannet, alltså mittpunkten mellan LRV och URV. I ett område 0 till 10 bar motsvarar 12 mA 5 bar.</p></details><details><summary>Varför börjar signalen på 4 mA och inte 0 mA?</summary><p>Den levande nollan gör att du kan skilja det minsta processvärdet från ett fel som kabelbrott eller strömavbrott, där strömmen går mot 0 mA.</p></details><details><summary>Vad är resistorn på 250 Ω till för?</summary><p>Den omvandlar 4–20 mA till 1–5 V för ingångar som läser spänning. Kalkylatorn visar spänningen som motsvarar den angivna strömmen.</p></details><details><summary>Kan jag använda kalkylatorn med omvänt område?</summary><p>Det linjära sambandet definieras fortfarande av LRV och URV, men kontrollera att transmittern, PLC:n och det överordnade systemet accepterar och tolkar det omvända området på samma sätt.</p></details></div>
+      <div class="faq"><details><summary>Vad är 12 mA i en 4–20 mA-skala?</summary><p>Det är 50 % av spannet, precis mitt emellan LRV och URV, eftersom 12 mA ligger halvvägs mellan 4 och 20 mA. I ett område från 0 till 10 bar blir det 5 bar. Vi använder den här kontrollen hela tiden i fält: först procent av spannet, sedan det tekniska värdet.</p></details><details><summary>Varför börjar signalen på 4 mA och inte 0 mA?</summary><p>Eftersom den levande nollan skiljer processens minimum från ett fel. Vid processminimum flyter fortfarande 4 mA, och transmittern behåller tillräckligt med energi för att arbeta, eftersom många matas från själva slingan. Går kabeln av eller försvinner matningen sjunker strömmen mot 0 mA, och vi ser felet genast.</p></details><details><summary>Vad är resistorn på 250 Ω till för?</summary><p>Den omvandlar ström till spänning för ingångar som läser volt: 4 mA blir 1 V och 20 mA blir 5 V över 250 Ω. Det är den klassiska standarden för analoga ingångar och hjälper också HART-kommunikationen. Kom bara ihåg att spänningsfallet på 5 V räknas in i slingans spänningsbudget.</p></details><details><summary>Kan jag använda kalkylatorn med omvänt område?</summary><p>Ja, så länge allt tolkar området på samma sätt. Sambandet förblir linjärt: med LRV på 10 bar och URV på 0 bar betyder 4 mA 10 bar, 20 mA betyder 0 och 12 mA hamnar på 5 bar. Kontrollera att transmitter, PLC och överordnat system accepterar omvändningen utan att vända alarmets betydelse.</p></details></div>
       <h2>Relaterade kalkylatorer</h2>
       <ul class="related-links"><li><a href="../pt100/">Omvandla Pt100-/Pt1000-resistans till temperatur</a></li><li><a href="../termopar/">Omvandla termoelementets millivolt till temperatur</a></li><li><a href="../divisor-tensao-led/">Beräkna spänningsdelare och LED-resistor</a></li></ul>
     </section>

@@ -61,7 +61,7 @@
           "name": "Czy odległość jest w jedną stronę, czy tam i z powrotem?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Wpisz tylko odległość w jedną stronę, od rozdzielnicy lub źródła do odbiornika. W obliczeniu jednofazowym, dwufazowym lub DC współczynnik 2 już reprezentuje przewód tam i powrotny."
+            "text": "Podaj tylko odległość w jedną stronę, od rozdzielnicy lub źródła do obciążenia: jeśli obciążenie jest 30 m dalej, wpisujemy 30 m, choć pełna droga ma 60 m przewodu. W obliczeniach jednofazowych, dwufazowych lub DC współczynnik 2 już obejmuje drogę tam i z powrotem."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Czy limit 4% dotyczy każdego obwodu?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Na tej stronie 4% jest odniesieniem używanym do wskazania minimalnego przekroju. Obowiązujący limit zależy od rodzaju obwodu, projektu oraz obowiązujących lokalnych przepisów i norm; sprawdź przed instalacją."
+            "text": "Na tej stronie 4% to odniesienie do wskazania minimalnego przekroju, nie reguła dla każdego obwodu. Przy 220 V 4% oznacza 8,8 V straty po drodze; obowiązujący limit zależy od typu obwodu, punktu pochodzenia, projektu i aktualnych norm."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Czy zwiększenie przekroju kabla zmniejsza spadek napięcia?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tak. Przy niezmienionym napięciu, prądzie, odległości i materiale spadek jest odwrotnie proporcjonalny do przekroju: większy przekrój ma mniejszą rezystancję na metr."
+            "text": "Tak, i bezpośrednio: przy niezmienionym napięciu, prądzie, odległości i materiale spadek jest odwrotnie proporcjonalny do przekroju, bo grubszy kabel ma mniejszą rezystancję na metr. Podwojenie przekroju tnie spadek mniej więcej o połowę, kosztem większego kabla, rury i zacisków."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Dlaczego aluminium zwykle wymaga większego przekroju niż miedź?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ponieważ jego rezystywność jest wyższa. Przy tym samym spadku przewód aluminiowy potrzebuje większego przekroju, a także kompatybilnych zacisków i akcesoriów."
+            "text": "Ponieważ rezystywność aluminium jest większa, około 1,6 razy miedzi, potrzebuje większego przekroju dla tego samego spadku: obwód wymagający 10 mm² w miedzi może wymagać około 16 mm² w aluminium. Zaciski i akcesoria też muszą pasować do materiału."
           }
         }
       ]
@@ -172,7 +172,7 @@
       <h2>Typowe błędy</h2>
       <ul class="check-list errors"><li>Wpisywanie odległości tam i z powrotem: tutaj odległość jest tylko w jedną stronę, ponieważ współczynnik wzoru już uwzględnia przewód powrotny w obwodach jednofazowych, dwufazowych lub DC.</li><li>Używanie prądu wyłącznika zamiast rzeczywistego lub projektowego prądu obciążenia.</li><li>Mylenie napięcia fazowego (faza-neutralny) z międzyfazowym w układzie trójfazowym.</li><li>Wybór kabla tylko według spadku napięcia i pomijanie obciążalności, zabezpieczenia, nagrzewania oraz spadku napięcia na połączeniach.</li><li>Stosowanie wyniku do kabla aluminiowego bez sprawdzenia zacisków i kompatybilności materiału.</li></ul>
       <h2>Często zadawane pytania</h2>
-      <div class="faq"><details><summary>Czy odległość jest w jedną stronę, czy tam i z powrotem?</summary><p>Wpisz tylko odległość w jedną stronę, od rozdzielnicy lub źródła do odbiornika. W obliczeniu jednofazowym, dwufazowym lub DC współczynnik 2 już reprezentuje przewód tam i powrotny.</p></details><details><summary>Czy limit 4% dotyczy każdego obwodu?</summary><p>Na tej stronie 4% jest odniesieniem używanym do wskazania minimalnego przekroju. Obowiązujący limit zależy od rodzaju obwodu, projektu oraz obowiązujących lokalnych przepisów i norm; sprawdź przed instalacją.</p></details><details><summary>Czy zwiększenie przekroju kabla zmniejsza spadek napięcia?</summary><p>Tak. Przy niezmienionym napięciu, prądzie, odległości i materiale spadek jest odwrotnie proporcjonalny do przekroju: większy przekrój ma mniejszą rezystancję na metr.</p></details><details><summary>Dlaczego aluminium zwykle wymaga większego przekroju niż miedź?</summary><p>Ponieważ jego rezystywność jest wyższa. Przy tym samym spadku przewód aluminiowy potrzebuje większego przekroju, a także kompatybilnych zacisków i akcesoriów.</p></details></div>
+      <div class="faq"><details><summary>Czy odległość jest w jedną stronę, czy tam i z powrotem?</summary><p>Podaj tylko odległość w jedną stronę, od rozdzielnicy lub źródła do obciążenia: jeśli obciążenie jest 30 m dalej, wpisujemy 30 m, choć pełna droga ma 60 m przewodu. W obliczeniach jednofazowych, dwufazowych lub DC współczynnik 2 już obejmuje drogę tam i z powrotem.</p></details><details><summary>Czy limit 4% dotyczy każdego obwodu?</summary><p>Na tej stronie 4% to odniesienie do wskazania minimalnego przekroju, nie reguła dla każdego obwodu. Przy 220 V 4% oznacza 8,8 V straty po drodze; obowiązujący limit zależy od typu obwodu, punktu pochodzenia, projektu i aktualnych norm.</p></details><details><summary>Czy zwiększenie przekroju kabla zmniejsza spadek napięcia?</summary><p>Tak, i bezpośrednio: przy niezmienionym napięciu, prądzie, odległości i materiale spadek jest odwrotnie proporcjonalny do przekroju, bo grubszy kabel ma mniejszą rezystancję na metr. Podwojenie przekroju tnie spadek mniej więcej o połowę, kosztem większego kabla, rury i zacisków.</p></details><details><summary>Dlaczego aluminium zwykle wymaga większego przekroju niż miedź?</summary><p>Ponieważ rezystywność aluminium jest większa, około 1,6 razy miedzi, potrzebuje większego przekroju dla tego samego spadku: obwód wymagający 10 mm² w miedzi może wymagać około 16 mm² w aluminium. Zaciski i akcesoria też muszą pasować do materiału.</p></details></div>
       <h2>Powiązane kalkulatory</h2>
       <ul class="related-links"><li><a href="../corrente-potencia/">Oblicz prąd na podstawie mocy</a></li><li><a href="../awg-mm2/">Przelicz rozmiar AWG na mm²</a></li><li><a href="../consumo-energia/">Oszacuj zużycie energii i jej koszt</a></li></ul>
     </section>

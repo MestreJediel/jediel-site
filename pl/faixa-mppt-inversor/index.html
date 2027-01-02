@@ -60,7 +60,7 @@
           "name": "Dlaczego korygować dla chłodu?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Voc rośnie wraz ze spadkiem temperatury i może uszkodzić wejście."
+            "text": "Ponieważ napięcie obwodu otwartego Voc rośnie, gdy ogniwo się ochładza, i właśnie w zimny, słoneczny poranek string może przekroczyć maksymalne napięcie wejścia. Przy współczynniku -0,30 %/°C spadek z 25 °C do 0 °C podnosi Voc już o około 7,5 %, a to może uszkodzić falownik."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Dlaczego korygować dla ciepła?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vmp spada i string może wyjść poza zakres MPPT."
+            "text": "Ponieważ Vmp, napięcie w punkcie mocy maksymalnej, spada wraz z ciepłem, a ogniwo na dachu w mocny dzień łatwo przekracza 60 °C. Jeśli gorący string spadnie poniżej minimum zakresu MPPT, falownik traci wydajność albo w ogóle nie może śledzić najlepszego punktu."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Jakiego współczynnika użyć?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Współczynnika napięciowego Voc/Vmp z karty katalogowej, w %/°C."
+            "text": "Użyj współczynnika napięciowego z karty katalogowej panelu, w %/°C, tego dla Voc przy chłodzie i tego dla Vmp, jeśli jest podany, zawsze ze znakiem ujemnym. Obowiązuje od 25 °C warunków standardowych, więc korygujemy o różnicę do oczekiwanej temperatury skrajnej."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Czy zakres gwarantuje projekt?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nie: sprawdź prąd, moc, wejścia i instrukcję falownika."
+            "text": "Nie, ponieważ zakres MPPT obejmuje tylko napięcie robocze stringu. Trzeba jeszcze sprawdzić maksymalny prąd na wejście, moc całkowitą, napięcie bezwzględne, liczbę wejść i złączy, a także instrukcję falownika oraz zacienienie i orientację dachu."
           }
         }
       ]
@@ -173,7 +173,7 @@
       <h2>Typowe błędy</h2>
       <ul class="check-list errors"><li>Używanie tylko Voc przy 25 °C.</li><li>Pomijanie niskiego Vmp na gorącym dachu.</li><li>Mylenie bezwzględnego napięcia maksymalnego z zakresem MPPT.</li><li>Używanie współczynnika mocy zamiast napięciowego.</li></ul>
       <h2>Często zadawane pytania</h2>
-      <div class="faq"><details><summary>Dlaczego korygować dla chłodu?</summary><p>Voc rośnie wraz ze spadkiem temperatury i może uszkodzić wejście.</p></details><details><summary>Dlaczego korygować dla ciepła?</summary><p>Vmp spada i string może wyjść poza zakres MPPT.</p></details><details><summary>Jakiego współczynnika użyć?</summary><p>Współczynnika napięciowego Voc/Vmp z karty katalogowej, w %/°C.</p></details><details><summary>Czy zakres gwarantuje projekt?</summary><p>Nie: sprawdź prąd, moc, wejścia i instrukcję falownika.</p></details></div>
+      <div class="faq"><details><summary>Dlaczego korygować dla chłodu?</summary><p>Ponieważ napięcie obwodu otwartego Voc rośnie, gdy ogniwo się ochładza, i właśnie w zimny, słoneczny poranek string może przekroczyć maksymalne napięcie wejścia. Przy współczynniku -0,30 %/°C spadek z 25 °C do 0 °C podnosi Voc już o około 7,5 %, a to może uszkodzić falownik.</p></details><details><summary>Dlaczego korygować dla ciepła?</summary><p>Ponieważ Vmp, napięcie w punkcie mocy maksymalnej, spada wraz z ciepłem, a ogniwo na dachu w mocny dzień łatwo przekracza 60 °C. Jeśli gorący string spadnie poniżej minimum zakresu MPPT, falownik traci wydajność albo w ogóle nie może śledzić najlepszego punktu.</p></details><details><summary>Jakiego współczynnika użyć?</summary><p>Użyj współczynnika napięciowego z karty katalogowej panelu, w %/°C, tego dla Voc przy chłodzie i tego dla Vmp, jeśli jest podany, zawsze ze znakiem ujemnym. Obowiązuje od 25 °C warunków standardowych, więc korygujemy o różnicę do oczekiwanej temperatury skrajnej.</p></details><details><summary>Czy zakres gwarantuje projekt?</summary><p>Nie, ponieważ zakres MPPT obejmuje tylko napięcie robocze stringu. Trzeba jeszcze sprawdzić maksymalny prąd na wejście, moc całkowitą, napięcie bezwzględne, liczbę wejść i złączy, a także instrukcję falownika oraz zacienienie i orientację dachu.</p></details></div>
       <h2>Powiązane kalkulatory</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Panele szeregowo i równolegle</a></li><li><a href="../potencia-inversor-solar/">Falownik fotowoltaiczny i przewymiarowanie</a></li><li><a href="../cabo-solar/">Kabel fotowoltaiczny: spadek i przekrój</a></li></ul>
     </section>

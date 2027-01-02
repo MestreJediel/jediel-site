@@ -60,7 +60,7 @@
           "name": "Sombra pequena derruba tudo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pode derrubar uma string sem bypass/otimização, mas diodos e MPPT ajudam."
+            "text": "Pode derrubar bem mais do que o tamanho dela sugere, porque na string os painéis trabalham em série e a célula sombreada limita a corrente do conjunto. Diodos de bypass isolam o trecho afetado e MPPT ou otimizadores ajudam, mas sombra em hora boa ainda custa geração."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Qual fator usar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Perto de 1 com eletrônica por módulo; 1,3 a 2 como estimativa em string."
+            "text": "Perto de 1 quando há eletrônica por módulo, como otimizador ou microinversor, porque a perda fica perto da área sombreada. Em string comum, nós estimamos de 1,3 a 2: sombra em 10% da área pode virar 13% a 20% de perda, conforme posição e horário."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Otimizador resolve qualquer sombra?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Reduz descasamento, mas não cria sol onde há bloqueio forte."
+            "text": "Reduz o descasamento, porque cada módulo passa a trabalhar no seu melhor ponto sem arrastar os vizinhos, mas não cria Sol onde há bloqueio forte. Módulo totalmente sombreado só aproveita luz difusa; se a sombra é grande e diária, mudar o arranjo costuma render mais que eletrônica."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Como medir melhor?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Registre horários, fotos do telhado e geração por string/inversor."
+            "text": "Registre horários em que a sombra entra e sai, fotografe o telhado nesses momentos e acompanhe a geração por string ou por entrada do inversor em dias limpos. Comparar com dia sem sombra e repetir em outra estação mostra se o problema é pontual ou estrutural."
           }
         }
       ]
@@ -182,7 +182,7 @@
       <h2>Erros comuns</h2>
       <ul class="check-list errors"><li>Contar só área da sombra e ignorar string.</li><li>Usar sombra de um horário como se fosse o mês inteiro.</li><li>Prometer ganho de otimizador sem comparar custo.</li><li>Instalar sob sombra evitável por pequena mudança de layout.</li></ul>
       <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>Sombra pequena derruba tudo?</summary><p>Pode derrubar uma string sem bypass/otimização, mas diodos e MPPT ajudam.</p></details><details><summary>Qual fator usar?</summary><p>Perto de 1 com eletrônica por módulo; 1,3 a 2 como estimativa em string.</p></details><details><summary>Otimizador resolve qualquer sombra?</summary><p>Reduz descasamento, mas não cria sol onde há bloqueio forte.</p></details><details><summary>Como medir melhor?</summary><p>Registre horários, fotos do telhado e geração por string/inversor.</p></details></div>
+      <div class="faq"><details><summary>Sombra pequena derruba tudo?</summary><p>Pode derrubar bem mais do que o tamanho dela sugere, porque na string os painéis trabalham em série e a célula sombreada limita a corrente do conjunto. Diodos de bypass isolam o trecho afetado e MPPT ou otimizadores ajudam, mas sombra em hora boa ainda custa geração.</p></details><details><summary>Qual fator usar?</summary><p>Perto de 1 quando há eletrônica por módulo, como otimizador ou microinversor, porque a perda fica perto da área sombreada. Em string comum, nós estimamos de 1,3 a 2: sombra em 10% da área pode virar 13% a 20% de perda, conforme posição e horário.</p></details><details><summary>Otimizador resolve qualquer sombra?</summary><p>Reduz o descasamento, porque cada módulo passa a trabalhar no seu melhor ponto sem arrastar os vizinhos, mas não cria Sol onde há bloqueio forte. Módulo totalmente sombreado só aproveita luz difusa; se a sombra é grande e diária, mudar o arranjo costuma render mais que eletrônica.</p></details><details><summary>Como medir melhor?</summary><p>Registre horários em que a sombra entra e sai, fotografe o telhado nesses momentos e acompanhe a geração por string ou por entrada do inversor em dias limpos. Comparar com dia sem sombra e repetir em outra estação mostra se o problema é pontual ou estrutural.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../geracao-solar-economia/">Geração solar, economia e payback</a></li><li><a href="../inclinacao-painel-solar/">Inclinação e orientação solar</a></li><li><a href="../dimensionamento-solar/">Dimensionamento solar básico</a></li></ul>
     </section>

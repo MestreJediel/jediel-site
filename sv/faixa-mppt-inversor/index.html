@@ -60,7 +60,7 @@
           "name": "Varför korrigera för kyla?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Voc stiger när temperaturen sjunker och kan skada ingången."
+            "text": "Eftersom tomgångsspänningen Voc stiger när cellen blir kallare, och just en kall solig morgon kan strängen överskrida ingångens maximala spänning. Med en koefficient på -0.30 %/°C höjer ett fall från 25 °C till 0 °C redan Voc med cirka 7.5 %, och det kan skada växelriktaren."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Varför korrigera för värme?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vmp sjunker och strängen kan lämna MPPT-området."
+            "text": "Eftersom Vmp, spänningen i punkten för maximal effekt, sjunker med värmen och cellen på taket lätt passerar 60 °C en stark dag. Sjunker den varma strängen under MPPT-områdets minimum förlorar växelriktaren produktion eller kan inte följa den bästa punkten alls."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Vilken koefficient ska jag använda?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Spänningskoefficienten för Voc/Vmp från databladet, i %/°C."
+            "text": "Använd spänningskoefficienten från panelens datablad, i %/°C, den för Voc vid kyla och den för Vmp när den anges, alltid med minustecknet. Den gäller från standardförhållandenas 25 °C, så vi korrigerar med skillnaden till den förväntade extremtemperaturen."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Garanterar området konstruktionen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nej: kontrollera ström, effekt, ingångar och växelriktarens manual."
+            "text": "Nej, eftersom MPPT-området bara täcker strängens arbetsspänning. Vi måste fortfarande kontrollera maximal ström per ingång, total effekt, absolut spänning, antal ingångar och kontakter, plus växelriktarens manual och takets skugga och orientering."
           }
         }
       ]
@@ -173,7 +173,7 @@
       <h2>Vanliga misstag</h2>
       <ul class="check-list errors"><li>Att bara använda Voc vid 25 °C.</li><li>Att bortse från låg Vmp på ett varmt tak.</li><li>Att blanda ihop absolut maxspänning med MPPT-område.</li><li>Att använda effektkoefficient i stället för spänningskoefficient.</li></ul>
       <h2>Vanliga frågor</h2>
-      <div class="faq"><details><summary>Varför korrigera för kyla?</summary><p>Voc stiger när temperaturen sjunker och kan skada ingången.</p></details><details><summary>Varför korrigera för värme?</summary><p>Vmp sjunker och strängen kan lämna MPPT-området.</p></details><details><summary>Vilken koefficient ska jag använda?</summary><p>Spänningskoefficienten för Voc/Vmp från databladet, i %/°C.</p></details><details><summary>Garanterar området konstruktionen?</summary><p>Nej: kontrollera ström, effekt, ingångar och växelriktarens manual.</p></details></div>
+      <div class="faq"><details><summary>Varför korrigera för kyla?</summary><p>Eftersom tomgångsspänningen Voc stiger när cellen blir kallare, och just en kall solig morgon kan strängen överskrida ingångens maximala spänning. Med en koefficient på -0.30 %/°C höjer ett fall från 25 °C till 0 °C redan Voc med cirka 7.5 %, och det kan skada växelriktaren.</p></details><details><summary>Varför korrigera för värme?</summary><p>Eftersom Vmp, spänningen i punkten för maximal effekt, sjunker med värmen och cellen på taket lätt passerar 60 °C en stark dag. Sjunker den varma strängen under MPPT-områdets minimum förlorar växelriktaren produktion eller kan inte följa den bästa punkten alls.</p></details><details><summary>Vilken koefficient ska jag använda?</summary><p>Använd spänningskoefficienten från panelens datablad, i %/°C, den för Voc vid kyla och den för Vmp när den anges, alltid med minustecknet. Den gäller från standardförhållandenas 25 °C, så vi korrigerar med skillnaden till den förväntade extremtemperaturen.</p></details><details><summary>Garanterar området konstruktionen?</summary><p>Nej, eftersom MPPT-området bara täcker strängens arbetsspänning. Vi måste fortfarande kontrollera maximal ström per ingång, total effekt, absolut spänning, antal ingångar och kontakter, plus växelriktarens manual och takets skugga och orientering.</p></details></div>
       <h2>Relaterade kalkylatorer</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Paneler i serie och parallell</a></li><li><a href="../potencia-inversor-solar/">Solcellsväxelriktare och överdimensionering</a></li><li><a href="../cabo-solar/">Solcellskabel: spänningsfall och area</a></li></ul>
     </section>

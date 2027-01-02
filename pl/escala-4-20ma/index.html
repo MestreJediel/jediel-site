@@ -61,7 +61,7 @@
           "name": "Ile wynosi 12 mA w skali 4–20 mA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "To 50% zakresu, czyli środek między LRV a URV. W zakresie 0 do 10 bar 12 mA odpowiada 5 bar."
+            "text": "To 50% zakresu, dokładnie w połowie między LRV a URV, ponieważ 12 mA leży w połowie drogi między 4 a 20 mA. W zakresie od 0 do 10 bar to 5 bar. Używamy tej kontroli cały czas w terenie: najpierw procent zakresu, potem wartość inżynierska."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Dlaczego sygnał zaczyna się od 4 mA, a nie 0 mA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Żywe zero pozwala odróżnić minimalną wartość procesową od usterki, takiej jak przerwany kabel lub brak zasilania, gdy prąd dąży do 0 mA."
+            "text": "Ponieważ żywe zero oddziela minimum procesu od usterki. Przy minimum procesu nadal płynie 4 mA, a przetwornik zachowuje dość energii do pracy, gdyż wiele egzemplarzy zasila się z samej pętli. Jeśli kabel się przerwie lub zabraknie zasilania, prąd spada w stronę 0 mA i od razu widzimy awarię."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Do czego służy rezystor 250 Ω?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Przelicza 4–20 mA na 1–5 V dla wejść odczytujących napięcie. Kalkulator pokazuje napięcie odpowiadające wpisanemu prądowi."
+            "text": "Zamienia prąd na napięcie dla wejść odczytujących wolty: 4 mA staje się 1 V, a 20 mA staje się 5 V na rezystorze 250 Ω. To klasyczny standard wejść analogowych, który pomaga też komunikacji HART. Pamiętaj tylko, że ten spadek 5 V liczy się w bilansie napięcia pętli."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Czy mogę używać kalkulatora z zakresem odwróconym?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Zależność liniowa nadal jest określona przez LRV i URV, ale sprawdź, czy przetwornik, sterownik PLC i system nadrzędny akceptują i interpretują zakres odwrócony w ten sam sposób."
+            "text": "Tak, o ile wszystko interpretuje zakres tak samo. Zależność pozostaje liniowa: przy LRV 10 bar i URV 0 bar 4 mA oznacza 10 bar, 20 mA oznacza 0, a 12 mA wypada na 5 bar. Sprawdź, czy przetwornik, sterownik PLC i system nadrzędny akceptują odwrócenie bez zamiany sensu alarmu."
           }
         }
       ]
@@ -199,7 +199,7 @@
       <h2>Typowe błędy</h2>
       <ul class="check-list errors"><li>Konfigurowanie różnych wartości LRV i URV w przetworniku i sterowniku PLC.</li><li>Traktowanie 0 mA jako minimalnej wartości procesowej: w pętli 4–20 mA 0 mA zwykle oznacza przerwę w obwodzie, brak zasilania lub usterkę.</li><li>Mierzenie prądu multimetrem równolegle zamiast włączenia go szeregowo lub użycia metody odpowiedniej dla pętli.</li><li>Pomijanie spadku napięcia na barierach, izolatorach, wskaźnikach i samym wejściu analogowym.</li><li>Zmiana zakresu przetwornika bez aktualizacji skalowania w sterowniku i systemie nadrzędnym.</li></ul>
       <h2>Często zadawane pytania</h2>
-      <div class="faq"><details><summary>Ile wynosi 12 mA w skali 4–20 mA?</summary><p>To 50% zakresu, czyli środek między LRV a URV. W zakresie 0 do 10 bar 12 mA odpowiada 5 bar.</p></details><details><summary>Dlaczego sygnał zaczyna się od 4 mA, a nie 0 mA?</summary><p>Żywe zero pozwala odróżnić minimalną wartość procesową od usterki, takiej jak przerwany kabel lub brak zasilania, gdy prąd dąży do 0 mA.</p></details><details><summary>Do czego służy rezystor 250 Ω?</summary><p>Przelicza 4–20 mA na 1–5 V dla wejść odczytujących napięcie. Kalkulator pokazuje napięcie odpowiadające wpisanemu prądowi.</p></details><details><summary>Czy mogę używać kalkulatora z zakresem odwróconym?</summary><p>Zależność liniowa nadal jest określona przez LRV i URV, ale sprawdź, czy przetwornik, sterownik PLC i system nadrzędny akceptują i interpretują zakres odwrócony w ten sam sposób.</p></details></div>
+      <div class="faq"><details><summary>Ile wynosi 12 mA w skali 4–20 mA?</summary><p>To 50% zakresu, dokładnie w połowie między LRV a URV, ponieważ 12 mA leży w połowie drogi między 4 a 20 mA. W zakresie od 0 do 10 bar to 5 bar. Używamy tej kontroli cały czas w terenie: najpierw procent zakresu, potem wartość inżynierska.</p></details><details><summary>Dlaczego sygnał zaczyna się od 4 mA, a nie 0 mA?</summary><p>Ponieważ żywe zero oddziela minimum procesu od usterki. Przy minimum procesu nadal płynie 4 mA, a przetwornik zachowuje dość energii do pracy, gdyż wiele egzemplarzy zasila się z samej pętli. Jeśli kabel się przerwie lub zabraknie zasilania, prąd spada w stronę 0 mA i od razu widzimy awarię.</p></details><details><summary>Do czego służy rezystor 250 Ω?</summary><p>Zamienia prąd na napięcie dla wejść odczytujących wolty: 4 mA staje się 1 V, a 20 mA staje się 5 V na rezystorze 250 Ω. To klasyczny standard wejść analogowych, który pomaga też komunikacji HART. Pamiętaj tylko, że ten spadek 5 V liczy się w bilansie napięcia pętli.</p></details><details><summary>Czy mogę używać kalkulatora z zakresem odwróconym?</summary><p>Tak, o ile wszystko interpretuje zakres tak samo. Zależność pozostaje liniowa: przy LRV 10 bar i URV 0 bar 4 mA oznacza 10 bar, 20 mA oznacza 0, a 12 mA wypada na 5 bar. Sprawdź, czy przetwornik, sterownik PLC i system nadrzędny akceptują odwrócenie bez zamiany sensu alarmu.</p></details></div>
       <h2>Powiązane kalkulatory</h2>
       <ul class="related-links"><li><a href="../pt100/">Przelicz rezystancję Pt100/Pt1000 na temperaturę</a></li><li><a href="../termopar/">Przelicz miliwolty termopary na temperaturę</a></li><li><a href="../divisor-tensao-led/">Oblicz dzielnik napięcia i rezystor diody LED</a></li></ul>
     </section>

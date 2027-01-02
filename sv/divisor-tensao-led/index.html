@@ -61,7 +61,7 @@
           "name": "Kan en spänningsdelare driva en krets?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Den passar främst för signaler och referenser med lätt, känd last. För att driva en last med betydande eller varierande ström, använd en regulator eller lämplig strömförsörjning."
+            "text": "Inte för att driva en verklig last. En delare fungerar bra för signal och referens, med lätt och känd last som ingången till en ADC. Drar lasten betydande eller varierande ström kollapsar spänningen, och vi slösar energi i resistorerna. Använd då en spänningsregulator eller ett lämpligt nätaggregat."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Varför ändras spänningsdelarens spänning när lasten ansluts?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Eftersom lasten ligger parallellt med R2 och ändrar den ekvivalenta resistansen, vilket ändrar delningsförhållandet."
+            "text": "Eftersom lasten hamnar parallellt med R2 och ändrar den grenens ekvivalenta resistans, vilket flyttar delningsförhållandet. Med R1 och R2 på 10 kΩ vardera skulle utgången vara hälften av ingången; en last på 10 kΩ sänker den till en tredjedel. Därför kontrollerar vi lastimpedansen innan vi litar på det beräknade värdet."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Hur väljer jag standardresistorn för LED:en?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Beräkna R = (Vin − Vf) ÷ I och välj ett närliggande standardvärde. Nästa värde uppåt minskar strömmen; kontrollera sedan ljusstyrka och förbrukad effekt."
+            "text": "Beräkna R = (Vin − Vf) ÷ I och välj närmaste standardvärde, helst nästa högre, för att inte överskrida LED-strömmen. Med 12 V, Vf på 3.2 V och 20 mA får du 440 Ω; vi tar 470 Ω och strömmen hamnar nära 18.7 mA. Resistorns effekt är cirka 0.16 W: ta en på 1/4 W eller mer."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Kan jag koppla flera LED:er i serie?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja, genom att addera LED:ernas framspänningar i beräkningen, så länge matningen har tillräcklig spänning och alla går med samma ström."
+            "text": "Ja, genom att addera alla LED:ers framspänningar i stället för ett enda Vf. Tre LED:er på 3.2 V summerar till 9.6 V; på ett 12 V-aggregat återstår 2.4 V till resistorn, alltså 120 Ω för 20 mA. Alla arbetar med samma ström, och aggregatet behöver tillräcklig spänningsmarginal för slingan."
           }
         }
       ]
@@ -197,7 +197,7 @@
       <h2>Vanliga misstag</h2>
       <ul class="check-list errors"><li>Att använda en resistiv spänningsdelare som strömförsörjning för en last som drar varierande ström.</li><li>Att bortse från ingångsimpedansen hos PLC, mikrokontroller eller instrument som är anslutet till delaren.</li><li>Att använda en allmän Vf utan att kontrollera LED:ens datablad vid önskad ström.</li><li>Att koppla LED:er parallellt med en enda resistor och förvänta sig jämn strömfördelning.</li><li>Att glömma att kontrollera resistorns märkeffekt och uppvärmning.</li></ul>
       <h2>Vanliga frågor</h2>
-      <div class="faq"><details><summary>Kan en spänningsdelare driva en krets?</summary><p>Den passar främst för signaler och referenser med lätt, känd last. För att driva en last med betydande eller varierande ström, använd en regulator eller lämplig strömförsörjning.</p></details><details><summary>Varför ändras spänningsdelarens spänning när lasten ansluts?</summary><p>Eftersom lasten ligger parallellt med R2 och ändrar den ekvivalenta resistansen, vilket ändrar delningsförhållandet.</p></details><details><summary>Hur väljer jag standardresistorn för LED:en?</summary><p>Beräkna R = (Vin − Vf) ÷ I och välj ett närliggande standardvärde. Nästa värde uppåt minskar strömmen; kontrollera sedan ljusstyrka och förbrukad effekt.</p></details><details><summary>Kan jag koppla flera LED:er i serie?</summary><p>Ja, genom att addera LED:ernas framspänningar i beräkningen, så länge matningen har tillräcklig spänning och alla går med samma ström.</p></details></div>
+      <div class="faq"><details><summary>Kan en spänningsdelare driva en krets?</summary><p>Inte för att driva en verklig last. En delare fungerar bra för signal och referens, med lätt och känd last som ingången till en ADC. Drar lasten betydande eller varierande ström kollapsar spänningen, och vi slösar energi i resistorerna. Använd då en spänningsregulator eller ett lämpligt nätaggregat.</p></details><details><summary>Varför ändras spänningsdelarens spänning när lasten ansluts?</summary><p>Eftersom lasten hamnar parallellt med R2 och ändrar den grenens ekvivalenta resistans, vilket flyttar delningsförhållandet. Med R1 och R2 på 10 kΩ vardera skulle utgången vara hälften av ingången; en last på 10 kΩ sänker den till en tredjedel. Därför kontrollerar vi lastimpedansen innan vi litar på det beräknade värdet.</p></details><details><summary>Hur väljer jag standardresistorn för LED:en?</summary><p>Beräkna R = (Vin − Vf) ÷ I och välj närmaste standardvärde, helst nästa högre, för att inte överskrida LED-strömmen. Med 12 V, Vf på 3.2 V och 20 mA får du 440 Ω; vi tar 470 Ω och strömmen hamnar nära 18.7 mA. Resistorns effekt är cirka 0.16 W: ta en på 1/4 W eller mer.</p></details><details><summary>Kan jag koppla flera LED:er i serie?</summary><p>Ja, genom att addera alla LED:ers framspänningar i stället för ett enda Vf. Tre LED:er på 3.2 V summerar till 9.6 V; på ett 12 V-aggregat återstår 2.4 V till resistorn, alltså 120 Ω för 20 mA. Alla arbetar med samma ström, och aggregatet behöver tillräcklig spänningsmarginal för slingan.</p></details></div>
       <h2>Relaterade kalkylatorer</h2>
       <ul class="related-links"><li><a href="../escala-4-20ma/">Omvandla 4–20 mA och spänning över 250 Ω</a></li><li><a href="../corrente-potencia/">Beräkna ström utifrån effekt</a></li><li><a href="../pt100/">Omvandla Pt100-resistans till temperatur</a></li></ul>
     </section>

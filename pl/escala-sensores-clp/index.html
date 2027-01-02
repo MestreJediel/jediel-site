@@ -60,7 +60,7 @@
           "name": "Ile wynosi 12 mA przy 0–10 bar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "5 bar, połowa zakresu."
+            "text": "To 5 bar, ponieważ 12 mA leży dokładnie w połowie zakresu od 4 do 20 mA: 8 mA powyżej początku, czyli połowa użytecznych 16 mA. Na liniowej skali od 0 do 10 bar połowa sygnału odpowiada połowie ciśnienia."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Dlaczego 27648?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Wartość nominalna wielu modułów analogowych Siemens przy nominalnym maksimum."
+            "text": "Ponieważ 27648 to wartość, którą wiele modułów analogowych Siemens podaje przy nominalnym maksimum, na przykład przy 20 mA lub 10 V. Powyżej pozostaje jeszcze zapas, aby zobaczyć przekroczenie zakresu przed nasyceniem, a skalowanie w programie musi używać tej samej liczby."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Czy działa dla 0–10 V?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tak: wpisz minimum sygnału 0 i maksimum 10."
+            "text": "Tak, działa: wystarczy wpisać minimum sygnału 0 i maksimum 10, zachowując zakres inżynierski do wyświetlenia, na przykład od 0 do 10 bar. Przy 5 V wynik znajdzie się wtedy w połowie skali, o ile czujnik jest liniowy."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Czy 3,6 mA jest usterką?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "W wielu przetwornikach poniżej 4 mA oznacza usterkę lub przekroczenie zakresu w dół; sprawdź instrukcję."
+            "text": "W większości przetworników tak: poniżej 4 mA sygnał wychodzi poza użyteczny zakres i zwykle oznacza usterkę, przerwany przewód lub przekroczenie zakresu w dół, a 3,6 mA to klasyczna granica tego ostrzeżenia. Przed wymianą czujnika sprawdź zasilanie, okablowanie i to, co instrukcja określa dla tej wartości."
           }
         }
       ]
@@ -195,7 +195,7 @@
       <h2>Typowe błędy</h2>
       <ul class="check-list errors"><li>Skalowanie 4–20 mA tak, jakby było 0–20 mA.</li><li>Niezamierzona zamiana min/max inżynierskiego przy czujnikach odwróconych.</li><li>Używanie zakresu wartości innego producenta PLC.</li><li>Pomijanie zasilania przetwornika i rezystora obciążenia, gdy ma to zastosowanie.</li></ul>
       <h2>Często zadawane pytania</h2>
-      <div class="faq"><details><summary>Ile wynosi 12 mA przy 0–10 bar?</summary><p>5 bar, połowa zakresu.</p></details><details><summary>Dlaczego 27648?</summary><p>Wartość nominalna wielu modułów analogowych Siemens przy nominalnym maksimum.</p></details><details><summary>Czy działa dla 0–10 V?</summary><p>Tak: wpisz minimum sygnału 0 i maksimum 10.</p></details><details><summary>Czy 3,6 mA jest usterką?</summary><p>W wielu przetwornikach poniżej 4 mA oznacza usterkę lub przekroczenie zakresu w dół; sprawdź instrukcję.</p></details></div>
+      <div class="faq"><details><summary>Ile wynosi 12 mA przy 0–10 bar?</summary><p>To 5 bar, ponieważ 12 mA leży dokładnie w połowie zakresu od 4 do 20 mA: 8 mA powyżej początku, czyli połowa użytecznych 16 mA. Na liniowej skali od 0 do 10 bar połowa sygnału odpowiada połowie ciśnienia.</p></details><details><summary>Dlaczego 27648?</summary><p>Ponieważ 27648 to wartość, którą wiele modułów analogowych Siemens podaje przy nominalnym maksimum, na przykład przy 20 mA lub 10 V. Powyżej pozostaje jeszcze zapas, aby zobaczyć przekroczenie zakresu przed nasyceniem, a skalowanie w programie musi używać tej samej liczby.</p></details><details><summary>Czy działa dla 0–10 V?</summary><p>Tak, działa: wystarczy wpisać minimum sygnału 0 i maksimum 10, zachowując zakres inżynierski do wyświetlenia, na przykład od 0 do 10 bar. Przy 5 V wynik znajdzie się wtedy w połowie skali, o ile czujnik jest liniowy.</p></details><details><summary>Czy 3,6 mA jest usterką?</summary><p>W większości przetworników tak: poniżej 4 mA sygnał wychodzi poza użyteczny zakres i zwykle oznacza usterkę, przerwany przewód lub przekroczenie zakresu w dół, a 3,6 mA to klasyczna granica tego ostrzeżenia. Przed wymianą czujnika sprawdź zasilanie, okablowanie i to, co instrukcja określa dla tej wartości.</p></details></div>
       <h2>Powiązane kalkulatory</h2>
       <ul class="related-links"><li><a href="../escala-4-20ma/">Skalowanie 4–20 mA</a></li><li><a href="../conversor-modbus/">Konwerter Modbus i rejestrów</a></li><li><a href="../pt100/">Pt100/Pt1000</a></li></ul>
     </section>

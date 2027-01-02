@@ -811,3 +811,12 @@ footer.site p a:hover{color:#fff}
   .affiliate-products--compact .affiliate-card--destaque .affiliate-button{grid-column:1 / -1;justify-self:start}
 }
 .pc-amostra{display:inline-block;margin-top:.6rem;font-weight:800;color:var(--page-ink)}
+
+/* Lista 02/01/2027: um toque abre, sempre */
+button,a,summary,input,select,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.card{position:relative}
+.card h3 a::after{content:"";position:absolute;inset:0}
+.affiliate-card{position:relative;cursor:pointer}
+.affiliate-button::after{content:"";position:absolute;inset:0}
+@media (hover:none){.card:hover,.app-btn:hover,.manual-button:hover,.install-app-button:hover{transform:none}}
+.compra-segura{display:block;margin-top:.55rem;font-weight:700;font-size:.92rem}

@@ -60,7 +60,7 @@
           "name": "Hur många kvar för att korrigera 50 kW från 0.75 till 0.95?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cirka 27.6 kvar."
+            "text": "Cirka 27.6 kvar, enligt kvar = kW × (tan φ start − tan φ slut). Det är den reaktiva effekt kondensatorbatteriet måste leverera för att nätägaren ska se effektfaktorn stiga från 0.75 till 0.95. I praktiken sätter vi ihop batteriet av standardsteg nära det värdet, utan att gå så långt att anläggningen blir kapacitiv."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Vilken effektfaktor ska jag sikta på?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vanligtvis nära 0.95 induktiv, med hänsyn till det lokala elbolagets gränser."
+            "text": "Sikta i allmänhet nära 0.95 induktivt, gränsen som många nätägare använder innan de tar betalt för överskott av reaktiv effekt. Att korrigera till exakt 1.00 kostar oftast mer och kan bli kapacitivt när lasten sjunker. Kontrollera alltid din lokala nätägares gräns och mätmetod innan batteriet bestäms."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Sänker kondensatorer elräkningen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "De minskar ström, förluster och avgifter för reaktiv effekt; kWh-förbrukningen ändras lite."
+            "text": "Den minskar förbrukningen i kWh bara lite, eftersom kondensatorn inte minskar motorernas arbete. Den verkliga vinsten ligger annanstans: strömmen sjunker med cirka 21 % i det här exemplet, vilket avlastar kablar och transformator, minskar förluster och tar bort avgiften för reaktiv effekt. Det är där räkningen brukar sjunka."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Fast eller automatisk bank?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Automatisk när lasten varierar under dagen; fast endast vid konstant last."
+            "text": "Automatiskt när lasten varierar under dagen, eftersom regulatorn kopplar in och ur steg efter behovet i stunden. Ett fast batteri passar bara för en praktiskt taget konstant last, som en stor motor som alltid går likadant. Med varierande last korrigerar ett fast batteri för lite vid topp och för mycket vid tomgång och kan bli kapacitivt."
           }
         }
       ]
@@ -169,7 +169,7 @@
       <h2>Vanliga misstag</h2>
       <ul class="check-list errors"><li>Att dimensionera utifrån skenbar kVA i stället för aktiv kW.</li><li>Att installera en stor fast bank på en starkt varierande last.</li><li>Att bortse från övertoner från frekvensomriktare och likriktare.</li><li>Att använda kondensatorer med olämplig märkspänning.</li></ul>
       <h2>Vanliga frågor</h2>
-      <div class="faq"><details><summary>Hur många kvar för att korrigera 50 kW från 0.75 till 0.95?</summary><p>Cirka 27.6 kvar.</p></details><details><summary>Vilken effektfaktor ska jag sikta på?</summary><p>Vanligtvis nära 0.95 induktiv, med hänsyn till det lokala elbolagets gränser.</p></details><details><summary>Sänker kondensatorer elräkningen?</summary><p>De minskar ström, förluster och avgifter för reaktiv effekt; kWh-förbrukningen ändras lite.</p></details><details><summary>Fast eller automatisk bank?</summary><p>Automatisk när lasten varierar under dagen; fast endast vid konstant last.</p></details></div>
+      <div class="faq"><details><summary>Hur många kvar för att korrigera 50 kW från 0.75 till 0.95?</summary><p>Cirka 27.6 kvar, enligt kvar = kW × (tan φ start − tan φ slut). Det är den reaktiva effekt kondensatorbatteriet måste leverera för att nätägaren ska se effektfaktorn stiga från 0.75 till 0.95. I praktiken sätter vi ihop batteriet av standardsteg nära det värdet, utan att gå så långt att anläggningen blir kapacitiv.</p></details><details><summary>Vilken effektfaktor ska jag sikta på?</summary><p>Sikta i allmänhet nära 0.95 induktivt, gränsen som många nätägare använder innan de tar betalt för överskott av reaktiv effekt. Att korrigera till exakt 1.00 kostar oftast mer och kan bli kapacitivt när lasten sjunker. Kontrollera alltid din lokala nätägares gräns och mätmetod innan batteriet bestäms.</p></details><details><summary>Sänker kondensatorer elräkningen?</summary><p>Den minskar förbrukningen i kWh bara lite, eftersom kondensatorn inte minskar motorernas arbete. Den verkliga vinsten ligger annanstans: strömmen sjunker med cirka 21 % i det här exemplet, vilket avlastar kablar och transformator, minskar förluster och tar bort avgiften för reaktiv effekt. Det är där räkningen brukar sjunka.</p></details><details><summary>Fast eller automatisk bank?</summary><p>Automatiskt när lasten varierar under dagen, eftersom regulatorn kopplar in och ur steg efter behovet i stunden. Ett fast batteri passar bara för en praktiskt taget konstant last, som en stor motor som alltid går likadant. Med varierande last korrigerar ett fast batteri för lite vid topp och för mycket vid tomgång och kan bli kapacitivt.</p></details></div>
       <h2>Relaterade kalkylatorer</h2>
       <ul class="related-links"><li><a href="../corrente-motor/">Trefasmotorström</a></li><li><a href="../corrente-potencia/">Ström × effekt</a></li><li><a href="../consumo-energia/">Energiförbrukning</a></li></ul>
     </section>

@@ -60,7 +60,7 @@
           "name": "Ile kvar, aby skompensować 50 kW z 0,75 do 0,95?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Około 27,6 kvar."
+            "text": "Około 27,6 kvar, ze wzoru kvar = kW × (tan φ początkowy − tan φ końcowy). To moc bierna, którą bateria kondensatorów musi dostarczyć, aby operator zobaczył wzrost współczynnika mocy z 0,75 do 0,95. W praktyce składamy baterię ze stopni handlowych bliskich tej wartości, bez przesady, która uczyniłaby instalację pojemnościową."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Jaki współczynnik mocy przyjąć za cel?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Zwykle blisko 0,95 indukcyjnego, z poszanowaniem lokalnych limitów operatora sieci."
+            "text": "Na ogół celuj w pobliże 0,95 indukcyjnego, czyli granicy, którą wielu operatorów stosuje, zanim zacznie naliczać opłaty za nadmiar mocy biernej. Korekta do dokładnie 1,00 zwykle kosztuje więcej i może stać się pojemnościowa, gdy obciążenie spadnie. Zawsze sprawdź limit i sposób pomiaru lokalnego operatora, zanim zamkniesz dobór baterii."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Czy kondensatory obniżają rachunek za energię?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Obniżają prąd, straty i kary za moc bierną; zużycie kWh zmienia się niewiele."
+            "text": "Niewiele zmniejsza zużycie w kWh, ponieważ kondensator nie zmniejsza pracy wykonywanej przez silniki. Prawdziwy zysk jest gdzie indziej: prąd spada w tym przykładzie o około 21%, co odciąża kable i transformator, ogranicza straty i usuwa karę za moc bierną. To tam rachunek zwykle maleje."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Bank stały czy automatyczny?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Automatyczny, gdy obciążenie zmienia się w ciągu dnia; stały tylko dla stałego obciążenia."
+            "text": "Automatyczna, gdy obciążenie zmienia się w ciągu dnia, ponieważ regulator załącza i wyłącza stopnie według bieżącej potrzeby. Bateria stała nadaje się tylko do obciążenia praktycznie stałego, jak duży silnik pracujący zawsze tak samo. Przy obciążeniu zmiennym bateria stała koryguje za mało w szczycie i za dużo na biegu jałowym, mogąc stać się pojemnościowa."
           }
         }
       ]
@@ -169,7 +169,7 @@
       <h2>Typowe błędy</h2>
       <ul class="check-list errors"><li>Dobór na podstawie mocy pozornej kVA zamiast czynnej kW.</li><li>Instalowanie dużego banku stałego przy silnie zmiennym obciążeniu.</li><li>Pomijanie harmonicznych z napędów i prostowników.</li><li>Używanie kondensatorów o nieodpowiednim napięciu znamionowym.</li></ul>
       <h2>Często zadawane pytania</h2>
-      <div class="faq"><details><summary>Ile kvar, aby skompensować 50 kW z 0,75 do 0,95?</summary><p>Około 27,6 kvar.</p></details><details><summary>Jaki współczynnik mocy przyjąć za cel?</summary><p>Zwykle blisko 0,95 indukcyjnego, z poszanowaniem lokalnych limitów operatora sieci.</p></details><details><summary>Czy kondensatory obniżają rachunek za energię?</summary><p>Obniżają prąd, straty i kary za moc bierną; zużycie kWh zmienia się niewiele.</p></details><details><summary>Bank stały czy automatyczny?</summary><p>Automatyczny, gdy obciążenie zmienia się w ciągu dnia; stały tylko dla stałego obciążenia.</p></details></div>
+      <div class="faq"><details><summary>Ile kvar, aby skompensować 50 kW z 0,75 do 0,95?</summary><p>Około 27,6 kvar, ze wzoru kvar = kW × (tan φ początkowy − tan φ końcowy). To moc bierna, którą bateria kondensatorów musi dostarczyć, aby operator zobaczył wzrost współczynnika mocy z 0,75 do 0,95. W praktyce składamy baterię ze stopni handlowych bliskich tej wartości, bez przesady, która uczyniłaby instalację pojemnościową.</p></details><details><summary>Jaki współczynnik mocy przyjąć za cel?</summary><p>Na ogół celuj w pobliże 0,95 indukcyjnego, czyli granicy, którą wielu operatorów stosuje, zanim zacznie naliczać opłaty za nadmiar mocy biernej. Korekta do dokładnie 1,00 zwykle kosztuje więcej i może stać się pojemnościowa, gdy obciążenie spadnie. Zawsze sprawdź limit i sposób pomiaru lokalnego operatora, zanim zamkniesz dobór baterii.</p></details><details><summary>Czy kondensatory obniżają rachunek za energię?</summary><p>Niewiele zmniejsza zużycie w kWh, ponieważ kondensator nie zmniejsza pracy wykonywanej przez silniki. Prawdziwy zysk jest gdzie indziej: prąd spada w tym przykładzie o około 21%, co odciąża kable i transformator, ogranicza straty i usuwa karę za moc bierną. To tam rachunek zwykle maleje.</p></details><details><summary>Bank stały czy automatyczny?</summary><p>Automatyczna, gdy obciążenie zmienia się w ciągu dnia, ponieważ regulator załącza i wyłącza stopnie według bieżącej potrzeby. Bateria stała nadaje się tylko do obciążenia praktycznie stałego, jak duży silnik pracujący zawsze tak samo. Przy obciążeniu zmiennym bateria stała koryguje za mało w szczycie i za dużo na biegu jałowym, mogąc stać się pojemnościowa.</p></details></div>
       <h2>Powiązane kalkulatory</h2>
       <ul class="related-links"><li><a href="../corrente-motor/">Prąd silnika trójfazowego</a></li><li><a href="../corrente-potencia/">Prąd × moc</a></li><li><a href="../consumo-energia/">Zużycie energii</a></li></ul>
     </section>

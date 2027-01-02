@@ -60,7 +60,7 @@
           "name": "Jaki jest prąd silnika 10 KM przy 380 V?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Około 14,6 A przy współczynniku mocy 0,85 i sprawności 90%. Zawsze sprawdzaj tabliczkę znamionową."
+            "text": "Około 14,6 A, przy współczynniku mocy 0,85 i sprawności 90%, wartościach typowych dla tej wielkości. Obliczenie wychodzi od mocy na wale i dzieli przez √3 × 380 V × współczynnik mocy × sprawność. Ponieważ każdy producent ma własne liczby, przed doborem kabla i zabezpieczenia zawsze sprawdź prąd wybity na tabliczce silnika."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Czy potrzebuję sprawności?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tak, jeśli moc jest mocą na wale z tabliczki znamionowej w KM lub kW."
+            "text": "Tak, gdy wpisana moc jest mocą na wale, w cv lub kW, jak na tabliczce. Sprawność pokazuje, ile energii elektrycznej staje się pracą mechaniczną; reszta zamienia się w ciepło. Przy sprawności 90% dzielimy przez 0,90, a prąd rośnie o około 11% względem obliczenia bez tej korekty."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "A silniki jednofazowe?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Użyj kalkulatora prąd × moc, bez współczynnika √3."
+            "text": "Do silnika jednofazowego użyj kalkulatora prąd × moc, który pracuje bez współczynnika √3 właściwego dla układu trójfazowego. Wzór staje się I = P ÷ (V × współczynnik mocy × sprawność). Silnik 1 cv przy 220 V, współczynniku mocy 0,85 i sprawności 80% daje około 4,9 A, zawsze sprawdzając tabliczkę."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Czy to zastępuje tabliczkę znamionową?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nie. To szacunek kontrolny; zabezpieczenie i kabel dobiera się według tabliczki i przepisów."
+            "text": "Nie zastępuje. Obliczenie jest szybkim szacunkiem kontrolnym, przydatnym, by zobaczyć, czy zmierzona wartość ma sens. Kabel, wyłącznik i przekaźnik termiczny podążają za prądem znamionowym z tabliczki i normami instalacji, ponieważ to producent naprawdę zna silnik, z jego stratami i warunkami znamionowymi."
           }
         }
       ]
@@ -170,7 +170,7 @@
       <h2>Typowe błędy</h2>
       <ul class="check-list errors"><li>Używanie elektrycznej mocy wejściowej jako mocy na wale, licząc sprawność dwukrotnie.</li><li>Pomijanie współczynnika mocy i zaniżanie kabla oraz zabezpieczenia.</li><li>Mylenie KM z kW: 1 KM = 0,7355 kW.</li><li>Ustawianie przekaźnika termicznego według prądu rozruchowego.</li></ul>
       <h2>Często zadawane pytania</h2>
-      <div class="faq"><details><summary>Jaki jest prąd silnika 10 KM przy 380 V?</summary><p>Około 14,6 A przy współczynniku mocy 0,85 i sprawności 90%. Zawsze sprawdzaj tabliczkę znamionową.</p></details><details><summary>Czy potrzebuję sprawności?</summary><p>Tak, jeśli moc jest mocą na wale z tabliczki znamionowej w KM lub kW.</p></details><details><summary>A silniki jednofazowe?</summary><p>Użyj kalkulatora prąd × moc, bez współczynnika √3.</p></details><details><summary>Czy to zastępuje tabliczkę znamionową?</summary><p>Nie. To szacunek kontrolny; zabezpieczenie i kabel dobiera się według tabliczki i przepisów.</p></details></div>
+      <div class="faq"><details><summary>Jaki jest prąd silnika 10 KM przy 380 V?</summary><p>Około 14,6 A, przy współczynniku mocy 0,85 i sprawności 90%, wartościach typowych dla tej wielkości. Obliczenie wychodzi od mocy na wale i dzieli przez √3 × 380 V × współczynnik mocy × sprawność. Ponieważ każdy producent ma własne liczby, przed doborem kabla i zabezpieczenia zawsze sprawdź prąd wybity na tabliczce silnika.</p></details><details><summary>Czy potrzebuję sprawności?</summary><p>Tak, gdy wpisana moc jest mocą na wale, w cv lub kW, jak na tabliczce. Sprawność pokazuje, ile energii elektrycznej staje się pracą mechaniczną; reszta zamienia się w ciepło. Przy sprawności 90% dzielimy przez 0,90, a prąd rośnie o około 11% względem obliczenia bez tej korekty.</p></details><details><summary>A silniki jednofazowe?</summary><p>Do silnika jednofazowego użyj kalkulatora prąd × moc, który pracuje bez współczynnika √3 właściwego dla układu trójfazowego. Wzór staje się I = P ÷ (V × współczynnik mocy × sprawność). Silnik 1 cv przy 220 V, współczynniku mocy 0,85 i sprawności 80% daje około 4,9 A, zawsze sprawdzając tabliczkę.</p></details><details><summary>Czy to zastępuje tabliczkę znamionową?</summary><p>Nie zastępuje. Obliczenie jest szybkim szacunkiem kontrolnym, przydatnym, by zobaczyć, czy zmierzona wartość ma sens. Kabel, wyłącznik i przekaźnik termiczny podążają za prądem znamionowym z tabliczki i normami instalacji, ponieważ to producent naprawdę zna silnik, z jego stratami i warunkami znamionowymi.</p></details></div>
       <h2>Powiązane kalkulatory</h2>
       <ul class="related-links"><li><a href="../corrente-potencia/">Prąd × moc</a></li><li><a href="../correcao-fator-potencia/">Kompensacja współczynnika mocy</a></li><li><a href="../bitola-cabo-disjuntor/">Przekrój kabla i wyłącznik</a></li></ul>
     </section>

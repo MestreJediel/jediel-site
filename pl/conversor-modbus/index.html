@@ -60,7 +60,7 @@
           "name": "Jak odczytać Modbus FLOAT32?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Odczytaj 2 kolejne rejestry i złóż IEEE 754 w kolejności słów z instrukcji."
+            "text": "Odczytaj dwa kolejne rejestry 16-bitowe i połącz 32 bity w formacie IEEE 754, zachowując kolejność słów podaną w instrukcji urządzenia. To ta kolejność decyduje, który rejestr przechowuje starszą część liczby. Jeśli wartość wychodzi absurdalna, przyczyną jest niemal zawsze zamieniona kolejność, a nie samo urządzenie."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Czym jest zamiana słów?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Odwróceniem dwóch rejestrów 16-bitowych przed interpretacją liczby zmiennoprzecinkowej."
+            "text": "To zamiana miejsc dwóch rejestrów 16-bitowych przed interpretacją liczby float, ponieważ producenci nie są zgodni, które słowo idzie pierwsze. Jedni wysyłają najpierw część starszą, inni młodszą. Gdy liczba wygląda na ogromną albo prawie zerową, wypróbowanie zamiany jest pierwszym krokiem, zanim zaczniemy podejrzewać okablowanie."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Czy 65535 może być −1?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tak, jako INT16 ze znakiem; jako UINT16 jest to 65535."
+            "text": "Tak. W INT16 ze znakiem wartości mieszczą się od −32768 do 32767, a wzorzec bitów 65535 oznacza −1. W UINT16 bez znaku ten sam wzorzec to naprawdę 65535. Dlatego potrzebujemy typu zadeklarowanego w instrukcji: rejestr przechowuje tylko bity, a znaczenie nadaje im interpretacja."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Dlaczego wartość jest mnożona?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Wiele urządzeń używa liczb całkowitych skalowanych, aby uniknąć liczb zmiennoprzecinkowych."
+            "text": "Ponieważ wiele urządzeń przesyła liczbę całkowitą ze współczynnikiem skali zamiast float, co upraszcza firmware i komunikację. Odczytana wartość 253 może oznaczać 25,3 °C przy skali 10. Sprawdź w instrukcji współczynnik i jednostkę, zanim użyjesz liczby w sterowniku PLC lub systemie nadrzędnym."
           }
         }
       ]
@@ -173,7 +173,7 @@
       <h2>Typowe błędy</h2>
       <ul class="check-list errors"><li>Interpretowanie FLOAT32 przy złej kolejności słów.</li><li>Pomijanie współczynnika skali i miejsc dziesiętnych z instrukcji.</li><li>Mylenie adresu 40001 z rejestrem 0 bez sprawdzenia konwencji.</li><li>Odczytywanie złego rejestru z powodu przesunięcia o jeden adres.</li></ul>
       <h2>Często zadawane pytania</h2>
-      <div class="faq"><details><summary>Jak odczytać Modbus FLOAT32?</summary><p>Odczytaj 2 kolejne rejestry i złóż IEEE 754 w kolejności słów z instrukcji.</p></details><details><summary>Czym jest zamiana słów?</summary><p>Odwróceniem dwóch rejestrów 16-bitowych przed interpretacją liczby zmiennoprzecinkowej.</p></details><details><summary>Czy 65535 może być −1?</summary><p>Tak, jako INT16 ze znakiem; jako UINT16 jest to 65535.</p></details><details><summary>Dlaczego wartość jest mnożona?</summary><p>Wiele urządzeń używa liczb całkowitych skalowanych, aby uniknąć liczb zmiennoprzecinkowych.</p></details></div>
+      <div class="faq"><details><summary>Jak odczytać Modbus FLOAT32?</summary><p>Odczytaj dwa kolejne rejestry 16-bitowe i połącz 32 bity w formacie IEEE 754, zachowując kolejność słów podaną w instrukcji urządzenia. To ta kolejność decyduje, który rejestr przechowuje starszą część liczby. Jeśli wartość wychodzi absurdalna, przyczyną jest niemal zawsze zamieniona kolejność, a nie samo urządzenie.</p></details><details><summary>Czym jest zamiana słów?</summary><p>To zamiana miejsc dwóch rejestrów 16-bitowych przed interpretacją liczby float, ponieważ producenci nie są zgodni, które słowo idzie pierwsze. Jedni wysyłają najpierw część starszą, inni młodszą. Gdy liczba wygląda na ogromną albo prawie zerową, wypróbowanie zamiany jest pierwszym krokiem, zanim zaczniemy podejrzewać okablowanie.</p></details><details><summary>Czy 65535 może być −1?</summary><p>Tak. W INT16 ze znakiem wartości mieszczą się od −32768 do 32767, a wzorzec bitów 65535 oznacza −1. W UINT16 bez znaku ten sam wzorzec to naprawdę 65535. Dlatego potrzebujemy typu zadeklarowanego w instrukcji: rejestr przechowuje tylko bity, a znaczenie nadaje im interpretacja.</p></details><details><summary>Dlaczego wartość jest mnożona?</summary><p>Ponieważ wiele urządzeń przesyła liczbę całkowitą ze współczynnikiem skali zamiast float, co upraszcza firmware i komunikację. Odczytana wartość 253 może oznaczać 25,3 °C przy skali 10. Sprawdź w instrukcji współczynnik i jednostkę, zanim użyjesz liczby w sterowniku PLC lub systemie nadrzędnym.</p></details></div>
       <h2>Powiązane kalkulatory</h2>
       <ul class="related-links"><li><a href="../escala-sensores-clp/">Skalowanie czujnika i sterownika PLC</a></li><li><a href="../escala-4-20ma/">Skalowanie 4–20 mA</a></li><li><a href="../guia-ferramentas/">Poradnik zakupu narzędzi</a></li></ul>
     </section>

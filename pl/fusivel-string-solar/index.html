@@ -60,7 +60,7 @@
           "name": "Kiedy potrzebny jest bezpiecznik na string?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Gdy prąd zwrotny z innych stringów może przekroczyć limit panelu/kabla."
+            "text": "Gdy kilka stringów jest połączonych równolegle i jeden z nich ulegnie awarii, pozostałe mogą wtłaczać w niego prąd zwrotny. Jeśli ta suma przekroczy limit panelu, określony maksymalnym bezpiecznikiem szeregowym, albo obciążalność kabla, każdy string potrzebuje własnego bezpiecznika, aby przerwać tę drogę."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Dlaczego 1,56 × Isc?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Typowa praktyka: 1,25 × 1,25 dla nasłonecznienia i pracy ciągłej."
+            "text": "Ponieważ stosujemy dwa zapasy po 1,25 na prąd zwarciowy Isc: jeden na nasłonecznienie powyżej standardu i jeden na pracę ciągłą, co daje 1,56. Dla panelu o Isc 10 A obliczenie wymaga na przykład 15,6 A, zawsze z poszanowaniem maksymalnego bezpiecznika panelu."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Czy mogę użyć wyłącznika DC?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tylko modelu przystosowanego do PV, o odpowiednim napięciu i charakterystyce."
+            "text": "Można, ale tylko wyłącznik przeznaczony do fotowoltaiki, dobrany do napięcia DC stringu, o odpowiedniej charakterystyce i zdolności wyłączania. Zwykły wyłącznik AC się nie nadaje, ponieważ łuk DC nigdy nie przechodzi przez zero i może nie zgasnąć, aż stopi urządzenie."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "A dwa stringi?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Często prąd zwrotny nie wymaga bezpiecznika, ale sprawdź panel, kabel i przepisy."
+            "text": "Przy dwóch stringach prąd zwrotny do uszkodzonego pochodzi z jednego stringu, więc często pozostaje poniżej limitu panelu i bezpiecznik nie jest wymagany. Sprawdź mimo to maksymalny bezpiecznik szeregowy, kabel, falownik i przepisy, zwłaszcza jeśli planowana jest późniejsza rozbudowa."
           }
         }
       ]
@@ -169,7 +169,7 @@
       <h2>Typowe błędy</h2>
       <ul class="check-list errors"><li>Używanie zwykłego bezpiecznika AC w obwodzie PV DC.</li><li>Przekraczanie maksymalnej wartości bezpiecznika panelu.</li><li>Pomijanie prądu zwrotnego przy trzech lub więcej stringach.</li><li>Zabezpieczanie tylko kabla i pomijanie limitu modułu.</li></ul>
       <h2>Często zadawane pytania</h2>
-      <div class="faq"><details><summary>Kiedy potrzebny jest bezpiecznik na string?</summary><p>Gdy prąd zwrotny z innych stringów może przekroczyć limit panelu/kabla.</p></details><details><summary>Dlaczego 1,56 × Isc?</summary><p>Typowa praktyka: 1,25 × 1,25 dla nasłonecznienia i pracy ciągłej.</p></details><details><summary>Czy mogę użyć wyłącznika DC?</summary><p>Tylko modelu przystosowanego do PV, o odpowiednim napięciu i charakterystyce.</p></details><details><summary>A dwa stringi?</summary><p>Często prąd zwrotny nie wymaga bezpiecznika, ale sprawdź panel, kabel i przepisy.</p></details></div>
+      <div class="faq"><details><summary>Kiedy potrzebny jest bezpiecznik na string?</summary><p>Gdy kilka stringów jest połączonych równolegle i jeden z nich ulegnie awarii, pozostałe mogą wtłaczać w niego prąd zwrotny. Jeśli ta suma przekroczy limit panelu, określony maksymalnym bezpiecznikiem szeregowym, albo obciążalność kabla, każdy string potrzebuje własnego bezpiecznika, aby przerwać tę drogę.</p></details><details><summary>Dlaczego 1,56 × Isc?</summary><p>Ponieważ stosujemy dwa zapasy po 1,25 na prąd zwarciowy Isc: jeden na nasłonecznienie powyżej standardu i jeden na pracę ciągłą, co daje 1,56. Dla panelu o Isc 10 A obliczenie wymaga na przykład 15,6 A, zawsze z poszanowaniem maksymalnego bezpiecznika panelu.</p></details><details><summary>Czy mogę użyć wyłącznika DC?</summary><p>Można, ale tylko wyłącznik przeznaczony do fotowoltaiki, dobrany do napięcia DC stringu, o odpowiedniej charakterystyce i zdolności wyłączania. Zwykły wyłącznik AC się nie nadaje, ponieważ łuk DC nigdy nie przechodzi przez zero i może nie zgasnąć, aż stopi urządzenie.</p></details><details><summary>A dwa stringi?</summary><p>Przy dwóch stringach prąd zwrotny do uszkodzonego pochodzi z jednego stringu, więc często pozostaje poniżej limitu panelu i bezpiecznik nie jest wymagany. Sprawdź mimo to maksymalny bezpiecznik szeregowy, kabel, falownik i przepisy, zwłaszcza jeśli planowana jest późniejsza rozbudowa.</p></details></div>
       <h2>Powiązane kalkulatory</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Panele szeregowo i równolegle</a></li><li><a href="../cabo-solar/">Kabel fotowoltaiczny: spadek i przekrój</a></li><li><a href="../faixa-mppt-inversor/">Zakres MPPT i panele w stringu</a></li></ul>
     </section>

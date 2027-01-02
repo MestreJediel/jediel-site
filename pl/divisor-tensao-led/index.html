@@ -61,7 +61,7 @@
           "name": "Czy dzielnik napięcia może zasilać obwód?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nadaje się głównie do sygnałów i napięć odniesienia przy lekkim, znanym obciążeniu. Do zasilania odbiornika o znacznym lub zmiennym prądzie użyj stabilizatora lub odpowiedniego zasilacza."
+            "text": "Nie do zasilania prawdziwego obciążenia. Dzielnik dobrze sprawdza się przy sygnale i napięciu odniesienia, z lekkim, znanym obciążeniem, jak wejście przetwornika ADC. Jeśli obciążenie pobiera znaczący lub zmienny prąd, napięcie się załamuje, a my marnujemy energię w rezystorach. W takich przypadkach użyj regulatora napięcia albo odpowiedniego zasilacza."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Dlaczego napięcie dzielnika zmienia się po podłączeniu obciążenia?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ponieważ obciążenie znajduje się równolegle do R2 i zmienia rezystancję zastępczą, zmieniając stosunek podziału."
+            "text": "Ponieważ obciążenie łączy się równolegle z R2 i zmienia rezystancję zastępczą tej gałęzi, zmieniając proporcję dzielnika. Przy R1 i R2 po 10 kΩ wyjście byłoby połową wejścia; podłączenie obciążenia 10 kΩ obniża je do jednej trzeciej. Dlatego sprawdzamy impedancję obciążenia, zanim zaufamy obliczonej wartości."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Jak wybrać standardowy rezystor dla diody LED?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oblicz R = (Vin − Vf) ÷ I i wybierz pobliską wartość standardową. Następna wyższa wartość zmniejsza prąd; potem sprawdź jasność i moc traconą."
+            "text": "Oblicz R = (Vin − Vf) ÷ I i wybierz bliską wartość handlową, najlepiej wyższą, aby nie przekroczyć prądu diody LED. Przy 12 V, Vf 3,2 V i 20 mA wychodzi 440 Ω; bierzemy 470 Ω, a prąd zostaje w pobliżu 18,7 mA. Moc na rezystorze to około 0,16 W: weź egzemplarz 1/4 W lub większy."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Czy mogę połączyć kilka diod LED szeregowo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tak, sumując napięcia przewodzenia diod LED w obliczeniu, o ile zasilanie ma wystarczające napięcie i wszystkie pracują przy tym samym prądzie."
+            "text": "Tak, sumując napięcia przewodzenia wszystkich diod LED w miejsce jednego Vf. Trzy diody po 3,2 V sumują się do 9,6 V; przy zasilaniu 12 V zostaje 2,4 V na rezystor, czyli 120 Ω dla 20 mA. Wszystkie pracują przy tym samym prądzie, a zasilacz musi mieć zapas napięcia dla całego szeregu."
           }
         }
       ]
@@ -197,7 +197,7 @@
       <h2>Typowe błędy</h2>
       <ul class="check-list errors"><li>Używanie dzielnika rezystancyjnego jako zasilacza dla odbiornika pobierającego zmienny prąd.</li><li>Pomijanie impedancji wejściowej sterownika PLC, mikrokontrolera lub przyrządu podłączonego do dzielnika.</li><li>Używanie ogólnego Vf bez sprawdzenia karty katalogowej diody LED przy pożądanym prądzie.</li><li>Łączenie diod LED równolegle z jednym rezystorem i oczekiwanie równego podziału prądu.</li><li>Pomijanie sprawdzenia mocy znamionowej rezystora i nagrzewania.</li></ul>
       <h2>Często zadawane pytania</h2>
-      <div class="faq"><details><summary>Czy dzielnik napięcia może zasilać obwód?</summary><p>Nadaje się głównie do sygnałów i napięć odniesienia przy lekkim, znanym obciążeniu. Do zasilania odbiornika o znacznym lub zmiennym prądzie użyj stabilizatora lub odpowiedniego zasilacza.</p></details><details><summary>Dlaczego napięcie dzielnika zmienia się po podłączeniu obciążenia?</summary><p>Ponieważ obciążenie znajduje się równolegle do R2 i zmienia rezystancję zastępczą, zmieniając stosunek podziału.</p></details><details><summary>Jak wybrać standardowy rezystor dla diody LED?</summary><p>Oblicz R = (Vin − Vf) ÷ I i wybierz pobliską wartość standardową. Następna wyższa wartość zmniejsza prąd; potem sprawdź jasność i moc traconą.</p></details><details><summary>Czy mogę połączyć kilka diod LED szeregowo?</summary><p>Tak, sumując napięcia przewodzenia diod LED w obliczeniu, o ile zasilanie ma wystarczające napięcie i wszystkie pracują przy tym samym prądzie.</p></details></div>
+      <div class="faq"><details><summary>Czy dzielnik napięcia może zasilać obwód?</summary><p>Nie do zasilania prawdziwego obciążenia. Dzielnik dobrze sprawdza się przy sygnale i napięciu odniesienia, z lekkim, znanym obciążeniem, jak wejście przetwornika ADC. Jeśli obciążenie pobiera znaczący lub zmienny prąd, napięcie się załamuje, a my marnujemy energię w rezystorach. W takich przypadkach użyj regulatora napięcia albo odpowiedniego zasilacza.</p></details><details><summary>Dlaczego napięcie dzielnika zmienia się po podłączeniu obciążenia?</summary><p>Ponieważ obciążenie łączy się równolegle z R2 i zmienia rezystancję zastępczą tej gałęzi, zmieniając proporcję dzielnika. Przy R1 i R2 po 10 kΩ wyjście byłoby połową wejścia; podłączenie obciążenia 10 kΩ obniża je do jednej trzeciej. Dlatego sprawdzamy impedancję obciążenia, zanim zaufamy obliczonej wartości.</p></details><details><summary>Jak wybrać standardowy rezystor dla diody LED?</summary><p>Oblicz R = (Vin − Vf) ÷ I i wybierz bliską wartość handlową, najlepiej wyższą, aby nie przekroczyć prądu diody LED. Przy 12 V, Vf 3,2 V i 20 mA wychodzi 440 Ω; bierzemy 470 Ω, a prąd zostaje w pobliżu 18,7 mA. Moc na rezystorze to około 0,16 W: weź egzemplarz 1/4 W lub większy.</p></details><details><summary>Czy mogę połączyć kilka diod LED szeregowo?</summary><p>Tak, sumując napięcia przewodzenia wszystkich diod LED w miejsce jednego Vf. Trzy diody po 3,2 V sumują się do 9,6 V; przy zasilaniu 12 V zostaje 2,4 V na rezystor, czyli 120 Ω dla 20 mA. Wszystkie pracują przy tym samym prądzie, a zasilacz musi mieć zapas napięcia dla całego szeregu.</p></details></div>
       <h2>Powiązane kalkulatory</h2>
       <ul class="related-links"><li><a href="../escala-4-20ma/">Przelicz 4–20 mA i napięcie na 250 Ω</a></li><li><a href="../corrente-potencia/">Oblicz prąd na podstawie mocy</a></li><li><a href="../pt100/">Przelicz rezystancję Pt100 na temperaturę</a></li></ul>
     </section>

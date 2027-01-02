@@ -60,7 +60,7 @@
           "name": "Hur läser jag en resistor med 4 ringar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Två siffror, multiplikator och tolerans. Gul–violett–röd–guld är 4.7 kΩ ±5 %."
+            "text": "Vi läser från änden mitt emot toleransringen: de två första ringarna är siffror, den tredje är multiplikatorn och den sista är toleransen. Gul–violett–röd–guld är till exempel 47 gånger 100, alltså 4.7 kΩ med toleransen ±5 %."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Och 5 ringar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tre siffror, multiplikator och tolerans, vanligt på precisionsresistorer på 1 %."
+            "text": "På en resistor med 5 ringar är de tre första siffror, den fjärde är multiplikatorn och den sista toleransen, ett vanligt format på precisionsresistorer på 1 %. Brun–svart–svart–brun–brun är till exempel 100 gånger 10, alltså 1 kΩ ±1 %, med en siffra extra läsprecision."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Vad betyder en guldring?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Som tolerans ±5 %. Som multiplikator ×0.1."
+            "text": "Det beror på dess plats på resistorn: som sista ring betyder guld toleransen ±5 %, så det verkliga värdet får variera 5 % uppåt eller nedåt. Som multiplikatorring betyder guld ×0.1, vilket förekommer på resistorer med lågt värde, under 10 Ω."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Kan jag mäta den med en multimeter?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja, helst utanför kretsen eller med ett ben lyft."
+            "text": "Ja, och mätningen bekräftar om färgkoden lästes från rätt håll. Mät helst utanför kretsen eller med ett ben lyft, eftersom andra komponenter parallellt skapar en alternativ väg och får multimetern att visa ett lägre värde än resistorn ensam."
           }
         }
       ]
@@ -170,7 +170,7 @@
       <h2>Vanliga misstag</h2>
       <ul class="check-list errors"><li>Att läsa från fel ände och börja vid toleransen.</li><li>Att blanda ihop rött med orange eller brunt med rött i dåligt ljus.</li><li>Att mäta i kretsen och läsa parallella vägar.</li><li>Att byta enbart efter värde och bortse från effekt och typ.</li></ul>
       <h2>Vanliga frågor</h2>
-      <div class="faq"><details><summary>Hur läser jag en resistor med 4 ringar?</summary><p>Två siffror, multiplikator och tolerans. Gul–violett–röd–guld är 4.7 kΩ ±5 %.</p></details><details><summary>Och 5 ringar?</summary><p>Tre siffror, multiplikator och tolerans, vanligt på precisionsresistorer på 1 %.</p></details><details><summary>Vad betyder en guldring?</summary><p>Som tolerans ±5 %. Som multiplikator ×0.1.</p></details><details><summary>Kan jag mäta den med en multimeter?</summary><p>Ja, helst utanför kretsen eller med ett ben lyft.</p></details></div>
+      <div class="faq"><details><summary>Hur läser jag en resistor med 4 ringar?</summary><p>Vi läser från änden mitt emot toleransringen: de två första ringarna är siffror, den tredje är multiplikatorn och den sista är toleransen. Gul–violett–röd–guld är till exempel 47 gånger 100, alltså 4.7 kΩ med toleransen ±5 %.</p></details><details><summary>Och 5 ringar?</summary><p>På en resistor med 5 ringar är de tre första siffror, den fjärde är multiplikatorn och den sista toleransen, ett vanligt format på precisionsresistorer på 1 %. Brun–svart–svart–brun–brun är till exempel 100 gånger 10, alltså 1 kΩ ±1 %, med en siffra extra läsprecision.</p></details><details><summary>Vad betyder en guldring?</summary><p>Det beror på dess plats på resistorn: som sista ring betyder guld toleransen ±5 %, så det verkliga värdet får variera 5 % uppåt eller nedåt. Som multiplikatorring betyder guld ×0.1, vilket förekommer på resistorer med lågt värde, under 10 Ω.</p></details><details><summary>Kan jag mäta den med en multimeter?</summary><p>Ja, och mätningen bekräftar om färgkoden lästes från rätt håll. Mät helst utanför kretsen eller med ett ben lyft, eftersom andra komponenter parallellt skapar en alternativ väg och får multimetern att visa ett lägre värde än resistorn ensam.</p></details></div>
       <h2>Relaterade kalkylatorer</h2>
       <ul class="related-links"><li><a href="../lei-de-ohm/">Kalkylator för Ohms lag och effekt</a></li><li><a href="../divisor-tensao-led/">Spänningsdelare &amp; LED</a></li><li><a href="../guia-multimetro/">Köpguide för multimeter</a></li></ul>
     </section>

@@ -60,7 +60,7 @@
           "name": "Hur många kWh producerar 1 kWp?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Beror på den lokala solen: vid 5 h och 80 %, cirka 120 kWh/månad."
+            "text": "Det beror på lokal sol, lutning och skugga, men referensberäkningen är enkel: 1 kWp med 5 timmar full sol och 80 % verkningsgrad producerar nära 4 kWh per dag. På 30 dagar blir det cirka 120 kWh i månaden, mer på sommaren och mindre på vintern."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Är besparingen lika med räkningen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Inte nödvändigtvis: minimiavgifter och ersättningsregler ändrar värdet."
+            "text": "Inte nödvändigtvis, eftersom räkningen aldrig riktigt når noll: minimiavgifter för tillgänglighet, skatter och poster som ersättningen inte kvittar finns kvar. Dessutom är energi som förbrukas på plats värd något annat än inmatad kredit enligt distributörens regler, så den verkliga besparingen stannar oftast under den gamla räkningen."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Ingår ränta i återbetalningen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Inte i den här enkla beräkningen; finansiering är separat."
+            "text": "Inte i den här enkla beräkningen, som delar investeringen med den månatliga besparingen och visar tiden i månader. Vid finansiering måste ränta och avbetalningar läggas till separat, liksom underhåll och panelernas gradvisa förlust, eftersom allt det skjuter återbetalningen längre bort."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Vilken verkningsgrad ska jag använda?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cirka 75 % till 85 % är vanligt för en första uppskattning, beroende på förluster."
+            "text": "För en första uppskattning använder vi något mellan 75 % och 85 %, vilket redan drar av förluster från temperatur, växelriktare, kablar, smuts och missanpassning mellan paneler. Ett varmt, dåligt riktat eller skuggat tak kräver den låga delen; en ren, väl lutad anläggning kan arbeta nära 85 %."
           }
         }
       ]
@@ -172,7 +172,7 @@
       <h2>Vanliga misstag</h2>
       <ul class="check-list errors"><li>Att multiplicera kWp med 24 timmar.</li><li>Att använda fullt pris när avgifter och regler för nettodebitering gäller.</li><li>Att lova återbetalning utan verklig förbrukning.</li><li>Att bortse från förluster på grund av temperatur, växelriktare och nedsmutsning.</li></ul>
       <h2>Vanliga frågor</h2>
-      <div class="faq"><details><summary>Hur många kWh producerar 1 kWp?</summary><p>Beror på den lokala solen: vid 5 h och 80 %, cirka 120 kWh/månad.</p></details><details><summary>Är besparingen lika med räkningen?</summary><p>Inte nödvändigtvis: minimiavgifter och ersättningsregler ändrar värdet.</p></details><details><summary>Ingår ränta i återbetalningen?</summary><p>Inte i den här enkla beräkningen; finansiering är separat.</p></details><details><summary>Vilken verkningsgrad ska jag använda?</summary><p>Cirka 75 % till 85 % är vanligt för en första uppskattning, beroende på förluster.</p></details></div>
+      <div class="faq"><details><summary>Hur många kWh producerar 1 kWp?</summary><p>Det beror på lokal sol, lutning och skugga, men referensberäkningen är enkel: 1 kWp med 5 timmar full sol och 80 % verkningsgrad producerar nära 4 kWh per dag. På 30 dagar blir det cirka 120 kWh i månaden, mer på sommaren och mindre på vintern.</p></details><details><summary>Är besparingen lika med räkningen?</summary><p>Inte nödvändigtvis, eftersom räkningen aldrig riktigt når noll: minimiavgifter för tillgänglighet, skatter och poster som ersättningen inte kvittar finns kvar. Dessutom är energi som förbrukas på plats värd något annat än inmatad kredit enligt distributörens regler, så den verkliga besparingen stannar oftast under den gamla räkningen.</p></details><details><summary>Ingår ränta i återbetalningen?</summary><p>Inte i den här enkla beräkningen, som delar investeringen med den månatliga besparingen och visar tiden i månader. Vid finansiering måste ränta och avbetalningar läggas till separat, liksom underhåll och panelernas gradvisa förlust, eftersom allt det skjuter återbetalningen längre bort.</p></details><details><summary>Vilken verkningsgrad ska jag använda?</summary><p>För en första uppskattning använder vi något mellan 75 % och 85 %, vilket redan drar av förluster från temperatur, växelriktare, kablar, smuts och missanpassning mellan paneler. Ett varmt, dåligt riktat eller skuggat tak kräver den låga delen; en ren, väl lutad anläggning kan arbeta nära 85 %.</p></details></div>
       <h2>Relaterade kalkylatorer</h2>
       <ul class="related-links"><li><a href="../dimensionamento-solar/">Grundläggande solcellsdimensionering</a></li><li><a href="../potencia-inversor-solar/">Solcellsväxelriktare och överdimensionering</a></li><li><a href="../sombreamento-solar/">Skuggning och solcellsförlust</a></li></ul>
     </section>

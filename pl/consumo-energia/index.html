@@ -61,7 +61,7 @@
           "name": "Jak obliczyć zużycie urządzenia w kWh?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Podziel moc w watach przez 1000, aby otrzymać kW, i pomnóż przez godziny używania. Na przykład 1500 W przez 8 godzin równa się 12 kWh."
+            "text": "Podziel moc w watach przez 1000, aby uzyskać kW, i pomnóż przez godziny pracy, ponieważ kWh mierzy energię zgromadzoną w czasie. Urządzenie o mocy 1500 W włączone przez 8 godzin zużywa 1,5 × 8 = 12 kWh. Jeśli pracuje codziennie, pomnóż jeszcze przez liczbę dni w miesiącu."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Jaką stawkę wpisać?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Użyj wartości $/kWh z rachunku lub umowy. Dla szacunku bliższego sumie niektórzy dzielą kwotę zmienną z rachunku przez zużyte kWh, ale miesza to podatki i inne pozycje."
+            "text": "Użyj wartości $/kWh z rachunku lub umowy, bo to na tej stawce obliczamy koszt energii. Dzielenie całego rachunku przez kWh przybliża kwotę końcową, ale miesza podatki, oświetlenie publiczne i opłaty stałe. Do porównywania urządzeń czysta stawka jest najczystszym punktem odniesienia."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Dlaczego wynik może różnić się od rachunku za energię?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ponieważ rachunek może obejmować podatki, dopłaty, opłaty za oświetlenie publiczne, opłaty za moc zamówioną i inne odbiorniki. Ponadto wiele urządzeń zmienia moc podczas pracy."
+            "text": "Ponieważ rachunek dolicza do samej energii podatki, dopłaty, opłaty za oświetlenie publiczne, a czasem opłaty za moc. Ten kalkulator szacuje tylko zużycie wpisanego urządzenia, więc wynik jest częścią rachunku, a nie jego całością. Dodaj pozostałe urządzenia i pozycje rachunku, aby otrzymać sumę."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Czy klimatyzatory i lodówki zawsze pobierają moc z tabliczki znamionowej?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Niekoniecznie. Sprężarka i sterowanie mogą modulować lub się wyłączać, więc średnia moc w ciągu dnia może być niższa niż pokazywane maksimum."
+            "text": "Nie. Sprężarka włącza się, wyłącza lub moduluje zależnie od temperatury, więc moc z tabliczki to maksimum, a nie średnia z dnia. Klimatyzator inwerterowy na przykład zwalnia, gdy pomieszczenie jest już chłodne. Aby lepiej oszacować, użyj średniego zużycia z etykiety albo zmierz miernikiem gniazdkowym."
           }
         }
       ]
@@ -187,7 +187,7 @@
       <h2>Typowe błędy</h2>
       <ul class="check-list errors"><li>Używanie maksymalnej mocy z tabliczki tak, jakby urządzenie zawsze pracowało przy pełnym obciążeniu.</li><li>Pomijanie zużycia w trybie czuwania zasilaczy, sterowników i urządzeń pozostających pod napięciem.</li><li>Bezpośrednie porównywanie wyniku z rachunkiem bez uwzględnienia podatków, dopłat i innych opłat.</li><li>Wpisywanie stawki w centach, gdy pole prosi o dolary za kWh.</li><li>Liczenie 30 dni dla odbiornika używanego tylko w dni robocze.</li></ul>
       <h2>Często zadawane pytania</h2>
-      <div class="faq"><details><summary>Jak obliczyć zużycie urządzenia w kWh?</summary><p>Podziel moc w watach przez 1000, aby otrzymać kW, i pomnóż przez godziny używania. Na przykład 1500 W przez 8 godzin równa się 12 kWh.</p></details><details><summary>Jaką stawkę wpisać?</summary><p>Użyj wartości $/kWh z rachunku lub umowy. Dla szacunku bliższego sumie niektórzy dzielą kwotę zmienną z rachunku przez zużyte kWh, ale miesza to podatki i inne pozycje.</p></details><details><summary>Dlaczego wynik może różnić się od rachunku za energię?</summary><p>Ponieważ rachunek może obejmować podatki, dopłaty, opłaty za oświetlenie publiczne, opłaty za moc zamówioną i inne odbiorniki. Ponadto wiele urządzeń zmienia moc podczas pracy.</p></details><details><summary>Czy klimatyzatory i lodówki zawsze pobierają moc z tabliczki znamionowej?</summary><p>Niekoniecznie. Sprężarka i sterowanie mogą modulować lub się wyłączać, więc średnia moc w ciągu dnia może być niższa niż pokazywane maksimum.</p></details></div>
+      <div class="faq"><details><summary>Jak obliczyć zużycie urządzenia w kWh?</summary><p>Podziel moc w watach przez 1000, aby uzyskać kW, i pomnóż przez godziny pracy, ponieważ kWh mierzy energię zgromadzoną w czasie. Urządzenie o mocy 1500 W włączone przez 8 godzin zużywa 1,5 × 8 = 12 kWh. Jeśli pracuje codziennie, pomnóż jeszcze przez liczbę dni w miesiącu.</p></details><details><summary>Jaką stawkę wpisać?</summary><p>Użyj wartości $/kWh z rachunku lub umowy, bo to na tej stawce obliczamy koszt energii. Dzielenie całego rachunku przez kWh przybliża kwotę końcową, ale miesza podatki, oświetlenie publiczne i opłaty stałe. Do porównywania urządzeń czysta stawka jest najczystszym punktem odniesienia.</p></details><details><summary>Dlaczego wynik może różnić się od rachunku za energię?</summary><p>Ponieważ rachunek dolicza do samej energii podatki, dopłaty, opłaty za oświetlenie publiczne, a czasem opłaty za moc. Ten kalkulator szacuje tylko zużycie wpisanego urządzenia, więc wynik jest częścią rachunku, a nie jego całością. Dodaj pozostałe urządzenia i pozycje rachunku, aby otrzymać sumę.</p></details><details><summary>Czy klimatyzatory i lodówki zawsze pobierają moc z tabliczki znamionowej?</summary><p>Nie. Sprężarka włącza się, wyłącza lub moduluje zależnie od temperatury, więc moc z tabliczki to maksimum, a nie średnia z dnia. Klimatyzator inwerterowy na przykład zwalnia, gdy pomieszczenie jest już chłodne. Aby lepiej oszacować, użyj średniego zużycia z etykiety albo zmierz miernikiem gniazdkowym.</p></details></div>
       <h2>Powiązane kalkulatory</h2>
       <ul class="related-links"><li><a href="../corrente-potencia/">Oblicz prąd na podstawie mocy</a></li><li><a href="../queda-de-tensao/">Sprawdź spadek napięcia i przekrój kabla</a></li><li><a href="../awg-mm2/">Przelicz AWG na mm²</a></li></ul>
     </section>

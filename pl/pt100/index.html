@@ -61,7 +61,7 @@
           "name": "Jaka jest rezystancja Pt100 przy 0 °C?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pt100 ma 100 Ω przy 0 °C. Pt1000 ma 1000 Ω przy tej samej temperaturze."
+            "text": "Pt100 ma 100 Ω przy 0 °C i stąd pochodzi nazwa; Pt1000 ma 1 000 Ω w tej samej temperaturze. Rezystancja rośnie z ciepłem w dobrze znany sposób: około 138,5 Ω przy 100 °C, co pozwala przyrządowi zamieniać omy na temperaturę."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Jaka jest różnica między Pt100 a Pt1000?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Rezystancja nominalna przy 0 °C: 100 Ω dla Pt100 i 1000 Ω dla Pt1000. Wybór zależy od wejścia przyrządu i zastosowania."
+            "text": "Różnica to rezystancja nominalna przy 0 °C: 100 Ω dla Pt100 i 1 000 Ω dla Pt1000, ze zmianą około 0,385 Ω/°C w jednym i 3,85 Ω/°C w drugim. Wybieramy według wejścia przyrządu, kabla i zastosowania, nie tylko obiecanej dokładności."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Dlaczego rezystancja kabla zmienia odczyt?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "W połączeniu dwuprzewodowym przyrząd mierzy czujnik plus przewody. Połączenia trzy- i czteroprzewodowe zmniejszają lub kompensują ten wpływ zależnie od przyrządu."
+            "text": "Przy połączeniu dwuprzewodowym przyrząd mierzy czujnik plus rezystancję obu przewodów i odczytuje wyżej niż rzeczywistość: 2 Ω kabla staje się około 5 °C błędu dla Pt100. Połączenia trój- i czteroprzewodowe kompensują ten efekt, czteroprzewodowe najdokładniej."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Czy mogę przetestować Pt100 multimetrem?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tak, przy odłączonym czujniku i obwodzie bez napięcia. Porównaj zmierzoną rezystancję ze znaną temperaturą czujnika i uwzględnij kable oraz styki."
+            "text": "Tak, przy czujniku odłączonym od przyrządu i obwodzie bez napięcia, mierząc rezystancję na zaciskach elementu. Przy 25 °C oczekujemy około 109,7 Ω; wartość daleko od tego, przerwa lub zwarcie, wskazuje problem czujnika, kabla lub styku, nie dziwną temperaturę."
           }
         }
       ]
@@ -196,7 +196,7 @@
       <h2>Typowe błędy</h2>
       <ul class="check-list errors"><li>Wybór Pt100 w przyrządzie, gdy zainstalowany czujnik jest Pt1000, lub odwrotnie.</li><li>Mierzenie czujnika nadal podłączonego do innego obwodu i interpretowanie rezystancji zastępczej tak, jakby był to tylko element.</li><li>Pomijanie rezystancji przewodów w połączeniu dwuprzewodowym, zwłaszcza przy długich kablach.</li><li>Mieszanie przewodów kompensacyjnych w połączeniu trzyprzewodowym lub zamiana par w czteroprzewodowym.</li><li>Używanie omomierza w obwodzie pod napięciem.</li></ul>
       <h2>Często zadawane pytania</h2>
-      <div class="faq"><details><summary>Jaka jest rezystancja Pt100 przy 0 °C?</summary><p>Pt100 ma 100 Ω przy 0 °C. Pt1000 ma 1000 Ω przy tej samej temperaturze.</p></details><details><summary>Jaka jest różnica między Pt100 a Pt1000?</summary><p>Rezystancja nominalna przy 0 °C: 100 Ω dla Pt100 i 1000 Ω dla Pt1000. Wybór zależy od wejścia przyrządu i zastosowania.</p></details><details><summary>Dlaczego rezystancja kabla zmienia odczyt?</summary><p>W połączeniu dwuprzewodowym przyrząd mierzy czujnik plus przewody. Połączenia trzy- i czteroprzewodowe zmniejszają lub kompensują ten wpływ zależnie od przyrządu.</p></details><details><summary>Czy mogę przetestować Pt100 multimetrem?</summary><p>Tak, przy odłączonym czujniku i obwodzie bez napięcia. Porównaj zmierzoną rezystancję ze znaną temperaturą czujnika i uwzględnij kable oraz styki.</p></details></div>
+      <div class="faq"><details><summary>Jaka jest rezystancja Pt100 przy 0 °C?</summary><p>Pt100 ma 100 Ω przy 0 °C i stąd pochodzi nazwa; Pt1000 ma 1 000 Ω w tej samej temperaturze. Rezystancja rośnie z ciepłem w dobrze znany sposób: około 138,5 Ω przy 100 °C, co pozwala przyrządowi zamieniać omy na temperaturę.</p></details><details><summary>Jaka jest różnica między Pt100 a Pt1000?</summary><p>Różnica to rezystancja nominalna przy 0 °C: 100 Ω dla Pt100 i 1 000 Ω dla Pt1000, ze zmianą około 0,385 Ω/°C w jednym i 3,85 Ω/°C w drugim. Wybieramy według wejścia przyrządu, kabla i zastosowania, nie tylko obiecanej dokładności.</p></details><details><summary>Dlaczego rezystancja kabla zmienia odczyt?</summary><p>Przy połączeniu dwuprzewodowym przyrząd mierzy czujnik plus rezystancję obu przewodów i odczytuje wyżej niż rzeczywistość: 2 Ω kabla staje się około 5 °C błędu dla Pt100. Połączenia trój- i czteroprzewodowe kompensują ten efekt, czteroprzewodowe najdokładniej.</p></details><details><summary>Czy mogę przetestować Pt100 multimetrem?</summary><p>Tak, przy czujniku odłączonym od przyrządu i obwodzie bez napięcia, mierząc rezystancję na zaciskach elementu. Przy 25 °C oczekujemy około 109,7 Ω; wartość daleko od tego, przerwa lub zwarcie, wskazuje problem czujnika, kabla lub styku, nie dziwną temperaturę.</p></details></div>
       <h2>Powiązane kalkulatory</h2>
       <ul class="related-links"><li><a href="../termopar/">Przelicz termopary typu K i J</a></li><li><a href="../escala-4-20ma/">Przelicz sygnał 4–20 mA na wartość procesową</a></li><li><a href="../divisor-tensao-led/">Oblicz dzielnik napięcia i diodę LED</a></li></ul>
     </section>

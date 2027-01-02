@@ -52,7 +52,7 @@
           "name": "Czy miernik cęgowy mierzy prąd DC?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tylko modele AC/DC z czujnikiem Halla; sprawdź specyfikację cęgów."
+            "text": "Tylko modele AC/DC z czujnikiem Halla w cęgach, ponieważ zwykłe cęgi transformatorowe widzą tylko prąd zmienny w czasie i nie mierzą DC. Przed zakupem sprawdź, czy specyfikacja podaje prąd DC na cęgach, i pamiętaj, że w tych modelach zerujemy odczyt przed pomiarem."
           }
         },
         {
@@ -60,7 +60,7 @@
           "name": "Jaki zakres wybrać?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Powyżej najwyższego prądu roboczego, z zapasem na prąd rozruchowy, jeśli go mierzysz."
+            "text": "Wybierz zakres powyżej najwyższego prądu roboczego, z zapasem przeciw nasyceniu, ale bez przesady: zbyt duży zakres traci rozdzielczość przy małych prądach. Jeśli chodzi o rozruch silnika, prąd rozruchowy, szukaj modelu z osobną funkcją do uchwycenia tego szybkiego piku."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Czy potrzebuję True RMS?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Przy napędach i odbiornikach elektronicznych tak."
+            "text": "Przy falownikach, zasilaczach impulsowych i odbiornikach elektronicznych ogólnie tak, ponieważ prąd jest tam odkształcony i zwykły miernik mocno się myli. Przy prostym obciążeniu rezystancyjnym, z czystą sinusoidą, oba typy czytają niemal tak samo, więc True RMS liczy się głównie przy elektronice."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Czy może mierzyć też napięcie?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Wiele modeli mierzy napięcie i rezystancję przewodami pomiarowymi."
+            "text": "Wiele modeli mierzy przewodami pomiarowymi: napięcie AC i DC, rezystancję, ciągłość, a czasem pojemność i temperaturę. Cęgi zajmują się prądem bez otwierania obwodu, a przewody resztą, zawsze z poszanowaniem kategorii CAT i maksymalnego napięcia przyrządu."
           }
         }
       ]
@@ -113,7 +113,7 @@
       <h2>Typowe błędy</h2>
       <ul class="check-list errors"><li>Kupowanie miernika tylko AC do pomiaru DC akumulatora i fotowoltaiki.</li><li>Zbyt małe szczęki do kabla zasilającego.</li><li>Obejmowanie dwóch przewodów razem i znoszenie pola magnetycznego.</li><li>Pomijanie dokładności przy małym prądzie sterowania.</li></ul>
       <h2>Często zadawane pytania</h2>
-      <div class="faq"><details><summary>Czy miernik cęgowy mierzy prąd DC?</summary><p>Tylko modele AC/DC z czujnikiem Halla; sprawdź specyfikację cęgów.</p></details><details><summary>Jaki zakres wybrać?</summary><p>Powyżej najwyższego prądu roboczego, z zapasem na prąd rozruchowy, jeśli go mierzysz.</p></details><details><summary>Czy potrzebuję True RMS?</summary><p>Przy napędach i odbiornikach elektronicznych tak.</p></details><details><summary>Czy może mierzyć też napięcie?</summary><p>Wiele modeli mierzy napięcie i rezystancję przewodami pomiarowymi.</p></details></div>
+      <div class="faq"><details><summary>Czy miernik cęgowy mierzy prąd DC?</summary><p>Tylko modele AC/DC z czujnikiem Halla w cęgach, ponieważ zwykłe cęgi transformatorowe widzą tylko prąd zmienny w czasie i nie mierzą DC. Przed zakupem sprawdź, czy specyfikacja podaje prąd DC na cęgach, i pamiętaj, że w tych modelach zerujemy odczyt przed pomiarem.</p></details><details><summary>Jaki zakres wybrać?</summary><p>Wybierz zakres powyżej najwyższego prądu roboczego, z zapasem przeciw nasyceniu, ale bez przesady: zbyt duży zakres traci rozdzielczość przy małych prądach. Jeśli chodzi o rozruch silnika, prąd rozruchowy, szukaj modelu z osobną funkcją do uchwycenia tego szybkiego piku.</p></details><details><summary>Czy potrzebuję True RMS?</summary><p>Przy falownikach, zasilaczach impulsowych i odbiornikach elektronicznych ogólnie tak, ponieważ prąd jest tam odkształcony i zwykły miernik mocno się myli. Przy prostym obciążeniu rezystancyjnym, z czystą sinusoidą, oba typy czytają niemal tak samo, więc True RMS liczy się głównie przy elektronice.</p></details><details><summary>Czy może mierzyć też napięcie?</summary><p>Wiele modeli mierzy przewodami pomiarowymi: napięcie AC i DC, rezystancję, ciągłość, a czasem pojemność i temperaturę. Cęgi zajmują się prądem bez otwierania obwodu, a przewody resztą, zawsze z poszanowaniem kategorii CAT i maksymalnego napięcia przyrządu.</p></details></div>
       <h2>Powiązane kalkulatory</h2>
       <ul class="related-links"><li><a href="../corrente-motor/">Prąd silnika trójfazowego</a></li><li><a href="../guia-multimetro/">Poradnik zakupu multimetru</a></li><li><a href="../correcao-fator-potencia/">Kompensacja współczynnika mocy</a></li></ul>
     </section>

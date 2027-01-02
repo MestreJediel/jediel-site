@@ -60,7 +60,7 @@
           "name": "Czy połączenie szeregowe podnosi napięcie czy prąd?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Szeregowe podnosi napięcie; prąd pozostaje bliski jednemu panelowi."
+            "text": "Szereg podnosi napięcie, bo dodajemy panele jeden po drugim, a prąd zostaje bliski prądowi jednego panelu. Dziesięć paneli o Voc 40 V w szeregu osiąga 400 V, podczas gdy prąd zwarcia zostaje blisko tych samych 13 A każdego panelu."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Czy połączenie równoległe podnosi napięcie czy prąd?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Równoległe podnosi prąd; napięcie pozostaje napięciem stringu."
+            "text": "Równoległe połączenie podnosi prąd, bo dodajemy stringi obok siebie, a napięcie zostaje napięciem jednego stringu. Dwa stringi 13 A równolegle dają około 26 A, więc kabel, bezpiecznik i wejście falownika muszą wytrzymać ten sumaryczny prąd z zapasem."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Czy mogę mieszać różne panele?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Unikaj tego: najsłabszy panel ogranicza string i może tworzyć gorące punkty."
+            "text": "Unikamy mieszania: w szeregu panel o najmniejszym prądzie ogranicza cały string i może stać się gorącym punktem; równolegle różne napięcia powodują straty. Bez alternatywy dopasuj prąd w szeregu i napięcie równolegle, sprawdź karty katalogowe i zaakceptuj pewną stratę."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Czy Voc zmienia się z temperaturą?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tak: w chłodzie Voc rośnie i może przekroczyć limit falownika."
+            "text": "Tak, i to w niebezpiecznym kierunku: w chłodzie Voc rośnie, przy typowym współczynniku około −0,27 %/°C. String 400 V przy 25 °C może przekroczyć 425 V w poranek 0 °C, dlatego sprawdzamy Voc przy najniższej oczekiwanej temperaturze względem limitu falownika."
           }
         }
       ]
@@ -172,7 +172,7 @@
       <h2>Typowe błędy</h2>
       <ul class="check-list errors"><li>Sumowanie prądu paneli szeregowych.</li><li>Używanie Vmp jako maksimum falownika zamiast Voc.</li><li>Mieszanie bardzo różnych paneli w jednym stringu.</li><li>Pomijanie tego, że stringi równoległe sumują Isc dla kabli i zabezpieczenia.</li></ul>
       <h2>Często zadawane pytania</h2>
-      <div class="faq"><details><summary>Czy połączenie szeregowe podnosi napięcie czy prąd?</summary><p>Szeregowe podnosi napięcie; prąd pozostaje bliski jednemu panelowi.</p></details><details><summary>Czy połączenie równoległe podnosi napięcie czy prąd?</summary><p>Równoległe podnosi prąd; napięcie pozostaje napięciem stringu.</p></details><details><summary>Czy mogę mieszać różne panele?</summary><p>Unikaj tego: najsłabszy panel ogranicza string i może tworzyć gorące punkty.</p></details><details><summary>Czy Voc zmienia się z temperaturą?</summary><p>Tak: w chłodzie Voc rośnie i może przekroczyć limit falownika.</p></details></div>
+      <div class="faq"><details><summary>Czy połączenie szeregowe podnosi napięcie czy prąd?</summary><p>Szereg podnosi napięcie, bo dodajemy panele jeden po drugim, a prąd zostaje bliski prądowi jednego panelu. Dziesięć paneli o Voc 40 V w szeregu osiąga 400 V, podczas gdy prąd zwarcia zostaje blisko tych samych 13 A każdego panelu.</p></details><details><summary>Czy połączenie równoległe podnosi napięcie czy prąd?</summary><p>Równoległe połączenie podnosi prąd, bo dodajemy stringi obok siebie, a napięcie zostaje napięciem jednego stringu. Dwa stringi 13 A równolegle dają około 26 A, więc kabel, bezpiecznik i wejście falownika muszą wytrzymać ten sumaryczny prąd z zapasem.</p></details><details><summary>Czy mogę mieszać różne panele?</summary><p>Unikamy mieszania: w szeregu panel o najmniejszym prądzie ogranicza cały string i może stać się gorącym punktem; równolegle różne napięcia powodują straty. Bez alternatywy dopasuj prąd w szeregu i napięcie równolegle, sprawdź karty katalogowe i zaakceptuj pewną stratę.</p></details><details><summary>Czy Voc zmienia się z temperaturą?</summary><p>Tak, i to w niebezpiecznym kierunku: w chłodzie Voc rośnie, przy typowym współczynniku około −0,27 %/°C. String 400 V przy 25 °C może przekroczyć 425 V w poranek 0 °C, dlatego sprawdzamy Voc przy najniższej oczekiwanej temperaturze względem limitu falownika.</p></details></div>
       <h2>Powiązane kalkulatory</h2>
       <ul class="related-links"><li><a href="../faixa-mppt-inversor/">Zakres MPPT i panele w stringu</a></li><li><a href="../fusivel-string-solar/">Bezpiecznik stringu fotowoltaicznego</a></li><li><a href="../dimensionamento-solar/">Podstawowy dobór instalacji fotowoltaicznej</a></li></ul>
     </section>

@@ -60,7 +60,7 @@
           "name": "Vad är 12 mA på 0–10 bar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "5 bar, halva området."
+            "text": "Det är 5 bar, eftersom 12 mA ligger mitt i området från 4 till 20 mA: 8 mA över starten, alltså hälften av de användbara 16 mA. På en linjär skala från 0 till 10 bar motsvarar halva signalen halva trycket."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Varför 27648?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nominellt räknarvärde för många analoga Siemens-moduler vid nominellt maximum."
+            "text": "Eftersom 27648 är det räknarvärde som många analoga Siemens-moduler lämnar vid nominellt maximum, till exempel vid 20 mA eller 10 V. Ovanför det finns fortfarande marginal för att se överområde före mättning, och skalningen i programmet måste använda samma tal."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Fungerar det för 0–10 V?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja: ange signalminimum 0 och maximum 10."
+            "text": "Ja, det fungerar: ange bara signalminimum 0 och maximum 10 och behåll det visningsområde du vill ha, till exempel 0 till 10 bar. Vid 5 V hamnar resultatet då på halva skalan, förutsatt att sensorn är linjär."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Är 3.6 mA ett fel?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "På många transmittrar betyder under 4 mA fel eller underområde; kontrollera manualen."
+            "text": "På de flesta transmittrar, ja: under 4 mA lämnar signalen det användbara området och betyder oftast fel, trådbrott eller underområde, och 3.6 mA är en klassisk gräns för den varningen. Kontrollera matning, kablage och manualens uppgift för det värdet innan du byter sensor."
           }
         }
       ]
@@ -195,7 +195,7 @@
       <h2>Vanliga misstag</h2>
       <ul class="check-list errors"><li>Att skala 4–20 mA som om det vore 0–20 mA.</li><li>Att oavsiktligt byta tekniskt min/max på inverterade sensorer.</li><li>Att använda en annan PLC-tillverkares räknarområde.</li><li>Att glömma transmitterns matning och belastningsresistor när det är tillämpligt.</li></ul>
       <h2>Vanliga frågor</h2>
-      <div class="faq"><details><summary>Vad är 12 mA på 0–10 bar?</summary><p>5 bar, halva området.</p></details><details><summary>Varför 27648?</summary><p>Nominellt räknarvärde för många analoga Siemens-moduler vid nominellt maximum.</p></details><details><summary>Fungerar det för 0–10 V?</summary><p>Ja: ange signalminimum 0 och maximum 10.</p></details><details><summary>Är 3.6 mA ett fel?</summary><p>På många transmittrar betyder under 4 mA fel eller underområde; kontrollera manualen.</p></details></div>
+      <div class="faq"><details><summary>Vad är 12 mA på 0–10 bar?</summary><p>Det är 5 bar, eftersom 12 mA ligger mitt i området från 4 till 20 mA: 8 mA över starten, alltså hälften av de användbara 16 mA. På en linjär skala från 0 till 10 bar motsvarar halva signalen halva trycket.</p></details><details><summary>Varför 27648?</summary><p>Eftersom 27648 är det räknarvärde som många analoga Siemens-moduler lämnar vid nominellt maximum, till exempel vid 20 mA eller 10 V. Ovanför det finns fortfarande marginal för att se överområde före mättning, och skalningen i programmet måste använda samma tal.</p></details><details><summary>Fungerar det för 0–10 V?</summary><p>Ja, det fungerar: ange bara signalminimum 0 och maximum 10 och behåll det visningsområde du vill ha, till exempel 0 till 10 bar. Vid 5 V hamnar resultatet då på halva skalan, förutsatt att sensorn är linjär.</p></details><details><summary>Är 3.6 mA ett fel?</summary><p>På de flesta transmittrar, ja: under 4 mA lämnar signalen det användbara området och betyder oftast fel, trådbrott eller underområde, och 3.6 mA är en klassisk gräns för den varningen. Kontrollera matning, kablage och manualens uppgift för det värdet innan du byter sensor.</p></details></div>
       <h2>Relaterade kalkylatorer</h2>
       <ul class="related-links"><li><a href="../escala-4-20ma/">4–20 mA-skalning</a></li><li><a href="../conversor-modbus/">Omvandlare för Modbus och register</a></li><li><a href="../pt100/">Pt100/Pt1000</a></li></ul>
     </section>
