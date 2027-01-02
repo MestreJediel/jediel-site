@@ -52,7 +52,7 @@
           "name": "Mäter en tång DC-ström?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Endast AC/DC-modeller med Hallsensor; kontrollera tångens specifikation."
+            "text": "Endast AC/DC-modeller med Hallsensor i tången, eftersom en vanlig transformatortång bara ser varierande ström och inte mäter DC. Kontrollera före köp att specifikationen anger DC-ström på tången, och kom ihåg att vi på dessa modeller nollställer avläsningen före mätning."
           }
         },
         {
@@ -60,7 +60,7 @@
           "name": "Vilket mätområde ska jag välja?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Över den högsta arbetsströmmen, med marginal för startström om du mäter den."
+            "text": "Välj ett mätområde över den högsta arbetsströmmen, med marginal mot mättning, men utan att överdriva: ett för stort område tappar upplösning vid små strömmar. Ska motorstart, startströmmen, mätas, leta efter en modell med egen funktion för att fånga den snabba toppen."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Behöver jag True RMS?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "För frekvensomriktare och elektroniska laster, ja."
+            "text": "För frekvensomriktare, switchade nätaggregat och elektroniska laster i allmänhet, ja, eftersom strömmen där är förvrängd och en vanlig mätare felar rejält. Vid en enkel resistiv last med ren sinusvåg läser båda typerna nästan lika, så True RMS betyder mest vid elektronik."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Kan den mäta spänning också?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Många modeller mäter spänning och resistans via mätkablar."
+            "text": "Många modeller gör det via mätkablarna: AC- och DC-spänning, resistans, kontinuitet och ibland kapacitans och temperatur. Tången sköter strömmen utan att öppna kretsen och kablarna resten, alltid med respekt för CAT-kategori och instrumentets maximala spänning."
           }
         }
       ]
@@ -113,7 +113,7 @@
       <h2>Vanliga misstag</h2>
       <ul class="check-list errors"><li>Att köpa en tång endast för AC för att mäta batteri- och solcells-DC.</li><li>Käften för liten för matarkabeln.</li><li>Att klämma två ledare tillsammans och upphäva magnetfältet.</li><li>Att bortse från noggrannheten vid låg styrström.</li></ul>
       <h2>Vanliga frågor</h2>
-      <div class="faq"><details><summary>Mäter en tång DC-ström?</summary><p>Endast AC/DC-modeller med Hallsensor; kontrollera tångens specifikation.</p></details><details><summary>Vilket mätområde ska jag välja?</summary><p>Över den högsta arbetsströmmen, med marginal för startström om du mäter den.</p></details><details><summary>Behöver jag True RMS?</summary><p>För frekvensomriktare och elektroniska laster, ja.</p></details><details><summary>Kan den mäta spänning också?</summary><p>Många modeller mäter spänning och resistans via mätkablar.</p></details></div>
+      <div class="faq"><details><summary>Mäter en tång DC-ström?</summary><p>Endast AC/DC-modeller med Hallsensor i tången, eftersom en vanlig transformatortång bara ser varierande ström och inte mäter DC. Kontrollera före köp att specifikationen anger DC-ström på tången, och kom ihåg att vi på dessa modeller nollställer avläsningen före mätning.</p></details><details><summary>Vilket mätområde ska jag välja?</summary><p>Välj ett mätområde över den högsta arbetsströmmen, med marginal mot mättning, men utan att överdriva: ett för stort område tappar upplösning vid små strömmar. Ska motorstart, startströmmen, mätas, leta efter en modell med egen funktion för att fånga den snabba toppen.</p></details><details><summary>Behöver jag True RMS?</summary><p>För frekvensomriktare, switchade nätaggregat och elektroniska laster i allmänhet, ja, eftersom strömmen där är förvrängd och en vanlig mätare felar rejält. Vid en enkel resistiv last med ren sinusvåg läser båda typerna nästan lika, så True RMS betyder mest vid elektronik.</p></details><details><summary>Kan den mäta spänning också?</summary><p>Många modeller gör det via mätkablarna: AC- och DC-spänning, resistans, kontinuitet och ibland kapacitans och temperatur. Tången sköter strömmen utan att öppna kretsen och kablarna resten, alltid med respekt för CAT-kategori och instrumentets maximala spänning.</p></details></div>
       <h2>Relaterade kalkylatorer</h2>
       <ul class="related-links"><li><a href="../corrente-motor/">Trefasmotorström</a></li><li><a href="../guia-multimetro/">Köpguide för multimeter</a></li><li><a href="../correcao-fator-potencia/">Effektfaktorkorrigering</a></li></ul>
     </section>

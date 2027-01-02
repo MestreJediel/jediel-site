@@ -60,7 +60,7 @@
           "name": "Kan liten skugga sänka allt?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Den kan sänka en sträng utan bypass/optimering, men dioder och MPPT hjälper."
+            "text": "Den kan dra ner långt mer än storleken antyder, eftersom paneler i en sträng arbetar i serie och den skuggade cellen begränsar hela gruppens ström. Bypassdioder isolerar den drabbade delen och MPPT eller optimerare hjälper, men skugga vid en bra timme kostar ändå produktion."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Vilken faktor ska jag använda?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nära 1 med modulelektronik; 1.3 till 2 som stränguppskattning."
+            "text": "Nära 1 när det finns elektronik per modul, som optimerare eller mikroväxelriktare, eftersom förlusten stannar nära den skuggade ytan. I en vanlig sträng uppskattar vi 1,3 till 2: skugga på 10 % av ytan kan bli 13 % till 20 % förlust, beroende på läge och tid."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Löser optimerare all skugga?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "De minskar mismatch men skapar ingen sol vid stark blockering."
+            "text": "Den minskar mismatch, eftersom varje modul arbetar vid sin bästa punkt utan att dra ner grannarna, men den skapar ingen sol där blockeringen är stark. En helt skuggad modul använder bara diffust ljus; vid stor daglig skugga ger omordning oftast mer än elektronik."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Hur mäter jag bättre?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Anteckna tider, takfoton och produktion per sträng/växelriktare."
+            "text": "Anteckna tider då skuggan kommer och går, fotografera taket då och följ produktionen per sträng eller växelriktaringång under klara dagar. Jämförelse med en skuggfri dag och upprepning en annan årstid visar om problemet är tillfälligt eller strukturellt."
           }
         }
       ]
@@ -169,7 +169,7 @@
       <h2>Vanliga misstag</h2>
       <ul class="check-list errors"><li>Att bara räkna skuggarean och bortse från strängeffekter.</li><li>Att använda en timmes skugga som hela månaden.</li><li>Att lova optimerarvinst utan att jämföra kostnaden.</li><li>Att installera under undvikbar skugga i stället för en liten ändring av placeringen.</li></ul>
       <h2>Vanliga frågor</h2>
-      <div class="faq"><details><summary>Kan liten skugga sänka allt?</summary><p>Den kan sänka en sträng utan bypass/optimering, men dioder och MPPT hjälper.</p></details><details><summary>Vilken faktor ska jag använda?</summary><p>Nära 1 med modulelektronik; 1.3 till 2 som stränguppskattning.</p></details><details><summary>Löser optimerare all skugga?</summary><p>De minskar mismatch men skapar ingen sol vid stark blockering.</p></details><details><summary>Hur mäter jag bättre?</summary><p>Anteckna tider, takfoton och produktion per sträng/växelriktare.</p></details></div>
+      <div class="faq"><details><summary>Kan liten skugga sänka allt?</summary><p>Den kan dra ner långt mer än storleken antyder, eftersom paneler i en sträng arbetar i serie och den skuggade cellen begränsar hela gruppens ström. Bypassdioder isolerar den drabbade delen och MPPT eller optimerare hjälper, men skugga vid en bra timme kostar ändå produktion.</p></details><details><summary>Vilken faktor ska jag använda?</summary><p>Nära 1 när det finns elektronik per modul, som optimerare eller mikroväxelriktare, eftersom förlusten stannar nära den skuggade ytan. I en vanlig sträng uppskattar vi 1,3 till 2: skugga på 10 % av ytan kan bli 13 % till 20 % förlust, beroende på läge och tid.</p></details><details><summary>Löser optimerare all skugga?</summary><p>Den minskar mismatch, eftersom varje modul arbetar vid sin bästa punkt utan att dra ner grannarna, men den skapar ingen sol där blockeringen är stark. En helt skuggad modul använder bara diffust ljus; vid stor daglig skugga ger omordning oftast mer än elektronik.</p></details><details><summary>Hur mäter jag bättre?</summary><p>Anteckna tider då skuggan kommer och går, fotografera taket då och följ produktionen per sträng eller växelriktaringång under klara dagar. Jämförelse med en skuggfri dag och upprepning en annan årstid visar om problemet är tillfälligt eller strukturellt.</p></details></div>
       <h2>Relaterade kalkylatorer</h2>
       <ul class="related-links"><li><a href="../geracao-solar-economia/">Solcellsproduktion, besparing och återbetalning</a></li><li><a href="../inclinacao-painel-solar/">Solpanelens lutning och orientering</a></li><li><a href="../dimensionamento-solar/">Grundläggande solcellsdimensionering</a></li></ul>
     </section>

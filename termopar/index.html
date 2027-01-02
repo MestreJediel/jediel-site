@@ -61,7 +61,7 @@
           "name": "Por que o termopar não mede a tensão da tabela a 0 °C?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Porque a tensão gerada depende da diferença entre a junta quente e a junta fria. Se os terminais estiverem a 25 °C, o instrumento recebe a tensão correspondente a essa diferença e compensa o restante."
+            "text": "Porque o termopar gera tensão pela diferença entre a junta quente, no processo, e a junta fria, nos terminais do instrumento, e a tabela usa referência a 0 °C. Com terminais a 25 °C, o sinal corresponde à diferença e o instrumento compensa o restante."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "O que significa medir 0 mV no termopar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Significa que a junta de medição e a junta fria estão na mesma temperatura. Se os terminais estiverem a 25 °C, o processo também estará próximo de 25 °C."
+            "text": "Significa que a junta de medição e a junta fria estão na mesma temperatura, e não necessariamente a 0 °C. Se os terminais estiverem a 25 °C e o instrumento marcar 0 mV, o processo também estará perto de 25 °C, pois não há diferença para gerar tensão."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Posso trocar termopar tipo K por tipo J?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Não sem reconfigurar o instrumento e conferir faixa, cabo de extensão e aplicação. Cada tipo tem relação própria entre temperatura e milivolts."
+            "text": "Não sem reconfigurar o instrumento e conferir faixa, cabo de extensão e aplicação, porque cada tipo tem relação própria entre temperatura e milivolts. Trocar K por J mantendo a configuração antiga gera erro que cresce com a temperatura e pode passar despercebido em leitura baixa."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Leitura caindo quando o forno aquece indica o quê?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Uma causa comum é polaridade invertida. Confira também o tipo configurado no controlador e a identificação dos condutores."
+            "text": "Uma causa comum é polaridade invertida: conforme o forno aquece, o sinal vai para o lado contrário e a leitura cai em vez de subir. Confira a identificação dos condutores, o tipo configurado no controlador e se o cabo de extensão é do mesmo tipo do termopar."
           }
         }
       ]
@@ -225,7 +225,7 @@
       <h2>Erros comuns</h2>
       <ul class="check-list errors"><li>Comparar a tensão medida diretamente com a tabela referida a 0 °C sem considerar a junta fria.</li><li>Usar cabo de extensão ou conector de tipo diferente do termopar.</li><li>Inverter a polaridade dos condutores.</li><li>Configurar o controlador para tipo J com sensor tipo K instalado, ou o contrário.</li><li>Medir milivolts com pontas e conexões em temperaturas muito diferentes sem perceber o efeito das junções adicionais.</li></ul>
       <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>Por que o termopar não mede a tensão da tabela a 0 °C?</summary><p>Porque a tensão gerada depende da diferença entre a junta quente e a junta fria. Se os terminais estiverem a 25 °C, o instrumento recebe a tensão correspondente a essa diferença e compensa o restante.</p></details><details><summary>O que significa medir 0 mV no termopar?</summary><p>Significa que a junta de medição e a junta fria estão na mesma temperatura. Se os terminais estiverem a 25 °C, o processo também estará próximo de 25 °C.</p></details><details><summary>Posso trocar termopar tipo K por tipo J?</summary><p>Não sem reconfigurar o instrumento e conferir faixa, cabo de extensão e aplicação. Cada tipo tem relação própria entre temperatura e milivolts.</p></details><details><summary>Leitura caindo quando o forno aquece indica o quê?</summary><p>Uma causa comum é polaridade invertida. Confira também o tipo configurado no controlador e a identificação dos condutores.</p></details></div>
+      <div class="faq"><details><summary>Por que o termopar não mede a tensão da tabela a 0 °C?</summary><p>Porque o termopar gera tensão pela diferença entre a junta quente, no processo, e a junta fria, nos terminais do instrumento, e a tabela usa referência a 0 °C. Com terminais a 25 °C, o sinal corresponde à diferença e o instrumento compensa o restante.</p></details><details><summary>O que significa medir 0 mV no termopar?</summary><p>Significa que a junta de medição e a junta fria estão na mesma temperatura, e não necessariamente a 0 °C. Se os terminais estiverem a 25 °C e o instrumento marcar 0 mV, o processo também estará perto de 25 °C, pois não há diferença para gerar tensão.</p></details><details><summary>Posso trocar termopar tipo K por tipo J?</summary><p>Não sem reconfigurar o instrumento e conferir faixa, cabo de extensão e aplicação, porque cada tipo tem relação própria entre temperatura e milivolts. Trocar K por J mantendo a configuração antiga gera erro que cresce com a temperatura e pode passar despercebido em leitura baixa.</p></details><details><summary>Leitura caindo quando o forno aquece indica o quê?</summary><p>Uma causa comum é polaridade invertida: conforme o forno aquece, o sinal vai para o lado contrário e a leitura cai em vez de subir. Confira a identificação dos condutores, o tipo configurado no controlador e se o cabo de extensão é do mesmo tipo do termopar.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../pt100/">Converter resistência Pt100/Pt1000 em temperatura</a></li><li><a href="../escala-4-20ma/">Converter sinal 4–20 mA em valor de processo</a></li><li><a href="../divisor-tensao-led/">Calcular divisor de tensão e resistor para LED</a></li></ul>
     </section>

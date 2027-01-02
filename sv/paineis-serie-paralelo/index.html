@@ -60,7 +60,7 @@
           "name": "Höjer serie spänning eller ström?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Serie höjer spänningen; strömmen förblir nära en panels."
+            "text": "Serie höjer spänningen, eftersom vi lägger panelerna efter varandra, och strömmen stannar nära en enda panels. Tio paneler med Voc 40 V i serie når 400 V, medan kortslutningsströmmen stannar nära samma 13 A från varje panel."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Höjer parallell spänning eller ström?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Parallell höjer strömmen; spänningen förblir strängspänningen."
+            "text": "Parallell höjer strömmen, eftersom vi lägger strängarna bredvid varandra, och spänningen förblir en strängs. Två strängar på 13 A parallellt ger cirka 26 A, så kabel, säkring och växelriktaringång måste klara den summerade strömmen med marginal."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Kan jag blanda olika paneler?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Undvik det: den svagaste panelen begränsar strängen och kan skapa hot spots."
+            "text": "Vi undviker att blanda: i serie begränsar panelen med lägst ström hela strängen och kan bli en hot spot; parallellt ger olika spänningar förluster. Utan alternativ, matcha ström i serie och spänning parallellt, kontrollera databladen och acceptera viss förlust."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Ändras Voc med temperaturen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja: i kallt väder stiger Voc och kan överskrida växelriktarens gräns."
+            "text": "Ja, och åt det farliga hållet: i kyla stiger Voc, med typisk koefficient nära −0,27 %/°C. En sträng på 400 V vid 25 °C kan passera 425 V en morgon med 0 °C; därför kontrollerar vi Voc vid lägsta väntade temperatur mot växelriktarens gräns."
           }
         }
       ]
@@ -172,7 +172,7 @@
       <h2>Vanliga misstag</h2>
       <ul class="check-list errors"><li>Att addera strömmen från paneler i serie.</li><li>Att använda Vmp som växelriktarens maximum i stället för Voc.</li><li>Att blanda mycket olika paneler i en sträng.</li><li>Att glömma att parallella strängar adderar Isc för kablar och skydd.</li></ul>
       <h2>Vanliga frågor</h2>
-      <div class="faq"><details><summary>Höjer serie spänning eller ström?</summary><p>Serie höjer spänningen; strömmen förblir nära en panels.</p></details><details><summary>Höjer parallell spänning eller ström?</summary><p>Parallell höjer strömmen; spänningen förblir strängspänningen.</p></details><details><summary>Kan jag blanda olika paneler?</summary><p>Undvik det: den svagaste panelen begränsar strängen och kan skapa hot spots.</p></details><details><summary>Ändras Voc med temperaturen?</summary><p>Ja: i kallt väder stiger Voc och kan överskrida växelriktarens gräns.</p></details></div>
+      <div class="faq"><details><summary>Höjer serie spänning eller ström?</summary><p>Serie höjer spänningen, eftersom vi lägger panelerna efter varandra, och strömmen stannar nära en enda panels. Tio paneler med Voc 40 V i serie når 400 V, medan kortslutningsströmmen stannar nära samma 13 A från varje panel.</p></details><details><summary>Höjer parallell spänning eller ström?</summary><p>Parallell höjer strömmen, eftersom vi lägger strängarna bredvid varandra, och spänningen förblir en strängs. Två strängar på 13 A parallellt ger cirka 26 A, så kabel, säkring och växelriktaringång måste klara den summerade strömmen med marginal.</p></details><details><summary>Kan jag blanda olika paneler?</summary><p>Vi undviker att blanda: i serie begränsar panelen med lägst ström hela strängen och kan bli en hot spot; parallellt ger olika spänningar förluster. Utan alternativ, matcha ström i serie och spänning parallellt, kontrollera databladen och acceptera viss förlust.</p></details><details><summary>Ändras Voc med temperaturen?</summary><p>Ja, och åt det farliga hållet: i kyla stiger Voc, med typisk koefficient nära −0,27 %/°C. En sträng på 400 V vid 25 °C kan passera 425 V en morgon med 0 °C; därför kontrollerar vi Voc vid lägsta väntade temperatur mot växelriktarens gräns.</p></details></div>
       <h2>Relaterade kalkylatorer</h2>
       <ul class="related-links"><li><a href="../faixa-mppt-inversor/">MPPT-område och paneler per sträng</a></li><li><a href="../fusivel-string-solar/">Säkring för solcellssträng</a></li><li><a href="../dimensionamento-solar/">Grundläggande solcellsdimensionering</a></li></ul>
     </section>

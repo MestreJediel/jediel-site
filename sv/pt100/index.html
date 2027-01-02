@@ -61,7 +61,7 @@
           "name": "Vad är resistansen för en Pt100 vid 0 °C?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En Pt100 är 100 Ω vid 0 °C. En Pt1000 är 1000 Ω vid samma temperatur."
+            "text": "En Pt100 är 100 Ω vid 0 °C, och därifrån kommer namnet; en Pt1000 är 1 000 Ω vid samma temperatur. Resistansen stiger med värme på välkänt sätt: nära 138,5 Ω vid 100 °C, vilket låter instrumentet omvandla ohm till temperatur."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Vad är skillnaden mellan Pt100 och Pt1000?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Den nominella resistansen vid 0 °C: 100 Ω för Pt100 och 1000 Ω för Pt1000. Valet beror på instrumentingången och användningen."
+            "text": "Skillnaden är nominell resistans vid 0 °C: 100 Ω för Pt100 och 1 000 Ω för Pt1000, med ändring cirka 0,385 Ω/°C hos den ena och 3,85 Ω/°C hos den andra. Vi väljer efter instrumentingång, kabel och användning, inte bara utlovad noggrannhet."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Varför ändrar kabelresistansen avläsningen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "I en tvåledaranslutning mäter instrumentet sensorn plus ledarna. Tre- och fyrledaranslutningar minskar eller kompenserar effekten beroende på instrumentet."
+            "text": "Vid tvåtrådsanslutning mäter instrumentet sensorn plus båda ledarnas resistans och läser högre än den verkliga temperaturen: 2 Ω kabel blir cirka 5 °C fel på en Pt100. Tre- och fyrtrådsanslutningar kompenserar detta, fyrtråd strängast."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Kan jag testa en Pt100 med en multimeter?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja, med sensorn frånkopplad och kretsen spänningslös. Jämför den uppmätta resistansen med sensorns kända temperatur och ta hänsyn till kablar och kontakter."
+            "text": "Ja, med sensorn frånkopplad från instrumentet och kretsen spänningslös, genom att mäta resistansen vid elementets anslutningar. Vid 25 °C väntar vi nära 109,7 Ω; ett värde långt därifrån, avbrott eller kortslutning, pekar på sensor-, kabel- eller kontaktproblem, inte konstig temperatur."
           }
         }
       ]
@@ -196,7 +196,7 @@
       <h2>Vanliga misstag</h2>
       <ul class="check-list errors"><li>Att välja Pt100 i instrumentet när den installerade sensorn är en Pt1000, eller tvärtom.</li><li>Att mäta sensorn medan den fortfarande är ansluten till en annan krets och tolka den ekvivalenta resistansen som om den bara vore elementet.</li><li>Att bortse från ledarresistans i en tvåledaranslutning, särskilt med långa kablar.</li><li>Att blanda ihop kompensationsledarna i en treledaranslutning eller byta paren i en fyrledaranslutning.</li><li>Att använda en ohmmeter på en spänningssatt krets.</li></ul>
       <h2>Vanliga frågor</h2>
-      <div class="faq"><details><summary>Vad är resistansen för en Pt100 vid 0 °C?</summary><p>En Pt100 är 100 Ω vid 0 °C. En Pt1000 är 1000 Ω vid samma temperatur.</p></details><details><summary>Vad är skillnaden mellan Pt100 och Pt1000?</summary><p>Den nominella resistansen vid 0 °C: 100 Ω för Pt100 och 1000 Ω för Pt1000. Valet beror på instrumentingången och användningen.</p></details><details><summary>Varför ändrar kabelresistansen avläsningen?</summary><p>I en tvåledaranslutning mäter instrumentet sensorn plus ledarna. Tre- och fyrledaranslutningar minskar eller kompenserar effekten beroende på instrumentet.</p></details><details><summary>Kan jag testa en Pt100 med en multimeter?</summary><p>Ja, med sensorn frånkopplad och kretsen spänningslös. Jämför den uppmätta resistansen med sensorns kända temperatur och ta hänsyn till kablar och kontakter.</p></details></div>
+      <div class="faq"><details><summary>Vad är resistansen för en Pt100 vid 0 °C?</summary><p>En Pt100 är 100 Ω vid 0 °C, och därifrån kommer namnet; en Pt1000 är 1 000 Ω vid samma temperatur. Resistansen stiger med värme på välkänt sätt: nära 138,5 Ω vid 100 °C, vilket låter instrumentet omvandla ohm till temperatur.</p></details><details><summary>Vad är skillnaden mellan Pt100 och Pt1000?</summary><p>Skillnaden är nominell resistans vid 0 °C: 100 Ω för Pt100 och 1 000 Ω för Pt1000, med ändring cirka 0,385 Ω/°C hos den ena och 3,85 Ω/°C hos den andra. Vi väljer efter instrumentingång, kabel och användning, inte bara utlovad noggrannhet.</p></details><details><summary>Varför ändrar kabelresistansen avläsningen?</summary><p>Vid tvåtrådsanslutning mäter instrumentet sensorn plus båda ledarnas resistans och läser högre än den verkliga temperaturen: 2 Ω kabel blir cirka 5 °C fel på en Pt100. Tre- och fyrtrådsanslutningar kompenserar detta, fyrtråd strängast.</p></details><details><summary>Kan jag testa en Pt100 med en multimeter?</summary><p>Ja, med sensorn frånkopplad från instrumentet och kretsen spänningslös, genom att mäta resistansen vid elementets anslutningar. Vid 25 °C väntar vi nära 109,7 Ω; ett värde långt därifrån, avbrott eller kortslutning, pekar på sensor-, kabel- eller kontaktproblem, inte konstig temperatur.</p></details></div>
       <h2>Relaterade kalkylatorer</h2>
       <ul class="related-links"><li><a href="../termopar/">Omvandla termoelement typ K och J</a></li><li><a href="../escala-4-20ma/">Omvandla en 4–20 mA-signal till processvärde</a></li><li><a href="../divisor-tensao-led/">Beräkna spänningsdelare och LED</a></li></ul>
     </section>

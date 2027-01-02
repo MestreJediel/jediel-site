@@ -61,7 +61,7 @@
           "name": "Varför mäter termoelementet inte tabellspänningen vid 0 °C?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Eftersom den genererade spänningen beror på skillnaden mellan den varma lödningen och den kalla lödningen. Om anslutningarna är 25 °C får instrumentet spänningen som motsvarar skillnaden och kompenserar resten."
+            "text": "Eftersom termoelementet alstrar spänning ur skillnaden mellan den varma lödningen i processen och den kalla lödningen vid instrumentets anslutningar, och tabellen använder 0 °C som referens. Med anslutningar på 25 °C motsvarar signalen skillnaden och instrumentet kompenserar resten."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Vad betyder det att mäta 0 mV på termoelementet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Det betyder att mätlödningen och den kalla lödningen har samma temperatur. Om anslutningarna är 25 °C är processen också nära 25 °C."
+            "text": "Det betyder att mätlödningen och den kalla lödningen har samma temperatur, inte nödvändigtvis 0 °C. Är anslutningarna 25 °C och instrumentet visar 0 mV är processen också nära 25 °C, eftersom ingen skillnad alstrar spänning."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Kan jag ersätta ett termoelement typ K med typ J?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Inte utan att konfigurera om instrumentet och kontrollera område, förlängningskabel och användning. Varje typ har sitt eget samband mellan temperatur och millivolt."
+            "text": "Inte utan att konfigurera om instrumentet och kontrollera område, förlängningskabel och användning, eftersom varje typ har sitt eget samband mellan temperatur och millivolt. Att byta K mot J med gammal inställning skapar ett fel som växer med temperaturen och kan döljas vid låg avläsning."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Vad tyder en avläsning som sjunker när ugnen värms upp på?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En vanlig orsak är omvänd polaritet. Kontrollera också typen som är konfigurerad i regulatorn och ledarnas identifiering."
+            "text": "En vanlig orsak är omvänd polaritet: när ugnen värms går signalen åt motsatt håll och avläsningen sjunker i stället för att stiga. Kontrollera ledarnas identifiering, typen inställd i regulatorn och om förlängningskabeln passar termoelementets typ."
           }
         }
       ]
@@ -200,7 +200,7 @@
       <h2>Vanliga misstag</h2>
       <ul class="check-list errors"><li>Att jämföra den uppmätta spänningen direkt med tabellen refererad till 0 °C utan hänsyn till den kalla lödningen.</li><li>Att använda förlängningskabel eller kontakt av annan typ än termoelementet.</li><li>Att vända ledarnas polaritet.</li><li>Att konfigurera regulatorn för typ J med en sensor typ K installerad, eller tvärtom.</li><li>Att mäta millivolt med mätkablar och anslutningar vid mycket olika temperaturer utan att märka effekten av de extra lödningarna.</li></ul>
       <h2>Vanliga frågor</h2>
-      <div class="faq"><details><summary>Varför mäter termoelementet inte tabellspänningen vid 0 °C?</summary><p>Eftersom den genererade spänningen beror på skillnaden mellan den varma lödningen och den kalla lödningen. Om anslutningarna är 25 °C får instrumentet spänningen som motsvarar skillnaden och kompenserar resten.</p></details><details><summary>Vad betyder det att mäta 0 mV på termoelementet?</summary><p>Det betyder att mätlödningen och den kalla lödningen har samma temperatur. Om anslutningarna är 25 °C är processen också nära 25 °C.</p></details><details><summary>Kan jag ersätta ett termoelement typ K med typ J?</summary><p>Inte utan att konfigurera om instrumentet och kontrollera område, förlängningskabel och användning. Varje typ har sitt eget samband mellan temperatur och millivolt.</p></details><details><summary>Vad tyder en avläsning som sjunker när ugnen värms upp på?</summary><p>En vanlig orsak är omvänd polaritet. Kontrollera också typen som är konfigurerad i regulatorn och ledarnas identifiering.</p></details></div>
+      <div class="faq"><details><summary>Varför mäter termoelementet inte tabellspänningen vid 0 °C?</summary><p>Eftersom termoelementet alstrar spänning ur skillnaden mellan den varma lödningen i processen och den kalla lödningen vid instrumentets anslutningar, och tabellen använder 0 °C som referens. Med anslutningar på 25 °C motsvarar signalen skillnaden och instrumentet kompenserar resten.</p></details><details><summary>Vad betyder det att mäta 0 mV på termoelementet?</summary><p>Det betyder att mätlödningen och den kalla lödningen har samma temperatur, inte nödvändigtvis 0 °C. Är anslutningarna 25 °C och instrumentet visar 0 mV är processen också nära 25 °C, eftersom ingen skillnad alstrar spänning.</p></details><details><summary>Kan jag ersätta ett termoelement typ K med typ J?</summary><p>Inte utan att konfigurera om instrumentet och kontrollera område, förlängningskabel och användning, eftersom varje typ har sitt eget samband mellan temperatur och millivolt. Att byta K mot J med gammal inställning skapar ett fel som växer med temperaturen och kan döljas vid låg avläsning.</p></details><details><summary>Vad tyder en avläsning som sjunker när ugnen värms upp på?</summary><p>En vanlig orsak är omvänd polaritet: när ugnen värms går signalen åt motsatt håll och avläsningen sjunker i stället för att stiga. Kontrollera ledarnas identifiering, typen inställd i regulatorn och om förlängningskabeln passar termoelementets typ.</p></details></div>
       <h2>Relaterade kalkylatorer</h2>
       <ul class="related-links"><li><a href="../pt100/">Omvandla Pt100/Pt1000 till temperatur</a></li><li><a href="../escala-4-20ma/">Skala en 4–20 mA-transmitter</a></li><li><a href="../divisor-tensao-led/">Beräkna spänningsdelare och LED-resistor</a></li></ul>
     </section>

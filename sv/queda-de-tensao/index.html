@@ -61,7 +61,7 @@
           "name": "Är avståndet enkel väg eller tur och retur?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ange bara avståndet enkel väg, från elcentralen eller källan till lasten. I beräkningen för enfas, tvåfas eller DC representerar faktorn 2 redan fram- och återledaren."
+            "text": "Ange bara enkel väg, från centralen eller källan till lasten: står lasten 30 m bort skriver vi 30 m, även om hela vägen har 60 m ledare. Vid enfas-, tvåfas- eller DC-beräkning täcker faktorn 2 redan fram och tillbaka."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Gäller gränsen 4 % för alla kretsar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "På den här sidan är 4 % referensen för att ange minsta area. Den tillämpliga gränsen beror på kretstyp, projektering och gällande lokala regler och standarder; kontrollera före installation."
+            "text": "På den här sidan är 4 % referensen för minsta area, ingen regel för varje krets. Vid 220 V betyder 4 % 8,8 V förlust på vägen; gällande gräns beror på kretstyp, ursprungspunkt, projektering och aktuella normer."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Minskar större kabelarea spänningsfallet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja. Med oförändrad spänning, ström, avstånd och material är spänningsfallet omvänt proportionellt mot arean: större area ger lägre resistans per meter."
+            "text": "Ja, och direkt: med samma spänning, ström, avstånd och material är spänningsfallet omvänt proportionellt mot arean, eftersom tjockare kabel har mindre resistans per meter. Dubbel area halverar fallet ungefär, till priset av större kabel, rör och anslutningar."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Varför kräver aluminium vanligtvis större area än koppar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Eftersom dess resistivitet är högre. För samma spänningsfall behöver en aluminiumledare större area samt kompatibla anslutningar och tillbehör."
+            "text": "Eftersom aluminiums resistivitet är högre, cirka 1,6 gånger kopparns, behöver det större area för samma fall: en krets som kräver 10 mm² i koppar kan kräva nära 16 mm² i aluminium. Anslutningar och tillbehör måste också passa materialet."
           }
         }
       ]
@@ -172,7 +172,7 @@
       <h2>Vanliga misstag</h2>
       <ul class="check-list errors"><li>Att ange avståndet tur och retur: här är avståndet endast enkel väg, eftersom formelfaktorn redan tar hänsyn till återledaren i enfas-, tvåfas- eller DC-kretsar.</li><li>Att använda dvärgbrytarens ström i stället för den verkliga eller dimensionerande lastströmmen.</li><li>Att blanda ihop fasspänning med huvudspänning i ett trefassystem.</li><li>Att välja kabel enbart efter spänningsfall och glömma strömförmåga, skydd, uppvärmning och spänningsfall vid anslutningar.</li><li>Att tillämpa resultatet på aluminiumkabel utan att kontrollera anslutningar och materialkompatibilitet.</li></ul>
       <h2>Vanliga frågor</h2>
-      <div class="faq"><details><summary>Är avståndet enkel väg eller tur och retur?</summary><p>Ange bara avståndet enkel väg, från elcentralen eller källan till lasten. I beräkningen för enfas, tvåfas eller DC representerar faktorn 2 redan fram- och återledaren.</p></details><details><summary>Gäller gränsen 4 % för alla kretsar?</summary><p>På den här sidan är 4 % referensen för att ange minsta area. Den tillämpliga gränsen beror på kretstyp, projektering och gällande lokala regler och standarder; kontrollera före installation.</p></details><details><summary>Minskar större kabelarea spänningsfallet?</summary><p>Ja. Med oförändrad spänning, ström, avstånd och material är spänningsfallet omvänt proportionellt mot arean: större area ger lägre resistans per meter.</p></details><details><summary>Varför kräver aluminium vanligtvis större area än koppar?</summary><p>Eftersom dess resistivitet är högre. För samma spänningsfall behöver en aluminiumledare större area samt kompatibla anslutningar och tillbehör.</p></details></div>
+      <div class="faq"><details><summary>Är avståndet enkel väg eller tur och retur?</summary><p>Ange bara enkel väg, från centralen eller källan till lasten: står lasten 30 m bort skriver vi 30 m, även om hela vägen har 60 m ledare. Vid enfas-, tvåfas- eller DC-beräkning täcker faktorn 2 redan fram och tillbaka.</p></details><details><summary>Gäller gränsen 4 % för alla kretsar?</summary><p>På den här sidan är 4 % referensen för minsta area, ingen regel för varje krets. Vid 220 V betyder 4 % 8,8 V förlust på vägen; gällande gräns beror på kretstyp, ursprungspunkt, projektering och aktuella normer.</p></details><details><summary>Minskar större kabelarea spänningsfallet?</summary><p>Ja, och direkt: med samma spänning, ström, avstånd och material är spänningsfallet omvänt proportionellt mot arean, eftersom tjockare kabel har mindre resistans per meter. Dubbel area halverar fallet ungefär, till priset av större kabel, rör och anslutningar.</p></details><details><summary>Varför kräver aluminium vanligtvis större area än koppar?</summary><p>Eftersom aluminiums resistivitet är högre, cirka 1,6 gånger kopparns, behöver det större area för samma fall: en krets som kräver 10 mm² i koppar kan kräva nära 16 mm² i aluminium. Anslutningar och tillbehör måste också passa materialet.</p></details></div>
       <h2>Relaterade kalkylatorer</h2>
       <ul class="related-links"><li><a href="../corrente-potencia/">Beräkna ström utifrån effekt</a></li><li><a href="../awg-mm2/">Omvandla AWG-storlek till mm²</a></li><li><a href="../consumo-energia/">Uppskatta energiförbrukning och kostnad</a></li></ul>
     </section>
