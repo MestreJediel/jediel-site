@@ -4,7 +4,7 @@
 
 /* v24 (01/01/2027): home nova em 6 áreas com subbotões nos 9 idiomas.
    As homes e /livros/ já estavam no precache abaixo. */
-const CACHE = 'jediel-v26';
+const CACHE = 'jediel-v27';
 
 const PRECACHE = [
   './',
