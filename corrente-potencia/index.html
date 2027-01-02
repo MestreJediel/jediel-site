@@ -61,7 +61,7 @@
           "name": "Como calcular a corrente de um motor trifásico?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Divida a potência ativa por √3 × tensão entre fases × fator de potência × rendimento. Se a potência for a do eixo, o rendimento converte essa exigência em potência elétrica absorvida."
+            "text": "Divida a potência ativa por √3 × tensão entre fases × fator de potência × rendimento, porque no trifásico a potência se reparte pelas três fases. Por exemplo, 15 kW elétricos em 380 V com FP 0,85 e rendimento 100% dão perto de 26,8 A. Se for potência de eixo, o rendimento converte em potência elétrica absorvida."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "O que acontece se o fator de potência diminuir?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Para a mesma potência ativa e tensão, a corrente aumenta. Por isso, cargas com baixo fator de potência exigem mais dos cabos e da alimentação."
+            "text": "A corrente aumenta, porque a parcela útil continua a mesma, mas uma parte maior da corrente passa a só ir e voltar sem produzir trabalho. Caindo o FP de 0,95 para 0,75, a corrente sobe cerca de 27% para a mesma potência e tensão. É por isso que FP baixo pesa em cabos, transformador e conta de reativo."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Quando devo usar rendimento de 100%?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Quando a potência informada já representa a potência elétrica consumida. Use rendimento menor que 100% quando partir da potência mecânica útil, como a potência no eixo de um motor."
+            "text": "Use 100% quando a potência informada já é a elétrica consumida, como a de um aquecedor ou a lida num medidor. Use rendimento menor quando partir da potência mecânica útil, como a de eixo na placa do motor. Nesse caso, com 90% de rendimento, a corrente calculada fica cerca de 11% maior, cobrindo as perdas internas."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "A corrente da placa do motor pode ser diferente do cálculo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sim. A placa considera características reais do motor e suas condições nominais. Para instalação e proteção, os dados do fabricante devem prevalecer sobre uma estimativa genérica."
+            "text": "Pode, e é normal haver alguma diferença. A placa traz valores reais daquele motor, medidos nas condições nominais do fabricante, enquanto o cálculo usa FP e rendimento estimados por nós. Para cabo e proteção, prevalece a placa; o cálculo serve para conferir ordem de grandeza e perceber se algo está fora do esperado."
           }
         }
       ]
@@ -190,7 +190,7 @@
       <h2>Erros comuns</h2>
       <ul class="check-list errors"><li>Usar tensão fase-neutro em um cálculo trifásico que pede tensão entre fases.</li><li>Ignorar o fator de potência de motores e cargas indutivas.</li><li>Aplicar rendimento sobre uma potência que já é elétrica de entrada.</li><li>Dimensionar proteção apenas pela corrente calculada, sem considerar partida, regime de serviço e dados do fabricante.</li><li>Confundir potência ativa em W ou kW com potência aparente em VA ou kVA.</li></ul>
       <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>Como calcular a corrente de um motor trifásico?</summary><p>Divida a potência ativa por √3 × tensão entre fases × fator de potência × rendimento. Se a potência for a do eixo, o rendimento converte essa exigência em potência elétrica absorvida.</p></details><details><summary>O que acontece se o fator de potência diminuir?</summary><p>Para a mesma potência ativa e tensão, a corrente aumenta. Por isso, cargas com baixo fator de potência exigem mais dos cabos e da alimentação.</p></details><details><summary>Quando devo usar rendimento de 100%?</summary><p>Quando a potência informada já representa a potência elétrica consumida. Use rendimento menor que 100% quando partir da potência mecânica útil, como a potência no eixo de um motor.</p></details><details><summary>A corrente da placa do motor pode ser diferente do cálculo?</summary><p>Sim. A placa considera características reais do motor e suas condições nominais. Para instalação e proteção, os dados do fabricante devem prevalecer sobre uma estimativa genérica.</p></details></div>
+      <div class="faq"><details><summary>Como calcular a corrente de um motor trifásico?</summary><p>Divida a potência ativa por √3 × tensão entre fases × fator de potência × rendimento, porque no trifásico a potência se reparte pelas três fases. Por exemplo, 15 kW elétricos em 380 V com FP 0,85 e rendimento 100% dão perto de 26,8 A. Se for potência de eixo, o rendimento converte em potência elétrica absorvida.</p></details><details><summary>O que acontece se o fator de potência diminuir?</summary><p>A corrente aumenta, porque a parcela útil continua a mesma, mas uma parte maior da corrente passa a só ir e voltar sem produzir trabalho. Caindo o FP de 0,95 para 0,75, a corrente sobe cerca de 27% para a mesma potência e tensão. É por isso que FP baixo pesa em cabos, transformador e conta de reativo.</p></details><details><summary>Quando devo usar rendimento de 100%?</summary><p>Use 100% quando a potência informada já é a elétrica consumida, como a de um aquecedor ou a lida num medidor. Use rendimento menor quando partir da potência mecânica útil, como a de eixo na placa do motor. Nesse caso, com 90% de rendimento, a corrente calculada fica cerca de 11% maior, cobrindo as perdas internas.</p></details><details><summary>A corrente da placa do motor pode ser diferente do cálculo?</summary><p>Pode, e é normal haver alguma diferença. A placa traz valores reais daquele motor, medidos nas condições nominais do fabricante, enquanto o cálculo usa FP e rendimento estimados por nós. Para cabo e proteção, prevalece a placa; o cálculo serve para conferir ordem de grandeza e perceber se algo está fora do esperado.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../queda-de-tensao/">Calcular queda de tensão e seção do cabo</a></li><li><a href="../consumo-energia/">Estimar consumo em kWh e custo mensal</a></li><li><a href="../awg-mm2/">Converter bitola AWG para mm²</a></li></ul>
     </section>

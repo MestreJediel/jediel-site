@@ -177,10 +177,10 @@ table.loop th{background:var(--page-soft)}
       </ul>
       <h2>Perguntas frequentes</h2>
       <div class="faq">
-        <details><summary>Qual a carga máxima de um transmissor 4–20 mA com fonte de 24 V?</summary><p>Depende da tensão mínima do transmissor. Com 12 V de mínimo e 20 mA: (24 − 12) ÷ 0,020 = 600 Ω no total, somando entrada do CLP, cabo e tudo que estiver em série.</p></details>
-        <details><summary>Por que a entrada do CLP costuma ser 250 Ω?</summary><p>Porque 250 Ω transforma 4 mA em 1 V e 20 mA em 5 V, faixa clássica das entradas analógicas, e é a resistência que a comunicação HART espera para funcionar bem.</p></details>
-        <details><summary>O sinal para em 17–18 mA e não sobe. Pode ser carga demais?</summary><p>Pode. É o sintoma clássico de falta de tensão: a malha vai bem até certo ponto e depois o transmissor não tem tensão para empurrar mais corrente. Confira a tensão nos bornes dele com o processo perto do fundo de escala e refaça esta conta.</p></details>
-        <details><summary>Posso colocar dois indicadores em série na mesma malha?</summary><p>Se a soma das quedas couber na folga, sim. Some a resistência ou a queda fixa de cada um nos campos desta calculadora e confira a tensão que sobra para o transmissor.</p></details>
+        <details><summary>Qual a carga máxima de um transmissor 4–20 mA com fonte de 24 V?</summary><p>Depende da tensão mínima do transmissor, porque é ela que sobra para a carga da malha. Com fonte de 24 V, mínimo de 12 V e corrente de 20 mA, a conta é (24 − 12) ÷ 0,020 = 600 Ω no total, somando entrada do CLP, cabo e tudo que estiver em série.</p></details>
+        <details><summary>Por que a entrada do CLP costuma ser 250 Ω?</summary><p>Porque 250 Ω transforma a corrente em tensão numa faixa fácil de ler: 4 mA viram 1 V e 20 mA viram 5 V, faixa clássica das entradas analógicas. É também a resistência que a comunicação HART espera encontrar na malha para o sinal digital se sobrepor à corrente sem se perder.</p></details>
+        <details><summary>O sinal para em 17–18 mA e não sobe. Pode ser carga demais?</summary><p>Pode ser, sim: é o sintoma clássico de falta de tensão, em que a malha vai bem até certo ponto e depois o transmissor não tem tensão para empurrar mais corrente. Confira a tensão nos bornes dele com o processo perto do fundo de escala e refaça esta conta somando todas as quedas em série.</p></details>
+        <details><summary>Posso colocar dois indicadores em série na mesma malha?</summary><p>Se a soma das quedas couber na folga da malha, sim, os dois podem ficar em série recebendo a mesma corrente de 4–20 mA. Some a resistência ou a queda fixa de cada indicador nos campos desta calculadora e confira quanta tensão ainda sobra para o transmissor trabalhar no fundo de escala.</p></details>
       </div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links">

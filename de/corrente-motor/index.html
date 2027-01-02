@@ -60,7 +60,7 @@
           "name": "Wie hoch ist der Strom eines Motors mit 10 PS bei 380 V?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Etwa 14.6 A bei Leistungsfaktor 0.85 und 90 % Wirkungsgrad. Prüfen Sie immer das Typenschild."
+            "text": "Etwa 14.6 A, bei einem Leistungsfaktor von 0.85 und 90 % Wirkungsgrad, typischen Werten für diese Größe. Die Rechnung geht von der Wellenleistung aus und teilt durch √3 × 380 V × Leistungsfaktor × Wirkungsgrad. Da jeder Hersteller eigene Zahlen hat, prüfen Sie vor der Auslegung von Kabel und Schutz immer den Strom auf dem Motortypenschild."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Brauche ich den Wirkungsgrad?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja, wenn die Leistung Wellenleistung vom Typenschild in PS oder kW ist."
+            "text": "Ja, wenn die eingegebene Leistung die Wellenleistung in cv oder kW ist, wie auf dem Typenschild angegeben. Der Wirkungsgrad zeigt, wie viel der elektrischen Energie mechanische Arbeit wird; der Rest wird Wärme. Bei 90 % Wirkungsgrad teilen wir durch 0.90, und der Strom steigt gegenüber der unkorrigierten Rechnung um etwa 11 %."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Was ist mit Einphasenmotoren?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Verwenden Sie den Rechner Strom × Leistung, ohne den √3-Faktor."
+            "text": "Für einen Einphasenmotor nutzen Sie den Rechner Strom × Leistung, der ohne den √3-Faktor des Drehstroms arbeitet. Die Formel wird I = P ÷ (V × Leistungsfaktor × Wirkungsgrad). Ein Motor mit 1 cv an 220 V, Leistungsfaktor 0.85 und 80 % Wirkungsgrad liegt bei etwa 4.9 A, Typenschild immer prüfen."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Ersetzt das das Typenschild?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nein. Es ist eine Prüfschätzung; Schutz und Kabel folgen Typenschild und Normen."
+            "text": "Nein. Die Rechnung ist eine schnelle Kontrollschätzung, nützlich, um zu sehen, ob ein Messwert Sinn ergibt. Kabel, Leitungsschutzschalter und Motorschutzrelais folgen dem Nennstrom des Typenschilds und den Installationsnormen, denn der Hersteller kennt den Motor wirklich, mit seinen Verlusten und Nennbedingungen."
           }
         }
       ]
@@ -170,7 +170,7 @@
       <h2>Häufige Fehler</h2>
       <ul class="check-list errors"><li>Elektrische Eingangsleistung als Wellenleistung verwenden und den Wirkungsgrad doppelt zählen.</li><li>Leistungsfaktor ignorieren und Kabel und Schutz zu klein auslegen.</li><li>PS mit kW verwechseln: 1 PS = 0.7355 kW.</li><li>Das Überlastrelais nach dem Anlaufstrom einstellen.</li></ul>
       <h2>Häufige Fragen</h2>
-      <div class="faq"><details><summary>Wie hoch ist der Strom eines Motors mit 10 PS bei 380 V?</summary><p>Etwa 14.6 A bei Leistungsfaktor 0.85 und 90 % Wirkungsgrad. Prüfen Sie immer das Typenschild.</p></details><details><summary>Brauche ich den Wirkungsgrad?</summary><p>Ja, wenn die Leistung Wellenleistung vom Typenschild in PS oder kW ist.</p></details><details><summary>Was ist mit Einphasenmotoren?</summary><p>Verwenden Sie den Rechner Strom × Leistung, ohne den √3-Faktor.</p></details><details><summary>Ersetzt das das Typenschild?</summary><p>Nein. Es ist eine Prüfschätzung; Schutz und Kabel folgen Typenschild und Normen.</p></details></div>
+      <div class="faq"><details><summary>Wie hoch ist der Strom eines Motors mit 10 PS bei 380 V?</summary><p>Etwa 14.6 A, bei einem Leistungsfaktor von 0.85 und 90 % Wirkungsgrad, typischen Werten für diese Größe. Die Rechnung geht von der Wellenleistung aus und teilt durch √3 × 380 V × Leistungsfaktor × Wirkungsgrad. Da jeder Hersteller eigene Zahlen hat, prüfen Sie vor der Auslegung von Kabel und Schutz immer den Strom auf dem Motortypenschild.</p></details><details><summary>Brauche ich den Wirkungsgrad?</summary><p>Ja, wenn die eingegebene Leistung die Wellenleistung in cv oder kW ist, wie auf dem Typenschild angegeben. Der Wirkungsgrad zeigt, wie viel der elektrischen Energie mechanische Arbeit wird; der Rest wird Wärme. Bei 90 % Wirkungsgrad teilen wir durch 0.90, und der Strom steigt gegenüber der unkorrigierten Rechnung um etwa 11 %.</p></details><details><summary>Was ist mit Einphasenmotoren?</summary><p>Für einen Einphasenmotor nutzen Sie den Rechner Strom × Leistung, der ohne den √3-Faktor des Drehstroms arbeitet. Die Formel wird I = P ÷ (V × Leistungsfaktor × Wirkungsgrad). Ein Motor mit 1 cv an 220 V, Leistungsfaktor 0.85 und 80 % Wirkungsgrad liegt bei etwa 4.9 A, Typenschild immer prüfen.</p></details><details><summary>Ersetzt das das Typenschild?</summary><p>Nein. Die Rechnung ist eine schnelle Kontrollschätzung, nützlich, um zu sehen, ob ein Messwert Sinn ergibt. Kabel, Leitungsschutzschalter und Motorschutzrelais folgen dem Nennstrom des Typenschilds und den Installationsnormen, denn der Hersteller kennt den Motor wirklich, mit seinen Verlusten und Nennbedingungen.</p></details></div>
       <h2>Verwandte Rechner</h2>
       <ul class="related-links"><li><a href="../corrente-potencia/">Strom × Leistung</a></li><li><a href="../correcao-fator-potencia/">Leistungsfaktor-Kompensation</a></li><li><a href="../bitola-cabo-disjuntor/">Kabelquerschnitt und Leitungsschutzschalter</a></li></ul>
     </section>

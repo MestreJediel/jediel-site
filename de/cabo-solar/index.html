@@ -60,7 +60,7 @@
           "name": "Welchen DC-Spannungsfall sollte ich anstreben?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Viele Auslegungen zielen auf etwa 1 % bis 2 % auf der Strecke, je nach Kosten und Norm."
+            "text": "Viele Auslegungen zielen auf etwa 1 % bis 2 % Spannungsfall auf der Gleichstromstrecke und wägen Energieverlust gegen Kabelkosten ab. Bei einem Strang mit 400 V bedeuten 2 % 8 V Verlust unterwegs; darüber lohnt es sich, einen größeren Querschnitt zu vergleichen, statt diesen Verlust jeden Tag hinzunehmen."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Erzeugt ein größeres Kabel mehr?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Er verringert den Leitungsverlust, mit abnehmendem Nutzen bei wachsendem Querschnitt."
+            "text": "Ein größeres Kabel lässt das Modul nicht mehr erzeugen, verringert aber den Verlust auf der Strecke, weil der Widerstand sinkt und weniger Energie im Kupfer zu Wärme wird. Der Gewinn wird mit jeder Querschnittstufe kleiner, sodass das teurere Kabel über die Jahre irgendwann nur wenig zusätzliche Energie zurückbringt."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Funktioniert das für Drehstrom?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja, wählen Sie Drehstrom-Wechselstrom, um den √3-Faktor zu verwenden."
+            "text": "Ja, wählen Sie Drehstrom-Wechselstrom, dann nutzt der Rechner den √3-Faktor, der auftritt, weil die Spannung zwischen den Phasen höher ist als die Phasenspannung. Das gilt für eine symmetrische Drehstromstrecke, etwa vom Ausgang eines Drehstrom-Wechselrichters zur Verteilung, mit der angegebenen Leiterspannung."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Ersetzt das die Auslegung nach Strombelastbarkeit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nein: Prüfen Sie Verlegeart, Temperatur und Schutz."
+            "text": "Nein, denn Spannungsfall und Strombelastbarkeit sind unterschiedliche Prüfungen: Ein Kabel kann den Spannungsfall bestehen und im Rohr trotzdem zu heiß werden. Prüfen Sie auch Verlegeart, Umgebungstemperatur, Häufung und Schutz, damit der gewählte Querschnitt den Strom in der Dachhitze sicher trägt."
           }
         }
       ]
@@ -172,7 +172,7 @@
       <h2>Häufige Fehler</h2>
       <ul class="check-list errors"><li>Hin- und Rückweg messen und in der Formel noch einmal verdoppeln.</li><li>Gewöhnliches Kabel ohne UV-/DC-Isolierung verwenden.</li><li>Nur den Spannungsfall prüfen und die Strombelastbarkeit vergessen.</li><li>Den Strom eines Moduls auf einem Kabel verwenden, das mehrere Strings verbindet.</li></ul>
       <h2>Häufige Fragen</h2>
-      <div class="faq"><details><summary>Welchen DC-Spannungsfall sollte ich anstreben?</summary><p>Viele Auslegungen zielen auf etwa 1 % bis 2 % auf der Strecke, je nach Kosten und Norm.</p></details><details><summary>Erzeugt ein größeres Kabel mehr?</summary><p>Er verringert den Leitungsverlust, mit abnehmendem Nutzen bei wachsendem Querschnitt.</p></details><details><summary>Funktioniert das für Drehstrom?</summary><p>Ja, wählen Sie Drehstrom-Wechselstrom, um den √3-Faktor zu verwenden.</p></details><details><summary>Ersetzt das die Auslegung nach Strombelastbarkeit?</summary><p>Nein: Prüfen Sie Verlegeart, Temperatur und Schutz.</p></details></div>
+      <div class="faq"><details><summary>Welchen DC-Spannungsfall sollte ich anstreben?</summary><p>Viele Auslegungen zielen auf etwa 1 % bis 2 % Spannungsfall auf der Gleichstromstrecke und wägen Energieverlust gegen Kabelkosten ab. Bei einem Strang mit 400 V bedeuten 2 % 8 V Verlust unterwegs; darüber lohnt es sich, einen größeren Querschnitt zu vergleichen, statt diesen Verlust jeden Tag hinzunehmen.</p></details><details><summary>Erzeugt ein größeres Kabel mehr?</summary><p>Ein größeres Kabel lässt das Modul nicht mehr erzeugen, verringert aber den Verlust auf der Strecke, weil der Widerstand sinkt und weniger Energie im Kupfer zu Wärme wird. Der Gewinn wird mit jeder Querschnittstufe kleiner, sodass das teurere Kabel über die Jahre irgendwann nur wenig zusätzliche Energie zurückbringt.</p></details><details><summary>Funktioniert das für Drehstrom?</summary><p>Ja, wählen Sie Drehstrom-Wechselstrom, dann nutzt der Rechner den √3-Faktor, der auftritt, weil die Spannung zwischen den Phasen höher ist als die Phasenspannung. Das gilt für eine symmetrische Drehstromstrecke, etwa vom Ausgang eines Drehstrom-Wechselrichters zur Verteilung, mit der angegebenen Leiterspannung.</p></details><details><summary>Ersetzt das die Auslegung nach Strombelastbarkeit?</summary><p>Nein, denn Spannungsfall und Strombelastbarkeit sind unterschiedliche Prüfungen: Ein Kabel kann den Spannungsfall bestehen und im Rohr trotzdem zu heiß werden. Prüfen Sie auch Verlegeart, Umgebungstemperatur, Häufung und Schutz, damit der gewählte Querschnitt den Strom in der Dachhitze sicher trägt.</p></details></div>
       <h2>Verwandte Rechner</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Module in Reihe und parallel</a></li><li><a href="../fusivel-string-solar/">Solar-Stringsicherung</a></li><li><a href="../queda-de-tensao/">Spannungsfall und Kabelquerschnitt</a></li></ul>
     </section>

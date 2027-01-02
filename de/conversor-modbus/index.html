@@ -60,7 +60,7 @@
           "name": "Wie lese ich ein Modbus-FLOAT32?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Lesen Sie 2 aufeinanderfolgende Register und setzen Sie IEEE 754 in der Wortreihenfolge des Handbuchs zusammen."
+            "text": "Lesen Sie zwei aufeinanderfolgende 16-Bit-Register und fügen Sie die 32 Bit im IEEE-754-Format zusammen, in der Wortreihenfolge aus dem Gerätehandbuch. Diese Reihenfolge entscheidet, welches Register den hohen Teil der Zahl enthält. Kommt ein absurder Wert heraus, liegt es fast immer an vertauschter Reihenfolge, nicht am Gerät."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Was ist Worttausch?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Die beiden 16-Bit-Register vor der Interpretation des Float vertauschen."
+            "text": "Das bedeutet, die Position der beiden 16-Bit-Register zu vertauschen, bevor der Float interpretiert wird, denn die Hersteller sind sich nicht einig, welches Wort zuerst kommt. Manche senden zuerst den hohen Teil, andere den niedrigen. Wirkt die Zahl riesig oder fast null, ist der Tausch der erste Schritt, bevor man die Verdrahtung verdächtigt."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Kann 65535 gleich −1 sein?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja, als vorzeichenbehaftetes INT16; als UINT16 ist es 65535."
+            "text": "Ja. Bei INT16 mit Vorzeichen reichen die Werte von −32768 bis 32767, und das Bitmuster 65535 stellt −1 dar. Bei UINT16 ohne Vorzeichen ist dasselbe Muster wirklich 65535. Deshalb brauchen wir den im Handbuch angegebenen Typ: Das Register speichert nur Bits, erst die Interpretation gibt ihnen Bedeutung."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Warum wird der Wert multipliziert?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Viele Geräte nutzen skalierte Ganzzahlen, um Gleitkomma zu vermeiden."
+            "text": "Weil viele Geräte statt eines Floats eine Ganzzahl mit Skalierungsfaktor übertragen, was Firmware und Kommunikation vereinfacht. Ein gelesener Wert von 253 kann 25.3 °C bedeuten, mit Faktor 10. Prüfen Sie Faktor und Einheit im Handbuch, bevor Sie die Zahl in SPS oder Leitsystem verwenden."
           }
         }
       ]
@@ -173,7 +173,7 @@
       <h2>Häufige Fehler</h2>
       <ul class="check-list errors"><li>FLOAT32 mit falscher Wortreihenfolge interpretieren.</li><li>Skalierungsfaktor und Dezimalstellen aus dem Handbuch vergessen.</li><li>Adresse 40001 mit Register 0 verwechseln, ohne die Konvention zu prüfen.</li><li>Das falsche Register lesen wegen Versatz um eine Adresse.</li></ul>
       <h2>Häufige Fragen</h2>
-      <div class="faq"><details><summary>Wie lese ich ein Modbus-FLOAT32?</summary><p>Lesen Sie 2 aufeinanderfolgende Register und setzen Sie IEEE 754 in der Wortreihenfolge des Handbuchs zusammen.</p></details><details><summary>Was ist Worttausch?</summary><p>Die beiden 16-Bit-Register vor der Interpretation des Float vertauschen.</p></details><details><summary>Kann 65535 gleich −1 sein?</summary><p>Ja, als vorzeichenbehaftetes INT16; als UINT16 ist es 65535.</p></details><details><summary>Warum wird der Wert multipliziert?</summary><p>Viele Geräte nutzen skalierte Ganzzahlen, um Gleitkomma zu vermeiden.</p></details></div>
+      <div class="faq"><details><summary>Wie lese ich ein Modbus-FLOAT32?</summary><p>Lesen Sie zwei aufeinanderfolgende 16-Bit-Register und fügen Sie die 32 Bit im IEEE-754-Format zusammen, in der Wortreihenfolge aus dem Gerätehandbuch. Diese Reihenfolge entscheidet, welches Register den hohen Teil der Zahl enthält. Kommt ein absurder Wert heraus, liegt es fast immer an vertauschter Reihenfolge, nicht am Gerät.</p></details><details><summary>Was ist Worttausch?</summary><p>Das bedeutet, die Position der beiden 16-Bit-Register zu vertauschen, bevor der Float interpretiert wird, denn die Hersteller sind sich nicht einig, welches Wort zuerst kommt. Manche senden zuerst den hohen Teil, andere den niedrigen. Wirkt die Zahl riesig oder fast null, ist der Tausch der erste Schritt, bevor man die Verdrahtung verdächtigt.</p></details><details><summary>Kann 65535 gleich −1 sein?</summary><p>Ja. Bei INT16 mit Vorzeichen reichen die Werte von −32768 bis 32767, und das Bitmuster 65535 stellt −1 dar. Bei UINT16 ohne Vorzeichen ist dasselbe Muster wirklich 65535. Deshalb brauchen wir den im Handbuch angegebenen Typ: Das Register speichert nur Bits, erst die Interpretation gibt ihnen Bedeutung.</p></details><details><summary>Warum wird der Wert multipliziert?</summary><p>Weil viele Geräte statt eines Floats eine Ganzzahl mit Skalierungsfaktor übertragen, was Firmware und Kommunikation vereinfacht. Ein gelesener Wert von 253 kann 25.3 °C bedeuten, mit Faktor 10. Prüfen Sie Faktor und Einheit im Handbuch, bevor Sie die Zahl in SPS oder Leitsystem verwenden.</p></details></div>
       <h2>Verwandte Rechner</h2>
       <ul class="related-links"><li><a href="../escala-sensores-clp/">Skalierung von Sensor und SPS</a></li><li><a href="../escala-4-20ma/">Skalierung 4–20 mA</a></li><li><a href="../guia-ferramentas/">Kaufberatung Werkzeuge</a></li></ul>
     </section>

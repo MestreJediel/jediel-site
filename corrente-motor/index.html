@@ -60,7 +60,7 @@
           "name": "Qual a corrente de um motor de 10 cv em 380 V?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cerca de 14,6 A com FP 0,85 e rendimento 90%. Confira sempre a placa."
+            "text": "Cerca de 14,6 A, considerando fator de potência 0,85 e rendimento de 90%, valores típicos para esse porte. A conta parte da potência no eixo e divide por √3 × 380 V × FP × rendimento. Como cada fabricante tem seus números, confira sempre a corrente gravada na placa do motor antes de dimensionar cabo e proteção."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Preciso do rendimento no cálculo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sim, se a potência é a de eixo indicada na placa em cv ou kW."
+            "text": "Precisa, quando a potência informada é a de eixo, em cv ou kW, como vem na placa. O rendimento mostra quanto da energia elétrica vira trabalho mecânico; o restante vira calor. Com rendimento de 90%, nós dividimos por 0,90 e a corrente sobe cerca de 11% em relação à conta sem essa correção."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "E motor monofásico?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use a calculadora de corrente × potência, sem o fator √3."
+            "text": "Para motor monofásico, use a calculadora de corrente × potência, que trabalha sem o fator √3, próprio do trifásico. A fórmula vira I = P ÷ (V × FP × rendimento). Um motor de 1 cv em 220 V, com FP 0,85 e rendimento 80%, fica perto de 4,9 A, sempre conferindo a placa."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "A corrente calculada substitui a placa?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Não. É estimativa para conferência; proteção e cabo seguem placa e normas."
+            "text": "Não substitui. O cálculo é uma estimativa para conferência rápida, útil para perceber se um valor medido faz sentido. Cabo, disjuntor e relé térmico seguem a corrente nominal da placa e as normas de instalação, porque é o fabricante quem conhece o motor de verdade, com suas perdas e condições nominais."
           }
         }
       ]
@@ -188,7 +188,7 @@
       <h2>Erros comuns</h2>
       <ul class="check-list errors"><li>Usar potência elétrica de entrada como se fosse de eixo, contando rendimento duas vezes.</li><li>Ignorar fator de potência e subdimensionar cabo e proteção.</li><li>Confundir cv com kW: 1 cv = 0,7355 kW.</li><li>Ajustar relé térmico pela corrente de partida.</li></ul>
       <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>Qual a corrente de um motor de 10 cv em 380 V?</summary><p>Cerca de 14,6 A com FP 0,85 e rendimento 90%. Confira sempre a placa.</p></details><details><summary>Preciso do rendimento no cálculo?</summary><p>Sim, se a potência é a de eixo indicada na placa em cv ou kW.</p></details><details><summary>E motor monofásico?</summary><p>Use a calculadora de corrente × potência, sem o fator √3.</p></details><details><summary>A corrente calculada substitui a placa?</summary><p>Não. É estimativa para conferência; proteção e cabo seguem placa e normas.</p></details></div>
+      <div class="faq"><details><summary>Qual a corrente de um motor de 10 cv em 380 V?</summary><p>Cerca de 14,6 A, considerando fator de potência 0,85 e rendimento de 90%, valores típicos para esse porte. A conta parte da potência no eixo e divide por √3 × 380 V × FP × rendimento. Como cada fabricante tem seus números, confira sempre a corrente gravada na placa do motor antes de dimensionar cabo e proteção.</p></details><details><summary>Preciso do rendimento no cálculo?</summary><p>Precisa, quando a potência informada é a de eixo, em cv ou kW, como vem na placa. O rendimento mostra quanto da energia elétrica vira trabalho mecânico; o restante vira calor. Com rendimento de 90%, nós dividimos por 0,90 e a corrente sobe cerca de 11% em relação à conta sem essa correção.</p></details><details><summary>E motor monofásico?</summary><p>Para motor monofásico, use a calculadora de corrente × potência, que trabalha sem o fator √3, próprio do trifásico. A fórmula vira I = P ÷ (V × FP × rendimento). Um motor de 1 cv em 220 V, com FP 0,85 e rendimento 80%, fica perto de 4,9 A, sempre conferindo a placa.</p></details><details><summary>A corrente calculada substitui a placa?</summary><p>Não substitui. O cálculo é uma estimativa para conferência rápida, útil para perceber se um valor medido faz sentido. Cabo, disjuntor e relé térmico seguem a corrente nominal da placa e as normas de instalação, porque é o fabricante quem conhece o motor de verdade, com suas perdas e condições nominais.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../ocupacao-eletroduto/">Quantos cabos cabem no eletroduto (NBR 5410)</a></li><li><a href="../corrente-potencia/">Calcular a corrente a partir da potência</a></li><li><a href="../correcao-fator-potencia/">Calcular a correção do fator de potência</a></li><li><a href="../bitola-cabo-disjuntor/">Escolher bitola do cabo e disjuntor</a></li></ul>
     </section>

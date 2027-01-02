@@ -61,7 +61,7 @@
           "name": "Was sind 12 mA in einer 4–20-mA-Skala?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Das sind 50 % der Messspanne, also der Mittelpunkt zwischen LRV und URV. In einem Bereich von 0 bis 10 bar entsprechen 12 mA 5 bar."
+            "text": "Das sind 50 % der Spanne, genau in der Mitte zwischen LRV und URV, weil 12 mA auf halbem Weg zwischen 4 und 20 mA liegt. In einem Bereich von 0 bis 10 bar sind das 5 bar. Wir nutzen diese Kontrolle ständig im Feld: zuerst Prozent der Spanne, dann der physikalische Wert."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Warum beginnt das Signal bei 4 mA und nicht bei 0 mA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Der lebende Nullpunkt lässt den minimalen Prozesswert von einem Fehler wie Kabelbruch oder Versorgungsausfall unterscheiden, bei dem der Strom gegen 0 mA geht."
+            "text": "Weil der lebende Nullpunkt das Prozessminimum von einem Fehler trennt. Am Prozessminimum fließen noch 4 mA, und der Transmitter behält genug Energie zum Arbeiten, da viele aus der Schleife selbst versorgt werden. Reißt das Kabel oder fällt die Versorgung aus, sinkt der Strom gegen 0 mA, und wir sehen den Fehler sofort."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Wofür ist der 250-Ω-Widerstand?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Er wandelt 4–20 mA in 1–5 V für Eingänge um, die Spannung lesen. Der Rechner zeigt die Spannung zum eingetragenen Strom."
+            "text": "Er wandelt Strom in Spannung für Eingänge, die Volt lesen: 4 mA werden 1 V und 20 mA werden 5 V an den 250 Ω. Das ist der klassische Standard der Analogeingänge und hilft auch der HART-Kommunikation. Denken Sie nur daran, dass dieser Spannungsfall von 5 V im Spannungsbudget der Schleife mitzählt."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Kann ich den Rechner mit umgekehrtem Bereich verwenden?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Die lineare Beziehung bleibt durch LRV und URV definiert, aber prüfen Sie, ob Messumformer, SPS und Leitsystem den umgekehrten Bereich gleich akzeptieren und interpretieren."
+            "text": "Ja, solange alle den Bereich gleich interpretieren. Die Beziehung bleibt linear: Mit LRV bei 10 bar und URV bei 0 bar bedeuten 4 mA 10 bar, 20 mA bedeuten 0, und 12 mA liegen bei 5 bar. Prüfen Sie, ob Transmitter, SPS und Leitsystem die Umkehrung akzeptieren, ohne den Alarmsinn zu verdrehen."
           }
         }
       ]
@@ -199,7 +199,7 @@
       <h2>Häufige Fehler</h2>
       <ul class="check-list errors"><li>Unterschiedliche LRV- und URV-Werte in Messumformer und SPS konfigurieren.</li><li>0 mA als minimalen Prozesswert behandeln: In einer 4–20-mA-Schleife zeigt 0 mA normalerweise einen offenen Stromkreis, Versorgungsausfall oder Fehler an.</li><li>Strom mit dem Multimeter parallel messen, statt es in Reihe einzufügen oder eine zur Schleife passende Methode zu verwenden.</li><li>Den Spannungsfall von Barrieren, Trennverstärkern, Anzeigen und dem Analogeingang selbst vergessen.</li><li>Den Messbereich des Messumformers ändern, ohne die Skalierung in Steuerung und Leitsystem zu aktualisieren.</li></ul>
       <h2>Häufige Fragen</h2>
-      <div class="faq"><details><summary>Was sind 12 mA in einer 4–20-mA-Skala?</summary><p>Das sind 50 % der Messspanne, also der Mittelpunkt zwischen LRV und URV. In einem Bereich von 0 bis 10 bar entsprechen 12 mA 5 bar.</p></details><details><summary>Warum beginnt das Signal bei 4 mA und nicht bei 0 mA?</summary><p>Der lebende Nullpunkt lässt den minimalen Prozesswert von einem Fehler wie Kabelbruch oder Versorgungsausfall unterscheiden, bei dem der Strom gegen 0 mA geht.</p></details><details><summary>Wofür ist der 250-Ω-Widerstand?</summary><p>Er wandelt 4–20 mA in 1–5 V für Eingänge um, die Spannung lesen. Der Rechner zeigt die Spannung zum eingetragenen Strom.</p></details><details><summary>Kann ich den Rechner mit umgekehrtem Bereich verwenden?</summary><p>Die lineare Beziehung bleibt durch LRV und URV definiert, aber prüfen Sie, ob Messumformer, SPS und Leitsystem den umgekehrten Bereich gleich akzeptieren und interpretieren.</p></details></div>
+      <div class="faq"><details><summary>Was sind 12 mA in einer 4–20-mA-Skala?</summary><p>Das sind 50 % der Spanne, genau in der Mitte zwischen LRV und URV, weil 12 mA auf halbem Weg zwischen 4 und 20 mA liegt. In einem Bereich von 0 bis 10 bar sind das 5 bar. Wir nutzen diese Kontrolle ständig im Feld: zuerst Prozent der Spanne, dann der physikalische Wert.</p></details><details><summary>Warum beginnt das Signal bei 4 mA und nicht bei 0 mA?</summary><p>Weil der lebende Nullpunkt das Prozessminimum von einem Fehler trennt. Am Prozessminimum fließen noch 4 mA, und der Transmitter behält genug Energie zum Arbeiten, da viele aus der Schleife selbst versorgt werden. Reißt das Kabel oder fällt die Versorgung aus, sinkt der Strom gegen 0 mA, und wir sehen den Fehler sofort.</p></details><details><summary>Wofür ist der 250-Ω-Widerstand?</summary><p>Er wandelt Strom in Spannung für Eingänge, die Volt lesen: 4 mA werden 1 V und 20 mA werden 5 V an den 250 Ω. Das ist der klassische Standard der Analogeingänge und hilft auch der HART-Kommunikation. Denken Sie nur daran, dass dieser Spannungsfall von 5 V im Spannungsbudget der Schleife mitzählt.</p></details><details><summary>Kann ich den Rechner mit umgekehrtem Bereich verwenden?</summary><p>Ja, solange alle den Bereich gleich interpretieren. Die Beziehung bleibt linear: Mit LRV bei 10 bar und URV bei 0 bar bedeuten 4 mA 10 bar, 20 mA bedeuten 0, und 12 mA liegen bei 5 bar. Prüfen Sie, ob Transmitter, SPS und Leitsystem die Umkehrung akzeptieren, ohne den Alarmsinn zu verdrehen.</p></details></div>
       <h2>Verwandte Rechner</h2>
       <ul class="related-links"><li><a href="../pt100/">Pt100-/Pt1000-Widerstand in Temperatur umrechnen</a></li><li><a href="../termopar/">Millivolt des Thermoelements in Temperatur umrechnen</a></li><li><a href="../divisor-tensao-led/">Spannungsteiler und LED-Widerstand berechnen</a></li></ul>
     </section>

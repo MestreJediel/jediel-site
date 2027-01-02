@@ -60,7 +60,7 @@
           "name": "Quantos kvar para corrigir 50 kW de 0,75 para 0,95?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Aproximadamente 27,6 kvar."
+            "text": "Cerca de 27,6 kvar, pela conta kvar = kW × (tan φ inicial − tan φ final). É a potência reativa que o banco precisa entregar para o fator de potência subir de 0,75 para 0,95. Na prática, montamos o banco em degraus comerciais próximos, sem exagerar e deixar a instalação capacitiva."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Qual FP devo buscar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Em geral próximo de 0,95 indutivo, respeitando o limite da concessionária local."
+            "text": "Em geral, mire perto de 0,95 indutivo, que é o limite que muitas concessionárias usam antes de cobrar pelo reativo excedente. Corrigir até 1,00 exato costuma sair caro e pode virar capacitivo quando a carga cai. Confira sempre o limite e a forma de medição da sua concessionária local antes de fechar o banco."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Capacitor reduz conta de energia?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Reduz corrente, perdas e multas por reativo; o consumo em kWh muda pouco."
+            "text": "Reduz pouco o consumo em kWh, porque o capacitor não diminui o trabalho que os motores fazem. O ganho real está em outra parte: a corrente cai cerca de 21% nesse exemplo, o que alivia cabos e transformador, corta perdas e elimina a multa por reativo. É aí que a conta costuma baixar."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Banco fixo ou automático?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Automático quando a carga varia ao longo do dia; fixo só para carga constante."
+            "text": "Automático quando a carga varia ao longo do dia, porque o controlador liga e desliga degraus conforme a necessidade do momento. Banco fixo só serve para carga praticamente constante, como um motor grande que roda sempre igual. Com carga variável, banco fixo corrige de menos no pico e de mais no vazio, podendo deixar o fator capacitivo."
           }
         }
       ]
@@ -182,7 +182,7 @@
       <h2>Erros comuns</h2>
       <ul class="check-list errors"><li>Dimensionar pela potência aparente em kVA em vez da ativa em kW.</li><li>Instalar banco fixo grande em instalação com carga muito variável.</li><li>Ignorar harmônicos de inversores e retificadores.</li><li>Usar capacitor de tensão nominal inadequada para a rede.</li></ul>
       <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>Quantos kvar para corrigir 50 kW de 0,75 para 0,95?</summary><p>Aproximadamente 27,6 kvar.</p></details><details><summary>Qual FP devo buscar?</summary><p>Em geral próximo de 0,95 indutivo, respeitando o limite da concessionária local.</p></details><details><summary>Capacitor reduz conta de energia?</summary><p>Reduz corrente, perdas e multas por reativo; o consumo em kWh muda pouco.</p></details><details><summary>Banco fixo ou automático?</summary><p>Automático quando a carga varia ao longo do dia; fixo só para carga constante.</p></details></div>
+      <div class="faq"><details><summary>Quantos kvar para corrigir 50 kW de 0,75 para 0,95?</summary><p>Cerca de 27,6 kvar, pela conta kvar = kW × (tan φ inicial − tan φ final). É a potência reativa que o banco precisa entregar para o fator de potência subir de 0,75 para 0,95. Na prática, montamos o banco em degraus comerciais próximos, sem exagerar e deixar a instalação capacitiva.</p></details><details><summary>Qual FP devo buscar?</summary><p>Em geral, mire perto de 0,95 indutivo, que é o limite que muitas concessionárias usam antes de cobrar pelo reativo excedente. Corrigir até 1,00 exato costuma sair caro e pode virar capacitivo quando a carga cai. Confira sempre o limite e a forma de medição da sua concessionária local antes de fechar o banco.</p></details><details><summary>Capacitor reduz conta de energia?</summary><p>Reduz pouco o consumo em kWh, porque o capacitor não diminui o trabalho que os motores fazem. O ganho real está em outra parte: a corrente cai cerca de 21% nesse exemplo, o que alivia cabos e transformador, corta perdas e elimina a multa por reativo. É aí que a conta costuma baixar.</p></details><details><summary>Banco fixo ou automático?</summary><p>Automático quando a carga varia ao longo do dia, porque o controlador liga e desliga degraus conforme a necessidade do momento. Banco fixo só serve para carga praticamente constante, como um motor grande que roda sempre igual. Com carga variável, banco fixo corrige de menos no pico e de mais no vazio, podendo deixar o fator capacitivo.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../corrente-motor/">Corrente de motor trifásico</a></li><li><a href="../corrente-potencia/">Corrente × potência</a></li><li><a href="../consumo-energia/">Consumo de energia</a></li></ul>
     </section>

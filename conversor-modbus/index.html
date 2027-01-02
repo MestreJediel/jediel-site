@@ -60,7 +60,7 @@
           "name": "Como leio um FLOAT32 Modbus?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Leia 2 registradores consecutivos e monte o IEEE 754 na ordem indicada pelo manual."
+            "text": "Leia dois registradores consecutivos de 16 bits e junte os 32 bits no formato IEEE 754, respeitando a ordem de palavras que o manual do equipamento indica. É essa ordem que decide qual registrador guarda a parte alta do número. Se o valor sair absurdo, quase sempre o problema é a ordem trocada, não o equipamento."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "O que é troca de palavras?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Inverter a ordem dos dois registradores de 16 bits antes de interpretar o float."
+            "text": "É inverter a posição dos dois registradores de 16 bits antes de interpretar o float, porque os fabricantes não concordam sobre qual palavra vem primeiro. Alguns enviam a parte alta primeiro, outros a baixa. Quando o número aparece gigantesco ou quase zero, testar a troca é o primeiro passo antes de desconfiar da fiação."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "65535 pode ser −1?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sim, em INT16 com sinal; em UINT16 vale 65535."
+            "text": "Pode. Em INT16 com sinal, os valores vão de −32768 a 32767, e o padrão de bits 65535 representa −1. Já em UINT16, sem sinal, o mesmo padrão vale 65535 mesmo. Por isso nós precisamos saber o tipo declarado no manual: o registrador guarda só bits, quem dá o sentido é a interpretação."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Por que o valor vem multiplicado?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Muitos equipamentos usam inteiro com fator de escala para evitar float."
+            "text": "Porque muitos equipamentos transmitem inteiro com fator de escala em vez de float, o que simplifica o firmware e a comunicação. Um valor lido de 253 pode representar 25,3 °C, com escala de 10. Confira no manual o fator e a unidade antes de usar o número no CLP ou no supervisório."
           }
         }
       ]
@@ -186,7 +186,7 @@
       <h2>Erros comuns</h2>
       <ul class="check-list errors"><li>Interpretar FLOAT32 com ordem de palavra errada.</li><li>Esquecer fator de escala e casa decimal do manual.</li><li>Confundir endereço 40001 com registrador 0 sem conferir a convenção.</li><li>Ler registrador errado por deslocamento de um endereço.</li></ul>
       <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>Como leio um FLOAT32 Modbus?</summary><p>Leia 2 registradores consecutivos e monte o IEEE 754 na ordem indicada pelo manual.</p></details><details><summary>O que é troca de palavras?</summary><p>Inverter a ordem dos dois registradores de 16 bits antes de interpretar o float.</p></details><details><summary>65535 pode ser −1?</summary><p>Sim, em INT16 com sinal; em UINT16 vale 65535.</p></details><details><summary>Por que o valor vem multiplicado?</summary><p>Muitos equipamentos usam inteiro com fator de escala para evitar float.</p></details></div>
+      <div class="faq"><details><summary>Como leio um FLOAT32 Modbus?</summary><p>Leia dois registradores consecutivos de 16 bits e junte os 32 bits no formato IEEE 754, respeitando a ordem de palavras que o manual do equipamento indica. É essa ordem que decide qual registrador guarda a parte alta do número. Se o valor sair absurdo, quase sempre o problema é a ordem trocada, não o equipamento.</p></details><details><summary>O que é troca de palavras?</summary><p>É inverter a posição dos dois registradores de 16 bits antes de interpretar o float, porque os fabricantes não concordam sobre qual palavra vem primeiro. Alguns enviam a parte alta primeiro, outros a baixa. Quando o número aparece gigantesco ou quase zero, testar a troca é o primeiro passo antes de desconfiar da fiação.</p></details><details><summary>65535 pode ser −1?</summary><p>Pode. Em INT16 com sinal, os valores vão de −32768 a 32767, e o padrão de bits 65535 representa −1. Já em UINT16, sem sinal, o mesmo padrão vale 65535 mesmo. Por isso nós precisamos saber o tipo declarado no manual: o registrador guarda só bits, quem dá o sentido é a interpretação.</p></details><details><summary>Por que o valor vem multiplicado?</summary><p>Porque muitos equipamentos transmitem inteiro com fator de escala em vez de float, o que simplifica o firmware e a comunicação. Um valor lido de 253 pode representar 25,3 °C, com escala de 10. Confira no manual o fator e a unidade antes de usar o número no CLP ou no supervisório.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../escala-sensores-clp/">Escala de sensores e CLP</a></li><li><a href="../escala-4-20ma/">Escala 4–20 mA</a></li><li><a href="../guia-ferramentas/">Guia de compra de ferramentas</a></li></ul>
     </section>

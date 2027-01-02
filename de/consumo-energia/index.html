@@ -61,7 +61,7 @@
           "name": "Wie berechne ich den Verbrauch eines Geräts in kWh?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Teilen Sie die Leistung in Watt durch 1000, um kW zu erhalten, und multiplizieren Sie mit den Nutzungsstunden. Beispiel: 1500 W für 8 Stunden ergeben 12 kWh."
+            "text": "Teilen Sie die Leistung in Watt durch 1000, um kW zu erhalten, und multiplizieren Sie mit den Nutzungsstunden, denn die kWh misst die über die Zeit angesammelte Energie. Ein Gerät mit 1500 W verbraucht in 8 Stunden 1.5 × 8 = 12 kWh. Läuft es jeden Tag, multiplizieren Sie zusätzlich mit den Tagen des Monats."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Welchen Preis sollte ich eintragen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Verwenden Sie den $/kWh-Wert aus Ihrer Rechnung oder Ihrem Vertrag. Für eine Schätzung näher am Gesamtbetrag teilen manche Nutzer den variablen Betrag der Rechnung durch die verbrauchten kWh, aber das mischt Steuern und andere Posten ein."
+            "text": "Verwenden Sie den $/kWh-Wert aus Ihrer Rechnung oder Ihrem Vertrag, denn darauf berechnen wir die Energiekosten. Die ganze Rechnung durch die kWh zu teilen nähert sich dem Endbetrag, mischt aber Steuern, Straßenbeleuchtung und feste Gebühren ein. Zum Vergleichen von Geräten ist der reine Preis die sauberste Grundlage."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Warum kann das Ergebnis von der Stromrechnung abweichen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Weil die Rechnung Steuern, Aufschläge, Gebühren für öffentliche Beleuchtung, Leistungsentgelte und andere Verbraucher enthalten kann. Außerdem schwankt die Leistung vieler Geräte im Betrieb."
+            "text": "Weil die Rechnung zu der Energie selbst noch Steuern, Aufschläge, Gebühren für öffentliche Beleuchtung und manchmal Leistungsentgelte addiert. Dieser Rechner schätzt nur den Verbrauch des eingegebenen Geräts, das Ergebnis ist also ein Teil der Rechnung, nicht ihr Gesamtbetrag. Addieren Sie die übrigen Geräte und Rechnungsposten, um auf die Summe zu kommen."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Ziehen Klimaanlagen und Kühlschränke immer ihre Typenschildleistung?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nicht unbedingt. Verdichter und Steuerung können modulieren oder abschalten, sodass die Durchschnittsleistung über den Tag niedriger sein kann als das angezeigte Maximum."
+            "text": "Nein. Der Verdichter schaltet ein und aus oder moduliert je nach Temperatur, die Typenschildleistung ist also das Maximum, nicht der Tagesdurchschnitt. Eine Inverter-Klimaanlage zum Beispiel drosselt, sobald der Raum kühl ist. Für eine bessere Schätzung nutzen Sie den Durchschnittsverbrauch auf dem Etikett oder messen mit einem Steckdosenmessgerät."
           }
         }
       ]
@@ -187,7 +187,7 @@
       <h2>Häufige Fehler</h2>
       <ul class="check-list errors"><li>Die maximale Typenschildleistung verwenden, als liefe das Gerät immer unter Volllast.</li><li>Den Standby-Verbrauch von Netzteilen, Steuerungen und Geräten vergessen, die unter Spannung bleiben.</li><li>Das Ergebnis direkt mit der Rechnung vergleichen, ohne Steuern, Aufschläge und andere Posten zu berücksichtigen.</li><li>Den Preis in Cent eintragen, wenn das Feld Dollar pro kWh verlangt.</li><li>30 Tage für eine Last zählen, die nur an Wochentagen läuft.</li></ul>
       <h2>Häufige Fragen</h2>
-      <div class="faq"><details><summary>Wie berechne ich den Verbrauch eines Geräts in kWh?</summary><p>Teilen Sie die Leistung in Watt durch 1000, um kW zu erhalten, und multiplizieren Sie mit den Nutzungsstunden. Beispiel: 1500 W für 8 Stunden ergeben 12 kWh.</p></details><details><summary>Welchen Preis sollte ich eintragen?</summary><p>Verwenden Sie den $/kWh-Wert aus Ihrer Rechnung oder Ihrem Vertrag. Für eine Schätzung näher am Gesamtbetrag teilen manche Nutzer den variablen Betrag der Rechnung durch die verbrauchten kWh, aber das mischt Steuern und andere Posten ein.</p></details><details><summary>Warum kann das Ergebnis von der Stromrechnung abweichen?</summary><p>Weil die Rechnung Steuern, Aufschläge, Gebühren für öffentliche Beleuchtung, Leistungsentgelte und andere Verbraucher enthalten kann. Außerdem schwankt die Leistung vieler Geräte im Betrieb.</p></details><details><summary>Ziehen Klimaanlagen und Kühlschränke immer ihre Typenschildleistung?</summary><p>Nicht unbedingt. Verdichter und Steuerung können modulieren oder abschalten, sodass die Durchschnittsleistung über den Tag niedriger sein kann als das angezeigte Maximum.</p></details></div>
+      <div class="faq"><details><summary>Wie berechne ich den Verbrauch eines Geräts in kWh?</summary><p>Teilen Sie die Leistung in Watt durch 1000, um kW zu erhalten, und multiplizieren Sie mit den Nutzungsstunden, denn die kWh misst die über die Zeit angesammelte Energie. Ein Gerät mit 1500 W verbraucht in 8 Stunden 1.5 × 8 = 12 kWh. Läuft es jeden Tag, multiplizieren Sie zusätzlich mit den Tagen des Monats.</p></details><details><summary>Welchen Preis sollte ich eintragen?</summary><p>Verwenden Sie den $/kWh-Wert aus Ihrer Rechnung oder Ihrem Vertrag, denn darauf berechnen wir die Energiekosten. Die ganze Rechnung durch die kWh zu teilen nähert sich dem Endbetrag, mischt aber Steuern, Straßenbeleuchtung und feste Gebühren ein. Zum Vergleichen von Geräten ist der reine Preis die sauberste Grundlage.</p></details><details><summary>Warum kann das Ergebnis von der Stromrechnung abweichen?</summary><p>Weil die Rechnung zu der Energie selbst noch Steuern, Aufschläge, Gebühren für öffentliche Beleuchtung und manchmal Leistungsentgelte addiert. Dieser Rechner schätzt nur den Verbrauch des eingegebenen Geräts, das Ergebnis ist also ein Teil der Rechnung, nicht ihr Gesamtbetrag. Addieren Sie die übrigen Geräte und Rechnungsposten, um auf die Summe zu kommen.</p></details><details><summary>Ziehen Klimaanlagen und Kühlschränke immer ihre Typenschildleistung?</summary><p>Nein. Der Verdichter schaltet ein und aus oder moduliert je nach Temperatur, die Typenschildleistung ist also das Maximum, nicht der Tagesdurchschnitt. Eine Inverter-Klimaanlage zum Beispiel drosselt, sobald der Raum kühl ist. Für eine bessere Schätzung nutzen Sie den Durchschnittsverbrauch auf dem Etikett oder messen mit einem Steckdosenmessgerät.</p></details></div>
       <h2>Verwandte Rechner</h2>
       <ul class="related-links"><li><a href="../corrente-potencia/">Strom aus Leistung berechnen</a></li><li><a href="../queda-de-tensao/">Spannungsfall und Kabelquerschnitt prüfen</a></li><li><a href="../awg-mm2/">AWG in mm² umrechnen</a></li></ul>
     </section>

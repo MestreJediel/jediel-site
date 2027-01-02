@@ -60,7 +60,7 @@
           "name": "Erhöht Reihenschaltung Spannung oder Strom?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Reihenschaltung erhöht die Spannung; der Strom bleibt nahe dem eines Moduls."
+            "text": "Reihenschaltung erhöht die Spannung, weil wir die Module nacheinander addieren, und der Strom bleibt nahe dem eines einzelnen Moduls. Zehn Module mit 40 V Voc in Reihe erreichen 400 V, während der Kurzschlussstrom nahe denselben 13 A jedes Moduls bleibt."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Erhöht Parallelschaltung Spannung oder Strom?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Parallelschaltung erhöht den Strom; die Spannung bleibt die Stringspannung."
+            "text": "Parallelschaltung erhöht den Strom, weil wir die Strings nebeneinander addieren, und die Spannung bleibt die eines Strings. Zwei 13-A-Strings parallel liefern etwa 26 A, also müssen Kabel, Sicherung und Wechselrichtereingang diesen summierten Strom mit Reserve tragen."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Kann ich unterschiedliche Module mischen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vermeiden Sie das: Das schwächste Modul begrenzt den String und kann Hotspots erzeugen."
+            "text": "Wir vermeiden Mischen: In Reihe begrenzt das Modul mit dem kleinsten Strom den ganzen String und kann zum Hotspot werden; parallel erzeugen unterschiedliche Spannungen Verluste. Ohne Alternative Strom in Reihe und Spannung parallel angleichen, Datenblätter prüfen und etwas Verlust akzeptieren."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Ändert sich Voc mit der Temperatur?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja: Bei kaltem Wetter steigt Voc und kann die Wechselrichtergrenze überschreiten."
+            "text": "Ja, und in die gefährliche Richtung: Bei Kälte steigt Voc, mit typischem Koeffizienten nahe −0,27 %/°C. Ein 400-V-String bei 25 °C kann an einem 0-°C-Morgen über 425 V gehen; deshalb prüfen wir Voc bei der niedrigsten erwarteten Temperatur gegen die Wechselrichtergrenze."
           }
         }
       ]
@@ -172,7 +172,7 @@
       <h2>Häufige Fehler</h2>
       <ul class="check-list errors"><li>Ströme von in Reihe geschalteten Modulen addieren.</li><li>Vmp als Wechselrichter-Maximum statt Voc verwenden.</li><li>Sehr unterschiedliche Module in einem String mischen.</li><li>Vergessen, dass parallele Strings Isc für Kabel und Schutz addieren.</li></ul>
       <h2>Häufige Fragen</h2>
-      <div class="faq"><details><summary>Erhöht Reihenschaltung Spannung oder Strom?</summary><p>Reihenschaltung erhöht die Spannung; der Strom bleibt nahe dem eines Moduls.</p></details><details><summary>Erhöht Parallelschaltung Spannung oder Strom?</summary><p>Parallelschaltung erhöht den Strom; die Spannung bleibt die Stringspannung.</p></details><details><summary>Kann ich unterschiedliche Module mischen?</summary><p>Vermeiden Sie das: Das schwächste Modul begrenzt den String und kann Hotspots erzeugen.</p></details><details><summary>Ändert sich Voc mit der Temperatur?</summary><p>Ja: Bei kaltem Wetter steigt Voc und kann die Wechselrichtergrenze überschreiten.</p></details></div>
+      <div class="faq"><details><summary>Erhöht Reihenschaltung Spannung oder Strom?</summary><p>Reihenschaltung erhöht die Spannung, weil wir die Module nacheinander addieren, und der Strom bleibt nahe dem eines einzelnen Moduls. Zehn Module mit 40 V Voc in Reihe erreichen 400 V, während der Kurzschlussstrom nahe denselben 13 A jedes Moduls bleibt.</p></details><details><summary>Erhöht Parallelschaltung Spannung oder Strom?</summary><p>Parallelschaltung erhöht den Strom, weil wir die Strings nebeneinander addieren, und die Spannung bleibt die eines Strings. Zwei 13-A-Strings parallel liefern etwa 26 A, also müssen Kabel, Sicherung und Wechselrichtereingang diesen summierten Strom mit Reserve tragen.</p></details><details><summary>Kann ich unterschiedliche Module mischen?</summary><p>Wir vermeiden Mischen: In Reihe begrenzt das Modul mit dem kleinsten Strom den ganzen String und kann zum Hotspot werden; parallel erzeugen unterschiedliche Spannungen Verluste. Ohne Alternative Strom in Reihe und Spannung parallel angleichen, Datenblätter prüfen und etwas Verlust akzeptieren.</p></details><details><summary>Ändert sich Voc mit der Temperatur?</summary><p>Ja, und in die gefährliche Richtung: Bei Kälte steigt Voc, mit typischem Koeffizienten nahe −0,27 %/°C. Ein 400-V-String bei 25 °C kann an einem 0-°C-Morgen über 425 V gehen; deshalb prüfen wir Voc bei der niedrigsten erwarteten Temperatur gegen die Wechselrichtergrenze.</p></details></div>
       <h2>Verwandte Rechner</h2>
       <ul class="related-links"><li><a href="../faixa-mppt-inversor/">MPPT-Bereich und Module pro String</a></li><li><a href="../fusivel-string-solar/">Solar-Stringsicherung</a></li><li><a href="../dimensionamento-solar/">Grundlegende Solarauslegung</a></li></ul>
     </section>

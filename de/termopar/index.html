@@ -61,7 +61,7 @@
           "name": "Warum misst das Thermoelement nicht die Tabellenspannung bei 0 °C?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Weil die erzeugte Spannung von der Differenz zwischen Messstelle und Vergleichsstelle abhängt. Sind die Klemmen bei 25 °C, erhält das Gerät die Spannung dieser Differenz und kompensiert den Rest."
+            "text": "Weil das Thermoelement Spannung aus der Differenz zwischen heißer Messstelle im Prozess und kalter Vergleichsstelle an den Geräteklemmen erzeugt und die Tabelle 0 °C als Referenz nutzt. Bei Klemmen mit 25 °C entspricht das Signal der Differenz, und das Gerät kompensiert den Rest."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Was bedeutet es, 0 mV am Thermoelement zu messen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Das bedeutet, dass Messstelle und Vergleichsstelle dieselbe Temperatur haben. Sind die Klemmen bei 25 °C, liegt der Prozess ebenfalls nahe 25 °C."
+            "text": "Es bedeutet, dass Messstelle und Vergleichsstelle dieselbe Temperatur haben, nicht unbedingt 0 °C. Sind die Klemmen bei 25 °C und zeigt das Gerät 0 mV, liegt der Prozess auch nahe 25 °C, weil keine Differenz Spannung erzeugt."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Kann ich ein Thermoelement Typ K durch Typ J ersetzen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nicht ohne das Gerät neu zu konfigurieren und Bereich, Verlängerungskabel und Anwendung zu prüfen. Jeder Typ hat seine eigene Beziehung zwischen Temperatur und Millivolt."
+            "text": "Nicht ohne Gerät umzukonfigurieren und Bereich, Ausgleichsleitung und Anwendung zu prüfen, denn jeder Typ hat seine eigene Beziehung zwischen Temperatur und Millivolt. K durch J mit alter Einstellung zu tauschen erzeugt einen Fehler, der mit der Temperatur wächst und bei niedriger Anzeige verborgen bleiben kann."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Was zeigt ein Messwert an, der fällt, während sich der Ofen aufheizt?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Eine häufige Ursache ist verpolte Verdrahtung. Prüfen Sie auch den im Regler konfigurierten Typ und die Leiterkennzeichnung."
+            "text": "Eine häufige Ursache ist vertauschte Polarität: Beim Aufheizen des Ofens geht das Signal in die Gegenrichtung und die Anzeige fällt statt zu steigen. Prüfen Sie Leiterkennzeichnung, den im Regler eingestellten Typ und ob die Ausgleichsleitung zum Thermoelementtyp passt."
           }
         }
       ]
@@ -200,7 +200,7 @@
       <h2>Häufige Fehler</h2>
       <ul class="check-list errors"><li>Die gemessene Spannung direkt mit der auf 0 °C bezogenen Tabelle vergleichen, ohne die Vergleichsstelle zu berücksichtigen.</li><li>Verlängerungskabel oder Stecker eines anderen Typs als das Thermoelement verwenden.</li><li>Die Leiterpolarität vertauschen.</li><li>Den Regler für Typ J konfigurieren, obwohl ein Sensor Typ K installiert ist, oder umgekehrt.</li><li>Millivolt mit Messleitungen und Verbindungen bei sehr unterschiedlichen Temperaturen messen, ohne die Wirkung der zusätzlichen Messstellen zu bemerken.</li></ul>
       <h2>Häufige Fragen</h2>
-      <div class="faq"><details><summary>Warum misst das Thermoelement nicht die Tabellenspannung bei 0 °C?</summary><p>Weil die erzeugte Spannung von der Differenz zwischen Messstelle und Vergleichsstelle abhängt. Sind die Klemmen bei 25 °C, erhält das Gerät die Spannung dieser Differenz und kompensiert den Rest.</p></details><details><summary>Was bedeutet es, 0 mV am Thermoelement zu messen?</summary><p>Das bedeutet, dass Messstelle und Vergleichsstelle dieselbe Temperatur haben. Sind die Klemmen bei 25 °C, liegt der Prozess ebenfalls nahe 25 °C.</p></details><details><summary>Kann ich ein Thermoelement Typ K durch Typ J ersetzen?</summary><p>Nicht ohne das Gerät neu zu konfigurieren und Bereich, Verlängerungskabel und Anwendung zu prüfen. Jeder Typ hat seine eigene Beziehung zwischen Temperatur und Millivolt.</p></details><details><summary>Was zeigt ein Messwert an, der fällt, während sich der Ofen aufheizt?</summary><p>Eine häufige Ursache ist verpolte Verdrahtung. Prüfen Sie auch den im Regler konfigurierten Typ und die Leiterkennzeichnung.</p></details></div>
+      <div class="faq"><details><summary>Warum misst das Thermoelement nicht die Tabellenspannung bei 0 °C?</summary><p>Weil das Thermoelement Spannung aus der Differenz zwischen heißer Messstelle im Prozess und kalter Vergleichsstelle an den Geräteklemmen erzeugt und die Tabelle 0 °C als Referenz nutzt. Bei Klemmen mit 25 °C entspricht das Signal der Differenz, und das Gerät kompensiert den Rest.</p></details><details><summary>Was bedeutet es, 0 mV am Thermoelement zu messen?</summary><p>Es bedeutet, dass Messstelle und Vergleichsstelle dieselbe Temperatur haben, nicht unbedingt 0 °C. Sind die Klemmen bei 25 °C und zeigt das Gerät 0 mV, liegt der Prozess auch nahe 25 °C, weil keine Differenz Spannung erzeugt.</p></details><details><summary>Kann ich ein Thermoelement Typ K durch Typ J ersetzen?</summary><p>Nicht ohne Gerät umzukonfigurieren und Bereich, Ausgleichsleitung und Anwendung zu prüfen, denn jeder Typ hat seine eigene Beziehung zwischen Temperatur und Millivolt. K durch J mit alter Einstellung zu tauschen erzeugt einen Fehler, der mit der Temperatur wächst und bei niedriger Anzeige verborgen bleiben kann.</p></details><details><summary>Was zeigt ein Messwert an, der fällt, während sich der Ofen aufheizt?</summary><p>Eine häufige Ursache ist vertauschte Polarität: Beim Aufheizen des Ofens geht das Signal in die Gegenrichtung und die Anzeige fällt statt zu steigen. Prüfen Sie Leiterkennzeichnung, den im Regler eingestellten Typ und ob die Ausgleichsleitung zum Thermoelementtyp passt.</p></details></div>
       <h2>Verwandte Rechner</h2>
       <ul class="related-links"><li><a href="../pt100/">Pt100/Pt1000 in Temperatur umrechnen</a></li><li><a href="../escala-4-20ma/">4–20-mA-Messumformer skalieren</a></li><li><a href="../divisor-tensao-led/">Spannungsteiler und LED-Widerstand berechnen</a></li></ul>
     </section>

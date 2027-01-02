@@ -61,7 +61,7 @@
           "name": "Wie hoch ist der Widerstand eines Pt100 bei 0 °C?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ein Pt100 hat 100 Ω bei 0 °C. Ein Pt1000 hat bei derselben Temperatur 1000 Ω."
+            "text": "Ein Pt100 hat 100 Ω bei 0 °C, daher kommt der Name; ein Pt1000 hat 1.000 Ω bei derselben Temperatur. Der Widerstand steigt mit der Wärme auf gut bekannte Weise: nahe 138,5 Ω bei 100 °C, sodass das Gerät Ohm in Temperatur umrechnen kann."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Was ist der Unterschied zwischen Pt100 und Pt1000?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Der Nennwiderstand bei 0 °C: 100 Ω für den Pt100 und 1000 Ω für den Pt1000. Die Wahl hängt vom Geräteeingang und der Anwendung ab."
+            "text": "Der Unterschied ist der Nennwiderstand bei 0 °C: 100 Ω beim Pt100 und 1.000 Ω beim Pt1000, mit Änderung um etwa 0,385 Ω/°C beim einen und 3,85 Ω/°C beim anderen. Wir wählen nach Geräteeingang, Kabel und Anwendung, nicht nur nach versprochener Genauigkeit."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Warum ändert der Kabelwiderstand den Messwert?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Beim Zweileiteranschluss misst das Gerät den Sensor plus die Leiter. Drei- und Vierleiteranschluss verringern oder kompensieren diesen Effekt je nach Gerät."
+            "text": "Bei Zweileiteranschluss misst das Gerät den Sensor plus Widerstand beider Leiter und liest höher als die echte Temperatur: 2 Ω Kabel werden etwa 5 °C Fehler an einem Pt100. Drei- und Vierleiteranschlüsse kompensieren das, der Vierleiter am strengsten."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Kann ich einen Pt100 mit einem Multimeter prüfen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja, mit abgeklemmtem Sensor und spannungsfreiem Stromkreis. Vergleichen Sie den gemessenen Widerstand mit der bekannten Sensortemperatur und berücksichtigen Sie Kabel und Kontakte."
+            "text": "Ja, mit vom Gerät getrenntem Sensor und spannungslosem Kreis, indem der Widerstand an den Elementklemmen gemessen wird. Bei 25 °C erwarten wir nahe 109,7 Ω; ein Wert weit davon, offen oder kurzgeschlossen, zeigt Sensor-, Kabel- oder Kontaktprobleme, keine seltsame Temperatur."
           }
         }
       ]
@@ -196,7 +196,7 @@
       <h2>Häufige Fehler</h2>
       <ul class="check-list errors"><li>Pt100 im Gerät auswählen, obwohl ein Pt1000 installiert ist, oder umgekehrt.</li><li>Den Sensor messen, während er noch an einen anderen Stromkreis angeschlossen ist, und den Ersatzwiderstand interpretieren, als wäre es nur das Element.</li><li>Leitungswiderstand bei Zweileiteranschluss ignorieren, besonders bei langen Kabeln.</li><li>Die Kompensationsleiter bei Dreileiteranschluss verwechseln oder die Paare bei Vierleiteranschluss vertauschen.</li><li>Ein Ohmmeter in einem unter Spannung stehenden Stromkreis verwenden.</li></ul>
       <h2>Häufige Fragen</h2>
-      <div class="faq"><details><summary>Wie hoch ist der Widerstand eines Pt100 bei 0 °C?</summary><p>Ein Pt100 hat 100 Ω bei 0 °C. Ein Pt1000 hat bei derselben Temperatur 1000 Ω.</p></details><details><summary>Was ist der Unterschied zwischen Pt100 und Pt1000?</summary><p>Der Nennwiderstand bei 0 °C: 100 Ω für den Pt100 und 1000 Ω für den Pt1000. Die Wahl hängt vom Geräteeingang und der Anwendung ab.</p></details><details><summary>Warum ändert der Kabelwiderstand den Messwert?</summary><p>Beim Zweileiteranschluss misst das Gerät den Sensor plus die Leiter. Drei- und Vierleiteranschluss verringern oder kompensieren diesen Effekt je nach Gerät.</p></details><details><summary>Kann ich einen Pt100 mit einem Multimeter prüfen?</summary><p>Ja, mit abgeklemmtem Sensor und spannungsfreiem Stromkreis. Vergleichen Sie den gemessenen Widerstand mit der bekannten Sensortemperatur und berücksichtigen Sie Kabel und Kontakte.</p></details></div>
+      <div class="faq"><details><summary>Wie hoch ist der Widerstand eines Pt100 bei 0 °C?</summary><p>Ein Pt100 hat 100 Ω bei 0 °C, daher kommt der Name; ein Pt1000 hat 1.000 Ω bei derselben Temperatur. Der Widerstand steigt mit der Wärme auf gut bekannte Weise: nahe 138,5 Ω bei 100 °C, sodass das Gerät Ohm in Temperatur umrechnen kann.</p></details><details><summary>Was ist der Unterschied zwischen Pt100 und Pt1000?</summary><p>Der Unterschied ist der Nennwiderstand bei 0 °C: 100 Ω beim Pt100 und 1.000 Ω beim Pt1000, mit Änderung um etwa 0,385 Ω/°C beim einen und 3,85 Ω/°C beim anderen. Wir wählen nach Geräteeingang, Kabel und Anwendung, nicht nur nach versprochener Genauigkeit.</p></details><details><summary>Warum ändert der Kabelwiderstand den Messwert?</summary><p>Bei Zweileiteranschluss misst das Gerät den Sensor plus Widerstand beider Leiter und liest höher als die echte Temperatur: 2 Ω Kabel werden etwa 5 °C Fehler an einem Pt100. Drei- und Vierleiteranschlüsse kompensieren das, der Vierleiter am strengsten.</p></details><details><summary>Kann ich einen Pt100 mit einem Multimeter prüfen?</summary><p>Ja, mit vom Gerät getrenntem Sensor und spannungslosem Kreis, indem der Widerstand an den Elementklemmen gemessen wird. Bei 25 °C erwarten wir nahe 109,7 Ω; ein Wert weit davon, offen oder kurzgeschlossen, zeigt Sensor-, Kabel- oder Kontaktprobleme, keine seltsame Temperatur.</p></details></div>
       <h2>Verwandte Rechner</h2>
       <ul class="related-links"><li><a href="../termopar/">Thermoelemente Typ K und J umrechnen</a></li><li><a href="../escala-4-20ma/">4–20-mA-Signal in Prozesswert umrechnen</a></li><li><a href="../divisor-tensao-led/">Spannungsteiler und LED berechnen</a></li></ul>
     </section>

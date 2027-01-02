@@ -60,7 +60,7 @@
           "name": "Wie viele kvar zur Kompensation von 50 kW von 0.75 auf 0.95?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Etwa 27.6 kvar."
+            "text": "Etwa 27.6 kvar, nach der Formel kvar = kW × (tan φ Anfang − tan φ Ende). Das ist die Blindleistung, die die Kondensatorbank liefern muss, damit der Netzbetreiber den Leistungsfaktor von 0.75 auf 0.95 steigen sieht. In der Praxis stellen wir die Bank aus Normstufen nahe diesem Wert zusammen, ohne so zu übertreiben, dass die Anlage kapazitiv wird."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Welchen Leistungsfaktor sollte ich anstreben?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Üblicherweise nahe 0.95 induktiv, unter Beachtung der örtlichen Netzbetreibergrenzen."
+            "text": "Zielen Sie im Allgemeinen auf etwa 0.95 induktiv, die Grenze, die viele Netzbetreiber verwenden, bevor sie überschüssige Blindleistung berechnen. Bis genau 1.00 zu korrigieren kostet meist mehr und kann bei sinkender Last kapazitiv werden. Prüfen Sie vor der endgültigen Auslegung immer Grenze und Messverfahren Ihres örtlichen Netzbetreibers."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Senken Kondensatoren die Stromrechnung?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sie senken Strom, Verluste und Blindleistungs-Strafen; der kWh-Verbrauch ändert sich wenig."
+            "text": "Sie senkt den Verbrauch in kWh nur wenig, weil der Kondensator die Arbeit der Motoren nicht verringert. Der eigentliche Gewinn liegt anderswo: Der Strom sinkt in diesem Beispiel um etwa 21 %, was Kabel und Transformator entlastet, Verluste senkt und die Blindleistungsstrafe beseitigt. Dort geht die Rechnung meist herunter."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Feste oder automatische Kondensatorbank?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Automatisch, wenn die Last im Tagesverlauf schwankt; fest nur bei konstanter Last."
+            "text": "Automatisch, wenn die Last im Tagesverlauf schwankt, weil der Regler die Stufen je nach momentanem Bedarf zu- und abschaltet. Eine feste Bank passt nur zu praktisch konstanter Last, etwa einem großen Motor, der immer gleich läuft. Bei schwankender Last korrigiert sie in der Spitze zu wenig und im Leerlauf zu viel und kann kapazitiv werden."
           }
         }
       ]
@@ -169,7 +169,7 @@
       <h2>Häufige Fehler</h2>
       <ul class="check-list errors"><li>Nach Scheinleistung in kVA statt Wirkleistung in kW auslegen.</li><li>Eine große feste Kondensatorbank an einer stark schwankenden Last installieren.</li><li>Oberschwingungen von Antrieben und Gleichrichtern ignorieren.</li><li>Kondensatoren mit ungeeigneter Spannungsfestigkeit verwenden.</li></ul>
       <h2>Häufige Fragen</h2>
-      <div class="faq"><details><summary>Wie viele kvar zur Kompensation von 50 kW von 0.75 auf 0.95?</summary><p>Etwa 27.6 kvar.</p></details><details><summary>Welchen Leistungsfaktor sollte ich anstreben?</summary><p>Üblicherweise nahe 0.95 induktiv, unter Beachtung der örtlichen Netzbetreibergrenzen.</p></details><details><summary>Senken Kondensatoren die Stromrechnung?</summary><p>Sie senken Strom, Verluste und Blindleistungs-Strafen; der kWh-Verbrauch ändert sich wenig.</p></details><details><summary>Feste oder automatische Kondensatorbank?</summary><p>Automatisch, wenn die Last im Tagesverlauf schwankt; fest nur bei konstanter Last.</p></details></div>
+      <div class="faq"><details><summary>Wie viele kvar zur Kompensation von 50 kW von 0.75 auf 0.95?</summary><p>Etwa 27.6 kvar, nach der Formel kvar = kW × (tan φ Anfang − tan φ Ende). Das ist die Blindleistung, die die Kondensatorbank liefern muss, damit der Netzbetreiber den Leistungsfaktor von 0.75 auf 0.95 steigen sieht. In der Praxis stellen wir die Bank aus Normstufen nahe diesem Wert zusammen, ohne so zu übertreiben, dass die Anlage kapazitiv wird.</p></details><details><summary>Welchen Leistungsfaktor sollte ich anstreben?</summary><p>Zielen Sie im Allgemeinen auf etwa 0.95 induktiv, die Grenze, die viele Netzbetreiber verwenden, bevor sie überschüssige Blindleistung berechnen. Bis genau 1.00 zu korrigieren kostet meist mehr und kann bei sinkender Last kapazitiv werden. Prüfen Sie vor der endgültigen Auslegung immer Grenze und Messverfahren Ihres örtlichen Netzbetreibers.</p></details><details><summary>Senken Kondensatoren die Stromrechnung?</summary><p>Sie senkt den Verbrauch in kWh nur wenig, weil der Kondensator die Arbeit der Motoren nicht verringert. Der eigentliche Gewinn liegt anderswo: Der Strom sinkt in diesem Beispiel um etwa 21 %, was Kabel und Transformator entlastet, Verluste senkt und die Blindleistungsstrafe beseitigt. Dort geht die Rechnung meist herunter.</p></details><details><summary>Feste oder automatische Kondensatorbank?</summary><p>Automatisch, wenn die Last im Tagesverlauf schwankt, weil der Regler die Stufen je nach momentanem Bedarf zu- und abschaltet. Eine feste Bank passt nur zu praktisch konstanter Last, etwa einem großen Motor, der immer gleich läuft. Bei schwankender Last korrigiert sie in der Spitze zu wenig und im Leerlauf zu viel und kann kapazitiv werden.</p></details></div>
       <h2>Verwandte Rechner</h2>
       <ul class="related-links"><li><a href="../corrente-motor/">Strom eines Drehstrommotors</a></li><li><a href="../corrente-potencia/">Strom × Leistung</a></li><li><a href="../consumo-energia/">Energieverbrauch</a></li></ul>
     </section>

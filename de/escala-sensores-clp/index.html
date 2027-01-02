@@ -60,7 +60,7 @@
           "name": "Was sind 12 mA bei 0–10 bar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "5 bar, die Hälfte des Bereichs."
+            "text": "Das sind 5 bar, weil 12 mA genau in der Mitte des Bereichs von 4 bis 20 mA liegt: 8 mA über dem Anfang, also die Hälfte der nutzbaren 16 mA. Bei einer linearen Skala von 0 bis 10 bar entspricht das halbe Signal dem halben Druck."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Warum 27648?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nominaler Zählwert vieler Siemens-Analogmodule am nominalen Maximum."
+            "text": "Weil 27648 der Zählwert ist, den viele analoge Siemens-Module beim nominalen Maximalwert liefern, zum Beispiel bei 20 mA oder 10 V. Darüber bleibt noch Reserve, um eine Bereichsüberschreitung vor der Sättigung zu sehen, und die Skalierung im Programm muss dieselbe Zahl verwenden."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Funktioniert das für 0–10 V?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja: Tragen Sie Signal-Minimum 0 und Maximum 10 ein."
+            "text": "Ja, das funktioniert: Tragen Sie einfach als Signal-Minimum 0 und als Maximum 10 ein und behalten Sie den gewünschten Anzeigebereich bei, etwa 0 bis 10 bar. Bei 5 V liegt das Ergebnis dann zum Beispiel auf halber Skala, sofern der Sensor linear arbeitet."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Sind 3.6 mA ein Fehler?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Bei vielen Messumformern bedeutet unter 4 mA Fehler oder Bereichsunterschreitung; prüfen Sie das Handbuch."
+            "text": "Bei den meisten Messumformern ja: Unter 4 mA verlässt das Signal den nutzbaren Bereich und bedeutet meist Fehler, Drahtbruch oder Bereichsunterschreitung, und 3.6 mA ist eine klassische Grenze für diese Warnung. Prüfen Sie vor dem Sensortausch Versorgung, Verdrahtung und die Angabe im Handbuch zu diesem Wert."
           }
         }
       ]
@@ -195,7 +195,7 @@
       <h2>Häufige Fehler</h2>
       <ul class="check-list errors"><li>4–20 mA skalieren, als wäre es 0–20 mA.</li><li>Physikalische Min-/Max-Werte bei umgekehrten Sensoren unbeabsichtigt vertauschen.</li><li>Einen Zählbereich eines anderen SPS-Herstellers verwenden.</li><li>Versorgung des Messumformers und Lastwiderstand vergessen, falls zutreffend.</li></ul>
       <h2>Häufige Fragen</h2>
-      <div class="faq"><details><summary>Was sind 12 mA bei 0–10 bar?</summary><p>5 bar, die Hälfte des Bereichs.</p></details><details><summary>Warum 27648?</summary><p>Nominaler Zählwert vieler Siemens-Analogmodule am nominalen Maximum.</p></details><details><summary>Funktioniert das für 0–10 V?</summary><p>Ja: Tragen Sie Signal-Minimum 0 und Maximum 10 ein.</p></details><details><summary>Sind 3.6 mA ein Fehler?</summary><p>Bei vielen Messumformern bedeutet unter 4 mA Fehler oder Bereichsunterschreitung; prüfen Sie das Handbuch.</p></details></div>
+      <div class="faq"><details><summary>Was sind 12 mA bei 0–10 bar?</summary><p>Das sind 5 bar, weil 12 mA genau in der Mitte des Bereichs von 4 bis 20 mA liegt: 8 mA über dem Anfang, also die Hälfte der nutzbaren 16 mA. Bei einer linearen Skala von 0 bis 10 bar entspricht das halbe Signal dem halben Druck.</p></details><details><summary>Warum 27648?</summary><p>Weil 27648 der Zählwert ist, den viele analoge Siemens-Module beim nominalen Maximalwert liefern, zum Beispiel bei 20 mA oder 10 V. Darüber bleibt noch Reserve, um eine Bereichsüberschreitung vor der Sättigung zu sehen, und die Skalierung im Programm muss dieselbe Zahl verwenden.</p></details><details><summary>Funktioniert das für 0–10 V?</summary><p>Ja, das funktioniert: Tragen Sie einfach als Signal-Minimum 0 und als Maximum 10 ein und behalten Sie den gewünschten Anzeigebereich bei, etwa 0 bis 10 bar. Bei 5 V liegt das Ergebnis dann zum Beispiel auf halber Skala, sofern der Sensor linear arbeitet.</p></details><details><summary>Sind 3.6 mA ein Fehler?</summary><p>Bei den meisten Messumformern ja: Unter 4 mA verlässt das Signal den nutzbaren Bereich und bedeutet meist Fehler, Drahtbruch oder Bereichsunterschreitung, und 3.6 mA ist eine klassische Grenze für diese Warnung. Prüfen Sie vor dem Sensortausch Versorgung, Verdrahtung und die Angabe im Handbuch zu diesem Wert.</p></details></div>
       <h2>Verwandte Rechner</h2>
       <ul class="related-links"><li><a href="../escala-4-20ma/">Skalierung 4–20 mA</a></li><li><a href="../conversor-modbus/">Modbus- und Register-Umrechner</a></li><li><a href="../pt100/">Pt100/Pt1000</a></li></ul>
     </section>

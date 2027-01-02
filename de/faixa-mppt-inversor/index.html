@@ -60,7 +60,7 @@
           "name": "Warum für Kälte korrigieren?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Voc steigt, wenn die Temperatur sinkt, und kann den Eingang beschädigen."
+            "text": "Weil die Leerlaufspannung Voc steigt, wenn die Zelle kälter wird, und gerade an einem kalten, sonnigen Morgen kann der String die maximale Eingangsspannung überschreiten. Mit einem Koeffizienten von -0.30 %/°C erhöht ein Abfall von 25 °C auf 0 °C die Voc bereits um etwa 7.5 %, und das kann den Wechselrichter beschädigen."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Warum für Hitze korrigieren?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vmp sinkt, und der String kann den MPPT-Bereich verlassen."
+            "text": "Weil Vmp, die Spannung im Punkt maximaler Leistung, mit der Hitze sinkt und die Zelle auf dem Dach an einem starken Tag leicht über 60 °C kommt. Fällt der heiße String unter das Minimum des MPPT-Bereichs, verliert der Wechselrichter Ertrag oder kann den besten Punkt gar nicht mehr verfolgen."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Welchen Koeffizienten sollte ich verwenden?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Der Spannungskoeffizient von Voc/Vmp aus dem Datenblatt, in %/°C."
+            "text": "Verwenden Sie den Spannungskoeffizienten aus dem Datenblatt des Moduls, in %/°C, den für Voc bei Kälte und den für Vmp, wenn er angegeben ist, immer mit negativem Vorzeichen. Er gilt ab den 25 °C der Standardbedingungen, also korrigieren wir um die Differenz zur erwarteten Extremtemperatur."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Garantiert der Bereich die Auslegung?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nein: Prüfen Sie Strom, Leistung, Eingänge und Wechselrichterhandbuch."
+            "text": "Nein, denn der MPPT-Bereich deckt nur die Arbeitsspannung des Strings ab. Zu prüfen bleiben maximaler Strom pro Eingang, Gesamtleistung, absolute Spannung, Anzahl der Eingänge und Stecker sowie das Wechselrichterhandbuch und Schatten und Ausrichtung des Dachs."
           }
         }
       ]
@@ -173,7 +173,7 @@
       <h2>Häufige Fehler</h2>
       <ul class="check-list errors"><li>Nur Voc bei 25 °C verwenden.</li><li>Niedriges Vmp auf heißem Dach ignorieren.</li><li>Absolute Maximalspannung mit dem MPPT-Bereich verwechseln.</li><li>Leistungskoeffizient statt Spannungskoeffizient verwenden.</li></ul>
       <h2>Häufige Fragen</h2>
-      <div class="faq"><details><summary>Warum für Kälte korrigieren?</summary><p>Voc steigt, wenn die Temperatur sinkt, und kann den Eingang beschädigen.</p></details><details><summary>Warum für Hitze korrigieren?</summary><p>Vmp sinkt, und der String kann den MPPT-Bereich verlassen.</p></details><details><summary>Welchen Koeffizienten sollte ich verwenden?</summary><p>Der Spannungskoeffizient von Voc/Vmp aus dem Datenblatt, in %/°C.</p></details><details><summary>Garantiert der Bereich die Auslegung?</summary><p>Nein: Prüfen Sie Strom, Leistung, Eingänge und Wechselrichterhandbuch.</p></details></div>
+      <div class="faq"><details><summary>Warum für Kälte korrigieren?</summary><p>Weil die Leerlaufspannung Voc steigt, wenn die Zelle kälter wird, und gerade an einem kalten, sonnigen Morgen kann der String die maximale Eingangsspannung überschreiten. Mit einem Koeffizienten von -0.30 %/°C erhöht ein Abfall von 25 °C auf 0 °C die Voc bereits um etwa 7.5 %, und das kann den Wechselrichter beschädigen.</p></details><details><summary>Warum für Hitze korrigieren?</summary><p>Weil Vmp, die Spannung im Punkt maximaler Leistung, mit der Hitze sinkt und die Zelle auf dem Dach an einem starken Tag leicht über 60 °C kommt. Fällt der heiße String unter das Minimum des MPPT-Bereichs, verliert der Wechselrichter Ertrag oder kann den besten Punkt gar nicht mehr verfolgen.</p></details><details><summary>Welchen Koeffizienten sollte ich verwenden?</summary><p>Verwenden Sie den Spannungskoeffizienten aus dem Datenblatt des Moduls, in %/°C, den für Voc bei Kälte und den für Vmp, wenn er angegeben ist, immer mit negativem Vorzeichen. Er gilt ab den 25 °C der Standardbedingungen, also korrigieren wir um die Differenz zur erwarteten Extremtemperatur.</p></details><details><summary>Garantiert der Bereich die Auslegung?</summary><p>Nein, denn der MPPT-Bereich deckt nur die Arbeitsspannung des Strings ab. Zu prüfen bleiben maximaler Strom pro Eingang, Gesamtleistung, absolute Spannung, Anzahl der Eingänge und Stecker sowie das Wechselrichterhandbuch und Schatten und Ausrichtung des Dachs.</p></details></div>
       <h2>Verwandte Rechner</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Module in Reihe und parallel</a></li><li><a href="../potencia-inversor-solar/">Solar-Wechselrichter und Überdimensionierung</a></li><li><a href="../cabo-solar/">Solarkabel: Spannungsfall und Querschnitt</a></li></ul>
     </section>

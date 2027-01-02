@@ -60,7 +60,7 @@
           "name": "Como leio um resistor de 4 faixas?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Dois dígitos, multiplicador e tolerância. Exemplo: amarelo-violeta-vermelho-dourado é 4,7 kΩ ±5%."
+            "text": "Nós lemos a partir da ponta oposta à faixa de tolerância: as duas primeiras faixas são os dígitos, a terceira é o multiplicador e a última é a tolerância. Amarelo-violeta-vermelho-dourado, por exemplo, é 47 vezes 100, ou seja, 4,7 kΩ com tolerância de ±5%."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "E o de 5 faixas?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Três dígitos, multiplicador e tolerância, comum em resistores de precisão de 1%."
+            "text": "No resistor de 5 faixas, as três primeiras são dígitos, a quarta é o multiplicador e a última é a tolerância, formato comum em resistores de precisão de 1%. Marrom-preto-preto-marrom-marrom, por exemplo, é 100 vezes 10, ou seja, 1 kΩ ±1%, com um dígito a mais de precisão na leitura."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "O que significa a faixa dourada?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Como tolerância, ±5%. Como multiplicador, ×0,1."
+            "text": "Depende da posição dela no resistor: como última faixa, dourado indica tolerância de ±5%, ou seja, o valor real pode variar 5% para cima ou para baixo. Como faixa multiplicadora, dourado vale ×0,1, o que aparece em resistores de valor baixo, abaixo de 10 Ω."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Posso medir com multímetro?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sim, preferencialmente fora do circuito ou com um terminal levantado."
+            "text": "Sim, e a leitura confirma se o código de cores foi interpretado do lado certo. Meça de preferência fora do circuito ou com um terminal levantado, porque outros componentes em paralelo criam caminho alternativo e fazem o multímetro mostrar um valor menor que o do resistor sozinho."
           }
         }
       ]
@@ -188,7 +188,7 @@
       <h2>Erros comuns</h2>
       <ul class="check-list errors"><li>Ler as faixas do lado errado, começando pela tolerância.</li><li>Confundir vermelho com laranja ou marrom com vermelho sob luz fraca.</li><li>Medir resistor ligado à placa e interpretar o circuito em paralelo.</li><li>Trocar resistor só pelo valor, sem conferir potência e tipo.</li></ul>
       <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>Como leio um resistor de 4 faixas?</summary><p>Dois dígitos, multiplicador e tolerância. Exemplo: amarelo-violeta-vermelho-dourado é 4,7 kΩ ±5%.</p></details><details><summary>E o de 5 faixas?</summary><p>Três dígitos, multiplicador e tolerância, comum em resistores de precisão de 1%.</p></details><details><summary>O que significa a faixa dourada?</summary><p>Como tolerância, ±5%. Como multiplicador, ×0,1.</p></details><details><summary>Posso medir com multímetro?</summary><p>Sim, preferencialmente fora do circuito ou com um terminal levantado.</p></details></div>
+      <div class="faq"><details><summary>Como leio um resistor de 4 faixas?</summary><p>Nós lemos a partir da ponta oposta à faixa de tolerância: as duas primeiras faixas são os dígitos, a terceira é o multiplicador e a última é a tolerância. Amarelo-violeta-vermelho-dourado, por exemplo, é 47 vezes 100, ou seja, 4,7 kΩ com tolerância de ±5%.</p></details><details><summary>E o de 5 faixas?</summary><p>No resistor de 5 faixas, as três primeiras são dígitos, a quarta é o multiplicador e a última é a tolerância, formato comum em resistores de precisão de 1%. Marrom-preto-preto-marrom-marrom, por exemplo, é 100 vezes 10, ou seja, 1 kΩ ±1%, com um dígito a mais de precisão na leitura.</p></details><details><summary>O que significa a faixa dourada?</summary><p>Depende da posição dela no resistor: como última faixa, dourado indica tolerância de ±5%, ou seja, o valor real pode variar 5% para cima ou para baixo. Como faixa multiplicadora, dourado vale ×0,1, o que aparece em resistores de valor baixo, abaixo de 10 Ω.</p></details><details><summary>Posso medir com multímetro?</summary><p>Sim, e a leitura confirma se o código de cores foi interpretado do lado certo. Meça de preferência fora do circuito ou com um terminal levantado, porque outros componentes em paralelo criam caminho alternativo e fazem o multímetro mostrar um valor menor que o do resistor sozinho.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../lei-de-ohm/">Calculadora da Lei de Ohm e potência</a></li><li><a href="../divisor-tensao-led/">Divisor e LED</a></li><li><a href="../guia-multimetro/">Guia de compra de multímetro</a></li></ul>
     </section>

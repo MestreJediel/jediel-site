@@ -61,7 +61,7 @@
           "name": "Kann ein Spannungsteiler eine Schaltung versorgen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Er eignet sich vor allem für Signale und Referenzen mit leichter, bekannter Last. Um eine Last mit erheblichem oder schwankendem Strom zu versorgen, verwenden Sie einen Regler oder ein geeignetes Netzgerät."
+            "text": "Nicht, um eine echte Last zu versorgen. Ein Teiler eignet sich gut für Signal und Referenz, mit leichter, bekannter Last wie dem Eingang eines ADC. Zieht die Last nennenswerten oder schwankenden Strom, bricht die Spannung ein, und wir verschwenden Energie in den Widerständen. Dann nehmen Sie einen Spannungsregler oder ein passendes Netzteil."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Warum ändert sich die Teilerspannung, wenn die Last angeschlossen wird?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Weil die Last parallel zu R2 liegt und den Ersatzwiderstand verändert, was das Teilerverhältnis ändert."
+            "text": "Weil die Last parallel zu R2 liegt und den Ersatzwiderstand dieses Zweigs verändert, was das Teilungsverhältnis verschiebt. Mit R1 und R2 von je 10 kΩ wäre der Ausgang die Hälfte des Eingangs; eine Last von 10 kΩ senkt ihn auf ein Drittel. Deshalb prüfen wir die Lastimpedanz, bevor wir dem berechneten Wert trauen."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Wie wähle ich den Normwiderstand für die LED?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Berechnen Sie R = (Vin − Vf) ÷ I und wählen Sie einen nahen Normwert. Der nächsthöhere Wert senkt den Strom; prüfen Sie dann Helligkeit und Verlustleistung."
+            "text": "Berechnen Sie R = (Vin − Vf) ÷ I und wählen Sie den nahen Normwert, am besten den nächsthöheren, um den LED-Strom nicht zu überschreiten. Mit 12 V, Vf von 3.2 V und 20 mA ergeben sich 440 Ω; wir nehmen 470 Ω, Strom etwa 18.7 mA. Die Widerstandsleistung beträgt etwa 0.16 W: Nehmen Sie 1/4 W oder mehr."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Kann ich mehrere LEDs in Reihe schalten?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja, indem Sie die Durchlassspannungen der LEDs in der Berechnung addieren, solange die Versorgung genug Spannung hat und alle mit demselben Strom laufen."
+            "text": "Ja, indem Sie die Durchlassspannungen aller LEDs anstelle eines einzelnen Vf addieren. Drei LEDs mit 3.2 V ergeben 9.6 V; an einem 12-V-Netzteil bleiben 2.4 V für den Widerstand, also 120 Ω für 20 mA. Alle laufen mit demselben Strom, und das Netzteil braucht genügend Spannungsreserve für die Reihe."
           }
         }
       ]
@@ -197,7 +197,7 @@
       <h2>Häufige Fehler</h2>
       <ul class="check-list errors"><li>Einen ohmschen Teiler als Netzgerät für eine Last mit schwankendem Strom verwenden.</li><li>Die Eingangsimpedanz von SPS, Mikrocontroller oder Messgerät am Teiler ignorieren.</li><li>Ein allgemeines Vf verwenden, ohne das LED-Datenblatt beim gewünschten Strom zu prüfen.</li><li>LEDs parallel mit einem einzigen Widerstand schalten und gleiche Stromaufteilung erwarten.</li><li>Belastbarkeit und Erwärmung des Widerstands zu prüfen vergessen.</li></ul>
       <h2>Häufige Fragen</h2>
-      <div class="faq"><details><summary>Kann ein Spannungsteiler eine Schaltung versorgen?</summary><p>Er eignet sich vor allem für Signale und Referenzen mit leichter, bekannter Last. Um eine Last mit erheblichem oder schwankendem Strom zu versorgen, verwenden Sie einen Regler oder ein geeignetes Netzgerät.</p></details><details><summary>Warum ändert sich die Teilerspannung, wenn die Last angeschlossen wird?</summary><p>Weil die Last parallel zu R2 liegt und den Ersatzwiderstand verändert, was das Teilerverhältnis ändert.</p></details><details><summary>Wie wähle ich den Normwiderstand für die LED?</summary><p>Berechnen Sie R = (Vin − Vf) ÷ I und wählen Sie einen nahen Normwert. Der nächsthöhere Wert senkt den Strom; prüfen Sie dann Helligkeit und Verlustleistung.</p></details><details><summary>Kann ich mehrere LEDs in Reihe schalten?</summary><p>Ja, indem Sie die Durchlassspannungen der LEDs in der Berechnung addieren, solange die Versorgung genug Spannung hat und alle mit demselben Strom laufen.</p></details></div>
+      <div class="faq"><details><summary>Kann ein Spannungsteiler eine Schaltung versorgen?</summary><p>Nicht, um eine echte Last zu versorgen. Ein Teiler eignet sich gut für Signal und Referenz, mit leichter, bekannter Last wie dem Eingang eines ADC. Zieht die Last nennenswerten oder schwankenden Strom, bricht die Spannung ein, und wir verschwenden Energie in den Widerständen. Dann nehmen Sie einen Spannungsregler oder ein passendes Netzteil.</p></details><details><summary>Warum ändert sich die Teilerspannung, wenn die Last angeschlossen wird?</summary><p>Weil die Last parallel zu R2 liegt und den Ersatzwiderstand dieses Zweigs verändert, was das Teilungsverhältnis verschiebt. Mit R1 und R2 von je 10 kΩ wäre der Ausgang die Hälfte des Eingangs; eine Last von 10 kΩ senkt ihn auf ein Drittel. Deshalb prüfen wir die Lastimpedanz, bevor wir dem berechneten Wert trauen.</p></details><details><summary>Wie wähle ich den Normwiderstand für die LED?</summary><p>Berechnen Sie R = (Vin − Vf) ÷ I und wählen Sie den nahen Normwert, am besten den nächsthöheren, um den LED-Strom nicht zu überschreiten. Mit 12 V, Vf von 3.2 V und 20 mA ergeben sich 440 Ω; wir nehmen 470 Ω, Strom etwa 18.7 mA. Die Widerstandsleistung beträgt etwa 0.16 W: Nehmen Sie 1/4 W oder mehr.</p></details><details><summary>Kann ich mehrere LEDs in Reihe schalten?</summary><p>Ja, indem Sie die Durchlassspannungen aller LEDs anstelle eines einzelnen Vf addieren. Drei LEDs mit 3.2 V ergeben 9.6 V; an einem 12-V-Netzteil bleiben 2.4 V für den Widerstand, also 120 Ω für 20 mA. Alle laufen mit demselben Strom, und das Netzteil braucht genügend Spannungsreserve für die Reihe.</p></details></div>
       <h2>Verwandte Rechner</h2>
       <ul class="related-links"><li><a href="../escala-4-20ma/">4–20 mA und Spannung an 250 Ω umrechnen</a></li><li><a href="../corrente-potencia/">Strom aus Leistung berechnen</a></li><li><a href="../pt100/">Pt100-Widerstand in Temperatur umrechnen</a></li></ul>
     </section>

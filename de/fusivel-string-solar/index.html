@@ -60,7 +60,7 @@
           "name": "Wann ist eine Sicherung pro String nötig?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Wenn der Rückstrom aus anderen Strings die Modul-/Kabelgrenze überschreiten kann."
+            "text": "Wenn mehrere Strings parallel liegen und einer davon einen Fehler hat, können die anderen Rückstrom in ihn einspeisen. Überschreitet diese Summe die Modulgrenze, gegeben durch die maximale Seriensicherung, oder die Kabelbelastbarkeit, braucht jeder String seine eigene Sicherung, um diesen Weg zu unterbrechen."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Warum 1.56 × Isc?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Übliche Praxis: 1.25 × 1.25 für Einstrahlung und Dauerbetrieb."
+            "text": "Weil wir zwei Reserven von je 1.25 auf den Kurzschlussstrom Isc anwenden: eine für Einstrahlung über dem Standard und eine für Dauerbetrieb, was 1.56 ergibt. Bei einem Modul mit 10 A Isc verlangt die Rechnung zum Beispiel 15.6 A, immer unter Beachtung der maximalen Modulsicherung."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Kann ich einen DC-Leitungsschutzschalter verwenden?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nur ein für PV geeignetes Modell mit passender Spannung und Charakteristik."
+            "text": "Ja, aber nur ein für Photovoltaik gebauter Schalter, ausgelegt für die DC-Spannung des Strings, mit passender Charakteristik und Abschaltvermögen. Ein gewöhnlicher AC-Schalter taugt nicht, weil ein DC-Lichtbogen nie durch null geht und eventuell nicht erlischt, bis das Gerät schmilzt."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Was ist mit zwei Strings?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oft erfordert der Rückstrom keine Sicherung, aber prüfen Sie Modul, Kabel und Norm."
+            "text": "Bei zwei Strings kommt der Rückstrom in den fehlerhaften von einem einzigen String, bleibt also oft unter der Modulgrenze, und eine Sicherung ist nicht gefordert. Prüfen Sie trotzdem maximale Seriensicherung, Kabel, Wechselrichter und Norm, besonders wenn später erweitert werden soll."
           }
         }
       ]
@@ -169,7 +169,7 @@
       <h2>Häufige Fehler</h2>
       <ul class="check-list errors"><li>Eine gewöhnliche AC-Sicherung in einem PV-DC-Stromkreis verwenden.</li><li>Die maximale Modulsicherung überschreiten.</li><li>Rückstrom bei drei oder mehr Strings ignorieren.</li><li>Nur das Kabel schützen und die Modulgrenze vergessen.</li></ul>
       <h2>Häufige Fragen</h2>
-      <div class="faq"><details><summary>Wann ist eine Sicherung pro String nötig?</summary><p>Wenn der Rückstrom aus anderen Strings die Modul-/Kabelgrenze überschreiten kann.</p></details><details><summary>Warum 1.56 × Isc?</summary><p>Übliche Praxis: 1.25 × 1.25 für Einstrahlung und Dauerbetrieb.</p></details><details><summary>Kann ich einen DC-Leitungsschutzschalter verwenden?</summary><p>Nur ein für PV geeignetes Modell mit passender Spannung und Charakteristik.</p></details><details><summary>Was ist mit zwei Strings?</summary><p>Oft erfordert der Rückstrom keine Sicherung, aber prüfen Sie Modul, Kabel und Norm.</p></details></div>
+      <div class="faq"><details><summary>Wann ist eine Sicherung pro String nötig?</summary><p>Wenn mehrere Strings parallel liegen und einer davon einen Fehler hat, können die anderen Rückstrom in ihn einspeisen. Überschreitet diese Summe die Modulgrenze, gegeben durch die maximale Seriensicherung, oder die Kabelbelastbarkeit, braucht jeder String seine eigene Sicherung, um diesen Weg zu unterbrechen.</p></details><details><summary>Warum 1.56 × Isc?</summary><p>Weil wir zwei Reserven von je 1.25 auf den Kurzschlussstrom Isc anwenden: eine für Einstrahlung über dem Standard und eine für Dauerbetrieb, was 1.56 ergibt. Bei einem Modul mit 10 A Isc verlangt die Rechnung zum Beispiel 15.6 A, immer unter Beachtung der maximalen Modulsicherung.</p></details><details><summary>Kann ich einen DC-Leitungsschutzschalter verwenden?</summary><p>Ja, aber nur ein für Photovoltaik gebauter Schalter, ausgelegt für die DC-Spannung des Strings, mit passender Charakteristik und Abschaltvermögen. Ein gewöhnlicher AC-Schalter taugt nicht, weil ein DC-Lichtbogen nie durch null geht und eventuell nicht erlischt, bis das Gerät schmilzt.</p></details><details><summary>Was ist mit zwei Strings?</summary><p>Bei zwei Strings kommt der Rückstrom in den fehlerhaften von einem einzigen String, bleibt also oft unter der Modulgrenze, und eine Sicherung ist nicht gefordert. Prüfen Sie trotzdem maximale Seriensicherung, Kabel, Wechselrichter und Norm, besonders wenn später erweitert werden soll.</p></details></div>
       <h2>Verwandte Rechner</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Module in Reihe und parallel</a></li><li><a href="../cabo-solar/">Solarkabel: Spannungsfall und Querschnitt</a></li><li><a href="../faixa-mppt-inversor/">MPPT-Bereich und Module pro String</a></li></ul>
     </section>
