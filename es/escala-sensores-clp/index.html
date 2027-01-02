@@ -60,7 +60,7 @@
           "name": "¿12 mA en 0–10 bar cuánto vale?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "5 bar, mitad del rango."
+            "text": "Vale 5 bar, porque 12 mA queda justo en el medio del rango de 4 a 20 mA: son 8 mA por encima del inicio, la mitad de los 16 mA útiles. En una escala lineal de 0 a 10 bar, la mitad de la señal corresponde a la mitad de la presión."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "¿Por qué 27648?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Es la cuenta nominal de muchos módulos analógicos Siemens en el máximo nominal."
+            "text": "Porque 27648 es la cuenta que muchos módulos analógicos Siemens entregan en el valor nominal máximo, por ejemplo en 20 mA o 10 V. Por encima de eso todavía hay margen para ver sobrerango antes de la saturación, y la escala en el programa debe usar ese mismo número."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "¿Sirve para 0–10 V?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí: ingresa señal mínima 0 y máxima 10."
+            "text": "Sí, sirve: basta ingresar señal mínima 0 y máxima 10, manteniendo el rango de ingeniería que queremos mostrar, como 0 a 10 bar. Con 5 V, por ejemplo, el resultado queda en la mitad de la escala, siempre que el sensor sea lineal."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "¿3,6 mA es falla?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En muchos transmisores, bajo 4 mA indica falla o subrango; verifica el manual."
+            "text": "En la mayoría de los transmisores, sí: por debajo de 4 mA la señal sale del rango útil y suele indicar falla, cable cortado o subrango, y 3,6 mA es un límite clásico de ese aviso. Antes de cambiar el sensor, verifica la alimentación, el cableado y lo que el manual define para ese valor."
           }
         }
       ]
@@ -195,7 +195,7 @@
       <h2>Errores comunes</h2>
       <ul class="check-list errors"><li>Escalar 4–20 mA como si fuera 0–20 mA.</li><li>Invertir mínimo y máximo de ingeniería sin intención.</li><li>Usar la cuenta de otro fabricante de PLC.</li><li>Olvidar alimentación del transmisor y resistencia de carga cuando aplica.</li></ul>
       <h2>Preguntas frecuentes</h2>
-      <div class="faq"><details><summary>¿12 mA en 0–10 bar cuánto vale?</summary><p>5 bar, mitad del rango.</p></details><details><summary>¿Por qué 27648?</summary><p>Es la cuenta nominal de muchos módulos analógicos Siemens en el máximo nominal.</p></details><details><summary>¿Sirve para 0–10 V?</summary><p>Sí: ingresa señal mínima 0 y máxima 10.</p></details><details><summary>¿3,6 mA es falla?</summary><p>En muchos transmisores, bajo 4 mA indica falla o subrango; verifica el manual.</p></details></div>
+      <div class="faq"><details><summary>¿12 mA en 0–10 bar cuánto vale?</summary><p>Vale 5 bar, porque 12 mA queda justo en el medio del rango de 4 a 20 mA: son 8 mA por encima del inicio, la mitad de los 16 mA útiles. En una escala lineal de 0 a 10 bar, la mitad de la señal corresponde a la mitad de la presión.</p></details><details><summary>¿Por qué 27648?</summary><p>Porque 27648 es la cuenta que muchos módulos analógicos Siemens entregan en el valor nominal máximo, por ejemplo en 20 mA o 10 V. Por encima de eso todavía hay margen para ver sobrerango antes de la saturación, y la escala en el programa debe usar ese mismo número.</p></details><details><summary>¿Sirve para 0–10 V?</summary><p>Sí, sirve: basta ingresar señal mínima 0 y máxima 10, manteniendo el rango de ingeniería que queremos mostrar, como 0 a 10 bar. Con 5 V, por ejemplo, el resultado queda en la mitad de la escala, siempre que el sensor sea lineal.</p></details><details><summary>¿3,6 mA es falla?</summary><p>En la mayoría de los transmisores, sí: por debajo de 4 mA la señal sale del rango útil y suele indicar falla, cable cortado o subrango, y 3,6 mA es un límite clásico de ese aviso. Antes de cambiar el sensor, verifica la alimentación, el cableado y lo que el manual define para ese valor.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../escala-4-20ma/">Escala 4–20 mA</a></li><li><a href="../conversor-modbus/">Conversor Modbus y registros</a></li><li><a href="../pt100/">Pt100/Pt1000</a></li></ul>
     </section>

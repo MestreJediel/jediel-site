@@ -60,7 +60,7 @@
           "name": "Quel est le courant d’un moteur de 10 cv à 380 V ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Environ 14.6 A avec FP 0.85 et rendement de 90 %. Vérifiez toujours la plaque signalétique."
+            "text": "Environ 14.6 A, avec facteur de puissance 0.85 et rendement 90 %, valeurs typiques pour cette taille. Le calcul part de la puissance à l’arbre et divise par √3 × 380 V × FP × rendement. Chaque fabricant ayant ses chiffres, vérifiez le courant sur la plaque du moteur avant de dimensionner câble et protection."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Le rendement est-il nécessaire ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui, si la puissance est la puissance à l’arbre de la plaque, en cv ou kW."
+            "text": "Oui, quand la puissance saisie est celle de l’arbre, en cv ou kW, comme sur la plaque. Le rendement indique quelle part de l’énergie électrique devient travail mécanique ; le reste devient chaleur. À 90 % de rendement, nous divisons par 0.90 et le courant augmente d’environ 11 % par rapport au calcul sans cette correction."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Et pour les moteurs monophasés ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Utilisez le calculateur courant × puissance, sans le facteur √3."
+            "text": "Pour un moteur monophasé, utilisez la calculatrice courant × puissance, qui travaille sans le facteur √3 propre au triphasé. La formule devient I = P ÷ (V × FP × rendement). Un moteur de 1 cv en 220 V, avec FP 0.85 et rendement 80 %, donne environ 4.9 A, en vérifiant toujours la plaque."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Cela remplace-t-il la plaque signalétique ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Non. C’est une estimation de vérification ; protection et câble suivent la plaque et les normes."
+            "text": "Non, il ne la remplace pas. Le calcul est une estimation de contrôle rapide, utile pour voir si une valeur mesurée a du sens. Câble, disjoncteur et relais thermique suivent le courant nominal de la plaque et les normes d’installation, car c’est le fabricant qui connaît vraiment le moteur, avec ses pertes et ses conditions nominales."
           }
         }
       ]
@@ -170,7 +170,7 @@
       <h2>Erreurs fréquentes</h2>
       <ul class="check-list errors"><li>Utiliser la puissance électrique absorbée comme puissance à l’arbre, en comptant le rendement deux fois.</li><li>Ignorer le facteur de puissance et sous-dimensionner câble et protection.</li><li>Confondre cv et kW : 1 cv = 0.7355 kW.</li><li>Régler le relais thermique selon le courant de démarrage.</li></ul>
       <h2>Questions fréquentes</h2>
-      <div class="faq"><details><summary>Quel est le courant d’un moteur de 10 cv à 380 V ?</summary><p>Environ 14.6 A avec FP 0.85 et rendement de 90 %. Vérifiez toujours la plaque signalétique.</p></details><details><summary>Le rendement est-il nécessaire ?</summary><p>Oui, si la puissance est la puissance à l’arbre de la plaque, en cv ou kW.</p></details><details><summary>Et pour les moteurs monophasés ?</summary><p>Utilisez le calculateur courant × puissance, sans le facteur √3.</p></details><details><summary>Cela remplace-t-il la plaque signalétique ?</summary><p>Non. C’est une estimation de vérification ; protection et câble suivent la plaque et les normes.</p></details></div>
+      <div class="faq"><details><summary>Quel est le courant d’un moteur de 10 cv à 380 V ?</summary><p>Environ 14.6 A, avec facteur de puissance 0.85 et rendement 90 %, valeurs typiques pour cette taille. Le calcul part de la puissance à l’arbre et divise par √3 × 380 V × FP × rendement. Chaque fabricant ayant ses chiffres, vérifiez le courant sur la plaque du moteur avant de dimensionner câble et protection.</p></details><details><summary>Le rendement est-il nécessaire ?</summary><p>Oui, quand la puissance saisie est celle de l’arbre, en cv ou kW, comme sur la plaque. Le rendement indique quelle part de l’énergie électrique devient travail mécanique ; le reste devient chaleur. À 90 % de rendement, nous divisons par 0.90 et le courant augmente d’environ 11 % par rapport au calcul sans cette correction.</p></details><details><summary>Et pour les moteurs monophasés ?</summary><p>Pour un moteur monophasé, utilisez la calculatrice courant × puissance, qui travaille sans le facteur √3 propre au triphasé. La formule devient I = P ÷ (V × FP × rendement). Un moteur de 1 cv en 220 V, avec FP 0.85 et rendement 80 %, donne environ 4.9 A, en vérifiant toujours la plaque.</p></details><details><summary>Cela remplace-t-il la plaque signalétique ?</summary><p>Non, il ne la remplace pas. Le calcul est une estimation de contrôle rapide, utile pour voir si une valeur mesurée a du sens. Câble, disjoncteur et relais thermique suivent le courant nominal de la plaque et les normes d’installation, car c’est le fabricant qui connaît vraiment le moteur, avec ses pertes et ses conditions nominales.</p></details></div>
       <h2>Calculateurs associés</h2>
       <ul class="related-links"><li><a href="../corrente-potencia/">Courant × puissance</a></li><li><a href="../correcao-fator-potencia/">Correction du facteur de puissance</a></li><li><a href="../bitola-cabo-disjuntor/">Section de câble et disjoncteur</a></li></ul>
     </section>

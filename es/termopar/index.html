@@ -61,7 +61,7 @@
           "name": "¿Por qué el termopar no mide la tensión de la tabla a 0 °C?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Porque la tensión generada depende de la diferencia entre la junta caliente y la junta fría. Si los terminales están a 25 °C, el instrumento recibe la tensión correspondiente a esa diferencia y compensa el resto."
+            "text": "Porque el termopar genera tensión por la diferencia entre la junta caliente, en el proceso, y la junta fría, en los terminales del instrumento, y la tabla usa referencia a 0 °C. Con terminales a 25 °C, la señal corresponde a la diferencia y el instrumento compensa el resto."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "¿Qué significa medir 0 mV en el termopar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Significa que la junta de medición y la junta fría están a la misma temperatura. Si los terminales están a 25 °C, el proceso también estará cerca de 25 °C."
+            "text": "Significa que la junta de medición y la junta fría están a la misma temperatura, no necesariamente a 0 °C. Si los terminales están a 25 °C y el instrumento marca 0 mV, el proceso también estará cerca de 25 °C, pues no hay diferencia para generar tensión."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "¿Puedo cambiar un termopar tipo K por uno tipo J?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No sin reconfigurar el instrumento y comprobar rango, cable de extensión y aplicación. Cada tipo tiene su propia relación entre temperatura y milivoltios."
+            "text": "No sin reconfigurar el instrumento y revisar rango, cable de extensión y aplicación, porque cada tipo tiene relación propia entre temperatura y milivoltios. Cambiar K por J manteniendo la configuración antigua genera error que crece con la temperatura y puede pasar desapercibido en lectura baja."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "¿Qué indica una lectura que baja cuando el horno se calienta?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Una causa común es la polaridad invertida. Comprueba también el tipo configurado en el controlador y la identificación de los conductores."
+            "text": "Una causa común es polaridad invertida: conforme el horno calienta, la señal va al lado contrario y la lectura cae en vez de subir. Revise la identificación de los conductores, el tipo configurado en el controlador y si el cable de extensión es del mismo tipo del termopar."
           }
         }
       ]
@@ -200,7 +200,7 @@
       <h2>Errores comunes</h2>
       <ul class="check-list errors"><li>Comparar la tensión medida directamente con la tabla referida a 0 °C sin considerar la junta fría.</li><li>Usar cable de extensión o conector de tipo diferente al del termopar.</li><li>Invertir la polaridad de los conductores.</li><li>Configurar el controlador para tipo J con un sensor tipo K instalado, o al contrario.</li><li>Medir milivoltios con puntas y conexiones a temperaturas muy diferentes sin advertir el efecto de las uniones adicionales.</li></ul>
       <h2>Preguntas frecuentes</h2>
-      <div class="faq"><details><summary>¿Por qué el termopar no mide la tensión de la tabla a 0 °C?</summary><p>Porque la tensión generada depende de la diferencia entre la junta caliente y la junta fría. Si los terminales están a 25 °C, el instrumento recibe la tensión correspondiente a esa diferencia y compensa el resto.</p></details><details><summary>¿Qué significa medir 0 mV en el termopar?</summary><p>Significa que la junta de medición y la junta fría están a la misma temperatura. Si los terminales están a 25 °C, el proceso también estará cerca de 25 °C.</p></details><details><summary>¿Puedo cambiar un termopar tipo K por uno tipo J?</summary><p>No sin reconfigurar el instrumento y comprobar rango, cable de extensión y aplicación. Cada tipo tiene su propia relación entre temperatura y milivoltios.</p></details><details><summary>¿Qué indica una lectura que baja cuando el horno se calienta?</summary><p>Una causa común es la polaridad invertida. Comprueba también el tipo configurado en el controlador y la identificación de los conductores.</p></details></div>
+      <div class="faq"><details><summary>¿Por qué el termopar no mide la tensión de la tabla a 0 °C?</summary><p>Porque el termopar genera tensión por la diferencia entre la junta caliente, en el proceso, y la junta fría, en los terminales del instrumento, y la tabla usa referencia a 0 °C. Con terminales a 25 °C, la señal corresponde a la diferencia y el instrumento compensa el resto.</p></details><details><summary>¿Qué significa medir 0 mV en el termopar?</summary><p>Significa que la junta de medición y la junta fría están a la misma temperatura, no necesariamente a 0 °C. Si los terminales están a 25 °C y el instrumento marca 0 mV, el proceso también estará cerca de 25 °C, pues no hay diferencia para generar tensión.</p></details><details><summary>¿Puedo cambiar un termopar tipo K por uno tipo J?</summary><p>No sin reconfigurar el instrumento y revisar rango, cable de extensión y aplicación, porque cada tipo tiene relación propia entre temperatura y milivoltios. Cambiar K por J manteniendo la configuración antigua genera error que crece con la temperatura y puede pasar desapercibido en lectura baja.</p></details><details><summary>¿Qué indica una lectura que baja cuando el horno se calienta?</summary><p>Una causa común es polaridad invertida: conforme el horno calienta, la señal va al lado contrario y la lectura cae en vez de subir. Revise la identificación de los conductores, el tipo configurado en el controlador y si el cable de extensión es del mismo tipo del termopar.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../pt100/">Convertir Pt100/Pt1000 en temperatura</a></li><li><a href="../escala-4-20ma/">Escalar transmisor de 4–20 mA</a></li><li><a href="../divisor-tensao-led/">Calcular divisor de tensión y resistencia para LED</a></li></ul>
     </section>

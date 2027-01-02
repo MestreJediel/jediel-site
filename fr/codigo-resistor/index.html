@@ -60,7 +60,7 @@
           "name": "Comment lire une résistance à 4 anneaux ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deux chiffres, multiplicateur et tolérance. Jaune-violet-rouge-or vaut 4.7 kΩ ±5%."
+            "text": "Nous lisons depuis l’extrémité opposée à l’anneau de tolérance : les deux premiers anneaux sont les chiffres, le troisième est le multiplicateur et le dernier est la tolérance. Jaune-violet-rouge-or, par exemple, vaut 47 fois 100, soit 4.7 kΩ avec une tolérance de ±5%."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Et pour 5 anneaux ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Trois chiffres, multiplicateur et tolérance, courant sur les résistances de précision à 1 %."
+            "text": "Sur une résistance à 5 anneaux, les trois premiers sont des chiffres, le quatrième est le multiplicateur et le dernier est la tolérance, format courant sur les résistances de précision à 1 %. Marron-noir-noir-marron-marron, par exemple, vaut 100 fois 10, soit 1 kΩ ±1 %, avec un chiffre de précision supplémentaire."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Que signifie un anneau or ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En tolérance, ±5%. En multiplicateur, ×0.1."
+            "text": "Cela dépend de sa position sur la résistance : en dernier anneau, l’or indique une tolérance de ±5%, donc la valeur réelle peut varier de 5 % en plus ou en moins. En anneau multiplicateur, l’or vaut ×0.1, ce qui apparaît sur les résistances de faible valeur, sous 10 Ω."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Puis-je la mesurer au multimètre ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui, de préférence hors circuit ou avec une patte levée."
+            "text": "Oui, et la mesure confirme si le code couleur a été lu dans le bon sens. Mesurez de préférence hors circuit ou avec une patte levée, car d’autres composants en parallèle créent un chemin alternatif et font afficher au multimètre une valeur inférieure à celle de la résistance seule."
           }
         }
       ]
@@ -170,7 +170,7 @@
       <h2>Erreurs fréquentes</h2>
       <ul class="check-list errors"><li>Lire depuis le mauvais côté, en commençant par la tolérance.</li><li>Confondre rouge et orange ou marron et rouge sous un mauvais éclairage.</li><li>Mesurer en circuit et lire des chemins en parallèle.</li><li>Remplacer selon la seule valeur, en ignorant puissance et type.</li></ul>
       <h2>Questions fréquentes</h2>
-      <div class="faq"><details><summary>Comment lire une résistance à 4 anneaux ?</summary><p>Deux chiffres, multiplicateur et tolérance. Jaune-violet-rouge-or vaut 4.7 kΩ ±5%.</p></details><details><summary>Et pour 5 anneaux ?</summary><p>Trois chiffres, multiplicateur et tolérance, courant sur les résistances de précision à 1 %.</p></details><details><summary>Que signifie un anneau or ?</summary><p>En tolérance, ±5%. En multiplicateur, ×0.1.</p></details><details><summary>Puis-je la mesurer au multimètre ?</summary><p>Oui, de préférence hors circuit ou avec une patte levée.</p></details></div>
+      <div class="faq"><details><summary>Comment lire une résistance à 4 anneaux ?</summary><p>Nous lisons depuis l’extrémité opposée à l’anneau de tolérance : les deux premiers anneaux sont les chiffres, le troisième est le multiplicateur et le dernier est la tolérance. Jaune-violet-rouge-or, par exemple, vaut 47 fois 100, soit 4.7 kΩ avec une tolérance de ±5%.</p></details><details><summary>Et pour 5 anneaux ?</summary><p>Sur une résistance à 5 anneaux, les trois premiers sont des chiffres, le quatrième est le multiplicateur et le dernier est la tolérance, format courant sur les résistances de précision à 1 %. Marron-noir-noir-marron-marron, par exemple, vaut 100 fois 10, soit 1 kΩ ±1 %, avec un chiffre de précision supplémentaire.</p></details><details><summary>Que signifie un anneau or ?</summary><p>Cela dépend de sa position sur la résistance : en dernier anneau, l’or indique une tolérance de ±5%, donc la valeur réelle peut varier de 5 % en plus ou en moins. En anneau multiplicateur, l’or vaut ×0.1, ce qui apparaît sur les résistances de faible valeur, sous 10 Ω.</p></details><details><summary>Puis-je la mesurer au multimètre ?</summary><p>Oui, et la mesure confirme si le code couleur a été lu dans le bon sens. Mesurez de préférence hors circuit ou avec une patte levée, car d’autres composants en parallèle créent un chemin alternatif et font afficher au multimètre une valeur inférieure à celle de la résistance seule.</p></details></div>
       <h2>Calculateurs associés</h2>
       <ul class="related-links"><li><a href="../lei-de-ohm/">Calculateur loi d’Ohm et puissance</a></li><li><a href="../divisor-tensao-led/">Diviseur et LED</a></li><li><a href="../guia-multimetro/">Guide d’achat multimètre</a></li></ul>
     </section>

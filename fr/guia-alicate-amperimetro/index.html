@@ -52,7 +52,7 @@
           "name": "Une pince mesure-t-elle le courant continu ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Uniquement les modèles CA/CC à capteur Hall ; vérifiez la spécification de la pince."
+            "text": "Uniquement les modèles CA/CC à capteur Hall dans la pince, car une pince à transformateur ne voit que le courant variable et ne mesure pas le continu. Avant d’acheter, vérifiez que la spécification indique le courant continu à la pince, et souvenez-vous que sur ces modèles on remet la lecture à zéro avant de mesurer."
           }
         },
         {
@@ -60,7 +60,7 @@
           "name": "Quel calibre choisir ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Au-dessus du courant de travail le plus élevé, avec marge pour le courant d’appel si vous le mesurez."
+            "text": "Choisissez un calibre au-dessus du courant de travail le plus élevé, avec de la marge pour ne pas saturer, mais sans exagérer : un calibre trop grand perd en résolution sur les petits courants. Pour mesurer le démarrage d’un moteur, le courant d’appel, cherchez un modèle avec fonction dédiée pour capturer ce pic rapide."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Ai-je besoin du True RMS ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pour variateurs et charges électroniques, oui."
+            "text": "Pour variateur de vitesse, alimentation à découpage et charge électronique en général, oui, car le courant y est déformé et un appareil ordinaire se trompe sensiblement. Sur une charge résistive simple, à onde sinusoïdale propre, les deux types lisent presque pareil, donc le True RMS compte surtout avec l’électronique."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Peut-elle aussi mesurer la tension ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "De nombreux modèles mesurent tension et résistance par les cordons."
+            "text": "De nombreux modèles le font, par les cordons : tension CA et CC, résistance, continuité et parfois capacité et température. La pince s’occupe du courant sans ouvrir le circuit et les cordons font le reste, en respectant toujours la catégorie CAT et la tension maximale de l’appareil."
           }
         }
       ]
@@ -113,7 +113,7 @@
       <h2>Erreurs fréquentes</h2>
       <ul class="check-list errors"><li>Acheter une pince CA uniquement pour mesurer batterie et solaire en CC.</li><li>Mâchoire trop petite pour le câble d’alimentation.</li><li>Pincer deux conducteurs ensemble et annuler le champ magnétique.</li><li>Ignorer la précision à faible courant de commande.</li></ul>
       <h2>Questions fréquentes</h2>
-      <div class="faq"><details><summary>Une pince mesure-t-elle le courant continu ?</summary><p>Uniquement les modèles CA/CC à capteur Hall ; vérifiez la spécification de la pince.</p></details><details><summary>Quel calibre choisir ?</summary><p>Au-dessus du courant de travail le plus élevé, avec marge pour le courant d’appel si vous le mesurez.</p></details><details><summary>Ai-je besoin du True RMS ?</summary><p>Pour variateurs et charges électroniques, oui.</p></details><details><summary>Peut-elle aussi mesurer la tension ?</summary><p>De nombreux modèles mesurent tension et résistance par les cordons.</p></details></div>
+      <div class="faq"><details><summary>Une pince mesure-t-elle le courant continu ?</summary><p>Uniquement les modèles CA/CC à capteur Hall dans la pince, car une pince à transformateur ne voit que le courant variable et ne mesure pas le continu. Avant d’acheter, vérifiez que la spécification indique le courant continu à la pince, et souvenez-vous que sur ces modèles on remet la lecture à zéro avant de mesurer.</p></details><details><summary>Quel calibre choisir ?</summary><p>Choisissez un calibre au-dessus du courant de travail le plus élevé, avec de la marge pour ne pas saturer, mais sans exagérer : un calibre trop grand perd en résolution sur les petits courants. Pour mesurer le démarrage d’un moteur, le courant d’appel, cherchez un modèle avec fonction dédiée pour capturer ce pic rapide.</p></details><details><summary>Ai-je besoin du True RMS ?</summary><p>Pour variateur de vitesse, alimentation à découpage et charge électronique en général, oui, car le courant y est déformé et un appareil ordinaire se trompe sensiblement. Sur une charge résistive simple, à onde sinusoïdale propre, les deux types lisent presque pareil, donc le True RMS compte surtout avec l’électronique.</p></details><details><summary>Peut-elle aussi mesurer la tension ?</summary><p>De nombreux modèles le font, par les cordons : tension CA et CC, résistance, continuité et parfois capacité et température. La pince s’occupe du courant sans ouvrir le circuit et les cordons font le reste, en respectant toujours la catégorie CAT et la tension maximale de l’appareil.</p></details></div>
       <h2>Calculateurs associés</h2>
       <ul class="related-links"><li><a href="../corrente-motor/">Courant moteur triphasé</a></li><li><a href="../guia-multimetro/">Guide d’achat multimètre</a></li><li><a href="../correcao-fator-potencia/">Correction du facteur de puissance</a></li></ul>
     </section>

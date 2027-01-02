@@ -60,7 +60,7 @@
           "name": "Quand faut-il un fusible par chaîne ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Quand le courant de retour des autres chaînes peut dépasser la limite panneau/câble."
+            "text": "Quand plusieurs chaînes sont en parallèle et que l’une d’elles tombe en défaut, les autres peuvent y injecter un courant de retour. Si cette somme dépasse la limite du panneau, donnée par le fusible série maximal, ou la capacité du câble, chaque chaîne a besoin de son fusible pour couper ce chemin."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Pourquoi 1.56 × Isc ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pratique courante : 1.25 × 1.25 pour l’irradiance et le service continu."
+            "text": "Parce qu’on applique deux marges de 1.25 sur le courant de court-circuit Isc : une pour l’irradiance au-dessus du standard et une pour le service continu, ce qui donne 1.56. Sur un panneau d’Isc de 10 A, par exemple, le calcul demande 15.6 A, en respectant toujours le fusible maximal du panneau."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Puis-je utiliser un disjoncteur CC ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Uniquement un modèle prévu pour le photovoltaïque, avec tension et courbe adaptées."
+            "text": "Oui, mais uniquement un disjoncteur prévu pour le photovoltaïque, dimensionné pour la tension CC de la chaîne, avec courbe et pouvoir de coupure adaptés. Un disjoncteur CA ordinaire ne convient pas, car l’arc en CC ne passe pas par zéro et peut ne pas s’éteindre, jusqu’à faire fondre l’appareil."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Et avec deux chaînes ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Souvent le courant de retour n’exige pas de fusible, mais vérifiez panneau, câble et code."
+            "text": "Avec deux chaînes, le retour sur celle en défaut vient d’une seule chaîne, donc il reste souvent sous la limite du panneau et le fusible n’est pas exigé. Vérifiez quand même le fusible série maximal, le câble, l’onduleur et le code, surtout si une extension est envisagée plus tard."
           }
         }
       ]
@@ -169,7 +169,7 @@
       <h2>Erreurs fréquentes</h2>
       <ul class="check-list errors"><li>Utiliser un fusible CA ordinaire dans un circuit photovoltaïque CC.</li><li>Dépasser le calibre maximal de fusible du panneau.</li><li>Ignorer le courant de retour avec trois chaînes ou plus.</li><li>Protéger uniquement le câble en oubliant la limite du module.</li></ul>
       <h2>Questions fréquentes</h2>
-      <div class="faq"><details><summary>Quand faut-il un fusible par chaîne ?</summary><p>Quand le courant de retour des autres chaînes peut dépasser la limite panneau/câble.</p></details><details><summary>Pourquoi 1.56 × Isc ?</summary><p>Pratique courante : 1.25 × 1.25 pour l’irradiance et le service continu.</p></details><details><summary>Puis-je utiliser un disjoncteur CC ?</summary><p>Uniquement un modèle prévu pour le photovoltaïque, avec tension et courbe adaptées.</p></details><details><summary>Et avec deux chaînes ?</summary><p>Souvent le courant de retour n’exige pas de fusible, mais vérifiez panneau, câble et code.</p></details></div>
+      <div class="faq"><details><summary>Quand faut-il un fusible par chaîne ?</summary><p>Quand plusieurs chaînes sont en parallèle et que l’une d’elles tombe en défaut, les autres peuvent y injecter un courant de retour. Si cette somme dépasse la limite du panneau, donnée par le fusible série maximal, ou la capacité du câble, chaque chaîne a besoin de son fusible pour couper ce chemin.</p></details><details><summary>Pourquoi 1.56 × Isc ?</summary><p>Parce qu’on applique deux marges de 1.25 sur le courant de court-circuit Isc : une pour l’irradiance au-dessus du standard et une pour le service continu, ce qui donne 1.56. Sur un panneau d’Isc de 10 A, par exemple, le calcul demande 15.6 A, en respectant toujours le fusible maximal du panneau.</p></details><details><summary>Puis-je utiliser un disjoncteur CC ?</summary><p>Oui, mais uniquement un disjoncteur prévu pour le photovoltaïque, dimensionné pour la tension CC de la chaîne, avec courbe et pouvoir de coupure adaptés. Un disjoncteur CA ordinaire ne convient pas, car l’arc en CC ne passe pas par zéro et peut ne pas s’éteindre, jusqu’à faire fondre l’appareil.</p></details><details><summary>Et avec deux chaînes ?</summary><p>Avec deux chaînes, le retour sur celle en défaut vient d’une seule chaîne, donc il reste souvent sous la limite du panneau et le fusible n’est pas exigé. Vérifiez quand même le fusible série maximal, le câble, l’onduleur et le code, surtout si une extension est envisagée plus tard.</p></details></div>
       <h2>Calculateurs associés</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Panneaux en série et en parallèle</a></li><li><a href="../cabo-solar/">Câble solaire : chute et section</a></li><li><a href="../faixa-mppt-inversor/">Plage MPPT et panneaux par chaîne</a></li></ul>
     </section>

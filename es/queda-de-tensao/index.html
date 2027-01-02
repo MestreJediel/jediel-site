@@ -61,7 +61,7 @@
           "name": "¿La distancia es de ida o de ida y vuelta?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Introduce solo la distancia de ida, desde el cuadro o la fuente hasta la carga. En el cálculo monofásico, bifásico o CC, el factor 2 ya representa los conductores de ida y retorno."
+            "text": "Informe solo la distancia de ida, del cuadro o la fuente hasta la carga: si la carga está a 30 m, escribimos 30 m, aunque haya 60 m de conductor en el camino completo. En el cálculo monofásico, bifásico o CC, el factor 2 ya representa ida y retorno."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "¿El límite del 4% vale para cualquier circuito?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En esta página, el 4% es la referencia usada para indicar la sección mínima. El límite aplicable depende del tipo de circuito, del proyecto y de las normas locales aplicables; compruébalo antes de ejecutar."
+            "text": "En esta página, 4 % es la referencia usada para indicar la sección mínima, no una regla para todo circuito. En 220 V, 4 % son 8,8 V perdidos en el camino; el límite aplicable depende del tipo de circuito, el punto de origen, el proyecto y las normas vigentes."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "¿Aumentar la sección del cable reduce la caída de tensión?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. Manteniendo tensión, corriente, distancia y material, la caída es inversamente proporcional a la sección: una sección mayor presenta menor resistencia por metro."
+            "text": "Sí, y de forma directa: manteniendo tensión, corriente, distancia y material, la caída es inversamente proporcional a la sección, porque un cable más grueso tiene menos resistencia por metro. Duplicar la sección corta la caída aproximadamente a la mitad, con cable, tubo y terminales mayores."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "¿Por qué el aluminio suele requerir una sección mayor que el cobre?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Porque su resistividad es mayor. Para la misma caída, el conductor de aluminio necesita una sección mayor, además de terminales y accesorios compatibles."
+            "text": "Porque la resistividad del aluminio es mayor, unas 1,6 veces la del cobre, y necesita mayor sección para la misma caída: un circuito que pide 10 mm² en cobre puede pedir cerca de 16 mm² en aluminio. Terminales y accesorios también deben ser compatibles con el material."
           }
         }
       ]
@@ -172,7 +172,7 @@
       <h2>Errores comunes</h2>
       <ul class="check-list errors"><li>Introducir la distancia de ida y vuelta: aquí la distancia es solo de ida, porque el factor de la fórmula ya considera el retorno en el circuito monofásico, bifásico o CC.</li><li>Usar la corriente del interruptor automático en vez de la corriente real o de proyecto de la carga.</li><li>Confundir la tensión fase-neutro con la tensión entre fases en el sistema trifásico.</li><li>Elegir el cable solo por la caída de tensión y olvidar la capacidad de corriente, la protección, el calentamiento y la caída en conexiones.</li><li>Aplicar el resultado a un cable de aluminio sin comprobar los terminales y la compatibilidad de los materiales.</li></ul>
       <h2>Preguntas frecuentes</h2>
-      <div class="faq"><details><summary>¿La distancia es de ida o de ida y vuelta?</summary><p>Introduce solo la distancia de ida, desde el cuadro o la fuente hasta la carga. En el cálculo monofásico, bifásico o CC, el factor 2 ya representa los conductores de ida y retorno.</p></details><details><summary>¿El límite del 4% vale para cualquier circuito?</summary><p>En esta página, el 4% es la referencia usada para indicar la sección mínima. El límite aplicable depende del tipo de circuito, del proyecto y de las normas locales aplicables; compruébalo antes de ejecutar.</p></details><details><summary>¿Aumentar la sección del cable reduce la caída de tensión?</summary><p>Sí. Manteniendo tensión, corriente, distancia y material, la caída es inversamente proporcional a la sección: una sección mayor presenta menor resistencia por metro.</p></details><details><summary>¿Por qué el aluminio suele requerir una sección mayor que el cobre?</summary><p>Porque su resistividad es mayor. Para la misma caída, el conductor de aluminio necesita una sección mayor, además de terminales y accesorios compatibles.</p></details></div>
+      <div class="faq"><details><summary>¿La distancia es de ida o de ida y vuelta?</summary><p>Informe solo la distancia de ida, del cuadro o la fuente hasta la carga: si la carga está a 30 m, escribimos 30 m, aunque haya 60 m de conductor en el camino completo. En el cálculo monofásico, bifásico o CC, el factor 2 ya representa ida y retorno.</p></details><details><summary>¿El límite del 4% vale para cualquier circuito?</summary><p>En esta página, 4 % es la referencia usada para indicar la sección mínima, no una regla para todo circuito. En 220 V, 4 % son 8,8 V perdidos en el camino; el límite aplicable depende del tipo de circuito, el punto de origen, el proyecto y las normas vigentes.</p></details><details><summary>¿Aumentar la sección del cable reduce la caída de tensión?</summary><p>Sí, y de forma directa: manteniendo tensión, corriente, distancia y material, la caída es inversamente proporcional a la sección, porque un cable más grueso tiene menos resistencia por metro. Duplicar la sección corta la caída aproximadamente a la mitad, con cable, tubo y terminales mayores.</p></details><details><summary>¿Por qué el aluminio suele requerir una sección mayor que el cobre?</summary><p>Porque la resistividad del aluminio es mayor, unas 1,6 veces la del cobre, y necesita mayor sección para la misma caída: un circuito que pide 10 mm² en cobre puede pedir cerca de 16 mm² en aluminio. Terminales y accesorios también deben ser compatibles con el material.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../corrente-potencia/">Calcular la corriente a partir de la potencia</a></li><li><a href="../awg-mm2/">Convertir calibre AWG a mm²</a></li><li><a href="../consumo-energia/">Estimar consumo y costo de energía</a></li></ul>
     </section>

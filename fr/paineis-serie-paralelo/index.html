@@ -60,7 +60,7 @@
           "name": "La série augmente-t-elle la tension ou le courant ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La série augmente la tension ; le courant reste proche de celui d’un panneau."
+            "text": "La série augmente la tension, car nous additionnons les panneaux les uns après les autres, et le courant reste proche de celui d'un seul panneau. Dix panneaux de Voc 40 V en série atteignent 400 V, tandis que le courant de court-circuit reste près des mêmes 13 A."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Le parallèle augmente-t-il la tension ou le courant ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Le parallèle augmente le courant ; la tension reste celle de la chaîne."
+            "text": "Le parallèle augmente le courant, car nous additionnons les strings côte à côte, et la tension reste celle d'une string. Deux strings de 13 A en parallèle livrent environ 26 A : câble, fusible et entrée de l'onduleur doivent supporter ce courant additionné avec marge."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Puis-je mélanger des panneaux différents ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Évitez-le : le panneau le plus faible limite la chaîne et peut créer des points chauds."
+            "text": "Nous évitons de mélanger : en série, le panneau au courant le plus faible limite toute la string et peut devenir un point chaud ; en parallèle, des tensions différentes créent des pertes. Sans alternative, appariez courant en série et tension en parallèle, vérifiez les fiches et acceptez une perte."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Voc change-t-elle avec la température ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui : par temps froid, Voc augmente et peut dépasser la limite de l’onduleur."
+            "text": "Oui, et dans le sens dangereux : au froid, le Voc monte, avec un coefficient typique près de −0,27 %/°C. Une string de 400 V à 25 °C peut dépasser 425 V un matin à 0 °C ; nous vérifions donc le Voc à la température minimale attendue face à la limite de l'onduleur."
           }
         }
       ]
@@ -172,7 +172,7 @@
       <h2>Erreurs fréquentes</h2>
       <ul class="check-list errors"><li>Additionner le courant des panneaux en série.</li><li>Utiliser Vmp comme maximum de l’onduleur au lieu de Voc.</li><li>Mélanger des panneaux très différents dans une même chaîne.</li><li>Oublier que les chaînes en parallèle additionnent Isc pour câbles et protection.</li></ul>
       <h2>Questions fréquentes</h2>
-      <div class="faq"><details><summary>La série augmente-t-elle la tension ou le courant ?</summary><p>La série augmente la tension ; le courant reste proche de celui d’un panneau.</p></details><details><summary>Le parallèle augmente-t-il la tension ou le courant ?</summary><p>Le parallèle augmente le courant ; la tension reste celle de la chaîne.</p></details><details><summary>Puis-je mélanger des panneaux différents ?</summary><p>Évitez-le : le panneau le plus faible limite la chaîne et peut créer des points chauds.</p></details><details><summary>Voc change-t-elle avec la température ?</summary><p>Oui : par temps froid, Voc augmente et peut dépasser la limite de l’onduleur.</p></details></div>
+      <div class="faq"><details><summary>La série augmente-t-elle la tension ou le courant ?</summary><p>La série augmente la tension, car nous additionnons les panneaux les uns après les autres, et le courant reste proche de celui d&#x27;un seul panneau. Dix panneaux de Voc 40 V en série atteignent 400 V, tandis que le courant de court-circuit reste près des mêmes 13 A.</p></details><details><summary>Le parallèle augmente-t-il la tension ou le courant ?</summary><p>Le parallèle augmente le courant, car nous additionnons les strings côte à côte, et la tension reste celle d&#x27;une string. Deux strings de 13 A en parallèle livrent environ 26 A : câble, fusible et entrée de l&#x27;onduleur doivent supporter ce courant additionné avec marge.</p></details><details><summary>Puis-je mélanger des panneaux différents ?</summary><p>Nous évitons de mélanger : en série, le panneau au courant le plus faible limite toute la string et peut devenir un point chaud ; en parallèle, des tensions différentes créent des pertes. Sans alternative, appariez courant en série et tension en parallèle, vérifiez les fiches et acceptez une perte.</p></details><details><summary>Voc change-t-elle avec la température ?</summary><p>Oui, et dans le sens dangereux : au froid, le Voc monte, avec un coefficient typique près de −0,27 %/°C. Une string de 400 V à 25 °C peut dépasser 425 V un matin à 0 °C ; nous vérifions donc le Voc à la température minimale attendue face à la limite de l&#x27;onduleur.</p></details></div>
       <h2>Calculateurs associés</h2>
       <ul class="related-links"><li><a href="../faixa-mppt-inversor/">Plage MPPT et panneaux par chaîne</a></li><li><a href="../fusivel-string-solar/">Fusible de chaîne solaire</a></li><li><a href="../dimensionamento-solar/">Dimensionnement solaire de base</a></li></ul>
     </section>

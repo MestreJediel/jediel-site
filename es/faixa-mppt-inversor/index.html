@@ -60,7 +60,7 @@
           "name": "¿Por qué corregir por frío?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Porque el Voc sube cuando baja la temperatura y puede dañar la entrada."
+            "text": "Porque el Voc, la tensión de circuito abierto, sube cuando la célula se enfría, y en una mañana fría y soleada el string puede pasar la tensión máxima de la entrada. Con coeficiente de -0,30 %/°C, bajar de 25 °C a 0 °C eleva el Voc cerca de 7,5 %, y puede dañar el inversor."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "¿Por qué corregir por calor?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Porque el Vmp baja y el string puede salir del rango MPPT."
+            "text": "Porque el Vmp, la tensión en el punto de máxima potencia, baja con el calor, y la célula en el techo pasa fácil de 60 °C en un día fuerte. Si el string caliente queda por debajo del mínimo del rango MPPT, el inversor pierde rendimiento o ni consigue rastrear el mejor punto."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "¿Qué coeficiente usar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "El coeficiente de tensión Voc/Vmp de la hoja de datos, en %/°C."
+            "text": "Usa el coeficiente de tensión de la hoja de datos del panel, en %/°C, el del Voc para el frío y el del Vmp cuando venga indicado, siempre con el signo negativo. Vale desde los 25 °C de las condiciones estándar, así que corregimos por la diferencia hasta la temperatura extrema esperada."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "¿El rango garantiza el proyecto?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No: verifica corriente, potencia, entradas y manual del inversor."
+            "text": "No lo garantiza, porque el rango MPPT cuida solo la tensión de trabajo del string. Todavía hay que verificar corriente máxima por entrada, potencia total, tensión absoluta, número de entradas y conectores, además del manual del inversor y de la sombra y orientación del techo."
           }
         }
       ]
@@ -173,7 +173,7 @@
       <h2>Errores comunes</h2>
       <ul class="check-list errors"><li>Usar solo Voc a 25 °C.</li><li>Ignorar Vmp bajo en techo caliente.</li><li>Confundir tensión máxima absoluta con rango MPPT.</li><li>Usar coeficiente de potencia en vez del de tensión.</li></ul>
       <h2>Preguntas frecuentes</h2>
-      <div class="faq"><details><summary>¿Por qué corregir por frío?</summary><p>Porque el Voc sube cuando baja la temperatura y puede dañar la entrada.</p></details><details><summary>¿Por qué corregir por calor?</summary><p>Porque el Vmp baja y el string puede salir del rango MPPT.</p></details><details><summary>¿Qué coeficiente usar?</summary><p>El coeficiente de tensión Voc/Vmp de la hoja de datos, en %/°C.</p></details><details><summary>¿El rango garantiza el proyecto?</summary><p>No: verifica corriente, potencia, entradas y manual del inversor.</p></details></div>
+      <div class="faq"><details><summary>¿Por qué corregir por frío?</summary><p>Porque el Voc, la tensión de circuito abierto, sube cuando la célula se enfría, y en una mañana fría y soleada el string puede pasar la tensión máxima de la entrada. Con coeficiente de -0,30 %/°C, bajar de 25 °C a 0 °C eleva el Voc cerca de 7,5 %, y puede dañar el inversor.</p></details><details><summary>¿Por qué corregir por calor?</summary><p>Porque el Vmp, la tensión en el punto de máxima potencia, baja con el calor, y la célula en el techo pasa fácil de 60 °C en un día fuerte. Si el string caliente queda por debajo del mínimo del rango MPPT, el inversor pierde rendimiento o ni consigue rastrear el mejor punto.</p></details><details><summary>¿Qué coeficiente usar?</summary><p>Usa el coeficiente de tensión de la hoja de datos del panel, en %/°C, el del Voc para el frío y el del Vmp cuando venga indicado, siempre con el signo negativo. Vale desde los 25 °C de las condiciones estándar, así que corregimos por la diferencia hasta la temperatura extrema esperada.</p></details><details><summary>¿El rango garantiza el proyecto?</summary><p>No lo garantiza, porque el rango MPPT cuida solo la tensión de trabajo del string. Todavía hay que verificar corriente máxima por entrada, potencia total, tensión absoluta, número de entradas y conectores, además del manual del inversor y de la sombra y orientación del techo.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Paneles en serie y paralelo</a></li><li><a href="../potencia-inversor-solar/">Inversor solar y oversizing</a></li><li><a href="../cabo-solar/">Cable solar: caída y sección</a></li></ul>
     </section>

@@ -60,7 +60,7 @@
           "name": "Pourquoi corriger pour le froid ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Voc augmente quand la température baisse et peut endommager l’entrée."
+            "text": "Parce que la tension en circuit ouvert, Voc, augmente quand la cellule refroidit, et c’est justement un matin froid et ensoleillé que la chaîne peut dépasser la tension maximale de l’entrée. Avec un coefficient de -0.30 %/°C, passer de 25 °C à 0 °C élève déjà Voc d’environ 7.5 %, ce qui peut endommager l’onduleur."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Pourquoi corriger pour la chaleur ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vmp baisse et la chaîne peut sortir de la plage MPPT."
+            "text": "Parce que Vmp, la tension au point de puissance maximale, baisse avec la chaleur, et la cellule sur le toit dépasse facilement 60 °C un jour de fort soleil. Si la chaîne chaude passe sous le minimum de la plage MPPT, l’onduleur perd du rendement ou ne peut plus suivre le meilleur point."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Quel coefficient utiliser ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Le coefficient de tension Voc/Vmp de la fiche technique, en %/°C."
+            "text": "Utilisez le coefficient de tension de la fiche technique du panneau, en %/°C, celui de Voc pour le froid et celui de Vmp quand il est indiqué, toujours avec le signe négatif. Il s’applique à partir des 25 °C des conditions standard, donc on corrige selon l’écart jusqu’à la température extrême attendue."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "La plage garantit-elle la conception ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Non : vérifiez courant, puissance, entrées et manuel de l’onduleur."
+            "text": "Non, car la plage MPPT ne couvre que la tension de fonctionnement de la chaîne. Il faut encore vérifier le courant maximal par entrée, la puissance totale, la tension absolue, le nombre d’entrées et de connecteurs, ainsi que le manuel de l’onduleur, l’ombre et l’orientation du toit."
           }
         }
       ]
@@ -173,7 +173,7 @@
       <h2>Erreurs fréquentes</h2>
       <ul class="check-list errors"><li>Utiliser uniquement Voc à 25 °C.</li><li>Ignorer le faible Vmp sur un toit chaud.</li><li>Confondre la tension maximale absolue avec la plage MPPT.</li><li>Utiliser le coefficient de puissance au lieu du coefficient de tension.</li></ul>
       <h2>Questions fréquentes</h2>
-      <div class="faq"><details><summary>Pourquoi corriger pour le froid ?</summary><p>Voc augmente quand la température baisse et peut endommager l’entrée.</p></details><details><summary>Pourquoi corriger pour la chaleur ?</summary><p>Vmp baisse et la chaîne peut sortir de la plage MPPT.</p></details><details><summary>Quel coefficient utiliser ?</summary><p>Le coefficient de tension Voc/Vmp de la fiche technique, en %/°C.</p></details><details><summary>La plage garantit-elle la conception ?</summary><p>Non : vérifiez courant, puissance, entrées et manuel de l’onduleur.</p></details></div>
+      <div class="faq"><details><summary>Pourquoi corriger pour le froid ?</summary><p>Parce que la tension en circuit ouvert, Voc, augmente quand la cellule refroidit, et c’est justement un matin froid et ensoleillé que la chaîne peut dépasser la tension maximale de l’entrée. Avec un coefficient de -0.30 %/°C, passer de 25 °C à 0 °C élève déjà Voc d’environ 7.5 %, ce qui peut endommager l’onduleur.</p></details><details><summary>Pourquoi corriger pour la chaleur ?</summary><p>Parce que Vmp, la tension au point de puissance maximale, baisse avec la chaleur, et la cellule sur le toit dépasse facilement 60 °C un jour de fort soleil. Si la chaîne chaude passe sous le minimum de la plage MPPT, l’onduleur perd du rendement ou ne peut plus suivre le meilleur point.</p></details><details><summary>Quel coefficient utiliser ?</summary><p>Utilisez le coefficient de tension de la fiche technique du panneau, en %/°C, celui de Voc pour le froid et celui de Vmp quand il est indiqué, toujours avec le signe négatif. Il s’applique à partir des 25 °C des conditions standard, donc on corrige selon l’écart jusqu’à la température extrême attendue.</p></details><details><summary>La plage garantit-elle la conception ?</summary><p>Non, car la plage MPPT ne couvre que la tension de fonctionnement de la chaîne. Il faut encore vérifier le courant maximal par entrée, la puissance totale, la tension absolue, le nombre d’entrées et de connecteurs, ainsi que le manuel de l’onduleur, l’ombre et l’orientation du toit.</p></details></div>
       <h2>Calculateurs associés</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Panneaux en série et en parallèle</a></li><li><a href="../potencia-inversor-solar/">Onduleur solaire et surdimensionnement</a></li><li><a href="../cabo-solar/">Câble solaire : chute et section</a></li></ul>
     </section>

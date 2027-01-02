@@ -60,7 +60,7 @@
           "name": "¿Cuándo hace falta fusible por string?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cuando el retorno de otros strings puede pasar el límite del panel/cable."
+            "text": "Cuando varios strings quedan en paralelo y uno de ellos entra en falla, los otros pueden inyectar corriente de retorno en él. Si esa suma pasa el límite del panel, dado por el fusible serie máximo, o la capacidad del cable, cada string necesita su fusible para interrumpir ese camino."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "¿Por qué 1,56 × Isc?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Es práctica usual: 1,25 × 1,25 para irradiancia y régimen continuo."
+            "text": "Porque aplicamos dos márgenes de 1,25 sobre la corriente de cortocircuito Isc: uno para la irradiancia por encima del estándar y otro para el trabajo en régimen, lo que da 1,56. En un panel de Isc de 10 A, por ejemplo, la cuenta pide 15,6 A, respetando siempre el fusible máximo del panel."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "¿Puedo usar interruptor CC?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Solo modelo fotovoltaico, con tensión y curva adecuadas."
+            "text": "Se puede, pero solo interruptor propio para fotovoltaico, dimensionado para la tensión CC del string y con curva y capacidad de interrupción adecuadas. Un interruptor común de corriente alterna no sirve, porque el arco en CC no pasa por cero y puede no apagarse, derritiendo el aparato."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "¿Y con dos strings?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Muchas veces el retorno no exige fusible, pero verifica panel, cable y norma."
+            "text": "Con dos strings, el retorno sobre el que falló viene de un solo string, así que muchas veces queda por debajo del límite del panel y el fusible no se exige. Aun así, verifica el fusible serie máximo, el cable, el inversor y la norma, sobre todo si hay idea de ampliar después."
           }
         }
       ]
@@ -169,7 +169,7 @@
       <h2>Errores comunes</h2>
       <ul class="check-list errors"><li>Usar fusible CA común en circuito CC fotovoltaico.</li><li>Pasar el fusible máximo indicado en el panel.</li><li>Ignorar retorno con tres o más strings.</li><li>Proteger solo el cable y olvidar el límite del módulo.</li></ul>
       <h2>Preguntas frecuentes</h2>
-      <div class="faq"><details><summary>¿Cuándo hace falta fusible por string?</summary><p>Cuando el retorno de otros strings puede pasar el límite del panel/cable.</p></details><details><summary>¿Por qué 1,56 × Isc?</summary><p>Es práctica usual: 1,25 × 1,25 para irradiancia y régimen continuo.</p></details><details><summary>¿Puedo usar interruptor CC?</summary><p>Solo modelo fotovoltaico, con tensión y curva adecuadas.</p></details><details><summary>¿Y con dos strings?</summary><p>Muchas veces el retorno no exige fusible, pero verifica panel, cable y norma.</p></details></div>
+      <div class="faq"><details><summary>¿Cuándo hace falta fusible por string?</summary><p>Cuando varios strings quedan en paralelo y uno de ellos entra en falla, los otros pueden inyectar corriente de retorno en él. Si esa suma pasa el límite del panel, dado por el fusible serie máximo, o la capacidad del cable, cada string necesita su fusible para interrumpir ese camino.</p></details><details><summary>¿Por qué 1,56 × Isc?</summary><p>Porque aplicamos dos márgenes de 1,25 sobre la corriente de cortocircuito Isc: uno para la irradiancia por encima del estándar y otro para el trabajo en régimen, lo que da 1,56. En un panel de Isc de 10 A, por ejemplo, la cuenta pide 15,6 A, respetando siempre el fusible máximo del panel.</p></details><details><summary>¿Puedo usar interruptor CC?</summary><p>Se puede, pero solo interruptor propio para fotovoltaico, dimensionado para la tensión CC del string y con curva y capacidad de interrupción adecuadas. Un interruptor común de corriente alterna no sirve, porque el arco en CC no pasa por cero y puede no apagarse, derritiendo el aparato.</p></details><details><summary>¿Y con dos strings?</summary><p>Con dos strings, el retorno sobre el que falló viene de un solo string, así que muchas veces queda por debajo del límite del panel y el fusible no se exige. Aun así, verifica el fusible serie máximo, el cable, el inversor y la norma, sobre todo si hay idea de ampliar después.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Paneles en serie y paralelo</a></li><li><a href="../cabo-solar/">Cable solar: caída y sección</a></li><li><a href="../faixa-mppt-inversor/">Rango MPPT y paneles por string</a></li></ul>
     </section>

@@ -61,7 +61,7 @@
           "name": "¿Cuál es la resistencia de un Pt100 a 0 °C?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Un Pt100 tiene 100 Ω a 0 °C. Un Pt1000 tiene 1000 Ω a esa misma temperatura."
+            "text": "Un Pt100 tiene 100 Ω a 0 °C, y de ahí viene el nombre; un Pt1000 tiene 1.000 Ω a la misma temperatura. La resistencia sube con el calor de forma bien conocida: cerca de 138,5 Ω a 100 °C, lo que permite al instrumento convertir ohmios en temperatura."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "¿Cuál es la diferencia entre Pt100 y Pt1000?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La resistencia nominal a 0 °C: 100 Ω en el Pt100 y 1000 Ω en el Pt1000. La elección depende de la entrada del instrumento y de la aplicación."
+            "text": "La diferencia es la resistencia nominal a 0 °C: 100 Ω en el Pt100 y 1.000 Ω en el Pt1000, con variación de unos 0,385 Ω/°C en uno y 3,85 Ω/°C en el otro. Elegimos por la entrada del instrumento, el cable y la aplicación, no solo por la precisión prometida."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "¿Por qué la resistencia de los cables altera la lectura?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En conexión a dos hilos, el instrumento mide el sensor más los conductores. Las conexiones a tres y cuatro hilos reducen o compensan ese efecto según el instrumento."
+            "text": "En conexión a dos hilos, el instrumento mide el sensor más la resistencia de ambos conductores, y lee más alto que lo real: 2 Ω de cable se vuelven unos 5 °C de error en un Pt100. Las conexiones a tres y cuatro hilos compensan ese efecto, la de cuatro con más rigor."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "¿Puedo probar un Pt100 con un multímetro?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí, con el sensor desconectado y el circuito desenergizado. Compara la resistencia medida con la temperatura conocida del sensor y ten en cuenta cables y contactos."
+            "text": "Sí, con el sensor desconectado del instrumento y el circuito desenergizado, midiendo la resistencia entre los terminales del elemento. A 25 °C esperamos cerca de 109,7 Ω; un valor muy lejos, abierto o en corto, indica problema de sensor, cable o contacto, no temperatura extraña."
           }
         }
       ]
@@ -196,7 +196,7 @@
       <h2>Errores comunes</h2>
       <ul class="check-list errors"><li>Seleccionar Pt100 en el instrumento cuando el sensor instalado es Pt1000, o al contrario.</li><li>Medir el sensor aún conectado a otro circuito e interpretar la resistencia equivalente como si fuera solo del elemento.</li><li>Ignorar la resistencia de los cables en conexión a dos hilos, sobre todo en cables largos.</li><li>Confundir los hilos de compensación en conexión a tres hilos o intercambiar los pares en conexión a cuatro hilos.</li><li>Usar un óhmetro en un circuito energizado.</li></ul>
       <h2>Preguntas frecuentes</h2>
-      <div class="faq"><details><summary>¿Cuál es la resistencia de un Pt100 a 0 °C?</summary><p>Un Pt100 tiene 100 Ω a 0 °C. Un Pt1000 tiene 1000 Ω a esa misma temperatura.</p></details><details><summary>¿Cuál es la diferencia entre Pt100 y Pt1000?</summary><p>La resistencia nominal a 0 °C: 100 Ω en el Pt100 y 1000 Ω en el Pt1000. La elección depende de la entrada del instrumento y de la aplicación.</p></details><details><summary>¿Por qué la resistencia de los cables altera la lectura?</summary><p>En conexión a dos hilos, el instrumento mide el sensor más los conductores. Las conexiones a tres y cuatro hilos reducen o compensan ese efecto según el instrumento.</p></details><details><summary>¿Puedo probar un Pt100 con un multímetro?</summary><p>Sí, con el sensor desconectado y el circuito desenergizado. Compara la resistencia medida con la temperatura conocida del sensor y ten en cuenta cables y contactos.</p></details></div>
+      <div class="faq"><details><summary>¿Cuál es la resistencia de un Pt100 a 0 °C?</summary><p>Un Pt100 tiene 100 Ω a 0 °C, y de ahí viene el nombre; un Pt1000 tiene 1.000 Ω a la misma temperatura. La resistencia sube con el calor de forma bien conocida: cerca de 138,5 Ω a 100 °C, lo que permite al instrumento convertir ohmios en temperatura.</p></details><details><summary>¿Cuál es la diferencia entre Pt100 y Pt1000?</summary><p>La diferencia es la resistencia nominal a 0 °C: 100 Ω en el Pt100 y 1.000 Ω en el Pt1000, con variación de unos 0,385 Ω/°C en uno y 3,85 Ω/°C en el otro. Elegimos por la entrada del instrumento, el cable y la aplicación, no solo por la precisión prometida.</p></details><details><summary>¿Por qué la resistencia de los cables altera la lectura?</summary><p>En conexión a dos hilos, el instrumento mide el sensor más la resistencia de ambos conductores, y lee más alto que lo real: 2 Ω de cable se vuelven unos 5 °C de error en un Pt100. Las conexiones a tres y cuatro hilos compensan ese efecto, la de cuatro con más rigor.</p></details><details><summary>¿Puedo probar un Pt100 con un multímetro?</summary><p>Sí, con el sensor desconectado del instrumento y el circuito desenergizado, midiendo la resistencia entre los terminales del elemento. A 25 °C esperamos cerca de 109,7 Ω; un valor muy lejos, abierto o en corto, indica problema de sensor, cable o contacto, no temperatura extraña.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../termopar/">Convertir termopar tipo K y J</a></li><li><a href="../escala-4-20ma/">Convertir señal de 4–20 mA en valor de proceso</a></li><li><a href="../divisor-tensao-led/">Calcular divisor de tensión y LED</a></li></ul>
     </section>

@@ -60,7 +60,7 @@
           "name": "¿La serie sube tensión o corriente?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La serie sube la tensión; la corriente queda cerca de la de un panel."
+            "text": "La serie aumenta la tensión, porque sumamos los paneles uno tras otro, y la corriente queda cerca de la de un solo panel. Diez paneles con Voc de 40 V en serie llegan a 400 V, mientras la corriente de cortocircuito sigue cerca de los mismos 13 A de cada uno."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "¿El paralelo sube tensión o corriente?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "El paralelo sube la corriente; la tensión queda la del string."
+            "text": "El paralelo aumenta la corriente, porque sumamos las strings lado a lado, y la tensión queda la de una string. Dos strings de 13 A en paralelo entregan unos 26 A, así que cable, fusible y entrada del inversor deben soportar esa corriente sumada con margen."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "¿Puedo mezclar paneles diferentes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Evítelo: el panel más débil limita el string y puede crear puntos calientes."
+            "text": "Evitamos mezclar: en serie, el panel de menor corriente limita toda la string y puede volverse punto caliente; en paralelo, tensiones distintas generan pérdidas. Si no hay alternativa, iguale corriente en serie y tensión en paralelo, revise las fichas técnicas y acepte alguna pérdida."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "¿Voc cambia con la temperatura?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí: con frío el Voc sube y puede pasar el límite del inversor."
+            "text": "Sí, y en el sentido peligroso: con frío el Voc sube, con coeficiente típico cerca de −0,27 %/°C. Una string de 400 V a 25 °C puede pasar de 425 V en una mañana a 0 °C, por eso revisamos el Voc a la menor temperatura esperada contra el límite del inversor."
           }
         }
       ]
@@ -172,7 +172,7 @@
       <h2>Errores comunes</h2>
       <ul class="check-list errors"><li>Sumar corriente de paneles en serie.</li><li>Usar Vmp como límite máximo del inversor en vez de Voc.</li><li>Mezclar paneles muy diferentes en el mismo string.</li><li>Olvidar que los strings en paralelo suman Isc para cables y protecciones.</li></ul>
       <h2>Preguntas frecuentes</h2>
-      <div class="faq"><details><summary>¿La serie sube tensión o corriente?</summary><p>La serie sube la tensión; la corriente queda cerca de la de un panel.</p></details><details><summary>¿El paralelo sube tensión o corriente?</summary><p>El paralelo sube la corriente; la tensión queda la del string.</p></details><details><summary>¿Puedo mezclar paneles diferentes?</summary><p>Evítelo: el panel más débil limita el string y puede crear puntos calientes.</p></details><details><summary>¿Voc cambia con la temperatura?</summary><p>Sí: con frío el Voc sube y puede pasar el límite del inversor.</p></details></div>
+      <div class="faq"><details><summary>¿La serie sube tensión o corriente?</summary><p>La serie aumenta la tensión, porque sumamos los paneles uno tras otro, y la corriente queda cerca de la de un solo panel. Diez paneles con Voc de 40 V en serie llegan a 400 V, mientras la corriente de cortocircuito sigue cerca de los mismos 13 A de cada uno.</p></details><details><summary>¿El paralelo sube tensión o corriente?</summary><p>El paralelo aumenta la corriente, porque sumamos las strings lado a lado, y la tensión queda la de una string. Dos strings de 13 A en paralelo entregan unos 26 A, así que cable, fusible y entrada del inversor deben soportar esa corriente sumada con margen.</p></details><details><summary>¿Puedo mezclar paneles diferentes?</summary><p>Evitamos mezclar: en serie, el panel de menor corriente limita toda la string y puede volverse punto caliente; en paralelo, tensiones distintas generan pérdidas. Si no hay alternativa, iguale corriente en serie y tensión en paralelo, revise las fichas técnicas y acepte alguna pérdida.</p></details><details><summary>¿Voc cambia con la temperatura?</summary><p>Sí, y en el sentido peligroso: con frío el Voc sube, con coeficiente típico cerca de −0,27 %/°C. Una string de 400 V a 25 °C puede pasar de 425 V en una mañana a 0 °C, por eso revisamos el Voc a la menor temperatura esperada contra el límite del inversor.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../faixa-mppt-inversor/">Rango MPPT y paneles por string</a></li><li><a href="../fusivel-string-solar/">Fusible de string solar</a></li><li><a href="../dimensionamento-solar/">Dimensionamiento solar básico</a></li></ul>
     </section>

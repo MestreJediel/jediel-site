@@ -52,7 +52,7 @@
           "name": "¿La pinza mide corriente DC?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Solo modelos AC/DC con sensor Hall; verifica la especificación."
+            "text": "Solo los modelos AC/DC con sensor Hall en la pinza, porque la pinza común de transformador solo ve corriente que varía y no mide CC. Antes de comprar, verifica en la especificación que diga corriente CC en la pinza, y recuerda que en esos modelos ponemos la lectura a cero antes de medir."
           }
         },
         {
@@ -60,7 +60,7 @@
           "name": "¿Qué rango elijo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sobre la mayor corriente de trabajo, con margen para arranque si mides inrush."
+            "text": "Elige un rango por encima de la mayor corriente de trabajo, con margen para no saturar, pero sin exagerar: un rango demasiado grande pierde resolución en corrientes pequeñas. Si la idea es medir el arranque de un motor, el inrush, busca un modelo con función propia para capturar ese pico rápido."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "¿Necesito True RMS?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Para variador y carga electrónica, sí."
+            "text": "Para variador de frecuencia, fuente conmutada y carga electrónica en general, sí, porque la corriente en esos casos viene deformada y el medidor común se equivoca bastante. En una carga resistiva simple, con onda senoidal limpia, ambos tipos leen casi igual, así que el True RMS pesa más trabajando con electrónica."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "¿También mide tensión?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Muchos modelos miden tensión y resistencia por las puntas."
+            "text": "Muchos modelos miden, sí, por las puntas de prueba: tensión CA y CC, resistencia, continuidad y a veces capacitancia y temperatura. La pinza se encarga de la corriente sin abrir el circuito y las puntas hacen el resto, respetando siempre la categoría CAT y la tensión máxima del aparato."
           }
         }
       ]
@@ -113,7 +113,7 @@
       <h2>Errores comunes</h2>
       <ul class="check-list errors"><li>Comprar pinza solo AC para batería y solar DC.</li><li>Pinza demasiado pequeña para el cable alimentador.</li><li>Medir dos conductores juntos y cancelar el campo magnético.</li><li>Ignorar la precisión en corriente baja de comando.</li></ul>
       <h2>Preguntas frecuentes</h2>
-      <div class="faq"><details><summary>¿La pinza mide corriente DC?</summary><p>Solo modelos AC/DC con sensor Hall; verifica la especificación.</p></details><details><summary>¿Qué rango elijo?</summary><p>Sobre la mayor corriente de trabajo, con margen para arranque si mides inrush.</p></details><details><summary>¿Necesito True RMS?</summary><p>Para variador y carga electrónica, sí.</p></details><details><summary>¿También mide tensión?</summary><p>Muchos modelos miden tensión y resistencia por las puntas.</p></details></div>
+      <div class="faq"><details><summary>¿La pinza mide corriente DC?</summary><p>Solo los modelos AC/DC con sensor Hall en la pinza, porque la pinza común de transformador solo ve corriente que varía y no mide CC. Antes de comprar, verifica en la especificación que diga corriente CC en la pinza, y recuerda que en esos modelos ponemos la lectura a cero antes de medir.</p></details><details><summary>¿Qué rango elijo?</summary><p>Elige un rango por encima de la mayor corriente de trabajo, con margen para no saturar, pero sin exagerar: un rango demasiado grande pierde resolución en corrientes pequeñas. Si la idea es medir el arranque de un motor, el inrush, busca un modelo con función propia para capturar ese pico rápido.</p></details><details><summary>¿Necesito True RMS?</summary><p>Para variador de frecuencia, fuente conmutada y carga electrónica en general, sí, porque la corriente en esos casos viene deformada y el medidor común se equivoca bastante. En una carga resistiva simple, con onda senoidal limpia, ambos tipos leen casi igual, así que el True RMS pesa más trabajando con electrónica.</p></details><details><summary>¿También mide tensión?</summary><p>Muchos modelos miden, sí, por las puntas de prueba: tensión CA y CC, resistencia, continuidad y a veces capacitancia y temperatura. La pinza se encarga de la corriente sin abrir el circuito y las puntas hacen el resto, respetando siempre la categoría CAT y la tensión máxima del aparato.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../corrente-motor/">Corriente de motor trifásico</a></li><li><a href="../guia-multimetro/">Guía de compra de multímetro</a></li><li><a href="../correcao-fator-potencia/">Corrección del factor de potencia</a></li></ul>
     </section>

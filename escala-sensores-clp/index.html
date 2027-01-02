@@ -60,7 +60,7 @@
           "name": "12 mA em 0–10 bar vale quanto?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "5 bar, metade da faixa."
+            "text": "Vale 5 bar, porque 12 mA fica bem no meio da faixa de 4 a 20 mA: são 8 mA acima do início, metade dos 16 mA úteis. Numa escala linear de 0 a 10 bar, metade do sinal corresponde a metade da pressão."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Por que 27648?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "É a contagem nominal de muitos módulos analógicos Siemens para o valor máximo nominal."
+            "text": "Porque 27648 é a contagem que muitos módulos analógicos Siemens entregam no valor nominal máximo, por exemplo em 20 mA ou 10 V. Acima disso ainda existe margem para enxergar sobrefaixa antes da saturação, e a escala no programa precisa usar esse mesmo número."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Serve para 0–10 V?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sim: informe sinal mínimo 0 e máximo 10."
+            "text": "Serve, sim: basta informar sinal mínimo 0 e máximo 10, mantendo a faixa de engenharia que nós queremos mostrar, como 0 a 10 bar. Com 5 V, por exemplo, o resultado fica na metade da escala, desde que o sensor seja linear."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Sinal de 3,6 mA é falha?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Em muitos transmissores, correntes abaixo de 4 mA indicam falha ou subfaixa; confira o manual."
+            "text": "Na maioria dos transmissores, sim: abaixo de 4 mA o sinal sai da faixa útil e costuma indicar falha, fio rompido ou subfaixa, e 3,6 mA é um limite clássico desse aviso. Antes de trocar o sensor, confira alimentação, fiação e o que o manual define para esse valor."
           }
         }
       ]
@@ -220,7 +220,7 @@
       <h2>Erros comuns</h2>
       <ul class="check-list errors"><li>Escalar 4–20 mA como se fosse 0–20 mA.</li><li>Trocar mínimo e máximo de engenharia em sensor invertido sem intenção.</li><li>Usar contagem de outro fabricante de CLP.</li><li>Esquecer alimentação do transmissor e resistor de carga quando aplicável.</li></ul>
       <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>12 mA em 0–10 bar vale quanto?</summary><p>5 bar, metade da faixa.</p></details><details><summary>Por que 27648?</summary><p>É a contagem nominal de muitos módulos analógicos Siemens para o valor máximo nominal.</p></details><details><summary>Serve para 0–10 V?</summary><p>Sim: informe sinal mínimo 0 e máximo 10.</p></details><details><summary>Sinal de 3,6 mA é falha?</summary><p>Em muitos transmissores, correntes abaixo de 4 mA indicam falha ou subfaixa; confira o manual.</p></details></div>
+      <div class="faq"><details><summary>12 mA em 0–10 bar vale quanto?</summary><p>Vale 5 bar, porque 12 mA fica bem no meio da faixa de 4 a 20 mA: são 8 mA acima do início, metade dos 16 mA úteis. Numa escala linear de 0 a 10 bar, metade do sinal corresponde a metade da pressão.</p></details><details><summary>Por que 27648?</summary><p>Porque 27648 é a contagem que muitos módulos analógicos Siemens entregam no valor nominal máximo, por exemplo em 20 mA ou 10 V. Acima disso ainda existe margem para enxergar sobrefaixa antes da saturação, e a escala no programa precisa usar esse mesmo número.</p></details><details><summary>Serve para 0–10 V?</summary><p>Serve, sim: basta informar sinal mínimo 0 e máximo 10, mantendo a faixa de engenharia que nós queremos mostrar, como 0 a 10 bar. Com 5 V, por exemplo, o resultado fica na metade da escala, desde que o sensor seja linear.</p></details><details><summary>Sinal de 3,6 mA é falha?</summary><p>Na maioria dos transmissores, sim: abaixo de 4 mA o sinal sai da faixa útil e costuma indicar falha, fio rompido ou subfaixa, e 3,6 mA é um limite clássico desse aviso. Antes de trocar o sensor, confira alimentação, fiação e o que o manual define para esse valor.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../escala-4-20ma/">Escala 4–20 mA</a></li><li><a href="../carga-maxima-4-20ma/">Carga máxima da malha 4–20 mA</a></li><li><a href="../guia-sensor-indutivo-capacitivo/">Sensor indutivo ou capacitivo</a></li><li><a href="../conversor-modbus/">Conversor Modbus e registradores</a></li><li><a href="../pt100/">Pt100/Pt1000</a></li></ul>
     </section>

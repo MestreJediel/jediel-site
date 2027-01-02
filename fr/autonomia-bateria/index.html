@@ -60,7 +60,7 @@
           "name": "Combien de temps dure une batterie de 100 Ah à 100 W ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "À 12 V, 50 % de décharge et 85 % de rendement d’onduleur, environ 5.1 heures."
+            "text": "À 12 V, cette batterie stocke 1 200 Wh nominaux, mais en n’utilisant que 50 % de la charge, il reste 600 Wh. Avec un onduleur de 85 % de rendement, environ 510 Wh arrivent à la charge, soit à peu près 5.1 heures à 100 W."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Qu’est-ce que la profondeur de décharge ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La fraction de capacité prélevée avant recharge ; un DoD plus faible signifie une vie plus longue."
+            "text": "C’est la part de capacité que nous prélevons avant de recharger : sur une batterie de 100 Ah, décharger 50 % signifie utiliser 50 Ah et garder les 50 Ah restants en réserve. Plus ce prélèvement quotidien est faible, plus la batterie dure généralement longtemps."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Batteries en série ou en parallèle ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En série, les tensions s’ajoutent, Ah inchangés ; en parallèle, les Ah s’ajoutent, tension inchangée."
+            "text": "En série, nous additionnons la tension et gardons les Ah : deux batteries de 12 V et 100 Ah forment un parc de 24 V et 100 Ah. En parallèle, nous gardons la tension et additionnons les Ah, soit 12 V et 200 Ah, avec la même énergie totale dans les deux cas."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Dois-je inclure l’onduleur ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui : un rendement inférieur à 100 % et la consommation à vide réduisent l’autonomie."
+            "text": "Oui, car aucun onduleur ne restitue tout ce qu’il reçoit : une partie devient de la chaleur pendant la conversion et une autre correspond à sa propre consommation à vide, sans charge. Une consommation de 10 W, par exemple, retire 100 Wh de la batterie en 10 heures ; incluez donc les deux au calcul."
           }
         }
       ]
@@ -170,7 +170,7 @@
       <h2>Erreurs fréquentes</h2>
       <ul class="check-list errors"><li>Diviser les Ah par les watts de la charge sans convertir en Wh.</li><li>Utiliser habituellement 100 % d’une batterie au plomb-acide.</li><li>Oublier le rendement de l’onduleur et sa consommation à vide.</li><li>Dimensionner selon la charge moyenne en ignorant l’appel de démarrage.</li></ul>
       <h2>Questions fréquentes</h2>
-      <div class="faq"><details><summary>Combien de temps dure une batterie de 100 Ah à 100 W ?</summary><p>À 12 V, 50 % de décharge et 85 % de rendement d’onduleur, environ 5.1 heures.</p></details><details><summary>Qu’est-ce que la profondeur de décharge ?</summary><p>La fraction de capacité prélevée avant recharge ; un DoD plus faible signifie une vie plus longue.</p></details><details><summary>Batteries en série ou en parallèle ?</summary><p>En série, les tensions s’ajoutent, Ah inchangés ; en parallèle, les Ah s’ajoutent, tension inchangée.</p></details><details><summary>Dois-je inclure l’onduleur ?</summary><p>Oui : un rendement inférieur à 100 % et la consommation à vide réduisent l’autonomie.</p></details></div>
+      <div class="faq"><details><summary>Combien de temps dure une batterie de 100 Ah à 100 W ?</summary><p>À 12 V, cette batterie stocke 1 200 Wh nominaux, mais en n’utilisant que 50 % de la charge, il reste 600 Wh. Avec un onduleur de 85 % de rendement, environ 510 Wh arrivent à la charge, soit à peu près 5.1 heures à 100 W.</p></details><details><summary>Qu’est-ce que la profondeur de décharge ?</summary><p>C’est la part de capacité que nous prélevons avant de recharger : sur une batterie de 100 Ah, décharger 50 % signifie utiliser 50 Ah et garder les 50 Ah restants en réserve. Plus ce prélèvement quotidien est faible, plus la batterie dure généralement longtemps.</p></details><details><summary>Batteries en série ou en parallèle ?</summary><p>En série, nous additionnons la tension et gardons les Ah : deux batteries de 12 V et 100 Ah forment un parc de 24 V et 100 Ah. En parallèle, nous gardons la tension et additionnons les Ah, soit 12 V et 200 Ah, avec la même énergie totale dans les deux cas.</p></details><details><summary>Dois-je inclure l’onduleur ?</summary><p>Oui, car aucun onduleur ne restitue tout ce qu’il reçoit : une partie devient de la chaleur pendant la conversion et une autre correspond à sa propre consommation à vide, sans charge. Une consommation de 10 W, par exemple, retire 100 Wh de la batterie en 10 heures ; incluez donc les deux au calcul.</p></details></div>
       <h2>Calculateurs associés</h2>
       <ul class="related-links"><li><a href="../dimensionamento-solar/">Dimensionnement solaire de base</a></li><li><a href="../consumo-energia/">Consommation d’énergie</a></li><li><a href="../lei-de-ohm/">Calculateur loi d’Ohm et puissance</a></li></ul>
     </section>

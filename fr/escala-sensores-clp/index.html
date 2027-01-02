@@ -60,7 +60,7 @@
           "name": "Que valent 12 mA sur 0–10 bar ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "5 bar, la moitié de l’étendue."
+            "text": "Cela vaut 5 bar, car 12 mA se trouve exactement au milieu de la plage de 4 à 20 mA : 8 mA au-dessus du début, soit la moitié des 16 mA utiles. Sur une échelle linéaire de 0 à 10 bar, la moitié du signal correspond à la moitié de la pression."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Pourquoi 27648 ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Comptage nominal de nombreux modules analogiques Siemens au maximum nominal."
+            "text": "Parce que 27648 est le comptage que de nombreux modules analogiques Siemens fournissent à la valeur nominale maximale, par exemple à 20 mA ou 10 V. Au-delà, il reste une marge pour voir le dépassement avant saturation, et la mise à l’échelle dans le programme doit utiliser ce même nombre."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Cela fonctionne-t-il pour 0–10 V ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui : saisissez un signal minimum de 0 et maximum de 10."
+            "text": "Oui, cela fonctionne : saisissez simplement un signal minimum de 0 et un maximum de 10, en gardant l’étendue d’ingénierie à afficher, comme 0 à 10 bar. À 5 V, par exemple, le résultat se situe à mi-échelle, à condition que le capteur soit linéaire."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "3.6 mA sont-ils un défaut ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sur de nombreux transmetteurs, sous 4 mA signifie défaut ou sous-plage ; consultez le manuel."
+            "text": "Sur la plupart des transmetteurs, oui : sous 4 mA, le signal sort de la plage utile et indique un défaut, un fil coupé ou une sous-plage, et 3.6 mA est une limite classique de cette alerte. Avant de remplacer le capteur, vérifiez alimentation, câblage et ce que le manuel définit pour cette valeur."
           }
         }
       ]
@@ -195,7 +195,7 @@
       <h2>Erreurs fréquentes</h2>
       <ul class="check-list errors"><li>Mettre 4–20 mA à l’échelle comme s’il s’agissait de 0–20 mA.</li><li>Inverser par inadvertance les min/max d’ingénierie sur des capteurs inversés.</li><li>Utiliser la plage de comptage d’un autre fabricant d’automates.</li><li>Oublier l’alimentation du transmetteur et la résistance de charge le cas échéant.</li></ul>
       <h2>Questions fréquentes</h2>
-      <div class="faq"><details><summary>Que valent 12 mA sur 0–10 bar ?</summary><p>5 bar, la moitié de l’étendue.</p></details><details><summary>Pourquoi 27648 ?</summary><p>Comptage nominal de nombreux modules analogiques Siemens au maximum nominal.</p></details><details><summary>Cela fonctionne-t-il pour 0–10 V ?</summary><p>Oui : saisissez un signal minimum de 0 et maximum de 10.</p></details><details><summary>3.6 mA sont-ils un défaut ?</summary><p>Sur de nombreux transmetteurs, sous 4 mA signifie défaut ou sous-plage ; consultez le manuel.</p></details></div>
+      <div class="faq"><details><summary>Que valent 12 mA sur 0–10 bar ?</summary><p>Cela vaut 5 bar, car 12 mA se trouve exactement au milieu de la plage de 4 à 20 mA : 8 mA au-dessus du début, soit la moitié des 16 mA utiles. Sur une échelle linéaire de 0 à 10 bar, la moitié du signal correspond à la moitié de la pression.</p></details><details><summary>Pourquoi 27648 ?</summary><p>Parce que 27648 est le comptage que de nombreux modules analogiques Siemens fournissent à la valeur nominale maximale, par exemple à 20 mA ou 10 V. Au-delà, il reste une marge pour voir le dépassement avant saturation, et la mise à l’échelle dans le programme doit utiliser ce même nombre.</p></details><details><summary>Cela fonctionne-t-il pour 0–10 V ?</summary><p>Oui, cela fonctionne : saisissez simplement un signal minimum de 0 et un maximum de 10, en gardant l’étendue d’ingénierie à afficher, comme 0 à 10 bar. À 5 V, par exemple, le résultat se situe à mi-échelle, à condition que le capteur soit linéaire.</p></details><details><summary>3.6 mA sont-ils un défaut ?</summary><p>Sur la plupart des transmetteurs, oui : sous 4 mA, le signal sort de la plage utile et indique un défaut, un fil coupé ou une sous-plage, et 3.6 mA est une limite classique de cette alerte. Avant de remplacer le capteur, vérifiez alimentation, câblage et ce que le manuel définit pour cette valeur.</p></details></div>
       <h2>Calculateurs associés</h2>
       <ul class="related-links"><li><a href="../escala-4-20ma/">Mise à l’échelle 4–20 mA</a></li><li><a href="../conversor-modbus/">Convertisseur Modbus et registres</a></li><li><a href="../pt100/">Pt100/Pt1000</a></li></ul>
     </section>

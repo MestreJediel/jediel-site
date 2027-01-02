@@ -61,7 +61,7 @@
           "name": "Comment calculer le courant d’un moteur triphasé ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Divisez la puissance active par √3 × tension entre phases × facteur de puissance × rendement. Si la puissance est celle à l’arbre, le rendement convertit ce besoin en puissance électrique absorbée."
+            "text": "Divisez la puissance active par √3 × tension entre phases × facteur de puissance × rendement, car en triphasé la puissance se répartit sur les trois phases. Par exemple, 15 kW électriques en 380 V avec FP 0.85 et rendement 100 % donnent environ 26.8 A. Si c’est la puissance à l’arbre, le rendement la convertit en puissance électrique absorbée."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "Que se passe-t-il si le facteur de puissance diminue ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pour la même puissance active et la même tension, le courant augmente. C’est pourquoi les charges à faible facteur de puissance sollicitent davantage les câbles et l’alimentation."
+            "text": "Le courant augmente, car la part utile reste la même pendant qu’une part plus grande du courant ne fait qu’aller et revenir sans produire de travail. Si le FP tombe de 0.95 à 0.75, le courant monte d’environ 27 % à puissance et tension égales. Voilà pourquoi un FP bas pèse sur câbles, transformateur et facture de réactif."
           }
         },
         {
@@ -77,7 +77,7 @@
           "name": "Quand utiliser un rendement de 100 % ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Lorsque la puissance saisie représente déjà la puissance électrique consommée. Utilisez un rendement inférieur à 100 % en partant de la puissance mécanique utile, comme la puissance à l’arbre d’un moteur."
+            "text": "Utilisez 100 % quand la puissance est déjà la puissance électrique consommée, comme celle d’un chauffage ou une lecture de compteur. Utilisez un rendement inférieur en partant de la puissance mécanique utile, comme celle de l’arbre sur la plaque du moteur. À 90 % de rendement, le courant calculé sort environ 11 % plus haut, couvrant les pertes internes."
           }
         },
         {
@@ -85,7 +85,7 @@
           "name": "Le courant de plaque du moteur peut-il différer du calcul ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui. La plaque reflète les caractéristiques réelles du moteur et ses conditions nominales. Pour l’installation et la protection, les données du fabricant doivent primer sur une estimation générique."
+            "text": "Oui, et un certain écart est normal. La plaque porte les valeurs réelles de ce moteur, mesurées dans les conditions nominales du fabricant, tandis que le calcul utilise FP et rendement que nous estimons. Pour câble et protection, la plaque prévaut ; le calcul vérifie l’ordre de grandeur et signale ce qui sort de l’attendu."
           }
         }
       ]
@@ -177,7 +177,7 @@
       <h2>Erreurs fréquentes</h2>
       <ul class="check-list errors"><li>Utiliser la tension phase-neutre dans un calcul triphasé qui exige la tension entre phases.</li><li>Ignorer le facteur de puissance des moteurs et des charges inductives.</li><li>Appliquer le rendement à une puissance qui est déjà la puissance électrique absorbée.</li><li>Dimensionner la protection à partir du seul courant calculé, sans tenir compte du démarrage, du cycle de service et des données du fabricant.</li><li>Confondre la puissance active en W ou kW avec la puissance apparente en VA ou kVA.</li></ul>
       <h2>Questions fréquentes</h2>
-      <div class="faq"><details><summary>Comment calculer le courant d’un moteur triphasé ?</summary><p>Divisez la puissance active par √3 × tension entre phases × facteur de puissance × rendement. Si la puissance est celle à l’arbre, le rendement convertit ce besoin en puissance électrique absorbée.</p></details><details><summary>Que se passe-t-il si le facteur de puissance diminue ?</summary><p>Pour la même puissance active et la même tension, le courant augmente. C’est pourquoi les charges à faible facteur de puissance sollicitent davantage les câbles et l’alimentation.</p></details><details><summary>Quand utiliser un rendement de 100 % ?</summary><p>Lorsque la puissance saisie représente déjà la puissance électrique consommée. Utilisez un rendement inférieur à 100 % en partant de la puissance mécanique utile, comme la puissance à l’arbre d’un moteur.</p></details><details><summary>Le courant de plaque du moteur peut-il différer du calcul ?</summary><p>Oui. La plaque reflète les caractéristiques réelles du moteur et ses conditions nominales. Pour l’installation et la protection, les données du fabricant doivent primer sur une estimation générique.</p></details></div>
+      <div class="faq"><details><summary>Comment calculer le courant d’un moteur triphasé ?</summary><p>Divisez la puissance active par √3 × tension entre phases × facteur de puissance × rendement, car en triphasé la puissance se répartit sur les trois phases. Par exemple, 15 kW électriques en 380 V avec FP 0.85 et rendement 100 % donnent environ 26.8 A. Si c’est la puissance à l’arbre, le rendement la convertit en puissance électrique absorbée.</p></details><details><summary>Que se passe-t-il si le facteur de puissance diminue ?</summary><p>Le courant augmente, car la part utile reste la même pendant qu’une part plus grande du courant ne fait qu’aller et revenir sans produire de travail. Si le FP tombe de 0.95 à 0.75, le courant monte d’environ 27 % à puissance et tension égales. Voilà pourquoi un FP bas pèse sur câbles, transformateur et facture de réactif.</p></details><details><summary>Quand utiliser un rendement de 100 % ?</summary><p>Utilisez 100 % quand la puissance est déjà la puissance électrique consommée, comme celle d’un chauffage ou une lecture de compteur. Utilisez un rendement inférieur en partant de la puissance mécanique utile, comme celle de l’arbre sur la plaque du moteur. À 90 % de rendement, le courant calculé sort environ 11 % plus haut, couvrant les pertes internes.</p></details><details><summary>Le courant de plaque du moteur peut-il différer du calcul ?</summary><p>Oui, et un certain écart est normal. La plaque porte les valeurs réelles de ce moteur, mesurées dans les conditions nominales du fabricant, tandis que le calcul utilise FP et rendement que nous estimons. Pour câble et protection, la plaque prévaut ; le calcul vérifie l’ordre de grandeur et signale ce qui sort de l’attendu.</p></details></div>
       <h2>Calculateurs associés</h2>
       <ul class="related-links"><li><a href="../queda-de-tensao/">Calculer la chute de tension et la section du câble</a></li><li><a href="../consumo-energia/">Estimer la consommation en kWh et le coût mensuel</a></li><li><a href="../awg-mm2/">Convertir le calibre AWG en mm²</a></li></ul>
     </section>

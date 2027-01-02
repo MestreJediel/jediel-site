@@ -60,7 +60,7 @@
           "name": "Por que corrigir pelo frio?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Porque o Voc sobe quando a temperatura cai e pode danificar a entrada."
+            "text": "Porque o Voc, a tensão de circuito aberto, sobe quando a célula esfria, e numa manhã fria e ensolarada a string pode passar da tensão máxima da entrada. Com coeficiente de -0,30 %/°C, cair de 25 °C para 0 °C eleva o Voc em cerca de 7,5 %, e isso pode danificar o inversor."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Por que corrigir pelo calor?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Porque o Vmp cai e a string pode sair da faixa MPPT."
+            "text": "Porque o Vmp, a tensão no ponto de máxima potência, cai com o calor, e a célula no telhado passa fácil de 60 °C num dia forte. Se a string quente ficar abaixo do mínimo da faixa MPPT, o inversor perde rendimento ou nem consegue rastrear o melhor ponto."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Qual coeficiente usar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "O coeficiente de tensão Voc/Vmp da folha de dados, em %/°C."
+            "text": "Use o coeficiente de tensão da folha de dados do painel, em %/°C, o do Voc para o frio e o do Vmp quando ele vier indicado, sempre com o sinal negativo. Ele vale a partir dos 25 °C das condições padrão, então nós corrigimos pela diferença até a temperatura extrema esperada."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "A faixa garante o projeto?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Não: confira corrente, potência, entradas e manual do inversor."
+            "text": "Não garante, porque a faixa MPPT cuida só da tensão de trabalho da string. Ainda precisamos conferir corrente máxima por entrada, potência total, tensão absoluta, número de entradas e conectores, além do manual do inversor e das condições de sombra e orientação do telhado."
           }
         }
       ]
@@ -186,7 +186,7 @@
       <h2>Erros comuns</h2>
       <ul class="check-list errors"><li>Usar só Voc a 25 °C.</li><li>Ignorar Vmp baixo em telhado quente.</li><li>Confundir tensão máxima absoluta com faixa MPPT.</li><li>Usar coeficiente de potência no lugar do coeficiente de tensão.</li></ul>
       <h2>Perguntas frequentes</h2>
-      <div class="faq"><details><summary>Por que corrigir pelo frio?</summary><p>Porque o Voc sobe quando a temperatura cai e pode danificar a entrada.</p></details><details><summary>Por que corrigir pelo calor?</summary><p>Porque o Vmp cai e a string pode sair da faixa MPPT.</p></details><details><summary>Qual coeficiente usar?</summary><p>O coeficiente de tensão Voc/Vmp da folha de dados, em %/°C.</p></details><details><summary>A faixa garante o projeto?</summary><p>Não: confira corrente, potência, entradas e manual do inversor.</p></details></div>
+      <div class="faq"><details><summary>Por que corrigir pelo frio?</summary><p>Porque o Voc, a tensão de circuito aberto, sobe quando a célula esfria, e numa manhã fria e ensolarada a string pode passar da tensão máxima da entrada. Com coeficiente de -0,30 %/°C, cair de 25 °C para 0 °C eleva o Voc em cerca de 7,5 %, e isso pode danificar o inversor.</p></details><details><summary>Por que corrigir pelo calor?</summary><p>Porque o Vmp, a tensão no ponto de máxima potência, cai com o calor, e a célula no telhado passa fácil de 60 °C num dia forte. Se a string quente ficar abaixo do mínimo da faixa MPPT, o inversor perde rendimento ou nem consegue rastrear o melhor ponto.</p></details><details><summary>Qual coeficiente usar?</summary><p>Use o coeficiente de tensão da folha de dados do painel, em %/°C, o do Voc para o frio e o do Vmp quando ele vier indicado, sempre com o sinal negativo. Ele vale a partir dos 25 °C das condições padrão, então nós corrigimos pela diferença até a temperatura extrema esperada.</p></details><details><summary>A faixa garante o projeto?</summary><p>Não garante, porque a faixa MPPT cuida só da tensão de trabalho da string. Ainda precisamos conferir corrente máxima por entrada, potência total, tensão absoluta, número de entradas e conectores, além do manual do inversor e das condições de sombra e orientação do telhado.</p></details></div>
       <h2>Calculadoras relacionadas</h2>
       <ul class="related-links"><li><a href="../paineis-serie-paralelo/">Painéis em série e paralelo</a></li><li><a href="../potencia-inversor-solar/">Inversor solar e oversizing</a></li><li><a href="../cabo-solar/">Cabo solar: queda e bitola</a></li></ul>
     </section>

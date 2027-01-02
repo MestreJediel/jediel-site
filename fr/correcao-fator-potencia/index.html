@@ -60,7 +60,7 @@
           "name": "Combien de kvar pour corriger 50 kW de 0.75 à 0.95 ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Environ 27.6 kvar."
+            "text": "Environ 27.6 kvar, avec kvar = kW × (tan φ initial − tan φ final). C’est la puissance réactive que la batterie doit fournir pour faire passer le facteur de puissance de 0.75 à 0.95. En pratique, nous la composons en gradins normalisés proches, sans rendre l’installation capacitive."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Quel FP viser ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En général proche de 0.95 inductif, en respectant les limites locales du distributeur."
+            "text": "En général, visez près de 0.95 inductif, limite que beaucoup de distributeurs utilisent avant de facturer le réactif excédentaire. Corriger jusqu’à exactement 1.00 coûte souvent plus cher et peut devenir capacitif quand la charge baisse. Vérifiez toujours la limite et le mode de comptage de votre distributeur local avant de figer la batterie."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "Les condensateurs réduisent-ils la facture d’énergie ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ils réduisent le courant, les pertes et les pénalités réactives ; la consommation en kWh change peu."
+            "text": "Elle réduit peu la consommation en kWh, car le condensateur ne diminue pas le travail des moteurs. Le vrai gain est ailleurs : le courant baisse d’environ 21 % dans cet exemple, ce qui soulage câbles et transformateur, réduit les pertes et supprime la pénalité de réactif. C’est là que la facture baisse en général."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Batterie fixe ou automatique ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Automatique lorsque la charge varie dans la journée ; fixe uniquement pour une charge constante."
+            "text": "Automatique quand la charge varie au fil de la journée, car le régulateur enclenche et déclenche les gradins selon le besoin du moment. Une batterie fixe ne convient qu’à une charge pratiquement constante, comme un gros moteur qui tourne toujours pareil. Avec une charge variable, elle sous-corrige en pointe et sur-corrige à vide, au risque de passer capacitive."
           }
         }
       ]
@@ -169,7 +169,7 @@
       <h2>Erreurs fréquentes</h2>
       <ul class="check-list errors"><li>Dimensionner à partir des kVA apparents au lieu des kW actifs.</li><li>Installer une grande batterie fixe sur une charge très variable.</li><li>Ignorer les harmoniques des variateurs et redresseurs.</li><li>Utiliser des condensateurs de tension nominale inadaptée.</li></ul>
       <h2>Questions fréquentes</h2>
-      <div class="faq"><details><summary>Combien de kvar pour corriger 50 kW de 0.75 à 0.95 ?</summary><p>Environ 27.6 kvar.</p></details><details><summary>Quel FP viser ?</summary><p>En général proche de 0.95 inductif, en respectant les limites locales du distributeur.</p></details><details><summary>Les condensateurs réduisent-ils la facture d’énergie ?</summary><p>Ils réduisent le courant, les pertes et les pénalités réactives ; la consommation en kWh change peu.</p></details><details><summary>Batterie fixe ou automatique ?</summary><p>Automatique lorsque la charge varie dans la journée ; fixe uniquement pour une charge constante.</p></details></div>
+      <div class="faq"><details><summary>Combien de kvar pour corriger 50 kW de 0.75 à 0.95 ?</summary><p>Environ 27.6 kvar, avec kvar = kW × (tan φ initial − tan φ final). C’est la puissance réactive que la batterie doit fournir pour faire passer le facteur de puissance de 0.75 à 0.95. En pratique, nous la composons en gradins normalisés proches, sans rendre l’installation capacitive.</p></details><details><summary>Quel FP viser ?</summary><p>En général, visez près de 0.95 inductif, limite que beaucoup de distributeurs utilisent avant de facturer le réactif excédentaire. Corriger jusqu’à exactement 1.00 coûte souvent plus cher et peut devenir capacitif quand la charge baisse. Vérifiez toujours la limite et le mode de comptage de votre distributeur local avant de figer la batterie.</p></details><details><summary>Les condensateurs réduisent-ils la facture d’énergie ?</summary><p>Elle réduit peu la consommation en kWh, car le condensateur ne diminue pas le travail des moteurs. Le vrai gain est ailleurs : le courant baisse d’environ 21 % dans cet exemple, ce qui soulage câbles et transformateur, réduit les pertes et supprime la pénalité de réactif. C’est là que la facture baisse en général.</p></details><details><summary>Batterie fixe ou automatique ?</summary><p>Automatique quand la charge varie au fil de la journée, car le régulateur enclenche et déclenche les gradins selon le besoin du moment. Une batterie fixe ne convient qu’à une charge pratiquement constante, comme un gros moteur qui tourne toujours pareil. Avec une charge variable, elle sous-corrige en pointe et sur-corrige à vide, au risque de passer capacitive.</p></details></div>
       <h2>Calculateurs associés</h2>
       <ul class="related-links"><li><a href="../corrente-motor/">Courant moteur triphasé</a></li><li><a href="../corrente-potencia/">Courant × puissance</a></li><li><a href="../consumo-energia/">Consommation d’énergie</a></li></ul>
     </section>

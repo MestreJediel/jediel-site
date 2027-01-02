@@ -60,7 +60,7 @@
           "name": "Comment lire un FLOAT32 Modbus ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Lisez 2 registres consécutifs et assemblez l’IEEE 754 dans l’ordre de mots du manuel."
+            "text": "Lisez deux registres consécutifs de 16 bits et assemblez les 32 bits au format IEEE 754, en respectant l’ordre de mots indiqué dans le manuel de l’appareil. C’est cet ordre qui décide quel registre contient la partie haute du nombre. Si la valeur semble absurde, la cause est presque toujours l’ordre inversé, pas l’appareil."
           }
         },
         {
@@ -68,7 +68,7 @@
           "name": "Qu’est-ce que l’inversion des mots ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Inverser les deux registres 16 bits avant d’interpréter le flottant."
+            "text": "Cela consiste à inverser la position des deux registres de 16 bits avant d’interpréter le float, car les fabricants ne s’accordent pas sur le mot qui vient en premier. Certains envoient d’abord la partie haute, d’autres la partie basse. Quand le nombre paraît énorme ou presque nul, essayer l’inversion est le premier réflexe avant de soupçonner le câblage."
           }
         },
         {
@@ -76,7 +76,7 @@
           "name": "65535 peuvent-ils valoir −1 ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui, en INT16 signé ; en UINT16, c’est 65535."
+            "text": "Oui. En INT16 signé, les valeurs vont de −32768 à 32767, et le motif de bits 65535 représente −1. En UINT16 non signé, le même motif vaut vraiment 65535. Voilà pourquoi il nous faut le type déclaré dans le manuel : le registre ne contient que des bits, c’est l’interprétation qui leur donne un sens."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Pourquoi la valeur est-elle multipliée ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "De nombreux appareils utilisent des entiers mis à l’échelle pour éviter le flottant."
+            "text": "Parce que beaucoup d’appareils transmettent un entier avec facteur d’échelle plutôt qu’un float, ce qui simplifie le firmware et la communication. Une valeur lue de 253 peut représenter 25.3 °C, avec une échelle de 10. Vérifiez le facteur et l’unité dans le manuel avant d’utiliser le nombre dans l’automate ou la supervision."
           }
         }
       ]
@@ -173,7 +173,7 @@
       <h2>Erreurs fréquentes</h2>
       <ul class="check-list errors"><li>Interpréter le FLOAT32 avec le mauvais ordre de mots.</li><li>Oublier le facteur d’échelle et les décimales du manuel.</li><li>Confondre l’adresse 40001 avec le registre 0 sans vérifier la convention.</li><li>Lire le mauvais registre à cause d’un décalage d’une adresse.</li></ul>
       <h2>Questions fréquentes</h2>
-      <div class="faq"><details><summary>Comment lire un FLOAT32 Modbus ?</summary><p>Lisez 2 registres consécutifs et assemblez l’IEEE 754 dans l’ordre de mots du manuel.</p></details><details><summary>Qu’est-ce que l’inversion des mots ?</summary><p>Inverser les deux registres 16 bits avant d’interpréter le flottant.</p></details><details><summary>65535 peuvent-ils valoir −1 ?</summary><p>Oui, en INT16 signé ; en UINT16, c’est 65535.</p></details><details><summary>Pourquoi la valeur est-elle multipliée ?</summary><p>De nombreux appareils utilisent des entiers mis à l’échelle pour éviter le flottant.</p></details></div>
+      <div class="faq"><details><summary>Comment lire un FLOAT32 Modbus ?</summary><p>Lisez deux registres consécutifs de 16 bits et assemblez les 32 bits au format IEEE 754, en respectant l’ordre de mots indiqué dans le manuel de l’appareil. C’est cet ordre qui décide quel registre contient la partie haute du nombre. Si la valeur semble absurde, la cause est presque toujours l’ordre inversé, pas l’appareil.</p></details><details><summary>Qu’est-ce que l’inversion des mots ?</summary><p>Cela consiste à inverser la position des deux registres de 16 bits avant d’interpréter le float, car les fabricants ne s’accordent pas sur le mot qui vient en premier. Certains envoient d’abord la partie haute, d’autres la partie basse. Quand le nombre paraît énorme ou presque nul, essayer l’inversion est le premier réflexe avant de soupçonner le câblage.</p></details><details><summary>65535 peuvent-ils valoir −1 ?</summary><p>Oui. En INT16 signé, les valeurs vont de −32768 à 32767, et le motif de bits 65535 représente −1. En UINT16 non signé, le même motif vaut vraiment 65535. Voilà pourquoi il nous faut le type déclaré dans le manuel : le registre ne contient que des bits, c’est l’interprétation qui leur donne un sens.</p></details><details><summary>Pourquoi la valeur est-elle multipliée ?</summary><p>Parce que beaucoup d’appareils transmettent un entier avec facteur d’échelle plutôt qu’un float, ce qui simplifie le firmware et la communication. Une valeur lue de 253 peut représenter 25.3 °C, avec une échelle de 10. Vérifiez le facteur et l’unité dans le manuel avant d’utiliser le nombre dans l’automate ou la supervision.</p></details></div>
       <h2>Calculateurs associés</h2>
       <ul class="related-links"><li><a href="../escala-sensores-clp/">Mise à l’échelle capteurs et automate</a></li><li><a href="../escala-4-20ma/">Mise à l’échelle 4–20 mA</a></li><li><a href="../guia-ferramentas/">Guide d’achat outillage</a></li></ul>
     </section>
